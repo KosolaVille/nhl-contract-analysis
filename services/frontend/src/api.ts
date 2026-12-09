@@ -1,0 +1,135 @@
+// Typed client for the read-only FastAPI service (/api/v1).
+import { useEffect, useState } from "react";
+
+export interface PlayerSummary {
+  player_id: number;
+  first_name: string;
+  last_name: string;
+  position: string | null;
+  current_team_abbrev: string | null;
+  birth_date: string | null;
+  headshot_url: string | null;
+}
+export interface Player extends PlayerSummary {
+  birth_city: string | null;
+  birth_country: string | null;
+  shoots_catches: string | null;
+  height_cm: number | null;
+  weight_kg: number | null;
+}
+export interface Team {
+  team_abbrev: string;
+  name: string;
+  common_name: string | null;
+  conference: string | null;
+  division: string | null;
+  logo_url: string | null;
+}
+export interface RosterPlayer extends PlayerSummary {
+  sweater_number: number | null;
+}
+export interface Standing {
+  team_abbrev: string;
+  name: string;
+  conference: string | null;
+  division: string | null;
+  games_played: number | null;
+  wins: number | null;
+  losses: number | null;
+  ot_losses: number | null;
+  points: number | null;
+  goals_for: number | null;
+  goals_against: number | null;
+}
+export interface SeasonRates {
+  season_id: number;
+  team_abbrevs: string | null;
+  games_played: number | null;
+  goals: number | null;
+  assists: number | null;
+  points: number | null;
+  ev_points: number | null;
+  pp_points: number | null;
+  ev_points_per_60: string | null;
+  pp_points_per_60: string | null;
+  ev_toi_per_game_sec: string | null;
+  pp_toi_per_game_sec: string | null;
+  sh_toi_per_game_sec: string | null;
+  corsi_pct_5v5: string | null;
+  fenwick_pct_5v5: string | null;
+  xgoals_pct_5v5: string | null;
+}
+export interface CurrentContract {
+  contract_id: number;
+  player_id: number;
+  first_name: string;
+  last_name: string;
+  position: string | null;
+  team_abbrev: string | null;
+  signing_team_abbrev: string | null;
+  start_season: number;
+  length_years: number;
+  end_season: number;
+  cap_hit: string;
+  cap_hit_pct_at_signing: string | null;
+  cap_hit_pct_now: string | null;
+  signing_status: string;
+  expiry_status: string | null;
+  has_nmc: boolean;
+  has_ntc: boolean;
+  clause_notes: string | null;
+}
+export interface Contract {
+  contract_id: number;
+  start_season: number;
+  length_years: number;
+  cap_hit: string;
+  cap_hit_pct: string | null;
+  signing_status: string;
+  expiry_status: string | null;
+  signing_team_abbrev: string | null;
+  has_nmc: boolean;
+  has_ntc: boolean;
+}
+export interface TeamCap {
+  team_abbrev: string;
+  season_id: number;
+  salary_cap_upper: string | null;
+  committed: string;
+  space: string | null;
+  contracts: CurrentContract[];
+}
+
+export class ApiError extends Error {
+  constructor(public status: number, message: string) {
+    super(message);
+  }
+}
+
+export async function getJson<T>(path: string, params?: Record<string, string | number | boolean | undefined>): Promise<T> {
+  const qs = new URLSearchParams();
+  for (const [k, v] of Object.entries(params ?? {})) if (v !== undefined && v !== "") qs.set(k, String(v));
+  const url = `/api/v1${path}${qs.size ? `?${qs}` : ""}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new ApiError(res.status, `${res.status} ${res.statusText} for ${url}`);
+  return (await res.json()) as T;
+}
+
+/** Fetch on mount and whenever `key` changes. */
+export function useApi<T>(key: string | null, fetcher: () => Promise<T>) {
+  const [state, setState] = useState<{ data?: T; error?: Error; loading: boolean }>({ loading: key !== null });
+  useEffect(() => {
+    if (key === null) return;
+    let alive = true;
+    setState((s) => ({ ...s, loading: true }));
+    fetcher().then(
+      (data) => alive && setState({ data, loading: false }),
+      (error: Error) => alive && setState({ error, loading: false }),
+    );
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  return state;
+}

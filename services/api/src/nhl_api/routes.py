@@ -152,6 +152,92 @@ def player_contracts(conn: Conn, player_id: int):
     ).fetchall()
 
 
+CURRENT_CONTRACT_SQL = """
+    SELECT c.contract_id, c.player_id, p.first_name, p.last_name, p.position,
+           trim(p.current_team_abbrev) AS team_abbrev,
+           trim(c.signing_team_abbrev) AS signing_team_abbrev,
+           c.start_season, c.length_years,
+           (c.start_season / 10000 + c.length_years - 1) * 10000
+             + (c.start_season / 10000 + c.length_years) AS end_season,
+           c.cap_hit, c.cap_hit_pct AS cap_hit_pct_at_signing,
+           round(c.cap_hit / now_s.salary_cap_upper * 100, 3) AS cap_hit_pct_now,
+           c.signing_status, c.expiry_status, c.has_nmc, c.has_ntc, c.clause_notes
+      FROM contracts.v_contract_cap_pct c
+      JOIN core.player p USING (player_id)
+      LEFT JOIN core.season now_s ON now_s.season_id = %(season_id)s
+     WHERE c.status = 'active'
+       AND c.years @> (%(season_id)s / 10000)
+"""
+
+
+@router.get(
+    "/players/{player_id}/season-rates",
+    response_model=list[schemas.SeasonRates],
+    tags=["players"],
+)
+def player_season_rates(conn: Conn, player_id: int):
+    """Regular-season rates by strength (NHL stats) and 5v5 shot shares (MoneyPuck.com)."""
+    return conn.execute(
+        """
+        SELECT r.season_id, r.team_abbrevs, r.games_played, s.goals, s.assists, s.points,
+               s.ev_points, s.pp_points, r.ev_points_per_60, r.pp_points_per_60,
+               r.ev_toi_per_game_sec, r.pp_toi_per_game_sec, r.sh_toi_per_game_sec,
+               r.corsi_pct_5v5, r.fenwick_pct_5v5, r.xgoals_pct_5v5
+          FROM core.v_skater_season_rates r
+          JOIN core.nhl_skater_season s
+            ON s.player_id = r.player_id AND s.season_id = r.season_id AND s.game_type = 2
+         WHERE r.player_id = %s
+         ORDER BY r.season_id
+        """,
+        (player_id,),
+    ).fetchall()
+
+
+@router.get("/teams/{abbrev}/cap", response_model=schemas.TeamCap, tags=["contracts"])
+def team_cap(conn: Conn, abbrev: str, season_id: int | None = None):
+    """Approved contracts covering the season for players currently on the team."""
+    season_id = season_id or _current_season(conn)
+    rows = conn.execute(
+        CURRENT_CONTRACT_SQL + " AND p.current_team_abbrev = %(team)s ORDER BY c.cap_hit DESC",
+        {"season_id": season_id, "team": abbrev.upper()},
+    ).fetchall()
+    cap = conn.execute(
+        "SELECT salary_cap_upper FROM core.season WHERE season_id = %s", (season_id,)
+    ).fetchone()
+    upper = cap["salary_cap_upper"] if cap else None
+    committed = sum((r["cap_hit"] for r in rows), start=0)
+    return {
+        "team_abbrev": abbrev.upper(),
+        "season_id": season_id,
+        "salary_cap_upper": upper,
+        "committed": committed,
+        "space": (upper - committed) if upper is not None else None,
+        "contracts": rows,
+    }
+
+
+@router.get("/contracts", response_model=list[schemas.CurrentContract], tags=["contracts"])
+def league_contracts(
+    conn: Conn,
+    season_id: int | None = None,
+    position: str | None = Query(None, pattern="^(F|D|G)$"),
+    include_elc: bool = False,
+    limit: int = Query(25, ge=1, le=500),
+):
+    """League-wide approved contracts in force, highest cap hit first."""
+    season_id = season_id or _current_season(conn)
+    sql = CURRENT_CONTRACT_SQL
+    params: dict = {"season_id": season_id, "limit": limit}
+    if not include_elc:
+        sql += " AND c.signing_status <> 'ELC'"
+    if position == "F":
+        sql += " AND p.position IN ('C', 'L', 'R')"
+    elif position in ("D", "G"):
+        sql += " AND p.position = %(pos)s"
+        params["pos"] = position
+    return conn.execute(sql + " ORDER BY c.cap_hit DESC LIMIT %(limit)s", params).fetchall()
+
+
 @router.get("/contracts/work-items", response_model=list[schemas.WorkItem], tags=["contracts"])
 def contract_work_items(
     conn: Conn,

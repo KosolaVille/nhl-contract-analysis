@@ -18,7 +18,9 @@ docker compose up --build
 
 | Service | URL | What it is |
 |---|---|---|
-| UI | http://localhost:8501 | Streamlit |
+| Site | http://localhost:3000 | React public site (nginx, proxies `/api`) |
+| UI | http://localhost:8501 | Streamlit (legacy explorer) |
+| Admin | http://localhost:8502 | Streamlit contract review (`docker compose up -d admin`) |
 | API | http://localhost:8000/docs | FastAPI, OpenAPI docs |
 | DB | localhost:5432 | PostgreSQL 16 |
 
@@ -84,7 +86,10 @@ db/migrations/          SQL migrations (raw, core, ops, contracts schemas)
 libs/nhl-core/          shared settings, DB helpers, migration runner (nhl-migrate)
 services/ingest/        NHL API client, parsers, upserts, change detection (nhl-ingest)
 services/api/           FastAPI, read-only
+services/frontend/      React + Vite public site (TypeScript)
 services/web/           Streamlit UI
+services/admin/         Streamlit admin: contract review and approval
+services/model/         model features (nhl-model)
 services/contracts/     contract data service (validation rules so far)
 services/agent/         Claude agent layer (planned)
 tests/integration/      pipeline + API tests against a real PostgreSQL
@@ -100,6 +105,15 @@ uv sync --all-packages
 uv run pytest                                   # unit tests
 TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres uv run pytest  # + integration
 uv run ruff check . && uv run ruff format --check .
+```
+
+Frontend (Node 22):
+
+```bash
+cd services/frontend
+npm install
+npm run dev        # http://localhost:5173, proxies /api to localhost:8000
+npm test && npm run build
 ```
 
 Integration tests create and drop their own temporary database and replay saved API
@@ -128,6 +142,7 @@ Details: [docs/data-sources.md](docs/data-sources.md).
 - [x] Schema, migrations, read-only role
 - [x] Ingest with retries, rate limiting, raw archive, change detection
 - [x] FastAPI + Streamlit skeleton, CI
+- [x] React public site skeleton: player search, player and team pages, standings, league contract list
 - [x] Historical season reports since 2015-16 (NHL stats REST + MoneyPuck)
 - [ ] Contract data service: work queue, LLM extraction with per-field confidence, approval UI
 - [ ] Fair value model: cap hit % of cap vs. expected from prior-season production, age, position, RFA/UFA

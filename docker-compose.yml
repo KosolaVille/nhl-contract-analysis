@@ -85,6 +85,13 @@ services:
     depends_on:
       api: { condition: service_healthy }
 
+  frontend:
+    build: { context: services/frontend }
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    depends_on:
+      api: { condition: service_healthy }
+
   model:
     build: { context: ., args: { PACKAGE: nhl-model } }
     command: ["nhl-model", "features", "--to-season", "20262027"]
