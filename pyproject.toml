@@ -1,0 +1,40 @@
+[project]
+name = "nhl-contract-analysis"
+version = "0.1.0"
+description = "NHL analytics platform: ingest -> PostgreSQL -> FastAPI -> Streamlit, with an AI agent layer and a contract data service."
+requires-python = ">=3.12"
+readme = "README.md"
+license = { text = "MIT" }
+dependencies = []
+
+[tool.uv.workspace]
+members = ["libs/*", "services/ingest", "services/api", "services/web", "services/contracts"]
+
+[tool.uv.sources]
+nhl-core = { workspace = true }
+nhl-ingest = { workspace = true }
+nhl-api = { workspace = true }
+nhl-web = { workspace = true }
+nhl-contracts = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.8",
+    "nhl-core",
+    "nhl-ingest",
+    "nhl-api",
+    "nhl-contracts",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["services/ingest/tests", "services/contracts/tests", "tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]  # long SQL strings; the formatter handles code

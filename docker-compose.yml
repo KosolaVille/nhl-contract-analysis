@@ -1,0 +1,74 @@
+# docker compose up --build   -> database, migrations, one ingest pass, API and UI
+name: nhl-contract-analysis
+
+x-db-env: &db-env
+  DATABASE_URL: postgresql://${POSTGRES_USER:-nhl_owner}:${POSTGRES_PASSWORD:-change-me-owner}@db:5432/${POSTGRES_DB:-nhl}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-nhl}
+      POSTGRES_USER: ${POSTGRES_USER:-nhl_owner}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-owner}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build: { context: ., args: { PACKAGE: nhl-core } }
+    command: ["nhl-migrate"]
+    environment:
+      <<: *db-env
+      READONLY_DB_USER: ${READONLY_DB_USER:-nhl_app_reader}
+      READONLY_DB_PASSWORD: ${READONLY_DB_PASSWORD:-change-me-reader}
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  ingest:
+    build: { context: ., args: { PACKAGE: nhl-ingest } }
+    command: ["nhl-ingest", "run"]
+    environment:
+      <<: *db-env
+      NHL_API_BASE_URL: ${NHL_API_BASE_URL:-https://api-web.nhle.com/v1}
+      NHL_API_MIN_INTERVAL_SECONDS: ${NHL_API_MIN_INTERVAL_SECONDS:-0.3}
+      INGEST_TEAMS: ${INGEST_TEAMS:-}
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    restart: "no"
+
+  api:
+    build: { context: ., args: { PACKAGE: nhl-api } }
+    command: ["uvicorn", "nhl_api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      READONLY_DATABASE_URL: postgresql://${READONLY_DB_USER:-nhl_app_reader}:${READONLY_DB_PASSWORD:-change-me-reader}@db:5432/${POSTGRES_DB:-nhl}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build: { context: ., args: { PACKAGE: nhl-web } }
+    command: ["streamlit", "run", "services/web/src/nhl_web/app.py",
+              "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "${WEB_PORT:-8501}:8501"
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  pgdata:

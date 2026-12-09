@@ -1,0 +1,22 @@
+# Scheduled ingest. Off until there is a hosted database to write to:
+# add a DATABASE_URL repository secret, then uncomment the schedule.
+name: Scheduled ingest
+
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "0 9 * * *"   # daily 09:00 UTC, after the previous night's games
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - name: Require DATABASE_URL secret
+        run: test -n "$DATABASE_URL" || { echo "Set the DATABASE_URL secret first"; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --package nhl-ingest --frozen
+      - run: uv run nhl-migrate
+      - run: uv run nhl-ingest run

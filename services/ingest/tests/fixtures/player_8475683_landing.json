@@ -1,0 +1,4 @@
+{"playerId":8475683,"isActive":true,"currentTeamId":10,"currentTeamAbbrev":"TOR","firstName":{"default":"Sergei"},"lastName":{"default":"Bobrovsky"},"sweaterNumber":72,"position":"G","headshot":"https://assets.nhle.com/mugs/nhl/20262027/TOR/8475683.png","heightInCentimeters":188,"weightInKilograms":85,"birthDate":"1988-09-20","birthCity":{"default":"Novokuznetsk"},"birthCountry":"RUS","shootsCatches":"L",
+ "seasonTotals":[
+  {"assists":0,"gameTypeId":2,"gamesPlayed":16,"gamesStarted":16,"goals":0,"goalsAgainst":56,"goalsAgainstAvg":3.497996,"leagueAbbrev":"NHL","losses":10,"otLosses":3,"pim":2,"savePctg":0.880597,"season":20262027,"sequence":1,"shotsAgainst":469,"shutouts":0,"teamName":{"default":"Toronto Maple Leafs"},"timeOnIce":"960:33","wins":3}
+ ]}

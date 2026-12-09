@@ -1,0 +1,136 @@
+from datetime import date, datetime
+from decimal import Decimal
+
+from pydantic import BaseModel
+
+
+class Health(BaseModel):
+    status: str
+    database: bool
+    latest_ingest: datetime | None = None
+
+
+class Team(BaseModel):
+    team_abbrev: str
+    nhl_team_id: int | None
+    name: str
+    common_name: str | None
+    conference: str | None
+    division: str | None
+    logo_url: str | None
+
+
+class Standing(BaseModel):
+    snapshot_date: date
+    team_abbrev: str
+    name: str
+    conference: str | None
+    division: str | None
+    games_played: int | None
+    wins: int | None
+    losses: int | None
+    ot_losses: int | None
+    points: int | None
+    goals_for: int | None
+    goals_against: int | None
+
+
+class PlayerSummary(BaseModel):
+    player_id: int
+    first_name: str
+    last_name: str
+    position: str | None
+    current_team_abbrev: str | None
+    birth_date: date | None
+    headshot_url: str | None
+
+
+class RosterPlayer(PlayerSummary):
+    sweater_number: int | None
+    last_seen_at: datetime
+
+
+class Player(PlayerSummary):
+    birth_city: str | None
+    birth_country: str | None
+    shoots_catches: str | None
+    height_cm: int | None
+    weight_kg: int | None
+    is_active: bool | None
+    updated_at: datetime
+
+
+class SkaterSeason(BaseModel):
+    season_id: int
+    game_type: int
+    league: str
+    team_name: str | None
+    games_played: int | None
+    goals: int | None
+    assists: int | None
+    points: int | None
+    plus_minus: int | None
+    shots: int | None
+    toi_per_game_sec: int | None
+    points_per_60: Decimal | None = None
+
+
+class GoalieSeason(BaseModel):
+    season_id: int
+    game_type: int
+    league: str
+    team_name: str | None
+    games_played: int | None
+    wins: int | None
+    losses: int | None
+    ot_losses: int | None
+    goals_against_avg: Decimal | None
+    save_pct: Decimal | None
+    shutouts: int | None
+
+
+class PlayerStats(BaseModel):
+    player_id: int
+    skater: list[SkaterSeason]
+    goalie: list[GoalieSeason]
+
+
+class Game(BaseModel):
+    game_id: int
+    season_id: int
+    game_type: int
+    game_date: date
+    start_time_utc: datetime | None
+    home_team: str
+    away_team: str
+    home_score: int | None
+    away_score: int | None
+    game_state: str | None
+    last_period_type: str | None
+
+
+class IngestRun(BaseModel):
+    run_id: int
+    job: str
+    started_at: datetime
+    finished_at: datetime | None
+    status: str
+    stats: dict
+    error: str | None
+
+
+class Contract(BaseModel):
+    contract_id: int
+    player_id: int
+    signing_team_abbrev: str | None
+    start_season: int
+    length_years: int
+    cap_hit: Decimal
+    cap_hit_pct: Decimal | None
+    signing_status: str
+    expiry_status: str | None
+    has_nmc: bool
+    has_ntc: bool
+    status: str
+    approved_by: str
+    approved_at: datetime
