@@ -56,21 +56,44 @@ def admin_url() -> str:
 
 
 @pytest.fixture(scope="session")
-def database_url(admin_url: str):
-    name = f"nhl_test_{uuid.uuid4().hex[:8]}"
+def make_database(admin_url: str):
+    """Factory for throwaway, migrated databases. All are dropped at session end."""
+    created: list[str] = []
+
+    def _make() -> str:
+        name = f"nhl_test_{uuid.uuid4().hex[:8]}"
+        with psycopg.connect(admin_url, autocommit=True) as conn:
+            conn.execute(f'CREATE DATABASE "{name}"')
+        created.append(name)
+        url = make_conninfo(admin_url, dbname=name)
+        migrate(url, MIGRATIONS)
+        return url
+
+    yield _make
     with psycopg.connect(admin_url, autocommit=True) as conn:
-        conn.execute(f'CREATE DATABASE "{name}"')
-    url = make_conninfo(admin_url, dbname=name)
-    migrate(url, MIGRATIONS)
-    yield url
-    with psycopg.connect(admin_url, autocommit=True) as conn:
-        conn.execute(f'DROP DATABASE "{name}" WITH (FORCE)')
+        for name in created:
+            conn.execute(f'DROP DATABASE "{name}" WITH (FORCE)')
 
 
 @pytest.fixture(scope="session")
-def reader_url(database_url: str) -> str:
-    with psycopg.connect(database_url, autocommit=True) as conn:
-        ensure_readonly_login(conn, "nhl_test_reader", "test-reader")
-    params = conninfo_to_dict(database_url)
-    params.update(user="nhl_test_reader", password="test-reader")
-    return make_conninfo(**params)
+def database_url(make_database) -> str:
+    return make_database()
+
+
+@pytest.fixture(scope="session")
+def reader_url_for():
+    """Read-only login URL for a given test database."""
+
+    def _for(database_url: str) -> str:
+        with psycopg.connect(database_url, autocommit=True) as conn:
+            ensure_readonly_login(conn, "nhl_test_reader", "test-reader")
+        params = conninfo_to_dict(database_url)
+        params.update(user="nhl_test_reader", password="test-reader")
+        return make_conninfo(**params)
+
+    return _for
+
+
+@pytest.fixture(scope="session")
+def reader_url(database_url: str, reader_url_for) -> str:
+    return reader_url_for(database_url)

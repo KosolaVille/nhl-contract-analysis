@@ -7,6 +7,9 @@ dependencies = [
     "nhl-core",
 ]
 
+[project.scripts]
+nhl-contracts = "nhl_contracts.cli:main"
+
 [tool.uv.sources]
 nhl-core = { workspace = true }
 

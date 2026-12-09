@@ -24,6 +24,18 @@ into the database.
 
 - [x] Schema (`db/migrations/0002_contracts.sql`)
 - [x] Validation rules + tests
-- [ ] Work item generation from change events
+- [x] Work item generation from change events (`nhl_contracts.workqueue`)
+- [x] Approval queue: submit, approve (re-validates, records approver and source), reject
+      (`nhl_contracts.review`)
+- [x] CLI: `nhl-contracts sync | queue | approve ID --reviewer NAME | reject ID --reviewer NAME`
+- [x] Read endpoints: `GET /api/v1/contracts/work-items`, `GET /api/v1/contracts/review-queue`
 - [ ] LLM extraction (Claude, structured output)
-- [ ] Review API endpoints and UI page
+- [ ] Write API for review decisions (separate from the read-only API) and Streamlit review page
+
+## Usage
+
+```bash
+docker compose run --rm contracts nhl-contracts sync    # after an ingest run
+docker compose run --rm contracts nhl-contracts queue
+docker compose run --rm contracts nhl-contracts approve 12 --reviewer Ville --note "matches press release"
+```

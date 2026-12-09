@@ -44,6 +44,18 @@ services:
       migrate: { condition: service_completed_successfully }
     restart: "no"
 
+  # Contract data service CLI. Not started by `up`; run on demand:
+  #   docker compose run --rm contracts nhl-contracts sync
+  contracts:
+    build: { context: ., args: { PACKAGE: nhl-contracts } }
+    command: ["nhl-contracts", "sync"]
+    environment:
+      <<: *db-env
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    profiles: ["tools"]
+    restart: "no"
+
   api:
     build: { context: ., args: { PACKAGE: nhl-api } }
     command: ["uvicorn", "nhl_api.main:app", "--host", "0.0.0.0", "--port", "8000"]

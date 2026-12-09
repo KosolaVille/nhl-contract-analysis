@@ -32,6 +32,12 @@ class ContractProposal:
     signing_status: Literal["ELC", "RFA", "UFA"]
     signing_date: date | None = None
     re_signed_with_own_team: bool | None = None
+    signing_team_abbrev: str | None = None
+    total_value: Decimal | None = None
+    expiry_status: Literal["RFA", "UFA"] | None = None
+    has_nmc: bool = False
+    has_ntc: bool = False
+    clause_notes: str | None = None
 
 
 @dataclass(frozen=True)

@@ -26,11 +26,12 @@ def test_migrations_are_recorded(database_url):
             r["version"]
             for r in conn.execute("SELECT version FROM ops.schema_migration ORDER BY 1")
         ]
-    assert versions[:4] == [
+    assert versions == [
         "0001_core",
         "0002_contracts",
         "0003_readonly_role",
         "0004_stats_sequence_integer",
+        "0005_audit_user_fix",
     ]
 
 
