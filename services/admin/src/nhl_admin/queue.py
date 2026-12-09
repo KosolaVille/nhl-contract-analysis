@@ -20,6 +20,7 @@ class PendingItem:
     cap_hit: float
     signing_status: str
     confidence: str | None
+    confidence_reason: str | None
     errors: list[str]
     warnings: list[str]
     sources: list[dict]
@@ -64,6 +65,7 @@ def pending_items(conn: psycopg.Connection, team: str | None = None) -> list[Pen
                 cap_hit=float(prop["cap_hit"]),
                 signing_status=prop["signing_status"],
                 confidence=meta.get("confidence"),
+                confidence_reason=meta.get("confidence_reason"),
                 errors=[f["message"] for f in findings if f["severity"] == "error"],
                 warnings=[f["message"] for f in findings if f["severity"] == "warning"],
                 sources=meta.get("sources") or [],

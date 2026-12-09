@@ -97,6 +97,8 @@ def main() -> None:
         for i in items:
             label = f"#{i.review_item_id} {i.player_name} - {money(i.cap_hit)} x {i.length_years} ({i.confidence})"
             with st.expander(label):
+                if i.confidence_reason:
+                    st.caption(f"Why {i.confidence}: {i.confidence_reason}")
                 for e in i.errors:
                     st.error(e)
                 for w in i.warnings:

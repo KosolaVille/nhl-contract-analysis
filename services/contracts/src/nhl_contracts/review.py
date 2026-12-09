@@ -143,6 +143,36 @@ def submit_proposal(
     return row["review_item_id"], findings
 
 
+def refresh_pending(
+    conn: psycopg.Connection,
+    review_item_id: int,
+    proposal: ContractProposal,
+    source: SourceInput | None = None,
+    meta: dict | None = None,
+) -> list[Finding]:
+    """Replace a pending proposal with a newer version of it (e.g. more sources)."""
+    try:
+        _pending(conn, review_item_id)
+        findings = validate(proposal, load_context(conn, proposal))
+        proposed = proposal_to_json(proposal)
+        if source is not None:
+            proposed["source_id"] = add_source(conn, source)
+        if meta:
+            proposed["meta"] = meta
+        conn.execute(
+            """
+            UPDATE contracts.review_item SET proposed = %s, validation_errors = %s
+             WHERE review_item_id = %s
+            """,
+            (Jsonb(proposed), Jsonb(findings_to_json(findings)), review_item_id),
+        )
+        conn.commit()
+        return findings
+    except Exception:
+        conn.rollback()
+        raise
+
+
 def _pending(conn: psycopg.Connection, review_item_id: int) -> dict:
     row = conn.execute(
         "SELECT * FROM contracts.review_item WHERE review_item_id = %s FOR UPDATE",

@@ -10,6 +10,10 @@ and only an approver turns it into a contract (docs/decisions/0003).
   (ESPN, TSN, Daily Faceoff, Pro Hockey Rumors and similar). Every record lists its URLs.
 - Commercial salary cap sites (PuckPedia, CapWages, Spotrac) are not used or scraped.
 - Only facts (term, cap hit, dates) are recorded. Article text is not stored.
+- Agents never read or compare against PuckPedia or other cap sites (their terms forbid
+  automated access and compiling their data). The approver may check a record by hand
+  in a browser before approving.
+- Re-importing a file refreshes proposals that are still pending; approved ones are skipped.
 
 ## Format
 
@@ -20,7 +24,7 @@ and only an approver turns it into a contract (docs/decisions/0003).
 | `start_season`, `length_years` | e.g. `20262027`, `6` |
 | `cap_hit`, `total_value` | US dollars |
 | `signing_status` | `ELC`, `RFA` or `UFA` at signing |
-| `confidence` | `high` = term and value in a primary or major source; `medium` = a detail (date, exact AAV, cap treatment) is inferred |
+| `confidence` | `high` = term and value confirmed by at least two different publishers (a headline stating both counts) and no inferred detail; otherwise `medium` with `confidence_reason` |
 | `clause_notes` | Retained salary, two-way terms, unverified clauses |
 | `sources` | `url`, `title`, `publisher`, `kind` |
 
