@@ -83,6 +83,7 @@ def approve_many(
     for item_id in ids:
         try:
             approved.append(review.approve(conn, item_id, reviewer, note))
-        except review.ReviewError as exc:
-            failed[item_id] = str(exc)
+        except (review.ReviewError, psycopg.Error) as exc:
+            # approve() rolls back on any error, so the next item starts clean.
+            failed[item_id] = str(exc).splitlines()[0]
     return approved, failed
