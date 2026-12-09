@@ -47,8 +47,11 @@ def test_gar_from_moneypuck_rows_round_trips(make_database):
             penalties=2,
             I_F_takeaways=20,
             I_F_giveaways=10,
+            shotsBlockedByPlayer=12,
+            I_F_dZoneShiftStarts=40,
+            I_F_oZoneShiftStarts=25,
         )
-        _mp(conn, 1, "5on5", 3600, 4, 2)
+        _mp(conn, 1, "5on5", 3600, 4, 2, OnIce_A_highDangerxGoals=0.7)
         _mp(conn, 2, "all", 7200, 3, 4)
         _mp(conn, 2, "5on5", 3600, 1, 2)
         _mp(conn, 3, "all", 600, 0, 0, position="G")  # not a skater group -> skipped
@@ -59,6 +62,8 @@ def test_gar_from_moneypuck_rows_round_trips(make_database):
         one = next(s for s in seasons if s.player_id == 1)
         assert one.goals == 10 and one.penalties_drawn == 5 and one.giveaways == 10
         assert one.situations["5on5"].on_xgf == 4
+        assert one.situations["5on5"].on_hd_xga == 0.7
+        assert (one.blocks, one.dz_starts, one.oz_starts) == (12, 40, 25)
 
         assert save_gar(conn, season_gar(seasons)) == 2
         stored = load_gar(conn)[SEASON]

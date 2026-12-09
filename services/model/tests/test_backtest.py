@@ -50,3 +50,35 @@ def test_shrunk_projection_falls_back_to_the_mean_for_noise():
     project = shrunk_projector(rel)
     history = [r for sid in (20172018, 20182019, 20192020) for r in gar[sid] if r.player_id == 20]
     assert project(history, 20202021) == pytest.approx(rel.mean[("F", "ev_offense")])
+
+
+def _noise(pid, sid):
+    import random
+
+    return random.Random(pid * 100_000 + sid).uniform(-3, 3)
+
+
+def test_toi_prior_pulls_toward_the_line_for_ice_time():
+    from nhl_model.backtest import toi_prior_projector
+
+    # Players with more ice time are better; ev_offense is pure noise season to season.
+    gar = {
+        sid: [
+            row(pid, sid, pid / 10 + _noise(pid, sid), toi=36_000.0 + 3600 * pid)
+            for pid in range(1, 21)
+        ]
+        for sid in SEASONS
+    }
+    rel = reliability(gar)
+    plain, prior = shrunk_projector(rel), toi_prior_projector(rel, gar)
+    assert compare(plain, prior, gar).passed
+
+
+def test_measured_with_reads_the_alternative_history():
+    from nhl_model.backtest import measured_with
+
+    base = league(lambda pid, sid: 1.0)
+    alt = league(lambda pid, sid: 2.0)
+    project = measured_with(alt, lambda g: naive_projector)
+    history = [r for sid in (20172018, 20182019, 20192020) for r in base[sid] if r.player_id == 1]
+    assert project(history, 20202021) == pytest.approx(2.0)

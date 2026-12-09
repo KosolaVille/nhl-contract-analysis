@@ -58,3 +58,21 @@ def test_run_prices_goals_and_values_contracts_in_force():
     assert p.gar == pytest.approx(10.0, rel=1e-6)
     assert v.value == pytest.approx(3e6, rel=1e-6)
     assert v.category == "Fair"
+
+
+def test_price_by_position_fits_forwards_and_defence_apart():
+    gar = league([y * 10000 + y + 1 for y in range(2014, 2026)])
+    for rows in gar.values():
+        for i, r in enumerate(rows):
+            if r.player_id > 10:
+                rows[i] = r.__class__(**{**r.__dict__, "position_group": "D"})
+    # Defence is paid twice as much per goal.
+    contracts = [
+        contract(pid, "UFA", 1e6 + (0.004 if pid > 10 else 0.002) * 100e6 * pid)
+        for pid in range(1, 21)
+    ]
+    r = run(gar, contracts, CAPS, 20262027, price_by_position=True)
+    assert r.market_by_position["F"].price_pct == pytest.approx(0.002, rel=1e-6)
+    assert r.market_by_position["D"].price_pct == pytest.approx(0.004, rel=1e-6)
+    c, p, v = next(x for x in r.valued if x[0]["player_id"] == 15)
+    assert v.value == pytest.approx(1e6 + 0.004 * 100e6 * 15, rel=1e-6)

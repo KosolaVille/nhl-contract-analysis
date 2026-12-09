@@ -74,3 +74,18 @@ Categories now use the 50 % interval (`value_low50`/`value_high50`); the 90 % in
 kept for display.
 
 Known bias: birth dates exist only for current players, so curves come from survivors.
+
+# Defence (Q22, Q24, Q25)
+
+`nhl-model backtest` also tests, against the reliability-shrunk projection, and reports
+F and D separately:
+
+- `toi_prior` (Q25): noisy components are pulled toward a line in ice time, fitted on
+  earlier seasons, instead of one position mean: a coach's trust is information.
+- `defence_merits` (Q24): GAR with three extra components (all zero unless switched on in
+  `Params`): `hd_defense` (high-danger xG against counted 1.5x), `blocks` (0.02 goals per
+  block above the position average) and `usage` (0.01 goals per net defensive-zone start
+  above average). The test asks whether measuring these helps predict future GAR.
+
+`nhl-model value --price-by-position` fits the price per goal for forwards and defence
+separately. The run prints both prices and the category counts by position either way.

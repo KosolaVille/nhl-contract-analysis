@@ -166,3 +166,68 @@ def projection_rmse(
             num += (projector(h, target) - r.gar_per_60) ** 2 * r.toi_all_sec
             den += r.toi_all_sec
     return (num / den) ** 0.5 if den else 0.0
+
+
+def toi_prior_projector(rel: Reliability, gar: GarBySeason) -> Projector:
+    """Q25: shrink toward a prior that depends on ice time, not one position mean.
+
+    For each (position, component) a line rate = a + b * ice-time hours is fitted on the
+    seasons before the target (players with MIN_TOI_SEC); a coach's trust in a player
+    (his ice time) then sets where his noisy components are pulled to.
+    """
+    cache: dict[int, dict[tuple[str, str], tuple[float, float]]] = {}
+
+    def lines(target: int) -> dict[tuple[str, str], tuple[float, float]]:
+        if target in cache:
+            return cache[target]
+        pts: dict[tuple[str, str], list[tuple[float, float]]] = defaultdict(list)
+        for sid, rows in gar.items():
+            if sid >= target:
+                continue
+            for r in rows:
+                if r.toi_all_sec >= MIN_TOI_SEC:
+                    for c in COMPONENTS:
+                        pts[(r.position_group, c)].append(
+                            (r.toi_all_sec / 3600, per60(r.components[c], r.toi_all_sec))
+                        )
+        out = {}
+        for key, xy in pts.items():
+            mx = fmean(x for x, _ in xy)
+            my = fmean(y for _, y in xy)
+            sxx = sum((x - mx) ** 2 for x, _ in xy)
+            b = sum((x - mx) * (y - my) for x, y in xy) / sxx if sxx else 0.0
+            out[key] = (my - b * mx, b)
+        cache[target] = out
+        return out
+
+    def project(history: list[GarRow], target: int) -> float:
+        pos = history[-1].position_group
+        toi = [r.toi_all_sec for r in history if r.toi_all_sec > 0]
+        hours = (sum(toi) / len(toi)) / 3600 if toi else 0.0
+        fit = lines(target)
+        total = 0.0
+        for c in COMPONENTS:
+            raw = _blend(history, target, lambda r, c=c: r.components[c])
+            w = rel.weight.get((pos, c), 0.0)
+            a, b = fit.get((pos, c), (rel.mean.get((pos, c), 0.0), 0.0))
+            total += w * raw + (1 - w) * (a + b * hours)
+        return total - _blend(history, target, lambda r: r.replacement)
+
+    return project
+
+
+def measured_with(alt: GarBySeason, base_projector_for: Callable[[GarBySeason], Projector]):
+    """A projector that reads the player's history from an alternative GAR (e.g. with
+    defence merits) but predicts the baseline GAR: does measuring X help foresee value?"""
+    index = {sid: {r.player_id: r for r in rows} for sid, rows in alt.items()}
+    inner = base_projector_for(alt)
+
+    def project(history: list[GarRow], target: int) -> float:
+        h = [
+            index[r.season_id][r.player_id]
+            for r in history
+            if r.player_id in index.get(r.season_id, {})
+        ]
+        return inner(h, target) if h else 0.0
+
+    return project
