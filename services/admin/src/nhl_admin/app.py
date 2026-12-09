@@ -83,15 +83,22 @@ def main() -> None:
         )
         st.dataframe(df, hide_index=True, use_container_width=True)
 
-        ready = [i.review_item_id for i in items if i.approvable and i.confidence == "high"]
         st.subheader("Bulk approve")
-        st.write(f"{len(ready)} proposals have high confidence and no validation errors.")
-        if ready and st.button(f"Approve these {len(ready)}", type="primary"):
-            done, failed = approve_many(conn, ready, REVIEWER, "bulk: high confidence")
-            st.success(f"Approved {len(done)}.")
-            for item_id, msg in failed.items():
-                st.error(f"#{item_id}: {msg}")
-            st.rerun()
+        st.caption(
+            "Uses the team filter on the left. Proposals with validation errors are never bulk-approved."
+        )
+        high = [i.review_item_id for i in items if i.approvable and i.confidence == "high"]
+        medium = [i.review_item_id for i in items if i.approvable and i.confidence != "high"]
+        c1, c2 = st.columns(2)
+        with c1:
+            st.write(f"**{len(high)}** high confidence, no errors.")
+            if high and st.button(f"Approve {len(high)} high", type="primary"):
+                _bulk(conn, high, "bulk: high confidence")
+        with c2:
+            st.write(f"**{len(medium)}** medium confidence, no errors.")
+            checked = st.checkbox("I have checked these medium proposals", key="medium-checked")
+            if medium and st.button(f"Approve {len(medium)} medium", disabled=not checked):
+                _bulk(conn, medium, "bulk: medium confidence, checked by reviewer")
 
         st.subheader("One by one")
         for i in items:
@@ -123,3 +130,11 @@ def main() -> None:
 
 
 main()
+
+
+def _bulk(conn, ids: list[int], note: str) -> None:
+    done, failed = approve_many(conn, ids, REVIEWER, note)
+    st.success(f"Approved {len(done)}.")
+    for item_id, msg in failed.items():
+        st.error(f"#{item_id}: {msg}")
+    st.rerun()
