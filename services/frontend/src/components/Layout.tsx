@@ -13,6 +13,7 @@ export function Layout() {
           <NavLink to="/" end>Players</NavLink>
           <NavLink to="/teams">Teams</NavLink>
           <NavLink to="/standings">Standings</NavLink>
+          <NavLink to="/methodology">Methodology</NavLink>
         </nav>
       </header>
       <main className="content">

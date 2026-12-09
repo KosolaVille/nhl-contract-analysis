@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
-import { getJson, useApi, type Contract, type Player, type SeasonRates } from "../api";
+import { getJson, useApi, type Contract, type Player, type PlayerValue, type SeasonRates } from "../api";
 import { Status } from "../components/Status";
+import { BreakEvenTable, ValueCard } from "../components/ValueCard";
 import { age, money, num, pct, positionName, season, toi } from "../format";
 
 export function PlayerPage() {
@@ -8,6 +9,7 @@ export function PlayerPage() {
   const player = useApi(`p:${id}`, () => getJson<Player>(`/players/${id}`));
   const contracts = useApi(`c:${id}`, () => getJson<Contract[]>(`/players/${id}/contracts`));
   const rates = useApi(`r:${id}`, () => getJson<SeasonRates[]>(`/players/${id}/season-rates`));
+  const value = useApi(`v:${id}`, () => getJson<PlayerValue>(`/players/${id}/value`));
 
   if (!player.data) return <Status loading={player.loading} error={player.error} />;
   const p = player.data;
@@ -45,16 +47,12 @@ export function PlayerPage() {
             <p className="muted">No approved contract yet.</p>
           )}
         </section>
-        <section className="card">
-          <h2>Contract value</h2>
-          <p className="badge badge-pending">Model in progress</p>
-          <p className="muted">
-            The estimate will compare this cap hit with what similar production has cost
-            (expected cap % from even-strength and power-play scoring, ice time, shot shares, age and
-            position), for this season and for the whole contract.
-          </p>
-        </section>
+        {value.data ? <ValueCard v={value.data} /> : (
+          <section className="card"><h2>Contract value</h2><Status loading={value.loading} error={value.error} /></section>
+        )}
       </div>
+
+      {value.data && <BreakEvenTable v={value.data} />}
 
       <section className="card">
         <h2>Regular-season rates</h2>

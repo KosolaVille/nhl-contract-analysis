@@ -1,0 +1,79 @@
+import { getCached, useApi, type ModelInfo } from "../api";
+import { season } from "../format";
+
+export function MethodologyPage() {
+  const info = useApi("model", () => getCached<ModelInfo>("/model"));
+  const m = info.data;
+  return (
+    <article className="card prose">
+      <h1>How the contract value model works</h1>
+      <p className="muted">
+        The model asks one question: what is this player's on-ice impact worth, at the price the league usually pays
+        for that impact? It is a transparent, explainable regression model, rebuilt whenever new contracts or stats arrive.
+      </p>
+
+      <h2>1. Goals above replacement (GAR)</h2>
+      <p>
+        Each skater season is split into components measured in goals: even-strength offense and defense, finishing,
+        power play, penalty kill, penalties drawn and taken, takeaways and giveaways, and for defensemen high-danger
+        defense, shot blocks and tough minutes. Replacement level is the production of players outside each team's
+        top 12 forwards and top 6 defensemen, so a replacement-level player is worth the league minimum.
+      </p>
+
+      <h2>2. Projection</h2>
+      <p>
+        The next season is projected from the three previous seasons (weighted toward the most recent), with each
+        component shrunk toward the position average according to how repeatable it has proven to be. Defense
+        components shrink more than offense. Projected ice time comes from the same seasons.
+      </p>
+
+      <h2>3. Price per goal</h2>
+      <p>
+        The price is fitted separately for forwards and defensemen on UFA and RFA contracts (entry-level deals
+        excluded): the share of the salary cap above the minimum paid per projected goal, at the moment of signing.
+        An RFA term captures how much cheaper restricted free agents sign for; it is shown as the RFA saving.
+      </p>
+
+      <h2>4. Value, range and rating</h2>
+      <p>
+        Value = league minimum + price × projected GAR. The 90% range comes from the projection error measured in the
+        backtest. Ratings compare each player with his own position:
+      </p>
+      <ul>
+        <li><strong>Bargain</strong>: surplus in the top 10% of the position and at least 60% likely to be worth the cap hit.</li>
+        <li><strong>Overpay</strong>: surplus in the bottom 10% and at least 60% likely to be worth less than the cap hit.</li>
+        <li><strong>Dead money</strong>: projected at or below replacement level while paid more than twice the minimum.</li>
+        <li><strong>Fair</strong>: everything else.</li>
+      </ul>
+
+      <h2>5. Break-even</h2>
+      <p>
+        For every remaining season the model shows the GAR the contract needs to be fair (with official caps, then
+        +5% a year), the points, goals and assists that typically come with it, and the expected path along the
+        league age curve. "Similar players" are skaters of the same position, within a year of age and two goals of
+        GAR; the share is shown only when there are at least 10 of them.
+      </p>
+
+      <h2>6. Backtest</h2>
+      <p>
+        Every logic is tested by projecting seasons 2018-19 to 2025-26 from the three seasons before each. A new
+        logic is used only if it beats the current model in at least 5 of the 8 seasons. Logics that have not
+        passed stay out of the public numbers.
+      </p>
+
+      <h2>Limits</h2>
+      <p>
+        Goalies are not valued yet. Players without NHL history are not valued. Contracts come from team
+        announcements and news reports and are reviewed by hand before they are used.
+      </p>
+
+      {m && (
+        <p className="source">
+          Model updated {new Date(m.built_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} for{" "}
+          {season(m.season_id)}: price fitted on {m.n_market_contracts} contracts, {m.n_valued} contracts valued. Advanced
+          stats courtesy of MoneyPuck.com.
+        </p>
+      )}
+    </article>
+  );
+}

@@ -100,6 +100,68 @@ export interface TeamCap {
   contracts: CurrentContract[];
 }
 
+export type Category = "Bargain" | "Fair" | "Overpay" | "Dead money";
+export interface ContractValueRow {
+  contract_id: number;
+  player_id: number;
+  first_name: string;
+  last_name: string;
+  position: string | null;
+  position_group: "F" | "D";
+  team_abbrev: string | null;
+  headshot_url: string | null;
+  signing_status: string;
+  start_season: number;
+  length_years: number;
+  end_season: number;
+  cap_hit: string;
+  value: string;
+  value_low: string;
+  value_high: string;
+  surplus: string;
+  category: Category;
+  projected_gar: string;
+}
+export interface BreakEvenYear {
+  season_id: number;
+  cap: string;
+  breakeven_gar: string;
+  expected_gar: string;
+  required: Record<string, number>;
+  expected: Record<string, number>;
+}
+export interface PlayerValue {
+  player_id: number;
+  season_id: number | null;
+  status: "valued" | "goalie" | "no_contract" | "no_history";
+  contract_id: number | null;
+  signing_status: string | null;
+  cap_hit: string | null;
+  projected_gar: string | null;
+  gar_low: string | null;
+  gar_high: string | null;
+  value: string | null;
+  value_low: string | null;
+  value_high: string | null;
+  surplus: string | null;
+  category: Category | null;
+  market_estimate: string | null;
+  rfa_saving: string | null;
+  factors: [string, number][];
+  payback_season: number | null;
+  success_pct: string | null;
+  n_comparables: number | null;
+  breakeven: BreakEvenYear[];
+  built_at: string | null;
+}
+export interface ModelInfo {
+  season_id: number;
+  built_at: string;
+  n_market_contracts: number;
+  n_valued: number;
+  price_pct: string;
+}
+
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
     super(message);
