@@ -1,0 +1,66 @@
+import pytest
+from nhl_model.gar import (
+    Params,
+    SituationRow,
+    SkaterSeason,
+    _on_off,
+    _TeamTotals,
+    components,
+    replacement_pool,
+    season_gar,
+)
+
+S = 20242025
+
+
+def skater(pid, team="AAA", pos="F", toi5=3600.0, xgf=2.0, xga=2.0, **kw):
+    return SkaterSeason(
+        player_id=pid,
+        season_id=S,
+        team=team,
+        position_group=pos,
+        toi_all_sec=toi5,
+        situations={"5on5": SituationRow(toi5, xgf, xga)},
+        **kw,
+    )
+
+
+def test_on_off_compares_with_team_time_without_him():
+    # 1 h on ice with 3 xGF; the team had 2 h and 4 xGF -> 1 xGF in the hour without him.
+    f, a = _on_off(SituationRow(3600, 3.0, 1.0), _TeamTotals(7200, 4.0, 3.0))
+    assert f == pytest.approx(2.0)  # (3 - 1) per hour * 1 h
+    assert a == pytest.approx(1.0)  # off-ice 2 against vs on-ice 1
+
+
+def test_on_off_without_off_ice_time_is_zero():
+    assert _on_off(SituationRow(3600, 3.0, 1.0), _TeamTotals(3600, 3.0, 1.0)) == (0.0, 0.0)
+
+
+def test_penalties_and_puck_use_params():
+    r = skater(1, penalties_drawn=10, penalties_taken=4, takeaways=30, giveaways=20)
+    c = components(r, {}, Params(goals_per_penalty=0.2, goals_per_puck_event=0.05))
+    assert c["penalties"] == pytest.approx(1.2)
+    assert c["puck"] == pytest.approx(0.5)
+    assert c["ev_offense"] == 0.0  # no team totals -> no on/off effect
+
+
+def test_finishing_is_goals_minus_expected():
+    c = components(skater(1, goals=12, xgoals=9.5), {}, Params())
+    assert c["finishing"] == pytest.approx(2.5)
+
+
+def test_replacement_pool_is_beyond_top_12_forwards_and_6_defence():
+    rows = [skater(i, toi5=1000.0 * i) for i in range(1, 15)]  # 14 F
+    rows += [skater(100 + i, pos="D", toi5=1000.0 * i) for i in range(1, 8)]  # 7 D
+    assert replacement_pool(rows) == {1, 2, 101}
+
+
+def test_gar_subtracts_replacement_level():
+    # 13 forwards: 12 regulars at even on/off, one weak depth player.
+    rows = [skater(i, toi5=36000.0, xgf=10.0, xga=10.0) for i in range(1, 13)]
+    rows.append(skater(99, toi5=3600.0, xgf=0.5, xga=2.0))
+    out = {g.player_id: g for g in season_gar(rows)}
+    assert out[99].gar == pytest.approx(0.0, abs=1e-9)  # replacement by definition
+    assert out[99].total < 0
+    assert all(out[i].gar > 0 for i in range(1, 13))
+    assert out[1].gar_per_60 == pytest.approx(out[1].gar / 10)
