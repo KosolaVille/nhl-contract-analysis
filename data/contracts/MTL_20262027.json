@@ -1,0 +1,818 @@
+{
+  "team": "MTL",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8476981,
+      "player_name": "Josh Anderson",
+      "signing_team_abbrev": "MTL",
+      "signing_date": "2020-10-09",
+      "start_season": 20202021,
+      "length_years": 7,
+      "cap_hit": 5500000,
+      "total_value": 38500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as an RFA days after Montreal acquired his rights from Columbus (trade for Max Domi). Final season is 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/josh-anderson-agrees-to-seven-year-deal-with-montreal-319295052",
+          "title": "Anderson agrees to seven-year contract with Canadiens after trade",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/montreal-canadiens-sign-josh-anderson-to-massive-7-year-38-5-million-contract-2020-nhl-free-agency",
+          "title": "Canadiens sign Josh Anderson to massive 7-year, $38.5 million contract",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com.au/nhl/story/_/id/30073252/montreal-canadiens-sign-josh-anderson-7-year-385-million-deal",
+          "title": "Montreal Canadiens sign Josh Anderson to 7-year, $38.5 million deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbc.ca/sports/hockey/nhl/nhl-free-agency-montreal-canadiens-oct-9-1.5756885",
+          "title": "New Hab Anderson 'excited to get going' after signing 7-year contract",
+          "publisher": "CBC Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482737,
+      "player_name": "Zachary Bolduc",
+      "signing_team_abbrev": "MTL",
+      "signing_date": "2026-09-13",
+      "start_season": 20262027,
+      "length_years": 4,
+      "cap_hit": 4200000,
+      "total_value": 16800000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Four-year deal signed as an RFA ahead of training camp ($16.8M total). Acquired from St. Louis in 2025. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/zachary-bolduc-signs-4-year-contract-with-montreal-canadiens",
+          "title": "Bolduc signs 4-year, $16.8 million contract with Canadiens",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/canadiens/news/four-year-contract-for-zachary-bolduc-sept-13-2026",
+          "title": "Four-year contract for Zachary Bolduc",
+          "publisher": "Montreal Canadiens (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/09/canadiens-sign-zachary-bolduc-to-four-year-extension.html",
+          "title": "Canadiens Sign Zachary Bolduc To Four-Year Contract",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value stated by NHL.com; other publishers seen confirm term (Pro Hockey Rumors) or are aggregators; start season inferred from his RFA status on 2026-07-01"
+    },
+    {
+      "player_id": 8481540,
+      "player_name": "Cole Caufield",
+      "signing_team_abbrev": "MTL",
+      "signing_date": "2023-06-05",
+      "start_season": 20232024,
+      "length_years": 8,
+      "cap_hit": 7850000,
+      "total_value": 62800000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year deal signed as a pending RFA ($62.8M total). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/cole-caufield-agrees-to-deal-with-montreal-344733870",
+          "title": "Caufield agrees to 8-year, $62.8 million contract with Canadiens",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.foxsports.com/articles/nhl/canadiens-sign-cole-caufield-to-8year-628-million-extension",
+          "title": "Canadiens sign Cole Caufield to 8-year, $62.8 million extension",
+          "publisher": "Fox Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/montreal-canadiens-sign-f-cole-caufield-to-eight-year-extension-1.1969391",
+          "title": "Montreal Canadiens sign F Cole Caufield to eight-year extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476479,
+      "player_name": "Phillip Danault",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2021-07-28",
+      "start_season": 20212022,
+      "length_years": 6,
+      "cap_hit": 5500000,
+      "total_value": 33000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Los Angeles in free agency (from Montreal). Traded back to Montreal on 2025-12-19 for a 2026 second-round pick; no retained salary reported. Final season is 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/danault-signs-six-year-contract-with-kings-325843750",
+          "title": "Danault signs six-year, $33 million contract with Kings",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://nhl.nbcsports.com/2021/07/28/los-angeles-kings-sign-phillip-danault-to-6-year-33-million-contract-also-sign-edler/",
+          "title": "Kings sign Phillip Danault to 6-year, $33 million contract; also sign Edler",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/los-angeles-kings-trade-phillip-danault-to-montreal-canadiens",
+          "title": "Danault traded to Canadiens by Kings",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478133,
+      "player_name": "Jake Evans",
+      "signing_team_abbrev": "MTL",
+      "signing_date": "2025-03-04",
+      "start_season": 20252026,
+      "length_years": 4,
+      "cap_hit": 2850000,
+      "total_value": 11400000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Four-year extension ($11.4M total) signed as a pending UFA. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/jake-evans-signs-four-year-contract-with-montreal-canadiens",
+          "title": "Evans signs 4-year, $11.4 million contract with Canadiens",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/montreal-canadiens-jake-evans-agree-to-contract-extension-1.2264980",
+          "title": "Montreal Canadiens, Jake Evans agree to contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/44108809/canadiens-jake-evans-market-gets-extension",
+          "title": "Canadiens' Jake Evans is off market, gets extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value in one publisher's headline (NHL.com); others confirm term only; signing date derived from 'Tuesday' in a 2025-03-05 article"
+    },
+    {
+      "player_id": 8475184,
+      "player_name": "Chris Kreider",
+      "signing_team_abbrev": "MTL",
+      "signing_date": "2026-09-12",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 2150000,
+      "total_value": 2150000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year deal signed after Anaheim placed him on unconditional waivers and terminated the final year of his seven-year, $45.5M contract (originally signed with the NY Rangers). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/canadiens-agree-to-one-year-deal-with-kreider/",
+          "title": "Montreal Canadiens agree to one-year, $2.15M deal with forward Chris Kreider",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/chris-kreider-signs-with-montreal-canadiens-after-anaheim-ducks-terminate-contract",
+          "title": "Kreider signs with Canadiens after Ducks terminate contract",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49919075/chris-kreider-35-lands-1-year-deal-montreal-canadiens",
+          "title": "Chris Kreider, 35, lands 1-year deal with Montreal Canadiens",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value from one publisher (TSN headline); NHL.com says terms were not disclosed"
+    },
+    {
+      "player_id": 8477946,
+      "player_name": "Dylan Larkin",
+      "signing_team_abbrev": "DET",
+      "signing_date": "2023-03-01",
+      "start_season": 20232024,
+      "length_years": 8,
+      "cap_hit": 8700000,
+      "total_value": 69600000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": true,
+      "clause_notes": "Extension signed with Detroit as a pending UFA ($69.6M total, through 2030-31). Traded to Montreal on 2026-11-22 (announced Sunday; some reports dated 2026-11-23) for Kirby Dach, Samuel Montembeault, Michael Hage and picks; Montreal also received a 2028 second- and a 2027 third-round pick. No retained salary reported. theScore states the contract includes a full no-trade clause (waived for the trade); NMC not verified.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/dylan-larkin-signs-8-year-contract-with-detroit-red-wings-341683002",
+          "title": "Larkin signs 8-year, $69.6 million contract with Red Wings",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbsnews.com/detroit/news/red-wings-sign-dylan-larkin-to-8-year-69-6m-deal/",
+          "title": "Red Wings sign Dylan Larkin to 8-year, $69.6M deal",
+          "publisher": "CBS Detroit",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/2588349/red-wings-sign-dylan-larkin-to-8-year-69-6-m-deal",
+          "title": "Red Wings sign Dylan Larkin to 8-year, $69.6M deal",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/topic/trade-coverage/dylan-larkin-traded-to-montreal-canadiens-from-detroit-red-wings",
+          "title": "Larkin traded to Canadiens by Red Wings for package involving Dach, Hage",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3613846/red-wings-trade-larkin-to-canadiens-in-blockbuster-deal",
+          "title": "Red Wings trade Larkin to Canadiens in blockbuster deal",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481618,
+      "player_name": "Alex Newhook",
+      "signing_team_abbrev": "MTL",
+      "signing_date": "2023-07-11",
+      "start_season": 20232024,
+      "length_years": 4,
+      "cap_hit": 2900000,
+      "total_value": 11600000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as an RFA after Montreal acquired him from Colorado in June 2023. Signed a four-year, $22.2M extension ($5.55M AAV) on 2026-09-15 that begins in 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/alex-newhook-signs-deal-with-montreal-345301792",
+          "title": "Newhook signs 4-year, $11.6 million contract with Canadiens",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/montreal-canadiens-sign-rfa-alex-newhook-to-four-year-11-6m-deal-1.1983147",
+          "title": "Montreal Canadiens sign RFA Alex Newhook to four-year, $11.6M deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.ctvnews.ca/montreal/article/canadiens-sign-alex-newhook-to-4-year-116-million-contract/",
+          "title": "Canadiens sign Alex Newhook to 4-year, $11.6 million contract",
+          "publisher": "CTV News",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/alex-newhook-signs-four-year-contract-with-montreal-canadiens",
+          "title": "Newhook signs four-year, $22.2 million contract with Canadiens",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483515,
+      "player_name": "Juraj Slafkovský",
+      "signing_team_abbrev": "MTL",
+      "signing_date": "2024-07-01",
+      "start_season": 20252026,
+      "length_years": 8,
+      "cap_hit": 7600000,
+      "total_value": 60800000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension ($60.8M total) signed on the first day he was eligible, while on his entry-level contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/40475966/canadiens-sign-juraj-slafkovsky-8-year-608m-extension",
+          "title": "Canadiens sign Juraj Slafkovsky to 8-year, $60.8M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/montreal-canadiens-ink-juraj-slafkovsky-to-eight-year-60-8m-extension-1.2143104",
+          "title": "Montreal Canadiens ink Juraj Slafkovsky to eight-year, $60.8M extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/montreal-canadiens-sign-juraj-slafkovsky-to-eight-year-60-8-million-extension",
+          "title": "Montreal Canadiens sign Juraj Slafkovsky to eight-year, $60.8 million extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480018,
+      "player_name": "Nick Suzuki",
+      "signing_team_abbrev": "MTL",
+      "signing_date": "2021-10-12",
+      "start_season": 20222023,
+      "length_years": 8,
+      "cap_hit": 7875000,
+      "total_value": 63000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension agreed before the 2021-22 opener while on his entry-level contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/32387130/montreal-canadiens-rising-star-nick-suzuki-63m-deal",
+          "title": "Montreal Canadiens, rising star Nick Suzuki have $63M deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/nick-suzuki-signs-8-year-63-million-extension-with-canadiens",
+          "title": "Nick Suzuki signs 8-year, $63 million extension with Canadiens",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbc.ca/sports/hockey/nhl/nick-suzuki-contract-extension-canadiens-nhl-1.6207839",
+          "title": "Canadiens sign young standout forward Nick Suzuki to 8-year, $63M US extension",
+          "publisher": "CBC Sports",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit derived from the reported $63M total; agreement date taken from the article date; start season inferred (he was in the final year of his ELC)"
+    },
+    {
+      "player_id": 8480074,
+      "player_name": "Alexandre Texier",
+      "signing_team_abbrev": "MTL",
+      "signing_date": "2026-01-14",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 2500000,
+      "total_value": 5000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension ($5M total) covering 2026-27 and 2027-28, signed during 2025-26, when he was on a one-year, $1M deal with Montreal after St. Louis released him in November 2025. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/canadiens/news/two-year-contract-extension-for-alexandre-texier-2026",
+          "title": "Two-year contract extension for Alexandre Texier",
+          "publisher": "Montreal Canadiens (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.thecanadianpressnews.ca/sports/canadiens-sign-alexandre-texier-to-two-year-us-5m-contract-extension/article_0b00694d-eff8-5b6c-aa45-c66536199739.html",
+          "title": "Canadiens sign Alexandre Texier to two-year, US$5M contract extension",
+          "publisher": "The Canadian Press",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/habs-f-texier-reach-two-year-extension/",
+          "title": "Canadiens sign F Texier to two-year extension after strong start with team",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "pre-signing RFA/UFA status not stated by sources (RFA inferred from age and service); expiry status inferred"
+    },
+    {
+      "player_id": 8478851,
+      "player_name": "Alexandre Carrier",
+      "signing_team_abbrev": "NSH",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 3750000,
+      "total_value": 11250000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Re-signed with Nashville ($11.25M total). Traded to Montreal on 2024-12-18 for Justin Barron; no retained salary reported. Final season is 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/predators/news/predators-agree-to-terms-with-alexandre-carrier-on-three-year-11-25-million-contract",
+          "title": "Predators Agree to Terms with Alexandre Carrier on Three-Year, $11.25 Million Contract",
+          "publisher": "Nashville Predators (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2024/07/predators-re-sign-alexandre-carrier-to-three-year-deal.html",
+          "title": "Predators Re-Sign Alexandre Carrier To Three-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/canadiens/news/canadiens-acquire-defenseman-alexandre-carrier-from-the-nashville-predators-dec-18-2024",
+          "title": "Canadiens acquire defenseman Alexandre Carrier from the Nashville Predators",
+          "publisher": "Montreal Canadiens (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/montreal-canadiens-acquire-alexandre-carrier-from-nashville-predators-in-defenceman-swap-1.2222510",
+          "title": "Montreal Canadiens acquire Alexandre Carrier from Nashville Predators in defenceman swap",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value from the team release only (second publisher confirms term only); pre-signing UFA status inferred"
+    },
+    {
+      "player_id": 8480865,
+      "player_name": "Noah Dobson",
+      "signing_team_abbrev": "MTL",
+      "signing_date": "2025-06-27",
+      "start_season": 20252026,
+      "length_years": 8,
+      "cap_hit": 9500000,
+      "total_value": 76000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year, $76M contract signed in connection with his trade from the NY Islanders to Montreal on 2025-06-27 (some outlets call it a sign-and-trade); recorded as a Montreal signing. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/noah-dobson-traded-to-canadiens-by-islanders-gets-eight-year-contract",
+          "title": "Dobson traded to Canadiens by Islanders, signs 8-year contract",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com.au/nhl/story/_/id/45597603/montreal-deals-first-rounders-islanders-noah-dobson",
+          "title": "Montreal deals first-rounders for Islanders' Noah Dobson",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.si.com/nhl/canadiens-extend-defenseman-noah-dobson-trade-islanders",
+          "title": "Canadiens Extend Defenseman Noah Dobson After Trade With Islanders",
+          "publisher": "Sports Illustrated",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "AAV from one publisher (NHL.com); NHL.com says he signed before the trade was completed, so the signing team (Montreal vs. a sign-and-trade by the Islanders) is not fully clear"
+    },
+    {
+      "player_id": 8482087,
+      "player_name": "Kaiden Guhle",
+      "signing_team_abbrev": "MTL",
+      "signing_date": "2024-07-31",
+      "start_season": 20252026,
+      "length_years": 6,
+      "cap_hit": 5550000,
+      "total_value": 33300000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Six-year extension ($33.3M total) signed while on his entry-level contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/kaiden-guhle-signs-six-year-contract-with-montreal-canadiens",
+          "title": "Guhle signs 6-year, $33.3 million contract with Canadiens",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com.au/nhl/story/_/id/40689794/canadiens-d-kaiden-guhle-signs-6-year-333m-extension",
+          "title": "Canadiens D Kaiden Guhle signs 6-year, $33.3M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/canadiens/news/six-year-contract-extension-for-kaiden-guhle-july-31",
+          "title": "Six-year contract extension for Kaiden Guhle",
+          "publisher": "Montreal Canadiens (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8483457,
+      "player_name": "Lane Hutson",
+      "signing_team_abbrev": "MTL",
+      "signing_date": "2025-10-13",
+      "start_season": 20262027,
+      "length_years": 8,
+      "cap_hit": 8850000,
+      "total_value": 70800000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension ($70.8M total) signed while on his entry-level contract; begins 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/46582394/lane-hutson-agrees-8-year-708m-extension-canadiens",
+          "title": "Lane Hutson agrees to 8-year, $70.8M extension with Canadiens",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbc.ca/sports/hockey/nhl/montreal-canadiens-lane-hutson-extension-9.6937025",
+          "title": "Montreal Canadiens sign rookie of the year Lane Hutson to 8-year, $70.8M US contract extension",
+          "publisher": "CBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/canadiens/news/eight-year-contract-extension-for-lane-hutson-oct-13-2025",
+          "title": "Eight-year contract extension for Lane Hutson",
+          "publisher": "Montreal Canadiens (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8476875,
+      "player_name": "Mike Matheson",
+      "signing_team_abbrev": "MTL",
+      "signing_date": "2025-11-28",
+      "start_season": 20262027,
+      "length_years": 5,
+      "cap_hit": 6000000,
+      "total_value": 30000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Five-year extension ($30M total) signed as a pending UFA; begins 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/canadiens-sign-d-matheson-to-five-year-30-million-contract-extension/",
+          "title": "Montreal Canadiens sign Mike Matheson to five-year, $30 million contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/47129199/canadiens-sign-d-man-mike-matheson-5-year-30-million-extension",
+          "title": "Canadiens sign D-man Mike Matheson to a 5-year, $30 million extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/canadiens/news/five-year-contract-extension-for-mike-matheson-nov-28-2025",
+          "title": "Five-year contract extension for Mike Matheson",
+          "publisher": "Montreal Canadiens (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8482964,
+      "player_name": "Arber Xhekaj",
+      "signing_team_abbrev": "MTL",
+      "signing_date": "2026-09-15",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 1500000,
+      "total_value": 1500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year deal signed as an RFA just before training camp. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/canadiens-sign-rfa-xhekaj-to-one-year-15-million-deal/",
+          "title": "Montreal Canadiens sign RFA Arber Xhekaj to one-year, $1.5 million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/articles/canadiens-announce-one-contract-xhekaj-214451034.html",
+          "title": "Canadiens Announce One-Year Contract For Xhekaj, Four-Year Extension For Newhook",
+          "publisher": "The Hockey News (via Yahoo Sports)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/09/canadiens-sign-arber-xhekaj-to-one-year-deal.html",
+          "title": "Canadiens Sign Arber Xhekaj To One-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value from one publisher (TSN headline); The Hockey News confirms term only"
+    },
+    {
+      "player_id": 8482487,
+      "player_name": "Jakub Dobes",
+      "signing_team_abbrev": "MTL",
+      "signing_date": "2026-07-02",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 5350000,
+      "total_value": 16050000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year deal ($16.05M total per NHL.com) signed as an RFA. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/jakub-dobes-signs-three-year-contract-with-montreal-canadiens",
+          "title": "Dobes signs 3-year, $16.05 million contract with Canadiens",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3555727/canadiens-sign-dobes-to-3-year-16-1-m-extension",
+          "title": "Canadiens sign Dobes to 3-year, $16.1M extension",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/canadiens-sign-g-dobes-to-three-year-contract-extension/",
+          "title": "Montreal Canadiens sign goaltender Jakub Dobes to three-year contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "AAV stated only by NHL.com; theScore rounds the total to $16.1M and National Hockey Post reports $16.07M (dated 2026-07-14)"
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8483424,
+      "player_name": "Owen Beck",
+      "reason": "Three-year entry-level contract signed 2022-10-04 (Canadiens, Globe and Mail); whether it slid and what contract covers 2026-27 could not be established from permitted sources, and cap hit could not be found in a permitted source (available figures come only from pages crediting salary-cap databases).",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/canadiens/news/three-year-entry-level-contract-for-owen-beck-336045654",
+          "title": "Three-year, entry-level contract for Owen Beck",
+          "publisher": "Montreal Canadiens (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8484984,
+      "player_name": "Ivan Demidov",
+      "reason": "Three-year entry-level contract (2024-25 to 2026-27) signed April 2025 (Canadiens); cap hit could not be found in a permitted source (available figures come only from pages crediting salary-cap databases). An eight-year extension signed 2026-07-01 (reported AAV $9.15M by Habs Eyes on the Prize; agent tweet $9.125M) begins in 2027-28.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/canadiens/news/three-year-entry-level-contract-for-ivan-demidov",
+          "title": "Three-year, entry-level contract for Ivan Demidov",
+          "publisher": "Montreal Canadiens (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.habseyesontheprize.com/ivan-demidov-signs-eight-year-contract-extension-with-montreal-canadiens-nhl-salary-cap-cit-aav-term-percentage/",
+          "title": "Ivan Demidov signs eight-year contract extension with Montreal Canadiens",
+          "publisher": "Habs Eyes on the Prize",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482775,
+      "player_name": "Oliver Kapanen",
+      "reason": "Three-year entry-level contract (2024-25 to 2026-27) signed 2024-06-15 (TSN); cap hit could not be found in a permitted source (available figures come only from pages crediting salary-cap databases).",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/montreal-canadiens-sign-f-oliver-kapanen-to-three-year-deal-1.2134969",
+          "title": "Montreal Canadiens sign F Oliver Kapanen to three-year deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484403,
+      "player_name": "Florian Xhekaj",
+      "reason": "Three-year entry-level contract (2024-25 to 2026-27) signed 2024-04-09 (Canadiens, TSN); cap hit could not be found in a permitted source (available figures come only from pages crediting salary-cap databases).",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/montreal-canadiens-sign-forward-florian-xhekaj-to-three-year-entry-level-contract-1.2101593",
+          "title": "Montreal Canadiens sign forward Florian Xhekaj to three-year, entry-level contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483686,
+      "player_name": "Adam Engstrom",
+      "reason": "Three-year entry-level contract through 2026-27 agreed 2024-05-03 (Pro Hockey Rumors, TSN); cap hit could not be found in a permitted source (available figures come only from pages crediting salary-cap databases).",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2024/05/canadiens-adam-engstrom-agree-to-entry-level-deal.html",
+          "title": "Canadiens, Adam Engström Agree To Entry-Level Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/montreal-canadiens-sign-d-adam-engstrom-to-three-year-entry-level-deal-1.2114865",
+          "title": "Montreal Canadiens sign D Adam Engstrom to three-year, entry-level deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484220,
+      "player_name": "David Reinbacher",
+      "reason": "Three-year entry-level contract signed 2023-07-05 (NHL.com); whether it slid to begin 2024-25 is not confirmed, and cap hit could not be found in a permitted source (available figures come only from pages crediting salary-cap databases).",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/david-reinbacher-signs-deal-with-montreal-345226970",
+          "title": "Reinbacher, No. 5 pick in 2023 Draft, gets 3-year contract with Canadiens",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484170,
+      "player_name": "Jacob Fowler",
+      "reason": "Three-year entry-level contract (2025-26 to 2027-28) signed 2025-04-04 (Daily Faceoff, Canadiens); cap hit could not be found in a permitted source (available figures come only from pages crediting salary-cap databases).",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/montreal-canadiens-sign-jacob-fowler-to-three-year-entry-level-contract",
+          "title": "Canadiens sign Jacob Fowler to three-year, entry-level contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ]
+}
