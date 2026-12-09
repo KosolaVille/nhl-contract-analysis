@@ -12,7 +12,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-nhl_owner}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-owner}
     ports:
-      - "${DB_PORT:-5432}:5432"
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -65,7 +65,7 @@ services:
     environment:
       READONLY_DATABASE_URL: postgresql://${READONLY_DB_USER:-nhl_app_reader}:${READONLY_DB_PASSWORD:-change-me-reader}@db:5432/${POSTGRES_DB:-nhl}
     ports:
-      - "${API_PORT:-8000}:8000"
+      - "127.0.0.1:${API_PORT:-8000}:8000"
     depends_on:
       migrate: { condition: service_completed_successfully }
     healthcheck:
@@ -81,14 +81,14 @@ services:
     environment:
       API_URL: http://api:8000
     ports:
-      - "${WEB_PORT:-8501}:8501"
+      - "127.0.0.1:${WEB_PORT:-8501}:8501"
     depends_on:
       api: { condition: service_healthy }
 
   frontend:
     build: { context: services/frontend }
     ports:
-      - "${FRONTEND_PORT:-3000}:80"
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:80"
     depends_on:
       api: { condition: service_healthy }
 
