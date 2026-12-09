@@ -353,3 +353,25 @@ h3.sub { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.04em; mar
 .prose { max-width: 50rem; }
 .prose p, .prose li { color: #cfdcec; }
 .prose h2 { margin-top: 1.4rem; }
+
+/* Team contract grades */
+.grade { display: inline-grid; place-items: center; font-family: var(--display); font-weight: 700; border-radius: 8px; border: 1px solid currentColor; line-height: 1; vertical-align: middle; }
+.grade-sm { width: 1.7rem; height: 1.7rem; font-size: 1.05rem; margin-left: auto; }
+.grade-lg { width: 3.2rem; height: 3.2rem; font-size: 2rem; border-width: 2px; }
+h1 .grade-lg { width: 2.6rem; height: 2.6rem; font-size: 1.6rem; margin-left: 0.5rem; }
+.grade-a { color: #4ade80; background: rgb(74 222 128 / 0.12); }
+.grade-b { color: #a3e635; background: rgb(163 230 53 / 0.1); }
+.grade-c { color: var(--ice); background: rgb(127 211 255 / 0.08); }
+.grade-d { color: #fbbf24; background: rgb(251 191 36 / 0.1); }
+.grade-f { color: #f87171; background: rgb(248 113 113 / 0.12); }
+.team-grade .tg-main { display: flex; gap: 1rem; align-items: center; }
+.team-grade .tg-main h2 { margin: 0; }
+.tg-facts { display: grid; grid-template-columns: repeat(4, auto) 1fr 1fr; gap: 0.5rem 1.6rem; margin: 1rem 0 0; }
+.tg-facts dt { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.tg-facts dd { margin: 0; font-family: var(--display); font-size: 1.3rem; font-weight: 600; }
+.team-list a { display: flex; align-items: center; gap: 0.6rem; }
+.bubble-head { display: flex; align-items: center; gap: 0.6rem; }
+.bubble-head .grade-sm { margin-left: auto; margin-right: 1.6rem; }
+.so-far { margin: -0.4rem 0 0.6rem; font-size: 0.9rem; }
+.so-far-label { text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.72rem; color: var(--warn); }
+@media (max-width: 760px) { .tg-facts { grid-template-columns: repeat(2, 1fr); } }

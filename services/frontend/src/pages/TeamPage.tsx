@@ -1,11 +1,12 @@
 import type { CSSProperties } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getCached, getJson, useApi, type RosterPlayer, type Team, type TeamCap } from "../api";
+import { getCached, getJson, useApi, type ContractValueRow, type RosterPlayer, type Team, type TeamCap, type TeamGrade } from "../api";
+import { GradeBadge } from "../components/GradeBadge";
 import { TeamLogo } from "../components/TeamLogo";
 import { accentColor, TEAM_INFO } from "../data/teamInfo";
 import { ContractTable } from "../components/ContractTable";
 import { Status } from "../components/Status";
-import { money, season } from "../format";
+import { money, season, signedMoney } from "../format";
 
 export function TeamPage() {
   const { abbrev: rawAbbrev = "" } = useParams();
@@ -15,6 +16,10 @@ export function TeamPage() {
   const info = TEAM_INFO[abbrev];
   const cap = useApi(`cap:${abbrev}`, () => getJson<TeamCap>(`/teams/${abbrev}/cap`));
   const roster = useApi(`roster:${abbrev}`, () => getJson<RosterPlayer[]>(`/teams/${abbrev}/roster`));
+  const values = useApi(`values:${abbrev}`, () => getJson<ContractValueRow[]>(`/teams/${abbrev}/values`));
+  const grades = useApi("grades", () => getCached<TeamGrade[]>("/teams/grades"));
+  const grade = grades.data?.find((g) => g.team_abbrev === abbrev);
+  const valueMap = values.data ? new Map(values.data.map((v) => [v.contract_id, v])) : undefined;
 
   const upper = Number(cap.data?.salary_cap_upper ?? 0);
   const committed = Number(cap.data?.committed ?? 0);
@@ -30,12 +35,45 @@ export function TeamPage() {
       >
         <TeamLogo abbrev={abbrev} url={team?.logo_url ?? null} className="team-hero-logo" />
         <div>
-          <h1>{team?.name ?? abbrev}</h1>
+          <h1>{team?.name ?? abbrev} {grade && <GradeBadge grade={grade.grade} size="lg" />}</h1>
           <p className="muted">
             {[team?.division && `${team.division} Division`, info?.arena, info?.city].filter(Boolean).join(" · ")}
           </p>
         </div>
       </header>
+      {grade && (
+        <section className="card team-grade">
+          <div className="tg-main">
+            <GradeBadge grade={grade.grade} size="lg" />
+            <div>
+              <h2>Contract grade</h2>
+              <p className="muted">
+                #{grade.rank} of {grades.data?.length} by total surplus ·{" "}
+                <span className={Number(grade.total_surplus) >= 0 ? "pos" : "neg"}>{signedMoney(grade.total_surplus)}</span> across {grade.n_valued} valued contracts
+                {grade.n_unvalued > 0 && <> ({grade.n_unvalued} not valued: goalies or too little NHL data)</>}
+              </p>
+            </div>
+          </div>
+          <dl className="tg-facts">
+            <div><dt>Bargain</dt><dd className="pos">{grade.bargains}</dd></div>
+            <div><dt>Fair</dt><dd>{grade.fair}</dd></div>
+            <div><dt>Overpay</dt><dd className="neg">{grade.overpays}</dd></div>
+            <div><dt>Dead money</dt><dd>{grade.dead_money}</dd></div>
+            <div>
+              <dt>Best contract</dt>
+              <dd>{grade.best_player_id ? <Link to={`/players/${grade.best_player_id}`}>{grade.best_name}</Link> : "–"} <span className="pos">{signedMoney(grade.best_surplus)}</span></dd>
+            </div>
+            <div>
+              <dt>Worst contract</dt>
+              <dd>{grade.worst_player_id ? <Link to={`/players/${grade.worst_player_id}`}>{grade.worst_name}</Link> : "–"} <span className="neg">{signedMoney(grade.worst_surplus)}</span></dd>
+            </div>
+          </dl>
+          <p className="source">
+            Grades compare teams with each other: A = top 6 of 32, B = 7–12, C = 13–20, D = 21–26, F = bottom 6.{" "}
+            <Link to="/methodology">How the model works</Link>
+          </p>
+        </section>
+      )}
       <section className="card">
         <h2>Salary cap {cap.data ? season(cap.data.season_id) : ""}</h2>
         <Status loading={cap.loading} error={cap.error} />
@@ -48,7 +86,7 @@ export function TeamPage() {
               Committed {money(committed)} of {money(upper)} · Space {money(cap.data.space)} ·{" "}
               {cap.data.contracts.length} approved contracts
             </p>
-            <ContractTable rows={cap.data.contracts} showTeam={false} />
+            <ContractTable rows={cap.data.contracts} showTeam={false} values={valueMap} />
           </>
         )}
       </section>

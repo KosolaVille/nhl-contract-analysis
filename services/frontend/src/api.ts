@@ -153,6 +153,29 @@ export interface PlayerValue {
   n_comparables: number | null;
   breakeven: BreakEvenYear[];
   built_at: string | null;
+  realized_gar: string | null;
+  realized_toi_sec: string | null;
+  season_progress: string | null;
+  games_played: number | null;
+}
+export interface TeamGrade {
+  team_abbrev: string;
+  name: string;
+  grade: string;
+  rank: number;
+  total_surplus: string;
+  n_valued: number;
+  n_unvalued: number;
+  bargains: number;
+  fair: number;
+  overpays: number;
+  dead_money: number;
+  best_player_id: number | null;
+  best_name: string | null;
+  best_surplus: string | null;
+  worst_player_id: number | null;
+  worst_name: string | null;
+  worst_surplus: string | null;
 }
 export interface ModelInfo {
   season_id: number;

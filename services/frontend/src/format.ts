@@ -73,3 +73,8 @@ export function factorLabel(key: string): string {
 export function categoryClass(category: string | null): string {
   return { Bargain: "cat-bargain", Fair: "cat-fair", Overpay: "cat-overpay", "Dead money": "cat-dead" }[category ?? ""] ?? "cat-fair";
 }
+
+/** CSS modifier for a team grade badge (A-F). */
+export function gradeClass(grade: string | null | undefined): string {
+  return { A: "grade-a", B: "grade-b", C: "grade-c", D: "grade-d", F: "grade-f" }[grade ?? ""] ?? "grade-c";
+}

@@ -203,6 +203,34 @@ def save_gar(conn: psycopg.Connection, rows: list[GarRow]) -> int:
     return len(rows)
 
 
+def season_progress(conn: psycopg.Connection, season_id: int) -> float | None:
+    """Share of the season's regular-season games already played; None without a schedule."""
+    row = conn.execute(
+        """
+        SELECT count(*) AS total,
+               count(*) FILTER (WHERE game_state IN ('FINAL', 'OFF')) AS played
+          FROM core.game
+         WHERE season_id = %s AND game_type = 2
+        """,
+        (season_id,),
+    ).fetchone()
+    if not row or not row["total"]:
+        return None
+    return row["played"] / row["total"]
+
+
+def complete_seasons_only(
+    conn: psycopg.Connection, gar: dict[int, list[GarRow]]
+) -> dict[int, list[GarRow]]:
+    """Drop seasons still under way, so backtests and fits see whole seasons only."""
+    out = {}
+    for sid, rows in gar.items():
+        p = season_progress(conn, sid)
+        if p is None or p >= 1:
+            out[sid] = rows
+    return out
+
+
 def load_gar(conn: psycopg.Connection) -> dict[int, list[GarRow]]:
     rows = conn.execute(
         """SELECT player_id, season_id, team, position_group, toi_sec, components,
@@ -303,6 +331,7 @@ def save_values(
     sigma_per60: float,
     rows: list[tuple[dict, Projection, Valuation]],
     breakeven: dict[int, BreakEven] | None = None,
+    progress: float | None = None,
 ) -> int:
     conn.execute(
         """INSERT INTO model.market_fit (season_id, price_pct, rfa_discount_pct, n_contracts,
@@ -319,8 +348,10 @@ def save_values(
             """INSERT INTO model.contract_value
                    (contract_id, season_id, player_id, cap_hit, projected_gar, gar_low, gar_high,
                     value, value_low, value_high, surplus, category, rfa_saving, factors,
-                    components, value_low50, value_high50)
-               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
+                    components, value_low50, value_high50, realized_gar, realized_toi_sec,
+                    gar_full, season_progress)
+               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s,
+                       %s, %s, %s, %s)""",
             [
                 (
                     c["contract_id"],
@@ -340,6 +371,10 @@ def save_values(
                     Jsonb(p.components | {"replacement": -p.replacement}),
                     v.value_low50,
                     v.value_high50,
+                    p.realized_gar,
+                    p.realized_toi_sec,
+                    p.gar_full,
+                    progress if p.realized_gar is not None else None,
                 )
                 for c, p, v in rows
             ],

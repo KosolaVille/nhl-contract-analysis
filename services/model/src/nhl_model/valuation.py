@@ -55,6 +55,11 @@ class Projection:
     gar_high: float
     gar_low50: float = 0.0
     gar_high50: float = 0.0
+    # In-season valuation (Q1, 2026-12-10): GAR already earned this season, and the
+    # full-season projection used for later contract years.
+    realized_gar: float | None = None
+    realized_toi_sec: float | None = None
+    gar_full: float | None = None
 
 
 def project(
@@ -63,44 +68,75 @@ def project(
     rel: Reliability,
     sigma_per60: float,
     rate_shift: float = 0.0,
+    current: GarRow | None = None,
+    progress: float = 0.0,
 ) -> Projection | None:
     """Shrunk per-60 rates from the three seasons before target, times expected ice time.
 
     rate_shift (GAR per 60) is added on top, as the "aging" component: the aging curve
-    and, if accepted, the player's own trend."""
+    and, if accepted, the player's own trend.
+
+    In season (Q1, Ville 2026-12-10): `current` is the target season so far and `progress`
+    the share of the league's games played. The season's value is then the GAR already
+    earned plus a projection for the rest of the season, in which this season's rates and
+    ice time weigh as much as the share of the season played. Only the rest is uncertain."""
     by_season = {r.season_id: r for r in history}
     used = []
     for w, sid in zip(SEASON_WEIGHTS, previous_seasons(target), strict=True):
         r = by_season.get(sid)
         if r and r.toi_all_sec > 0:
             used.append((w * min(r.toi_all_sec / FULL_SEASON_TOI_SEC, 1.0), w, r))
-    if not used:
+    a = min(max(progress, 0.0), 1.0) if current is not None and current.toi_all_sec > 0 else 0.0
+    if not used and a == 0.0:
         return None
-    pos = used[0][2].position_group
+    pos = (used[0][2] if used else current).position_group
     wsum = sum(w for w, _, _ in used)
-    # Expected ice time: plain season weights, so a short season pulls the estimate down.
-    toi = sum(base * r.toi_all_sec for _, base, r in used) / sum(base for _, base, _ in used)
-    hours = toi / 3600
 
     def blend(value) -> float:
-        return sum(w * per60(value(r), r.toi_all_sec) for w, _, r in used) / wsum
+        prior = sum(w * per60(value(r), r.toi_all_sec) for w, _, r in used) / wsum if used else 0.0
+        if a == 0.0:
+            return prior
+        now = per60(value(current), current.toi_all_sec)
+        return now if not used else (1 - a) * prior + a * now
 
-    comps = {}
+    # Expected full-season ice time: plain season weights, so a short season pulls it down.
+    toi = (
+        sum(base * r.toi_all_sec for _, base, r in used) / sum(base for _, base, _ in used)
+        if used
+        else 0.0
+    )
+    if a > 0.0:
+        pace = current.toi_all_sec / a
+        toi = pace if not used else (1 - a) * toi + a * pace
+    full_hours = toi / 3600
+    rest_hours = full_hours * (1 - a)
+
+    rates = {}
     for c in COMPONENTS:
-        raw = blend(lambda r, c=c: r.components[c])
         k = rel.weight.get((pos, c), 0.0)
-        comps[c] = (k * raw + (1 - k) * rel.mean.get((pos, c), 0.0)) * hours
+        rates[c] = k * blend(lambda r, c=c: r.components[c]) + (1 - k) * rel.mean.get((pos, c), 0.0)
     if rate_shift:
-        comps["aging"] = rate_shift * hours
-    repl = blend(lambda r: r.replacement) * hours
+        rates["aging"] = rate_shift
+    repl_rate = blend(lambda r: r.replacement)
+    gar_full = sum(rates.values()) * full_hours - repl_rate * full_hours
+
+    comps = {c: v * rest_hours for c, v in rates.items()}
+    repl = repl_rate * rest_hours
+    realized = realized_toi = None
+    if a > 0.0:
+        for c in COMPONENTS:
+            comps[c] += current.components[c]
+        repl += current.replacement
+        realized = sum(current.components[c] for c in COMPONENTS) - current.replacement
+        realized_toi = current.toi_all_sec
     gar = sum(comps.values()) - repl
-    half = Z90 * sigma_per60 * hours
-    half50 = Z50 * sigma_per60 * hours
+    half = Z90 * sigma_per60 * rest_hours
+    half50 = Z50 * sigma_per60 * rest_hours
     return Projection(
-        player_id=history[0].player_id,
+        player_id=(used[0][2] if used else current).player_id,
         target=target,
         position_group=pos,
-        toi_sec=round(toi, 1),
+        toi_sec=round((current.toi_all_sec if a else 0.0) + rest_hours * 3600, 1),
         components={c: round(v, 3) for c, v in comps.items()},
         replacement=round(repl, 3),
         gar=round(gar, 3),
@@ -108,6 +144,9 @@ def project(
         gar_high=round(gar + half, 3),
         gar_low50=round(gar - half50, 3),
         gar_high50=round(gar + half50, 3),
+        realized_gar=round(realized, 3) if realized is not None else None,
+        realized_toi_sec=round(realized_toi, 1) if realized_toi is not None else None,
+        gar_full=round(gar_full, 3),
     )
 
 

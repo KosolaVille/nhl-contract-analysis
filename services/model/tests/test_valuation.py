@@ -147,3 +147,26 @@ def test_prob_worth_cap_hit_is_half_at_break_even():
     hit = MIN + 0.004 * CAP * 5.0
     assert prob_worth_cap_hit(p, hit, CAP, MIN, m) == pytest.approx(0.5)
     assert prob_worth_cap_hit(p, hit - 0.004 * CAP, CAP, MIN, m) == pytest.approx(0.8413, abs=1e-3)
+
+
+def test_in_season_value_is_earned_gar_plus_the_rest():
+    rel = Reliability(
+        weight={("F", "ev_offense"): 1.0},
+        mean={("F", c): 0.0 for c in COMPONENTS},
+        replacement={"F": 0.0},
+    )
+    history = [_row(s, 1.0) for s in (20232024, 20242025, 20252026)]  # 20 GAR a season
+    # A collapse: 40 % of the season played at a quarter of the usual rate and less ice time.
+    now = _row(20262027, 0.25, toi=0.4 * 54_000)
+    p = project(history, 20262027, rel, sigma_per60=0.2, current=now, progress=0.4)
+    assert p.realized_gar == pytest.approx(0.25 * 6.0)  # 0.25/60 x 6 h
+    rate = 0.6 * 1.0 + 0.4 * 0.25  # per 60, this season weighs 40 %
+    full_hours = (0.6 * 72_000 + 0.4 * 54_000) / 3600
+    assert p.gar_full == pytest.approx(rate * full_hours)
+    assert p.gar == pytest.approx(1.5 + rate * full_hours * 0.6)
+    assert p.gar < 20 * 0.8  # well below what history alone says
+    # Only the rest of the season is uncertain.
+    assert p.gar_high - p.gar == pytest.approx(1.645 * 0.2 * full_hours * 0.6, abs=1e-2)
+    # Without history (a rookie) this season alone is used.
+    rookie = project([], 20262027, rel, 0.2, current=now, progress=0.4)
+    assert rookie is not None and rookie.gar_full == pytest.approx(0.25 * 54_000 / 3600)

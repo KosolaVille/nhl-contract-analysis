@@ -52,6 +52,16 @@ export function ValueCard({ v }: { v: PlayerValue }) {
         Value <strong>{money(v.value)}</strong> vs cap hit <strong>{money(v.cap_hit)}</strong>
         <span className={Number(v.surplus) >= 0 ? "pos" : "neg"}> ({signedMoney(v.surplus)})</span>
       </p>
+      {v.realized_gar !== null && (
+        <p className="so-far">
+          <span className="so-far-label">This season so far</span>{" "}
+          <strong className={Number(v.realized_gar) >= 0 ? "pos" : "neg"}>{num(v.realized_gar, 1)} GAR</strong>
+          {v.games_played ? <> in {v.games_played} GP (82-game pace {num((Number(v.realized_gar) / v.games_played) * 82, 1)})</> : null}
+          {v.season_progress && (
+            <span className="muted"> · value = GAR earned + projection for the remaining {Math.round((1 - Number(v.season_progress)) * 100)}% of the season</span>
+          )}
+        </p>
+      )}
       <IntervalBar low={Number(v.value_low)} high={Number(v.value_high)} value={Number(v.value)} capHit={Number(v.cap_hit)} />
       <h3 className="sub">What drives it <span className="muted">(goals above replacement)</span></h3>
       <ul className="factors">

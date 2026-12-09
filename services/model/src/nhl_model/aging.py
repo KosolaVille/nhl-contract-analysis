@@ -28,6 +28,7 @@ from nhl_model.gar import GarRow
 
 MIN_PAIRS = 20
 AGE_RANGE = range(18, 42)
+OLD_AGE = 33  # aging_33plus: the curve applies from this age (Q2, 2026-12-10)
 TREND_WEIGHT = 0.5
 
 Curve = dict[str, dict[int, float]]  # position -> age -> expected change in GAR/60
@@ -99,6 +100,7 @@ def with_aging(
     curve_for: Callable[[int], Curve],
     birth_dates: dict[int, date],
     trend_weight: float = 0.0,
+    min_age: float = 0.0,
 ) -> Projector:
     """Wrap a projector: add the aging step(s) from the latest prior season to the target,
     and optionally a share of the player's own trend. curve_for(target) gives the curve to
@@ -109,7 +111,7 @@ def with_aging(
         curve = curve_for(target)
         last = max(history, key=lambda r: r.season_id)
         born = birth_dates.get(last.player_id)
-        if born is not None:
+        if born is not None and age_on(born, target) >= min_age:
             value += age_change(
                 curve, last.position_group, age_on(born, last.season_id), age_on(born, target)
             )
@@ -142,4 +144,6 @@ def candidates(
     return {
         "aging_curve": with_aging(base, curve_for, birth_dates),
         "aging_curve+trend": with_aging(base, curve_for, birth_dates, TREND_WEIGHT),
+        # Q2 (2026-12-10): the curve only where decline is clearest.
+        "aging_33plus": with_aging(base, curve_for, birth_dates, min_age=OLD_AGE),
     }
