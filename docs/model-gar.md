@@ -26,7 +26,11 @@ projection, and records the run in `model.backtest_run`.
 | powerplay | 5v4 on-ice xGF/60 vs the team's 5v4 rate without him |
 | penalty_kill | 4v5 on-ice xGA/60 vs the team's 4v5 rate without him |
 | penalties | (drawn - taken) x 0.17 goals |
-| puck | (takeaways - giveaways) x 0.01 goals |
+| puck | (takeaways - giveaways) above the position average for his ice time, x 0.01 goals |
+
+The on/off components are divided by the skaters on the ice (5, or 4 on the penalty kill):
+the on-ice difference belongs to all of them. Without this the first run (2026-12-09)
+gave top players 50-70 GAR, with up to 30 from the power play alone.
 
 Replacement level: the per-60 total of players outside each team's top 12 F / 6 D by 5v5
 time. The two per-event values are starting points for the backtest to check.
