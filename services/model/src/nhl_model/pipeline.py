@@ -69,7 +69,7 @@ def run(
     logics: frozenset[str] = frozenset(),
     price_by_position: bool = False,
     stat_samples: list[StatSample] | None = None,
-    relative_category: bool = False,
+    relative_category: bool = True,
 ) -> Run:
     """logics: accepted optional logics, from {"aging_curve", "trend"}."""
     birth_dates = birth_dates or {}

@@ -64,9 +64,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     v.add_argument("--price-by-position", action="store_true", help="price per goal F / D")
     v.add_argument(
-        "--relative-category",
+        "--interval-category",
         action="store_true",
-        help="Bargain/Overpay = top/bottom 10 %% surplus within the position, >= 60 %% likely",
+        help="old rule: category from the 50 %% interval (default is position-relative)",
     )
     args = parser.parse_args(argv)
 
@@ -131,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
                 load_birth_dates(conn),
                 logics,
                 price_by_position=args.price_by_position,
-                relative_category=args.relative_category,
+                relative_category=not args.interval_category,
                 stat_samples=load_stat_samples(conn),
             )
             print(f"logics: {', '.join(sorted(logics)) or 'none'}")

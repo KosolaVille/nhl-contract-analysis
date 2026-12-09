@@ -50,7 +50,7 @@ def test_run_prices_goals_and_values_contracts_in_force():
     contracts = [contract(pid, "UFA", 1e6 + 0.002 * 100e6 * pid) for pid in range(1, 21)]
     contracts.append(contract(99, "UFA", 5e6))  # no NHL history: skipped
     contracts.append(contract(50, "UFA", 5e6, start=20202021, length=2))  # expired: ignored
-    r = run(gar, contracts, CAPS, 20262027)
+    r = run(gar, contracts, CAPS, 20262027, relative_category=False)
     assert r.market.price_pct == pytest.approx(0.002, rel=1e-6)
     assert r.skipped == 1
     assert len(r.valued) == 20

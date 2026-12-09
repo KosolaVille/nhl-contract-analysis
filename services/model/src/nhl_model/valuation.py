@@ -7,7 +7,8 @@ Decisions (Ville, 2026-12-09):
   shown as what RFA status saved the team.
 - Value is measured above replacement: a 0-GAR player is worth the league minimum.
 - The interval comes from the projection error measured in the backtest.
-- Categories come from the 50 % interval (Q21; the 90 % interval is still shown):
+- Categories (Ville, 2026-12-09, replaces Q21): position-relative, see relative_categories.
+  The old rule, still available with --interval-category, used the 50 % interval:
   Bargain if all of it is above the cap hit, Overpay if all of it is below, Dead money if the projection is at or below replacement while the
   cap hit is over twice the minimum, otherwise Fair.
 
@@ -229,7 +230,7 @@ def value_contract(
     )
 
 
-# Position-relative categories (proposed 2026-12-09, needs Ville's choice).
+# Position-relative categories (Ville chose this rule 2026-12-09; the default).
 # A defenceman's goal costs far more than a forward's, so the same GAR uncertainty gives
 # a much wider dollar interval and the 50 % rule almost never calls a D a bargain.
 # Here each position is ranked against itself: Bargain if the surplus is in the
