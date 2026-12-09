@@ -238,6 +238,127 @@ def league_contracts(
     return conn.execute(sql + " ORDER BY c.cap_hit DESC LIMIT %(limit)s", params).fetchall()
 
 
+VALUE_ORDER = {"best": "v.surplus DESC", "worst": "v.surplus ASC"}
+
+
+@router.get("/values", response_model=list[schemas.ContractValueRow], tags=["model"])
+def contract_values(
+    conn: Conn,
+    season_id: int | None = None,
+    order: str = Query("best", pattern="^(best|worst)$"),
+    position: str | None = Query(None, pattern="^(F|D)$"),
+    team: str | None = Query(None, pattern="^[A-Za-z]{3}$"),
+    category: str | None = Query(None, pattern="^(Bargain|Fair|Overpay|Dead money)$"),
+    signing_status: str | None = Query(None, pattern="^(UFA|RFA|ELC)$"),
+    include_elc: bool = False,
+    limit: int = Query(25, ge=1, le=500),
+):
+    """Model valuations of approved contracts, by this season's surplus (value - cap hit)."""
+    season_id = season_id or _model_season(conn)
+    sql = """
+        SELECT v.contract_id, v.player_id, p.first_name, p.last_name, p.position,
+               CASE WHEN p.position = 'D' THEN 'D' ELSE 'F' END AS position_group,
+               trim(p.current_team_abbrev) AS team_abbrev, p.headshot_url,
+               c.signing_status, c.start_season, c.length_years,
+               (c.start_season / 10000 + c.length_years - 1) * 10000
+                 + (c.start_season / 10000 + c.length_years) AS end_season,
+               v.cap_hit, v.value, v.value_low, v.value_high, v.surplus, v.category,
+               v.projected_gar
+          FROM model.contract_value v
+          JOIN contracts.contract c USING (contract_id)
+          JOIN core.player p ON p.player_id = v.player_id
+         WHERE v.season_id = %(season_id)s AND c.status = 'active'
+    """
+    params: dict = {"season_id": season_id, "limit": limit}
+    if not include_elc and signing_status != "ELC":
+        sql += " AND c.signing_status <> 'ELC'"
+    if position == "D":
+        sql += " AND p.position = 'D'"
+    elif position == "F":
+        sql += " AND p.position IN ('C', 'L', 'R')"
+    if team:
+        sql += " AND p.current_team_abbrev = %(team)s"
+        params["team"] = team.upper()
+    if category:
+        sql += " AND v.category = %(category)s"
+        params["category"] = category
+    if signing_status:
+        sql += " AND c.signing_status = %(status)s"
+        params["status"] = signing_status
+    sql += f" ORDER BY {VALUE_ORDER[order]}, v.contract_id LIMIT %(limit)s"
+    return conn.execute(sql, params).fetchall()
+
+
+@router.get("/players/{player_id}/value", response_model=schemas.PlayerValue, tags=["model"])
+def player_value(conn: Conn, player_id: int, season_id: int | None = None):
+    """The model's view of the player's contract in force: value card and break-even path."""
+    player = conn.execute(
+        "SELECT position FROM core.player WHERE player_id = %s", (player_id,)
+    ).fetchone()
+    if player is None:
+        raise HTTPException(404, "player not found")
+    season_id = season_id or _model_season(conn, required=False)
+    if player["position"] == "G":
+        return {"player_id": player_id, "season_id": season_id, "status": "goalie"}
+    if season_id is None:
+        return {"player_id": player_id, "season_id": None, "status": "no_history"}
+    row = conn.execute(
+        """
+        SELECT v.*, c.signing_status
+          FROM model.contract_value v
+          JOIN contracts.contract c USING (contract_id)
+         WHERE v.player_id = %s AND v.season_id = %s AND c.status = 'active'
+         ORDER BY v.cap_hit DESC
+         LIMIT 1
+        """,
+        (player_id, season_id),
+    ).fetchone()
+    if row is None:
+        has_contract = conn.execute(
+            """SELECT 1 FROM contracts.contract
+                WHERE player_id = %s AND status = 'active' AND years @> (%s / 10000)""",
+            (player_id, season_id),
+        ).fetchone()
+        status = "no_history" if has_contract else "no_contract"
+        return {"player_id": player_id, "season_id": season_id, "status": status}
+    years = conn.execute(
+        """
+        SELECT year_season AS season_id, cap, breakeven_gar, expected_gar, required, expected
+          FROM model.contract_breakeven
+         WHERE contract_id = %s AND season_id = %s
+         ORDER BY year_season
+        """,
+        (row["contract_id"], season_id),
+    ).fetchall()
+    saving = row["rfa_saving"]
+    return {
+        **{k: row[k] for k in schemas.PlayerValue.model_fields if k in row},
+        "status": "valued",
+        "market_estimate": row["value"] - saving if saving is not None else row["value"],
+        "factors": [tuple(f) for f in row["factors"]],
+        "breakeven": years,
+    }
+
+
+@router.get("/model", response_model=schemas.ModelInfo, tags=["model"])
+def model_info(conn: Conn, season_id: int | None = None):
+    """When the valuation was built and on how many contracts."""
+    season_id = season_id or _model_season(conn)
+    row = conn.execute(
+        """
+        SELECT f.season_id, f.built_at, f.n_contracts AS n_market_contracts, f.price_pct,
+               (SELECT count(*) FROM model.contract_value v WHERE v.season_id = f.season_id)
+                 AS n_valued
+          FROM model.market_fit f
+         WHERE f.season_id = %s
+        """,
+        (season_id,),
+    ).fetchone()
+    if row is None:
+        raise HTTPException(404, "no model run for this season")
+    return row
+
+
 @router.get("/contracts/work-items", response_model=list[schemas.WorkItem], tags=["contracts"])
 def contract_work_items(
     conn: Conn,
@@ -320,6 +441,15 @@ def _current_season(conn: psycopg.Connection) -> int:
     row = conn.execute("SELECT max(season_id) AS s FROM core.roster_entry").fetchone()
     if not row or row["s"] is None:
         raise HTTPException(404, "no roster data yet; run the ingest first")
+    return row["s"]
+
+
+def _model_season(conn: psycopg.Connection, required: bool = True) -> int | None:
+    row = conn.execute("SELECT max(season_id) AS s FROM model.contract_value").fetchone()
+    if row is None or row["s"] is None:
+        if required:
+            raise HTTPException(404, "no model run yet; run nhl-model value")
+        return None
     return row["s"]
 
 

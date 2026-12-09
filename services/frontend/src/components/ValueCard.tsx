@@ -1,0 +1,132 @@
+import { Link } from "react-router-dom";
+import type { PlayerValue } from "../api";
+import { factorLabel, money, num, season, signedMoney } from "../format";
+import { CategoryBadge } from "./ValueTable";
+
+const NO_VALUE: Record<string, string> = {
+  goalie: "Goalie model coming soon.",
+  no_history: "Not enough NHL data yet to value this contract.",
+  no_contract: "No approved contract for this season yet.",
+};
+
+/** 90 % interval of the model value, with the cap hit marked on the same scale. */
+function IntervalBar({ low, high, value, capHit }: { low: number; high: number; value: number; capHit: number }) {
+  const lo = Math.min(low, capHit);
+  const hi = Math.max(high, capHit);
+  const pad = Math.max((hi - lo) * 0.18, 250_000);
+  const min = lo - pad;
+  const max = hi + pad * 0.6;
+  const at = (x: number) => `${((x - min) / (max - min)) * 100}%`;
+  return (
+    <div className="interval" aria-label={`Value range ${money(low)} to ${money(high)}, cap hit ${money(capHit)}`}>
+      <div className="interval-track" />
+      <div className="interval-range" style={{ left: at(low), width: `calc(${at(high)} - ${at(low)})` }} />
+      <div className="interval-value" style={{ left: at(value) }} title={`Model value ${money(value)}`} />
+      <div className="interval-cap" style={{ left: at(capHit) }}>
+        <span>Cap hit</span>
+      </div>
+      <span className="interval-label" style={{ left: at(low) }}>{money(low)}</span>
+      <span className="interval-label end" style={{ left: at(high) }}>{money(high)}</span>
+      <span className="interval-caption">90% range of the model value</span>
+    </div>
+  );
+}
+
+export function ValueCard({ v }: { v: PlayerValue }) {
+  if (v.status !== "valued") {
+    return (
+      <section className="card">
+        <h2>Contract value</h2>
+        <p className="muted">{NO_VALUE[v.status]}</p>
+      </section>
+    );
+  }
+  const maxFactor = Math.max(...v.factors.map(([, g]) => Math.abs(g)), 0.1);
+  return (
+    <section className="card value-card">
+      <div className="value-head">
+        <h2>Contract value {v.season_id ? season(v.season_id) : ""}</h2>
+        <span className="cat-big"><CategoryBadge category={v.category} /></span>
+      </div>
+      <p className="value-line">
+        Value <strong>{money(v.value)}</strong> vs cap hit <strong>{money(v.cap_hit)}</strong>
+        <span className={Number(v.surplus) >= 0 ? "pos" : "neg"}> ({signedMoney(v.surplus)})</span>
+      </p>
+      <IntervalBar low={Number(v.value_low)} high={Number(v.value_high)} value={Number(v.value)} capHit={Number(v.cap_hit)} />
+      <h3 className="sub">What drives it <span className="muted">(goals above replacement)</span></h3>
+      <ul className="factors">
+        {v.factors.map(([k, g]) => (
+          <li key={k}>
+            <span className="factor-name">{factorLabel(k)}</span>
+            <span className="factor-bar">
+              <span className={g >= 0 ? "fb-pos" : "fb-neg"} style={{ width: `${(Math.abs(g) / maxFactor) * 100}%` }} />
+            </span>
+            <span className="num factor-val">{g >= 0 ? "+" : "−"}{Math.abs(g).toFixed(1)}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="small muted">
+        Projected {num(v.projected_gar, 1)} goals above replacement (90% range {num(v.gar_low, 1)} to {num(v.gar_high, 1)}).
+        Market estimate {money(v.market_estimate)}
+        {v.rfa_saving !== null && Number(v.rfa_saving) > 0 && <> · RFA status saved about {money(v.rfa_saving)}</>}
+        {v.rfa_saving !== null && Number(v.rfa_saving) < 0 && <> · RFA deals cost about {money(-Number(v.rfa_saving))} more in this fit</>}.{" "}
+        <Link to="/methodology">How this works</Link>
+      </p>
+    </section>
+  );
+}
+
+export function BreakEvenTable({ v }: { v: PlayerValue }) {
+  if (v.status !== "valued" || v.breakeven.length === 0) return null;
+  const stat = (r: Record<string, number>, k: string, d = 0) => (r[k] === undefined ? "–" : Number(r[k]).toFixed(d));
+  return (
+    <section className="card">
+      <div className="card-head">
+        <h2>What it takes to earn this contract</h2>
+        <p className="muted small">
+          {v.success_pct !== null
+            ? <><strong className="text">{Number(v.success_pct).toFixed(0)}%</strong> of similar players reached this level (n={v.n_comparables})</>
+            : <>Too few comparables{v.n_comparables ? ` (n=${v.n_comparables})` : ""}</>}
+          {" · "}
+          {v.payback_season ? <>Expected to pay off from {season(v.payback_season)}</> : <>Not expected to pay off on the current path</>}
+        </p>
+      </div>
+      <div className="scroll">
+        <table className="table">
+          <thead>
+            <tr>
+              <th>Season</th>
+              <th className="num">Cap</th>
+              <th className="num">Needs GAR</th>
+              <th className="num">Expected GAR</th>
+              <th className="num">Needs P</th>
+              <th className="num">Exp. P</th>
+              <th className="num">Needs G</th>
+              <th className="num">Needs A</th>
+              <th className="num">Needs TOI/GP</th>
+            </tr>
+          </thead>
+          <tbody>
+            {v.breakeven.map((y) => {
+              const ok = Number(y.expected_gar) >= Number(y.breakeven_gar);
+              return (
+                <tr key={y.season_id}>
+                  <td>{season(y.season_id)}</td>
+                  <td className="num">{money(y.cap)}</td>
+                  <td className="num">{num(y.breakeven_gar, 1)}</td>
+                  <td className={`num ${ok ? "pos" : "neg"}`}>{num(y.expected_gar, 1)}</td>
+                  <td className="num">{stat(y.required, "points")}</td>
+                  <td className="num">{stat(y.expected, "points")}</td>
+                  <td className="num">{stat(y.required, "goals")}</td>
+                  <td className="num">{stat(y.required, "assists")}</td>
+                  <td className="num">{stat(y.required, "toi_per_game_min", 1)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="source">Points, goals and assists are the season totals that typically come with that GAR. Future caps: official, then +5% a year. Expected path follows the league age curve.</p>
+    </section>
+  );
+}

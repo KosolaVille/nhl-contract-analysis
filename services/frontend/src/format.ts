@@ -41,3 +41,35 @@ export function age(birthDate: string | null, today = new Date()): number | null
 export function positionName(code: string | null): string {
   return { C: "Center", L: "Left wing", R: "Right wing", D: "Defense", G: "Goalie" }[code ?? ""] ?? "–";
 }
+
+/** "+$4.2M" / "−$1.1M": surplus with an explicit sign. */
+export function signedMoney(value: string | number | null | undefined): string {
+  if (value === null || value === undefined || value === "") return "–";
+  const n = Number(value);
+  if (n === 0) return "$0";
+  return `${n > 0 ? "+" : "−"}${money(Math.abs(n))}`;
+}
+
+const FACTOR_LABELS: Record<string, string> = {
+  ev_offense: "Even-strength offense",
+  ev_defense: "Even-strength defense",
+  finishing: "Finishing",
+  powerplay: "Power play",
+  penalty_kill: "Penalty kill",
+  penalties: "Penalties drawn/taken",
+  puck: "Takeaways/giveaways",
+  hd_defense: "High-danger defense",
+  blocks: "Shot blocks",
+  usage: "Tough minutes",
+  aging: "Age curve",
+  replacement: "Replacement level",
+};
+
+export function factorLabel(key: string): string {
+  return FACTOR_LABELS[key] ?? key.replace(/_/g, " ");
+}
+
+/** CSS modifier for a category badge. */
+export function categoryClass(category: string | null): string {
+  return { Bargain: "cat-bargain", Fair: "cat-fair", Overpay: "cat-overpay", "Dead money": "cat-dead" }[category ?? ""] ?? "cat-fair";
+}

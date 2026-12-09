@@ -209,3 +209,71 @@ class TeamCap(BaseModel):
     committed: Decimal
     space: Decimal | None
     contracts: list[CurrentContract]
+
+
+class ContractValueRow(BaseModel):
+    """One contract's model valuation for a season (list view)."""
+
+    contract_id: int
+    player_id: int
+    first_name: str
+    last_name: str
+    position: str | None
+    position_group: str  # F or D
+    team_abbrev: str | None
+    headshot_url: str | None = None
+    signing_status: str
+    start_season: int
+    length_years: int
+    end_season: int
+    cap_hit: Decimal
+    value: Decimal
+    value_low: Decimal
+    value_high: Decimal
+    surplus: Decimal
+    category: str
+    projected_gar: Decimal
+
+
+class BreakEvenYear(BaseModel):
+    season_id: int
+    cap: Decimal
+    breakeven_gar: Decimal
+    expected_gar: Decimal
+    required: dict[str, float]
+    expected: dict[str, float]
+
+
+class PlayerValue(BaseModel):
+    """Model valuation for a player's current contract, or why there is none."""
+
+    player_id: int
+    season_id: int | None
+    status: str  # valued | goalie | no_contract | no_history
+    contract_id: int | None = None
+    signing_status: str | None = None
+    cap_hit: Decimal | None = None
+    projected_gar: Decimal | None = None
+    gar_low: Decimal | None = None
+    gar_high: Decimal | None = None
+    value: Decimal | None = None
+    value_low: Decimal | None = None
+    value_high: Decimal | None = None
+    surplus: Decimal | None = None
+    category: str | None = None
+    market_estimate: Decimal | None = None  # what the fit expects this deal to cost
+    rfa_saving: Decimal | None = None
+    factors: list[tuple[str, float]] = []
+    payback_season: int | None = None
+    success_pct: Decimal | None = None
+    n_comparables: int | None = None
+    breakeven: list[BreakEvenYear] = []
+    built_at: datetime | None = None
+
+
+class ModelInfo(BaseModel):
+    season_id: int
+    built_at: datetime
+    n_market_contracts: int
+    n_valued: int
+    price_pct: Decimal
