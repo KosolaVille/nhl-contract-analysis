@@ -20,8 +20,9 @@ replacement level sits at the minimum by definition.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
+from statistics import NormalDist
 
 from nhl_model.backtest import Reliability, per60
 from nhl_model.features import SEASON_WEIGHTS, previous_seasons
@@ -226,3 +227,57 @@ def value_contract(
         rfa_saving=round(-market.rfa_discount_pct * cap) if signing_status == "RFA" else None,
         factors=[(k, round(g, 2)) for k, g in factors],
     )
+
+
+# Position-relative categories (proposed 2026-12-09, needs Ville's choice).
+# A defenceman's goal costs far more than a forward's, so the same GAR uncertainty gives
+# a much wider dollar interval and the 50 % rule almost never calls a D a bargain.
+# Here each position is ranked against itself: Bargain if the surplus is in the
+# position's top RELATIVE_SHARE and the contract is at least RELATIVE_MIN_PROB likely to
+# be worth more than the cap hit; Overpay mirrors it at the bottom. Dead money is kept.
+RELATIVE_SHARE = 0.10
+RELATIVE_MIN_PROB = 0.60
+
+
+def prob_worth_cap_hit(
+    p: Projection, cap_hit: float, cap: float, min_salary: float, market: Market
+) -> float:
+    """P(value > cap hit): normal GAR error with the projection's own spread."""
+    if market.price_pct <= 0:
+        return 0.5
+    need = (cap_hit - min_salary) / (market.price_pct * cap)
+    sd = (p.gar_high50 - p.gar) / Z50
+    if sd <= 0:
+        return 1.0 if p.gar > need else 0.0
+    return 1 - NormalDist(p.gar, sd).cdf(need)
+
+
+def _quantile(xs: list[float], q: float) -> float:
+    s = sorted(xs)
+    i = q * (len(s) - 1)
+    lo = int(i)
+    hi = min(lo + 1, len(s) - 1)
+    return s[lo] + (s[hi] - s[lo]) * (i - lo)
+
+
+def relative_categories(
+    items: list[tuple[str, float, float, Valuation]],
+) -> list[Valuation]:
+    """items: (position_group, prob_better, cap_hit, valuation). Returns new valuations."""
+    by_pos: dict[str, list[float]] = {}
+    for pos, _, _, v in items:
+        by_pos.setdefault(pos, []).append(v.surplus)
+    out = []
+    for pos, prob, _cap_hit, v in items:
+        if v.category == "Dead money":
+            out.append(v)
+            continue
+        top = _quantile(by_pos[pos], 1 - RELATIVE_SHARE)
+        bottom = _quantile(by_pos[pos], RELATIVE_SHARE)
+        cat = "Fair"
+        if v.surplus > 0 and v.surplus >= top and prob >= RELATIVE_MIN_PROB:
+            cat = "Bargain"
+        elif v.surplus < 0 and v.surplus <= bottom and 1 - prob >= RELATIVE_MIN_PROB:
+            cat = "Overpay"
+        out.append(replace(v, category=cat))
+    return out

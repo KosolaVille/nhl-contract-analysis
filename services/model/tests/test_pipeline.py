@@ -76,3 +76,13 @@ def test_price_by_position_fits_forwards_and_defence_apart():
     assert r.market_by_position["D"].price_pct == pytest.approx(0.004, rel=1e-6)
     c, p, v = next(x for x in r.valued if x[0]["player_id"] == 15)
     assert v.value == pytest.approx(1e6 + 0.004 * 100e6 * 15, rel=1e-6)
+
+
+def test_relative_category_flags_the_clear_bargain_in_its_position():
+    gar = league([y * 10000 + y + 1 for y in range(2014, 2026)])
+    contracts = [contract(pid, "UFA", 1e6 + 0.002 * 100e6 * pid) for pid in range(1, 21)]
+    contracts[19] = contract(20, "UFA", 1e6)  # a 20-GAR player at the minimum
+    r = run(gar, contracts, CAPS, 20262027, relative_category=True)
+    cats = {c["player_id"]: v.category for c, _, v in r.valued}
+    assert cats[20] == "Bargain"
+    assert cats[10] == "Fair"
