@@ -7,6 +7,12 @@ import { PlayerPage } from "./pages/PlayerPage";
 import { StandingsPage } from "./pages/StandingsPage";
 import { TeamPage } from "./pages/TeamPage";
 import { TeamsPage } from "./pages/TeamsPage";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "@fontsource/barlow-condensed/600.css";
+import "@fontsource/barlow-condensed/700.css";
 import "./styles.css";
 
 createRoot(document.getElementById("root")!).render(

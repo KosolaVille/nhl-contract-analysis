@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { getJson, useApi, type CurrentContract } from "../api";
 import { ContractTable } from "../components/ContractTable";
+import { NhlMap } from "../components/NhlMap";
 import { PlayerSearch } from "../components/PlayerSearch";
 import { Status } from "../components/Status";
 
@@ -22,9 +23,12 @@ export function Home() {
   return (
     <>
       <section className="hero">
-        <h1>Is that contract worth it?</h1>
-        <p className="muted">Stats, cap hits and a contract value estimate for every NHL player.</p>
-        <PlayerSearch />
+        <div className="hero-text">
+          <h1>Is that contract worth it?</h1>
+          <p className="muted">Stats, cap hits and a contract value estimate for every NHL player. Pick a team on the map or search a player.</p>
+          <PlayerSearch />
+        </div>
+        <NhlMap />
       </section>
 
       <section className="card">

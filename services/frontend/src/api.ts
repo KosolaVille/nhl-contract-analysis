@@ -115,6 +115,21 @@ export async function getJson<T>(path: string, params?: Record<string, string | 
   return (await res.json()) as T;
 }
 
+const cache = new Map<string, Promise<unknown>>();
+
+/** Like getJson, but shares one request per path for the page's lifetime (teams, standings). */
+export function getCached<T>(path: string): Promise<T> {
+  let hit = cache.get(path);
+  if (!hit) {
+    hit = getJson<T>(path).catch((e) => {
+      cache.delete(path);
+      throw e;
+    });
+    cache.set(path, hit);
+  }
+  return hit as Promise<T>;
+}
+
 /** Fetch on mount and whenever `key` changes. */
 export function useApi<T>(key: string | null, fetcher: () => Promise<T>) {
   const [state, setState] = useState<{ data?: T; error?: Error; loading: boolean }>({ loading: key !== null });
