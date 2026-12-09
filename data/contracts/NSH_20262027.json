@@ -1,0 +1,813 @@
+{
+  "team": "NSH",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8482145,
+      "player_name": "Mavrik Bourque",
+      "signing_team_abbrev": "NSH",
+      "signing_date": "2026-07-04",
+      "start_season": 20262027,
+      "length_years": 6,
+      "cap_hit": 5500000,
+      "total_value": 33000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Acquired as an RFA from Dallas (with D Ilya Lyubushkin) for draft picks, then signed six-year, $33M deal with Nashville. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/predators/news/predators-sign-mavrik-bourque-to-six-year-33-million-contract-2026-07-04",
+          "title": "Predators Sign Mavrik Bourque to Six-Year, $33 Million Contract",
+          "publisher": "Nashville Predators (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.washingtonpost.com/sports/nhl/2026/07/04/predators-mavrik-bourque/5b6849b0-781d-11f1-b665-5f8be87f3787_story.html",
+          "title": "Predators sign newcomer Mavrik Bourque to a 6-year, $33 million contract",
+          "publisher": "The Washington Post (AP)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/stars-send-rfa-forward-bourque-to-predators-for-draft-picks/",
+          "title": "Predators add F Bourque, D Lyubushkin from Stars via trade; sign UFA Kerfoot to two-year deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479525,
+      "player_name": "Ross Colton",
+      "signing_team_abbrev": "COL",
+      "signing_date": "2023-07-17",
+      "start_season": 20232024,
+      "length_years": 4,
+      "cap_hit": 4000000,
+      "total_value": 16000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Colorado (avoiding arbitration) after Colorado acquired his rights from Tampa Bay. Traded to Nashville with G Isak Posch on 2026-06-16; no retained salary reported. Final season is 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://gazette.com/2023/07/17/colorado-avalanche-sign-ross-colton-to-four-year-16-million-contract-c6788528-1e5b-55bf-998c-833bb620d455/",
+          "title": "Colorado Avalanche sign Ross Colton to four-year, $16-million contract",
+          "publisher": "The Gazette",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/colorado-avalanche-sign-restricted-free-agent-ross-colton-to-a-four-year-contract-1.1985184",
+          "title": "Colorado Avalanche sign restricted free agent Ross Colton to a four-year contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/predators/news/predators-acquire-forward-ross-colton-and-goaltender-isak-posch-from-colorado-2026-06-16",
+          "title": "Predators Acquire Forward Ross Colton and Goaltender Isak Posch From Colorado",
+          "publisher": "Nashville Predators (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "$16M total seen in one publisher's headline (The Gazette); other headlines confirm term only"
+    },
+    {
+      "player_id": 8480835,
+      "player_name": "Jack Drury",
+      "signing_team_abbrev": "NSH",
+      "signing_date": "2026-06-28",
+      "start_season": 20262027,
+      "length_years": 5,
+      "cap_hit": 4500000,
+      "total_value": 22500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Acquired from Colorado on 2026-06-24 (with Chase Bradley and a 2029 3rd) for Fedor Svechkov and Zachary L'Heureux, then signed a five-year, $22.5M deal with Nashville. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/predators/news/predators-sign-jack-drury-to-five-year-22-5-million-contract-2026-06-28",
+          "title": "Predators Sign Jack Drury to Five-Year, $22.5 Million Contract",
+          "publisher": "Nashville Predators (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49211693/predators-sign-recently-acquired-jack-drury-5-year-deal",
+          "title": "Predators sign faceoff ace Jack Drury to 5-year, $22.5M deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/predators-sign-newly-acquired-drury-to-five-year-225-million-deal/",
+          "title": "Predators sign newly acquired Drury to five-year, $22.5 million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and $22.5M total confirmed by NHL.com, ESPN and TSN; signing status (RFA) inferred, not stated in a source read"
+    },
+    {
+      "player_id": 8481726,
+      "player_name": "Adam Edstrom",
+      "signing_team_abbrev": "NYR",
+      "signing_date": "2025-06-23",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 975000,
+      "total_value": 1950000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension with the Rangers as a pending RFA. Traded to Nashville on 2026-06-27 for Massimo Rizzo and a 2026 draft pick (No. 148); no retained salary reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2025/06/rangers-sign-adam-edstrom-to-two-year-extension.html",
+          "title": "Rangers Sign Adam Edstrom To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/new-york-rangers-sign-adam-edstrom-two-year-extension",
+          "title": "Rangers sign forward Adam Edstrom to two-year contract extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/predators/news/predators-acquire-adam-edstrom-from-ny-rangers-2026-06-27",
+          "title": "Predators Acquire Adam Edstrom From NY Rangers",
+          "publisher": "Nashville Predators (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "$975K per season from one publisher (PHR, citing the New York Post); start season inferred from signing timing"
+    },
+    {
+      "player_id": 8476887,
+      "player_name": "Filip Forsberg",
+      "signing_team_abbrev": "NSH",
+      "signing_date": null,
+      "start_season": 20222023,
+      "length_years": 8,
+      "cap_hit": 8500000,
+      "total_value": 68000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Re-signed as a pending UFA in July 2022 (exact date not confirmed). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/predators/news/nashville-predators-sign-filip-forsberg-to-eight-year-68-million-contr-334911156",
+          "title": "Predators Sign Filip Forsberg to Eight-Year, $68 Million Contract",
+          "publisher": "Nashville Predators (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.foxsports.com/articles/nhl/predators-sign-filip-forsberg-to-$68m-8year-contract",
+          "title": "Predators sign Filip Forsberg to $68M, 8-year contract",
+          "publisher": "Fox Sports (AP)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbssports.com/nhl/news/predators-filip-forsberg-agree-to-eight-year-68-million-extension/",
+          "title": "Predators, Filip Forsberg agree to eight-year, $68 million extension",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and $68M total confirmed by NHL.com, AP/Fox Sports and others; exact signing date not confirmed (reports dated 2022-07-08/09)"
+    },
+    {
+      "player_id": 8481535,
+      "player_name": "Nils Hoglander",
+      "signing_team_abbrev": "VAN",
+      "signing_date": null,
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 3000000,
+      "total_value": 9000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year, $9M extension signed with Vancouver around October 2024 (exact date not confirmed). Traded to Nashville on 2026-06-29 for a 2029 third-round pick; no retained salary reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/nils-hoglander-signs-3-year-contract-with-canucks",
+          "title": "Hoglander signs 3-year, $9 million contract with Canucks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/canucks-sign-f-nils-hoglander-to-three-year-9m-extension-1.2184819",
+          "title": "Canucks sign F Nils Höglander to three-year, $9M extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/predators-acquire-hoglander-from-canucks-for-2029-third-round-pick/",
+          "title": "Nashville Predators acquire Nils Hoglander from Vancouver Canucks for 2029 third-round pick",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and $9M total confirmed by NHL.com, TSN and theScore; signing date only approximate (October 2024) and signing status inferred"
+    },
+    {
+      "player_id": 8477021,
+      "player_name": "Alexander Kerfoot",
+      "signing_team_abbrev": "NSH",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 3500000,
+      "total_value": 7000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as an unrestricted free agent (previously with Utah). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/predators/news/predators-sign-alexander-kerfoot-to-two-year-7-million-contract-2026-07-01",
+          "title": "Predators Sign Alexander Kerfoot to Two-Year, $7 Million Contract",
+          "publisher": "Nashville Predators (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://sports.yahoo.com/articles/nashville-predators-sign-forward-alex-181431185.html",
+          "title": "Nashville Predators sign forward Alex Kerfoot to 2-year, $7 million deal",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.yardbarker.com/nhl/articles/predators_sign_alex_kerfoot_to_2_year_contract_with_35_million_aav/s1_16448_44016780",
+          "title": "Predators Sign Alex Kerfoot to 2-Year Contract With $3.5 Million AAV",
+          "publisher": "Yardbarker",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476539,
+      "player_name": "Jonathan Marchessault",
+      "signing_team_abbrev": "NSH",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 5,
+      "cap_hit": 5500000,
+      "total_value": 27500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as an unrestricted free agent from Vegas on the first day of 2024 free agency. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/predators/news/predators-agree-to-terms-with-jonathan-marchessault-on-five-year-27-5-million-contract",
+          "title": "Predators Agree to Terms with Jonathan Marchessault on Five-Year, $27.5 Million Contract",
+          "publisher": "Nashville Predators (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://sports.yahoo.com/nashville-predators-sign-forward-jonathan-160458829.html",
+          "title": "Nashville Predators sign Jonathan Marchessault to 5-year, $27.5 million deal",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475799,
+      "player_name": "Nino Niederreiter",
+      "signing_team_abbrev": "WPG",
+      "signing_date": "2023-12-04",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 4000000,
+      "total_value": 12000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed with Winnipeg as a pending UFA (NHL.com gives 2023-12-04). Traded back to Nashville on 2026-12-04 for D Ilya Lyubushkin; Winnipeg retains 31.43% of the cap hit (about $1.26M). Final season is 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/nino-niederreiter-signs-three-year-contract-with-winnipeg-jets",
+          "title": "Niederreiter signs 3-year, $12 million contract with Jets",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.co.uk/nhl/story/_/id/39041370/jets-sign-nino-niederreiter-3-year-extension-worth-12m",
+          "title": "Jets sign Nino Niederreiter to 3-year extension worth $12M",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/winnipeg-jets-trade-nino-niederreiter-to-nashville-predators-for-ilya-lyubushkin",
+          "title": "Niederreiter traded to Predators by Jets for Lyubushkin",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475158,
+      "player_name": "Ryan O'Reilly",
+      "signing_team_abbrev": "NSH",
+      "signing_date": "2023-07-01",
+      "start_season": 20232024,
+      "length_years": 4,
+      "cap_hit": 4500000,
+      "total_value": 18000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as an unrestricted free agent on the first day of 2023 free agency. Final season is 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/nashville-predators-sign-ryan-oreilly-to-contract-344912990",
+          "title": "O'Reilly signs 4-year, $18 million contract with Predators",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/nashville-predators-sign-ryan-o-reilly-to-four-year-18m-contract-1.1979698",
+          "title": "Nashville Predators sign Ryan O'Reilly to four-year, $18M contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.bostonglobe.com/2023/07/01/sports/predators-land-ryan-oreilly-four-years-18-million-opening-day-free-agency/",
+          "title": "Predators land Ryan O'Reilly for four years, $18 million on first day of NHL free agency",
+          "publisher": "The Boston Globe",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8474564,
+      "player_name": "Steven Stamkos",
+      "signing_team_abbrev": "NSH",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 4,
+      "cap_hit": 8000000,
+      "total_value": 32000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": true,
+      "has_ntc": false,
+      "clause_notes": "Signed as an unrestricted free agent from Tampa Bay. Has a no-movement clause (TSN, 2026). NTC not separately verified.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/predators/news/predators-agree-to-terms-with-steven-stamkos-on-four-year-32-million-contract",
+          "title": "Predators Agree to Terms with Steven Stamkos on Four-Year, $32 Million Contract",
+          "publisher": "Nashville Predators (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://bleacherreport.com/articles/10119497-nhl-rumors-steven-stamkos-predators-agree-to-32m-contract-after-lightning-run",
+          "title": "NHL Rumors: Steven Stamkos, Predators Agree to $32M Contract After Lightning Run",
+          "publisher": "Bleacher Report",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/steven-stamkos-signs-with-nashville-predators-as-free-agent",
+          "title": "Stamkos signs 4-year contract with Predators after leaving Lightning",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/stamkos-refutes-report-hed-be-willing-to-waive-no-movement-clause/",
+          "title": "Steven Stamkos refutes report he'd be willing to waive no-movement clause",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483524,
+      "player_name": "Shane Wright",
+      "signing_team_abbrev": "SEA",
+      "signing_date": null,
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 886667,
+      "total_value": 2660001,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Entry-level contract signed with Seattle in July 2022 (exact date not confirmed). Traded to Nashville on 2026-11-01 for Matthew Wood; no retained salary reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/shane-wright-signs-deal-with-seattle-334963538",
+          "title": "Wright, No. 4 pick in 2022 NHL Draft, signs contract with Kraken",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/predators-acquire-f-wright-from-kraken-for-f-wood/",
+          "title": "Nashville Predators acquire 2022 fourth-overall pick Shane Wright from Seattle Kraken for Matthew Wood",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit from one publisher (TSN); start season inferred (ELC slid twice) from TSN stating 2026-27 is the final year; signing date only approximate (July 2022)"
+    },
+    {
+      "player_id": 8479980,
+      "player_name": "Nicolas Hague",
+      "signing_team_abbrev": "NSH",
+      "signing_date": "2025-06-29",
+      "start_season": 20252026,
+      "length_years": 4,
+      "cap_hit": 5500000,
+      "total_value": 22000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Acquired from Vegas (with a conditional 2027 3rd) for Colton Sissons and Jeremy Lauzon and signed a four-year, $22M extension the same day. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/nicolas-hague-traded-to-nashville-from-vegas-signs-4-year-contract",
+          "title": "Hague traded to Predators by Golden Knights, signs 4-year, $22 million contract",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3305955",
+          "title": "Predators acquire Hague, sign him to 4-year, $22M deal",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/predators/news/predators-acquire-nicolas-hague-conditional-third-round-pick-in-2027-nhl-draft-from-vegas-2025-06-29",
+          "title": "Predators Acquire Nicolas Hague, Conditional Third-Round Pick in 2027 NHL Draft From Vegas",
+          "publisher": "Nashville Predators (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "term and $22M total confirmed by NHL.com and theScore; signing status (RFA) inferred; signing date taken from the trade release date"
+    },
+    {
+      "player_id": 8482094,
+      "player_name": "Daemon Hunt",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2026-07-05",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 900000,
+      "total_value": 900000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year deal with Minnesota as an RFA. Claimed off waivers by Nashville on 2026-10-24. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://thehockeynews.com/nhl/minnesota-wild/latest-news/wild-re-sign-daemon-hunt-retain-young-defensive-depth",
+          "title": "Wild Re-Sign Daemon Hunt, Retain Young Defensive Depth",
+          "publisher": "The Hockey News",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/wild-resign-daemon-hunt-to-one-year-deal.html",
+          "title": "Wild Re-Sign Daemon Hunt To One-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/predators/news/predators-claim-daemon-hunt-on-waivers-from-minnesota-2026-10-24",
+          "title": "Predators Claim Daemon Hunt on Waivers From Minnesota",
+          "publisher": "Nashville Predators (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "$900K from one publisher (The Hockey News); not stated whether this is cap hit or salary; date is the report date"
+    },
+    {
+      "player_id": 8474600,
+      "player_name": "Roman Josi",
+      "signing_team_abbrev": "NSH",
+      "signing_date": null,
+      "start_season": 20202021,
+      "length_years": 8,
+      "cap_hit": 9059000,
+      "total_value": 72472000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": true,
+      "has_ntc": false,
+      "clause_notes": "Extension signed as a pending UFA in October 2019 (exact date not confirmed). Includes a no-movement clause (Fox Sports headline). NTC not separately verified.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/roman-josi-signs-eight-year-deal-with-nashville-310612796",
+          "title": "Josi signs eight-year, $72.4 million contract with Predators",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/27956878/predators-sign-roman-josi-8-year-extension",
+          "title": "Predators sign Roman Josi to 8-year extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.foxsports.com/stories/nhl/predators-include-no-movement-clause-in-josis-8-year-deal",
+          "title": "Predators include no-movement clause in Josi's 8-year deal",
+          "publisher": "Fox Sports",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "headlines give 8 years and ~$72.4M (NHL.com) / $72M (Bleacher Report); exact $72.472M total and signing date (October 2019) not read in a source"
+    },
+    {
+      "player_id": 8480246,
+      "player_name": "Nick Perbix",
+      "signing_team_abbrev": "NSH",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 2750000,
+      "total_value": 5500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as an unrestricted free agent from Tampa Bay. Final season is 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/predators/news/predators-sign-nick-perbix-to-two-year-5-5-million-contract-2025-07-01",
+          "title": "Predators Sign Nick Perbix to Two-Year, $5.5 Million Contract",
+          "publisher": "Nashville Predators (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/nashville-predators-sign-defenceman-nick-perbix-to-two-year-5-5m-deal-1.2329787",
+          "title": "Nashville Predators sign defenceman Nick Perbix to two-year, $5.5M deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476869,
+      "player_name": "Brady Skjei",
+      "signing_team_abbrev": "NSH",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 7,
+      "cap_hit": 7000000,
+      "total_value": 49000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as an unrestricted free agent from Carolina. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/predators/news/predators-agree-to-terms-with-brady-skjei-on-seven-year-49-million-contract",
+          "title": "Predators Agree to Terms with Brady Skjei on Seven-Year, $49 Million Contract",
+          "publisher": "Nashville Predators (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/predators-sign-brady-skjei-to-seven-year-49-million-contract",
+          "title": "Predators sign Brady Skjei to seven-year, $49 million contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481593,
+      "player_name": "Jayden Struble",
+      "signing_team_abbrev": "MTL",
+      "signing_date": "2025-07-28",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1412500,
+      "total_value": 2825000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year, one-way deal with Montreal (avoided arbitration) through 2026-27. Traded to Nashville on 2026-10-09 for a 2027 second-round pick; no retained salary reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/montreal-canadiens-re-sign-jayden-struble-two-year-one-way-contract-nhl-ahl",
+          "title": "Canadiens re-sign Jayden Struble to two-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thehockeywriters.com/canadiens-re-sign-rfa-jayden-struble-to-two-year-deal-2025/",
+          "title": "Canadiens Re-Sign RFA Jayden Struble to 2-Year Deal",
+          "publisher": "The Hockey Writers",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/predators/news/predators-acquire-jayden-struble-from-montreal-2026-10-09",
+          "title": "Predators Acquire Jayden Struble From Montreal",
+          "publisher": "Nashville Predators (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "AAV ($1,412,500) from one publisher (Daily Faceoff); total computed; expiry status inferred"
+    },
+    {
+      "player_id": 8482482,
+      "player_name": "Adam Wilsby",
+      "signing_team_abbrev": "NSH",
+      "signing_date": "2025-02-09",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 775000,
+      "total_value": 1550000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension covering 2025-26 (two-way) and 2026-27 (one-way). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2025/02/predators-sign-adam-wilsby-to-two-year-extension.html",
+          "title": "Predators Sign Adam Wilsby To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/predators/news/predators-sign-adam-wilsby-to-two-year-contract-2025-02-09",
+          "title": "Predators Sign Adam Wilsby to Two-Year Contract",
+          "publisher": "Nashville Predators (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "value from one publisher (PHR gives $1.55MM, read as the total); cap hit derived; signing status inferred"
+    },
+    {
+      "player_id": 8481020,
+      "player_name": "Justus Annunen",
+      "signing_team_abbrev": "NSH",
+      "signing_date": null,
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1250000,
+      "total_value": 2500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year, $2.5M extension signed with Nashville in January 2026 (exact date not confirmed), assumed to start in 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/preds-ink-annunen-to-two-year-25m-extension/",
+          "title": "Nashville Predators sign goaltender Justus Annunen to two-year, $2.5M extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/articles/predators-ink-justus-annunen-2-222656729.html",
+          "title": "Predators ink Justus Annunen to $2.5 million extension",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/01/predators-sign-justus-annunen-to-two-year-extension.html",
+          "title": "Predators Sign Justus Annunen To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and $2.5M total confirmed by TSN and Yahoo Sports headlines; signing date only approximate (January 2026); start season and signing status inferred"
+    },
+    {
+      "player_id": 8477424,
+      "player_name": "Juuse Saros",
+      "signing_team_abbrev": "NSH",
+      "signing_date": "2024-07-01",
+      "start_season": 20252026,
+      "length_years": 8,
+      "cap_hit": 7740000,
+      "total_value": 61920000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension beginning 2025-26, signed as a pending UFA on the first day of 2024 free agency. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/nashville-signs-goalie-juuse-saros-to-eight-year-contract",
+          "title": "Saros signs 8-year, $61.92 million contract with Predators",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://bleacherreport.com/articles/10126433-nhl-rumors-juuse-saros-predators-agree-to-8-year-77m-aav-contract-extension",
+          "title": "NHL Rumors: Juuse Saros, Predators Agree to 8-Year, $7.7M AAV Contract Extension",
+          "publisher": "Bleacher Report",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thehockeywriters.com/report-predators-saros-8-year-extension-2024-free-agency/",
+          "title": "Report: Predators' Juuse Saros to Sign 8-Year Extension on Monday",
+          "publisher": "The Hockey Writers",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8486189,
+      "player_name": "Vitali Pinchuk",
+      "reason": "One-year entry-level contract for 2026-27 signed 2026-04-27 (AP, Daily Faceoff); the only salary/cap figures found are credited to PuckPedia, so cap hit is not recorded.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/predators/news/predators-sign-vitali-pinchuk-to-one-year-entry-level-contract",
+          "title": "Predators Sign Vitali Pinchuk to One-Year, Entry-Level Contract",
+          "publisher": "Nashville Predators (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.chronicleonline.com/sports/nhl/predators-sign-3-time-khl-all-star-forward-vitali-pinchuk-to-a-1-year-entry/article_ec38a0a6-9fef-58da-b65b-38c6010c82f4.html",
+          "title": "Predators sign 3-time KHL All-Star forward Vitali Pinchuk to a 1-year, entry-level deal",
+          "publisher": "Citrus County Chronicle (AP)",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483513,
+      "player_name": "Reid Schaefer",
+      "reason": "Reported to be in the final season of his entry-level contract (signed with Edmonton in 2022; acquired by Nashville in 2023) with a cap hit only described as under $1M; exact cap hit and start season not confirmed from a permitted source.",
+      "sources": [
+        {
+          "url": "https://www.markerzone.com/news/index.php?no=624074",
+          "title": "Canucks eye former first-round pick Reid Schaefer from the Predators",
+          "publisher": "The Hockey News - Markerzone",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/oilers/news/release-oilers-sign-reid-schaefer-to-entry-level-contract-335000268",
+          "title": "RELEASE: Oilers sign Reid Schaefer to entry-level contract",
+          "publisher": "Edmonton Oilers (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    }
+  ]
+}

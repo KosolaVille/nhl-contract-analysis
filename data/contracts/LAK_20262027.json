@@ -1,0 +1,815 @@
+{
+  "team": "LAK",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8476469,
+      "player_name": "Joel Armia",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 2500000,
+      "total_value": 5000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed in free agency after playing for Montreal. Runs through 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/los-angeles-kings-sign-cody-ceci-to-four-year-deal-add-corey-perry-three-others-1.2329720",
+          "title": "Los Angeles Kings sign Cody Ceci to four-year deal; add Corey Perry, three others",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://lakingsinsider.com/2025/07/01/kings-sign-forward-corey-perry-one-year-contract-aav-3500000-joel-armia-two-year-contract-aav-2500000/",
+          "title": "Kings sign forwards Corey Perry & Joel Armia (two-year contract, AAV: 2,500,000)",
+          "publisher": "LA Kings Insider",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/los-angeles-kings-sign-joel-armia-two-years-nhl-free-agency",
+          "title": "Kings sign forward Joel Armia to two-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482124,
+      "player_name": "Quinton Byfield",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2024-07-15",
+      "start_season": 20242025,
+      "length_years": 5,
+      "cap_hit": 6250000,
+      "total_value": 31250000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Re-signed as an RFA after his entry-level contract; NHL.com reports the deal signed on Monday 2024-07-15. Runs through 2028-29. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/quinton-byfield-signs-five-year-contract-with-kings-as-restricted-free-agent",
+          "title": "Byfield signs 5-year, $31.25 million contract with Kings",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/los-angeles-kings-sign-quinton-byfield-to-five-year-contract-with-6-25-million-aav",
+          "title": "Los Angeles Kings sign Quinton Byfield to five-year contract with $6.25 million AAV",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/2940067",
+          "title": "Kings sign Byfield to 5-year extension with $6.25M AAV",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477942,
+      "player_name": "Kevin Fiala",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2022-06-30",
+      "start_season": 20222023,
+      "length_years": 7,
+      "cap_hit": 7875000,
+      "total_value": 55125000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Acquired from Minnesota on 2022-06-29 for Brock Faber and the 19th pick of the 2022 draft; signed with Los Angeles the next day while holding pending RFA rights. Runs through 2028-29. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/kevin-fiala-traded-to-los-angeles-kings-by-minnesota-wild-334775358",
+          "title": "Fiala signs 7-year deal with Kings day after trade from Wild",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.startribune.com/kevin-fiala-los-angeles-kings-minnesota-wild-trade-seven-year-contract/600187891",
+          "title": "Kevin Fiala 'really excited' to start next step in NHL career with Los Angeles Kings",
+          "publisher": "Star Tribune",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value together confirmed by one publisher (NHL.com) among permitted sources checked; other reports confirm the seven-year term only"
+    },
+    {
+      "player_id": 8475287,
+      "player_name": "Erik Haula",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 3600000,
+      "total_value": 7200000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed in free agency. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49242714/los-angeles-kings-welcome-erik-haula-re-sign-scott-laughton",
+          "title": "Los Angeles Kings welcome Erik Haula, re-sign Scott Laughton",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/kings-sign-f-haula-to-two-year-72m-contract/",
+          "title": "Kings sign F Haula to two-year, $7.2M contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/mats-zuccarello-corey-perry-sign-one-year-contracts-with-los-angeles-kings",
+          "title": "Zuccarello, Perry each signs 1-year, $1 million contract with Kings",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482726,
+      "player_name": "Samuel Helenius",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2025-12-02",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 875000,
+      "total_value": 1750000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension running through 2027-28. One-way/two-way structure not verified. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/kings/news/kings-sign-samuel-helenius-to-two-year-contract-extension",
+          "title": "Kings Sign Forward Samuel Helenius To Two-Year Contract Extension",
+          "publisher": "LA Kings (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://lakingsinsider.com/2025/12/02/kings-sign-forward-samuel-helenius-to-two-year-contract-extension-aav-875000/",
+          "title": "Kings sign forward Samuel Helenius to two-year contract extension (AAV: $875,000)",
+          "publisher": "LA Kings Insider",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://bvmsports.com/2025/12/02/los-angeles-kings-extend-samuel-helenius-for-two-years-at-1-75m/",
+          "title": "Los Angeles Kings Extend Samuel Helenius For Two Years at $1.75M",
+          "publisher": "BVM Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477960,
+      "player_name": "Adrian Kempe",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2025-11-17",
+      "start_season": 20262027,
+      "length_years": 8,
+      "cap_hit": 10625000,
+      "total_value": 85000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension signed during the final season of his previous contract; starts 2026-27 (runs through 2033-34). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/adrian-kempe-signs-eight-year-contract-with-los-angeles-kings",
+          "title": "Kempe signs 8-year, $85 million contract with Kings",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/46991982/sources-adrian-kempe-kings-agree-8-year-85m-contract",
+          "title": "Adrian Kempe signs 8-year, $85M contract with Kings",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/report-los-angeles-kings-re-sign-adrian-kempe-to-8-year-85-million-contract",
+          "title": "Report: Los Angeles Kings re-sign Adrian Kempe to 8-year, $85 million contract",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482155,
+      "player_name": "Alex Laferriere",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2025-08-02",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 4100000,
+      "total_value": 12300000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Re-signed as an RFA after his entry-level contract; runs through 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/alex-laferriere-signs-3-year-contract-with-los-angeles-kings",
+          "title": "Laferriere signs 3-year, $12.3 million contract with Kings",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://lakingsinsider.com/2025/08/02/kings-sign-forward-alex-laferriere-to-three-year-contract-extension-aav-4100000/",
+          "title": "Kings sign forward Alex Laferriere to three-year contract extension (AAV: $4,100,000)",
+          "publisher": "LA Kings Insider",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/kings/news/la-kings-sign-forward-alex-laferriere-to-a-three-year-contract-extension",
+          "title": "LA Kings Sign Forward Alex Laferriere to a Three-Year Contract Extension",
+          "publisher": "LA Kings (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8476872,
+      "player_name": "Scott Laughton",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 3500000,
+      "total_value": 10500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Re-signed by Los Angeles as a pending UFA after being acquired from Toronto during 2025-26. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49242714/los-angeles-kings-welcome-erik-haula-re-sign-scott-laughton",
+          "title": "Los Angeles Kings welcome Erik Haula, re-sign Scott Laughton",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/mats-zuccarello-corey-perry-sign-one-year-contracts-with-los-angeles-kings",
+          "title": "Zuccarello, Perry each signs 1-year, $1 million contract with Kings",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/kings-sign-f-haula-to-two-year-72m-contract/",
+          "title": "Los Angeles Kings bring back Laughton, Perry; add forwards Erik Haula, Mats Zuccarello in free agency",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481732,
+      "player_name": "Andre Lee",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2025-03-08",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 775000,
+      "total_value": 1550000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension at the league minimum through 2026-27. One-way/two-way structure not confirmed. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2025/03/kings-sign-andre-lee-to-two-year-extension.html",
+          "title": "Kings Sign Andre Lee To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://lakingsinsider.com/2025/03/08/kings-sign-forward-andre-lee-to-two-year-contract-extension-aav-775000/",
+          "title": "Kings sign forward Andre Lee to two-year contract extension (AAV: $775,000)",
+          "publisher": "LA Kings Insider",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/los-angeles-kings-sign-andre-lee-two-year-contract-extension",
+          "title": "Kings sign Andre Lee to two-year contract extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479675,
+      "player_name": "Trevor Moore",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2022-12-15",
+      "start_season": 20232024,
+      "length_years": 5,
+      "cap_hit": 4200000,
+      "total_value": 21000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Five-year extension signed during 2022-23; runs through 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/35259906/kings-trevor-moore-signs-five-year-21-million-extension",
+          "title": "Kings' Trevor Moore signs five-year, $21 million extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/trevor-moore-signs-five-year-21-million-contract-with-kings-338819028",
+          "title": "Moore signs 5-year, $21 million contract with Kings",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://nhl.nbcsports.com/2022/12/15/kings-sign-socal-native-moore-to-5-year-21m-extension/",
+          "title": "Kings sign SoCal native Moore to 5-year, $21M extension",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478550,
+      "player_name": "Artemi Panarin",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2026-02-04",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 11000000,
+      "total_value": 22000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Acquired from the NY Rangers in February 2026 for Liam Greentree and a conditional 2026 third-round pick (can become a second; conditional 2028 fourth); waived his no-movement clause. Rangers retained 50% of his remaining 2025-26 salary (previous contract). Signed this two-year extension with Los Angeles at the time of the trade; it begins in 2026-27. NHL.com's fetched text says Wednesday February 5 but February 4, 2026 was the Wednesday and LA Kings Insider dates the trade 2026-02-04. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/artemi-panarin-traded-to-kings-by-rangers-signs-two-year-contract",
+          "title": "Panarin traded to Kings by Rangers, signs 2-year contract",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://lakingsinsider.com/2026/02/04/kings-acquire-forward-artemi-panarin-w-2-yr-extension-aav-11000000-for-liam-greentree-two-conditional-picks/",
+          "title": "Kings acquire forward Artemi Panarin w/ 2-yr extension (AAV: $11,000,000)",
+          "publisher": "LA Kings Insider",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/los-angeles-kings-artemi-panarin-new-york-rangers-trade-liam-greentree-pick-nhl-news",
+          "title": "Panarin traded to Kings, signs two-year extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8470621,
+      "player_name": "Corey Perry",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 1000000,
+      "total_value": 1000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Second stint with Los Angeles: was traded by the Kings to Tampa Bay on 2026-03-06, then signed back as a UFA. Performance bonuses up to $2M per TSN. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/mats-zuccarello-corey-perry-sign-one-year-contracts-with-los-angeles-kings",
+          "title": "Zuccarello, Perry each signs 1-year, $1 million contract with Kings",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/kings-sign-f-haula-to-two-year-72m-contract/",
+          "title": "Los Angeles Kings bring back Laughton, Perry; add forwards Erik Haula, Mats Zuccarello in free agency",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "$1M reported as the contract figure by NHL.com; TSN describes it as base with performance bonuses up to $2M more, so the cap-hit treatment of bonuses is not confirmed"
+    },
+    {
+      "player_id": 8481532,
+      "player_name": "Alex Turcotte",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2024-06-22",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 775000,
+      "total_value": 2325000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year extension at the league minimum, runs through 2026-27. TSN article dated 2024-06-22. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/los-angeles-kings-sign-alex-turcotte-to-three-year-2-325m-contract-extension-1.2138761",
+          "title": "Los Angeles Kings sign Alex Turcotte to three-year, $2.325M contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/2930206",
+          "title": "Kings ink Turcotte to 3-year deal at league minimum",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/kings/news/kings-sign-forward-alex-turcotte",
+          "title": "LA Kings Sign Forward Alex Turcotte to Contract Extension",
+          "publisher": "LA Kings (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8475692,
+      "player_name": "Mats Zuccarello",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 1000000,
+      "total_value": 1000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed in free agency after playing for Minnesota. Bonuses up to $5.5M per TSN. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/mats-zuccarello-corey-perry-sign-one-year-contracts-with-los-angeles-kings",
+          "title": "Zuccarello, Perry each signs 1-year, $1 million contract with Kings",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/kings-sign-f-haula-to-two-year-72m-contract/",
+          "title": "Los Angeles Kings bring back Laughton, Perry; add forwards Erik Haula, Mats Zuccarello in free agency",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "$1M reported as the contract figure by NHL.com; TSN describes it as base with bonuses up to $5.5M more, so the cap-hit treatment of bonuses is not confirmed"
+    },
+    {
+      "player_id": 8479998,
+      "player_name": "Mikey Anderson",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2023-02-15",
+      "start_season": 20232024,
+      "length_years": 8,
+      "cap_hit": 4125000,
+      "total_value": 33000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension signed while a pending RFA; runs through 2030-31. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/mikey-anderson-signs-eight-year-contract-with-los-angeles-kings-341088756",
+          "title": "Anderson signs 8-year, $33 million contract with Kings",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/los-angeles-kings-sign-d-mikey-anderson-to-eight-year-33m-contract-1.1919732",
+          "title": "Los Angeles Kings sign D Mikey Anderson to eight-year, $33M contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476879,
+      "player_name": "Cody Ceci",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 4,
+      "cap_hit": 4500000,
+      "total_value": 18000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed in free agency; runs through 2028-29. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/kings/news/kings-sign-cody-ceci-brian-dumoulin-anton-forsberg",
+          "title": "LA Kings Sign Defensemen Cody Ceci, Brian Dumoulin, And Goaltender Anton Forsberg",
+          "publisher": "LA Kings (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/los-angeles-kings-sign-cody-ceci-to-four-year-deal-add-corey-perry-three-others-1.2329720",
+          "title": "Los Angeles Kings sign Cody Ceci to four-year deal; add Corey Perry, three others",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482730,
+      "player_name": "Brandt Clarke",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2026-06-26",
+      "start_season": 20262027,
+      "length_years": 5,
+      "cap_hit": 7400000,
+      "total_value": 37000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a pending RFA on Friday 2026-06-26 (NHL.com, LA Kings Insider); runs through 2030-31. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/brandt-clarke-signs-five-year-contract-with-los-angeles-kings",
+          "title": "Clarke signs 5-year, $37 million contract with Kings",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49191389/los-angeles-kings-re-sign-defenseman-brandt-clarke-5-year-deal",
+          "title": "Kings re-sign Brandt Clarke to five-year, $37 million deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/kings-sign-d-clarke-to-five-year-37-million-contract-extension/",
+          "title": "Los Angeles Kings sign D Clarke to five-year, $37 million contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8474563,
+      "player_name": "Drew Doughty",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2018-07-01",
+      "start_season": 20192020,
+      "length_years": 8,
+      "cap_hit": 11000000,
+      "total_value": 88000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension signed with one season left on his previous deal; runs through 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/drew-doughty-agrees-to-eight-year-extension-with-los-angeles-kings-299348832",
+          "title": "Doughty signs eight-year extension with Kings",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/espn/wire?id=23948978&section=nhl",
+          "title": "Drew Doughty stays with LA Kings on 8-year, $88 million deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475208,
+      "player_name": "Brian Dumoulin",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 4000000,
+      "total_value": 12000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed in free agency; runs through 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/kings/news/kings-sign-cody-ceci-brian-dumoulin-anton-forsberg",
+          "title": "LA Kings Sign Defensemen Cody Ceci, Brian Dumoulin, And Goaltender Anton Forsberg",
+          "publisher": "LA Kings (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/los-angeles-kings-sign-cody-ceci-to-four-year-deal-add-corey-perry-three-others-1.2329720",
+          "title": "Los Angeles Kings sign Cody Ceci to four-year deal; add Corey Perry, three others",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476441,
+      "player_name": "Joel Edmundson",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 4,
+      "cap_hit": 3850000,
+      "total_value": 15400000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed in free agency after finishing 2023-24 with Toronto; runs through 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/los-angeles-kings-sign-joel-edmundson-to-four-year-contract-1.2143023",
+          "title": "Los Angeles Kings sign Joel Edmundson to four-year contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/2934392",
+          "title": "Kings sign Edmundson, Foegele to multi-year pacts",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/kings/news/kings-sign-warren-foegele-joel-edmundson-to-contracts",
+          "title": "LA Kings Sign Forward Warren Foegele and Defenseman Joel Edmundson to Contracts",
+          "publisher": "LA Kings (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8476979,
+      "player_name": "Erik Gustafsson",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 1000000,
+      "total_value": 1000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed in free agency after spending 2025-26 mostly with Detroit's AHL affiliate (two games with Detroit). One-way/two-way not stated. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/kings/news/kings-sign-defenseman-erik-gustafsson-to-one-year-contract",
+          "title": "Kings Sign Erik Gustafsson To One-Year Contract",
+          "publisher": "LA Kings (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/mats-zuccarello-corey-perry-sign-one-year-contracts-with-los-angeles-kings",
+          "title": "Zuccarello, Perry each signs 1-year, $1 million contract with Kings",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/kings-sign-f-haula-to-two-year-72m-contract/",
+          "title": "Los Angeles Kings bring back Laughton, Perry; add forwards Erik Haula, Mats Zuccarello in free agency",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476341,
+      "player_name": "Anton Forsberg",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 2250000,
+      "total_value": 4500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed in free agency after playing for Ottawa; runs through 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/kings/news/kings-sign-cody-ceci-brian-dumoulin-anton-forsberg",
+          "title": "LA Kings Sign Defensemen Cody Ceci, Brian Dumoulin, And Goaltender Anton Forsberg",
+          "publisher": "LA Kings (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/los-angeles-kings-sign-cody-ceci-to-four-year-deal-add-corey-perry-three-others-1.2329720",
+          "title": "Los Angeles Kings sign Cody Ceci to four-year deal; add Corey Perry, three others",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475311,
+      "player_name": "Darcy Kuemper",
+      "signing_team_abbrev": "WSH",
+      "signing_date": "2022-07-13",
+      "start_season": 20222023,
+      "length_years": 5,
+      "cap_hit": 5250000,
+      "total_value": 26250000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Washington in free agency. Traded to Los Angeles on 2024-06-19 for Pierre-Luc Dubois; no retained salary reported. Runs through 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/washington-capitals-sign-darcy-kuemper-five-year-contract-1.1824923",
+          "title": "Capitals sign G Kuemper to five-year, $26.25 million contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://bleacherreport.com/articles/10041955-darcy-kuemper-capitals-agree-to-5-year-2625m-contract-after-avalanche-stanley-cup",
+          "title": "Darcy Kuemper, Capitals Agree to 5-Year, $26.25M Contract After Avalanche Stanley Cup",
+          "publisher": "Bleacher Report",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/pierre-luc-dubois-traded-to-capitals-by-kings-for-darcy-kuemper",
+          "title": "Dubois traded to Capitals by Kings for Kuemper",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ],
+  "unresolved": []
+}

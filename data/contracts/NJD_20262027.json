@@ -1,0 +1,910 @@
+{
+  "team": "NJD",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8480003,
+      "player_name": "Jesper Boqvist",
+      "signing_team_abbrev": "FLA",
+      "signing_date": "2025-03-04",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1500000,
+      "total_value": 3000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension signed with Florida. Traded to New Jersey on 2026-06-30 with Evan Rodrigues and Ben Steeves for Jacob Markstrom and Angus Crookshank; no retained salary reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/florida-panthers-sign-forward-jesper-boqvist-to-two-year-extension-1.2264995",
+          "title": "Florida Panthers sign forward Jesper Boqvist to two-year extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/florida-panthers-sign-jesper-boqvist-to-two-year-contract-extension",
+          "title": "Panthers sign Jesper Boqvist to two-year contract extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/devils/news/rodrigues-boqvist-steeves-release-6-30-26",
+          "title": "Devils Acquire Rodrigues, Boqvist and Steeves from Florida",
+          "publisher": "New Jersey Devils (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "AAV from one publisher (TSN, citing LeBrun); signing status and expiry status inferred; announcement date reported as March 4 (TSN) vs March 5 (NHL.com reset)"
+    },
+    {
+      "player_id": 8479407,
+      "player_name": "Jesper Bratt",
+      "signing_team_abbrev": "NJD",
+      "signing_date": "2023-06-15",
+      "start_season": 20232024,
+      "length_years": 8,
+      "cap_hit": 7875000,
+      "total_value": 63000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension through 2030-31. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/jesper-bratt-agrees-to-8-year-63-million-contract-with-new-jersey-devils/c-344852550",
+          "title": "Bratt agrees to 8-year, $63 million contract with Devils",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/new-jersey-devils-reach-eight-year-63m-deal-with-rfa-jesper-bratt-1.1973677",
+          "title": "New Jersey Devils reach eight-year, $63M deal with RFA Jesper Bratt",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://newjerseyhockeynow.com/2023/06/15/devils-sign-jesper-bratt/",
+          "title": "Devils sign Jesper Bratt to an Eight-Year Extension",
+          "publisher": "New Jersey Hockey Now",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477015,
+      "player_name": "Connor Brown",
+      "signing_team_abbrev": "NJD",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 4,
+      "cap_hit": 3000000,
+      "total_value": 12000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as an unrestricted free agent from Edmonton. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.allaboutthejersey.com/2025/7/1/24459788/reports-new-jersey-devils-sign-connor-brown-to-four-year-3m-aav-contract-edmonton-oilers-free-agency",
+          "title": "Reports: New Jersey Devils Sign Connor Brown to Four-Year, $3M AAV Contract",
+          "publisher": "All About The Jersey",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://clutchpoints.com/nhl/new-jersey-devils/grading-connor-brown-12-million-contract-devils",
+          "title": "Grading Connor Brown's 4-year, $12 million contract with Devils",
+          "publisher": "ClutchPoints",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/new-jersey-devils-sign-goaltender-jake-allen-to-five-year-9-million-contract-extension-1.2329666",
+          "title": "New Jersey Devils sign goaltender Jake Allen to five-year, $9 million contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482146,
+      "player_name": "Luke Evangelista",
+      "signing_team_abbrev": "NSH",
+      "signing_date": "2025-10-04",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 3000000,
+      "total_value": 6000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year deal signed with Nashville; acquired by New Jersey on 2026-09-01 for 2028 first- and second-round picks (no retained salary reported). Signed a five-year, $36.25M ($7.25M AAV) extension with New Jersey around 2026-09-15, starting 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/luke-evangelista-signs-2-year-contract-with-nashville-predators",
+          "title": "Evangelista signs 2-year, $6 million contract with Predators",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/46481031/predators-luke-evangelista-reach-2-year-deal-ending-contract-stalemate",
+          "title": "Source: Predators, Luke Evangelista reach 2-year, $6M deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/luke-evangelista-traded-to-new-jersey-devils-by-nashville-predators",
+          "title": "Evangelista traded to Devils by Predators for 2 draft picks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/luke-evangelista-signs-5-year-contract-with-new-jersey-devils",
+          "title": "Evangelista signs 5-year, $36.25 million contract with Devils",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479996,
+      "player_name": "Cody Glass",
+      "signing_team_abbrev": "NJD",
+      "signing_date": "2025-07-02",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1250000,
+      "total_value": 2500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year deal; acquired from Pittsburgh in 2025. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.allaboutthejersey.com/2025/7/2/24460584/new-jersey-devils-re-sign-cody-glass-two-year-2-5m-contract-tom-fitzgerald-centers-nhl-free-agency",
+          "title": "New Jersey Devils Re-Sign Cody Glass to Two-Year, $2.5M Contract",
+          "publisher": "All About The Jersey",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/07/devils-sign-cody-glass-to-two-year-extension.html",
+          "title": "Devils Sign Cody Glass To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.eliteprospects.com/transfer/2025/07/02/cody-glass-in-a-contract-extension-to-new-jersey-devils/599687",
+          "title": "Cody Glass extends with New Jersey Devils",
+          "publisher": "Elite Prospects",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing status (RFA) and expiry status inferred; AAV derived from $2.5M total over two years"
+    },
+    {
+      "player_id": 8481721,
+      "player_name": "Arseny Gritsyuk",
+      "signing_team_abbrev": "NJD",
+      "signing_date": "2026-06-30",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 3250000,
+      "total_value": 9750000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year deal after his one-year ELC. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/arseny-gritsyuk-signs-3-year-contract-with-new-jersey-devils",
+          "title": "Gritsyuk signs 3-year, $9.75 million contract with Devils",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/arseny-gritsyuk-new-jersey-devils-contract-extension-signing-three-years-3-25-million-cap-hit",
+          "title": "Devils sign Arseny Gritsyuk to three-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49228513/devils-sign-rfa-winger-arseny-gritsyuk-new-3-year-deal",
+          "title": "NJ Devils signed RFA winger Arseny Gritsyuk to a 3-year deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/devils/news/free-agency-notebook-7-1-26",
+          "title": "Stay Informed on Devils Offseason Moves",
+          "publisher": "New Jersey Devils (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8480002,
+      "player_name": "Nico Hischier",
+      "signing_team_abbrev": "NJD",
+      "signing_date": "2019-10-18",
+      "start_season": 20202021,
+      "length_years": 7,
+      "cap_hit": 7250000,
+      "total_value": 50750000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Seven-year extension signed while on his ELC, running through 2026-27. Signed a five-year, $58.5M ($11.7M AAV) extension on 2026-07-01 that starts in 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhlpa.com/news/2-16560/devils-sign-hischier-to-5075-million-7-year-extension",
+          "title": "Devils sign Hischier to $50.75 million, 7-year extension",
+          "publisher": "NHLPA.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://abc7ny.com/sports/devils-nico-hischier-reach-7-year-$5075m-deal/5629243/",
+          "title": "Devils, Nico Hischier reach 7-year, $50.75M deal",
+          "publisher": "ABC7 New York",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/devils/news/hischier-agrees-to-terms-on-contract-extension-release-7-1-26",
+          "title": "Hischier, Devils Agree to Terms on 5-Year Extension",
+          "publisher": "New Jersey Devils (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49238170/nico-hischier-signs-devils-five-year-contract-extension",
+          "title": "Nico Hischier signs five-year contract extension with Devils",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481559,
+      "player_name": "Jack Hughes",
+      "signing_team_abbrev": "NJD",
+      "signing_date": "2021-11-30",
+      "start_season": 20222023,
+      "length_years": 8,
+      "cap_hit": 8000000,
+      "total_value": 64000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension signed during his ELC; runs through 2029-30. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/32754493/jack-hughes-new-jersey-devils-agree-8-year-64-million-extension",
+          "title": "Jack Hughes, New Jersey Devils agree to 8-year, $64 million extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://nhl.nbcsports.com/2021/11/30/jack-hughes-signs-8-year-64m-extension-with-devils/",
+          "title": "Jack Hughes signs 8-year, $64M extension with Devils",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483695,
+      "player_name": "Amadeus Lombardi",
+      "signing_team_abbrev": "NJD",
+      "signing_date": "2026-07-03",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 875000,
+      "total_value": 1750000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Acquired from Detroit on 2026-06-25 for a 2026 fourth-round pick. Two-way in 2026-27, one-way in 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/devils/news/free-agency-notebook-7-1-26",
+          "title": "Stay Informed on Devils Offseason Moves",
+          "publisher": "New Jersey Devils (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/new-jersey-devils-sign-amadeus-lombardi-two-year-contract-nhl-trade-detroit-red-wings",
+          "title": "Devils sign Amadeus Lombardi to two-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/redwings/news/tradered-wings-acquire-fourth-round-pick-in-2026-nhl-entry-draft-from-new-jersey-devils-in-exchange-for-amadeus-lombardi",
+          "title": "Red Wings acquire fourth-round pick in 2026 NHL Entry Draft from New Jersey Devils in exchange for Amadeus Lombardi",
+          "publisher": "Detroit Red Wings (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "salaries ($850K in 2026-27, $900K in 2027-28) from one publisher (Devils notebook); cap hit computed as the average; signing status and expiry inferred"
+    },
+    {
+      "player_id": 8477511,
+      "player_name": "Anthony Mantha",
+      "signing_team_abbrev": "NJD",
+      "signing_date": "2026-07-15",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 4750000,
+      "total_value": 9500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a UFA (last with Pittsburgh). Salaries $5.4M (2026-27) and $4.1M (2027-28) per the Devils notebook. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/anthony-mantha-signs-2-year-deal-with-new-jersey",
+          "title": "Mantha signs 2-year, $9.5 million contact with Devils",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49366716/devils-sign-veteran-forward-anthony-mantha-2-year-95m-deal",
+          "title": "Devils sign veteran forward Anthony Mantha to 2-year, $9.5M deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/devils/news/free-agency-notebook-7-1-26",
+          "title": "Stay Informed on Devils Offseason Moves",
+          "publisher": "New Jersey Devils (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8478414,
+      "player_name": "Timo Meier",
+      "signing_team_abbrev": "NJD",
+      "signing_date": "2023-06-28",
+      "start_season": 20232024,
+      "length_years": 8,
+      "cap_hit": 8800000,
+      "total_value": 70400000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year deal through 2030-31, signed after New Jersey acquired him from San Jose in February 2023. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/timo-meier-signs-eight-year-contract-with-new-jersey-devils-344881706",
+          "title": "Meier signs 8-year, $70.4 million contract to stay with Devils",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbssports.com/nhl/news/devils-sign-star-forward-timo-meier-to-eight-year-70-4-million-contract/",
+          "title": "Devils sign star forward Timo Meier to eight-year, $70.4 million contract",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.washingtonpost.com/sports/nhl/2023/06/28/devils-meier-nhl/17b6b99c-15e0-11ee-9de3-ba1fa29e9bec_story.html",
+          "title": "Fresh off playoff appearance, New Jersey Devils re-sign forward Timo Meier to 8-year, $70M contract",
+          "publisher": "The Washington Post",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476474,
+      "player_name": "Stefan Noesen",
+      "signing_team_abbrev": "NJD",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 2750000,
+      "total_value": 8250000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Returned to New Jersey as a UFA from Carolina on the first day of 2024 free agency. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/new-jersey-devils-sign-stefan-noesen-to-three-year-8-25-million",
+          "title": "New Jersey Devils sign Stefan Noesen to three-year, $8.25 million contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://newjerseyhockeynow.com/2024/07/01/new-jersey-devils-sign-forward-stefan-noesen-to-three-year-contract/",
+          "title": "BREAKING: Devils Sign Forward Stefan Noesen to Three-Year Contract",
+          "publisher": "New Jersey Hockey Now",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/devils/news/noesen-returns-to-devils-on-3-year-deal-release-7-1-24",
+          "title": "Noesen Agrees to Terms to Re-Join Devils on 3-Year Deal",
+          "publisher": "New Jersey Devils (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "term and $8.25M total stated in one publisher's headline (Daily Faceoff; Yardbarker carries the same headline); second report (NJ Hockey Now) gives '$2.75 million' without saying it is the AAV"
+    },
+    {
+      "player_id": 8478542,
+      "player_name": "Evan Rodrigues",
+      "signing_team_abbrev": "FLA",
+      "signing_date": "2023-07-02",
+      "start_season": 20232024,
+      "length_years": 4,
+      "cap_hit": 3000000,
+      "total_value": 12000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Four-year deal signed with Florida as a UFA (from Colorado). Traded to New Jersey on 2026-06-30 with Jesper Boqvist and Ben Steeves for Jacob Markstrom and Angus Crookshank; no retained salary reported. Devils release lists cap hit as $3,075,000 (discrepancy unresolved). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/37949289/panthers-sign-evan-rodrigues-four-year-contract",
+          "title": "Panthers sign Evan Rodrigues to four-year contract",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://floridahockeynow.com/with-four-year-deal-evan-rodrigues-finds-a-home-with-florida-panthers/",
+          "title": "With Four-Year Deal, Evan Rodrigues Finds a Home with Florida Panthers",
+          "publisher": "Florida Hockey Now",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/devils/news/rodrigues-boqvist-steeves-release-6-30-26",
+          "title": "Devils Acquire Rodrigues, Boqvist and Steeves from Florida",
+          "publisher": "New Jersey Devils (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "$12M total from one publisher (Florida Hockey Now); the Devils' trade release gives a $3,075,000 cap hit, which conflicts; ESPN/TSN confirm only the term"
+    },
+    {
+      "player_id": 8479362,
+      "player_name": "Riley Tufte",
+      "signing_team_abbrev": "NJD",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year, two-way deal; played for AHL Providence in 2025-26. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/devils/news/devils-sign-riley-tuft-release-7-1-26",
+          "title": "Devils Sign Riley Tufte",
+          "publisher": "New Jersey Devils (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://sports.yahoo.com/articles/devils-sign-winger-riley-tufte-063517692.html",
+          "title": "Devils Sign Winger Riley Tufte to 1 Year, $850,000 Deal",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "$850K value from one publisher's headline (Yahoo Sports); signing status and expiry status inferred"
+    },
+    {
+      "player_id": 8480990,
+      "player_name": "Declan Chisholm",
+      "signing_team_abbrev": "WSH",
+      "signing_date": "2025-06-30",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1600000,
+      "total_value": 3200000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year deal signed with Washington shortly after it acquired him from Minnesota. Traded to New Jersey on 2026-06-25 for a 2027 fourth-round pick; no retained salary reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://russianmachineneverbreaks.com/2025/06/30/capitals-sign-defenseman-declan-chisholm-two-year-contract-worth-1-6-million-per-season/",
+          "title": "Capitals sign defenseman Declan Chisholm to a two-year contract worth $1.6 million per season",
+          "publisher": "Russian Machine Never Breaks",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://prohockeynews.com/chisholm-signs-2-year-3-2-million-deal-with-capitals/",
+          "title": "Chisholm signs 2-year, $3.2 million deal with Capitals",
+          "publisher": "Pro Hockey News",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/topic/team-resets/new-jersey-devils-roster-changes-for-2026-27-season",
+          "title": "Devils sign Mantha, trade for Rodrigues, Boqvist to load up on forward depth",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing status (RFA) and expiry status inferred; date from report date"
+    },
+    {
+      "player_id": 8475455,
+      "player_name": "Brenden Dillon",
+      "signing_team_abbrev": "NJD",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 4000000,
+      "total_value": 12000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a UFA from Winnipeg. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.allaboutthejersey.com/2024/7/1/24190005/new-jersey-devils-sign-brenden-dillon-three-seasons-12-million-contract-veteran-defensive-defenseman",
+          "title": "New Jersey Devils Sign Brenden Dillon to Three Seasons, $12 Million Contract",
+          "publisher": "All About The Jersey",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbssports.com/fantasy/hockey/news/devils-brenden-dillon-inks-three-year-contract/",
+          "title": "Devils' Brenden Dillon: Inks three-year contract",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/brett-pesce-signs-six-year-contract-with-devils",
+          "title": "Pesce, Dillon each signs contract with Devils",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value together in one publisher's headline (All About The Jersey); CBS Sports confirms only the term"
+    },
+    {
+      "player_id": 8476462,
+      "player_name": "Dougie Hamilton",
+      "signing_team_abbrev": "NJD",
+      "signing_date": "2021-07-28",
+      "start_season": 20212022,
+      "length_years": 7,
+      "cap_hit": 9000000,
+      "total_value": 63000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a UFA from Carolina; runs through 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/dougie-hamilton-signing-update-news-status-325804808",
+          "title": "Hamilton agrees to seven-year, $63 million contract with Devils",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.co.uk/nhl/story/_/id/31907076/new-jersey-devils-agree-seven-year-deal-star-defenseman-dougie-hamilton-source-says",
+          "title": "New Jersey Devils agree to seven-year, $63 million deal with star defenseman Dougie Hamilton",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.allaboutthejersey.com/2021/7/28/22598169/new-jersey-devils-sign-dougie-hamilton-seven-season-63-million-contract-free-agent-splash-rhd",
+          "title": "New Jersey Devils Sign Dougie Hamilton to a 7 Season, $63 Million Contract",
+          "publisher": "All About The Jersey",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482684,
+      "player_name": "Luke Hughes",
+      "signing_team_abbrev": "NJD",
+      "signing_date": "2025-10-01",
+      "start_season": 20252026,
+      "length_years": 7,
+      "cap_hit": 9000000,
+      "total_value": 63000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Seven-year deal after his ELC; runs through 2031-32. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/luke-hughes-signs-7-year-contract-with-new-jersey-devils",
+          "title": "Luke Hughes signs 7-year, $63 million contract with Devils",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/46448374/luke-hughes-signs-7-year-63-million-contract-devils",
+          "title": "Luke Hughes signs 7-year, $63 million contract with Devils",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/devils-reach-deal-with-rfa-d-hughes/",
+          "title": "Devils reach seven-year, $63M contract with RFA D Hughes",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480192,
+      "player_name": "Johnathan Kovacevic",
+      "signing_team_abbrev": "NJD",
+      "signing_date": "2025-03-07",
+      "start_season": 20252026,
+      "length_years": 5,
+      "cap_hit": 4000000,
+      "total_value": 20000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Five-year extension; acquired from Montreal in 2024. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.allaboutthejersey.com/2025/3/7/24380111/new-jersey-devils-extend-johnathan-kovacevic-five-seasons-twenty-million-really-fitzgerald-really",
+          "title": "New Jersey Devils Extend Johnathan Kovacevic for 5 Seasons and $20 Million",
+          "publisher": "All About The Jersey",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3235719/devils-sign-kovacevic-to-5-year-extension-with-4-m-aav",
+          "title": "Devils sign Kovacevic to 5-year extension with $4M AAV",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing status (pending UFA) inferred from age; start season inferred"
+    },
+    {
+      "player_id": 8477488,
+      "player_name": "Brett Pesce",
+      "signing_team_abbrev": "NJD",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 6,
+      "cap_hit": 5500000,
+      "total_value": 33000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a UFA from Carolina; runs through 2029-30. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/brett-pesce-signs-six-year-contract-with-devils",
+          "title": "Pesce, Dillon each signs contract with Devils",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.sportskeeda.com/us/nhl/news-no-love-rangers-brett-pesce-kids-family-s-new-york-allegiance-signing-33-000-000-devils-deal",
+          "title": "Brett Pesce kids about family's New York allegiance after signing $33,000,000 Devils deal",
+          "publisher": "Sportskeeda",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.yardbarker.com/nhl/articles/grading_brett_pesces_6_year_contract_with_devils/s1_17117_40601680",
+          "title": "Grading Brett Pesce's 6-year contract with Devils",
+          "publisher": "Yardbarker",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and $33M value appear in separate publishers' headlines; no single source read stating both"
+    },
+    {
+      "player_id": 8478399,
+      "player_name": "Jonas Siegenthaler",
+      "signing_team_abbrev": "NJD",
+      "signing_date": "2022-07-26",
+      "start_season": 20232024,
+      "length_years": 5,
+      "cap_hit": 3400000,
+      "total_value": 17000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Five-year extension running through 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nbcsports.com/nhl/news/devils-sign-d-jonas-siegenthaler-for-5-years-17-million",
+          "title": "Devils sign D Jonas Siegenthaler for 5 years, $17 million",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://fieldlevelmedia.com/nhl/devils-d-jonas-siegenthaler-signs-5-year-17m-extension/",
+          "title": "Devils D Jonas Siegenthaler signs 5-year, $17M extension",
+          "publisher": "Field Level Media",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://russianmachineneverbreaks.com/2022/07/26/jonas-siegenthaler-signs-five-year-extension-with-new-jersey-devils/",
+          "title": "Jonas Siegenthaler signs five-year extension with New Jersey Devils",
+          "publisher": "Russian Machine Never Breaks",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing status (pending RFA) and start season (2023-24) inferred; date from report date"
+    },
+    {
+      "player_id": 8474596,
+      "player_name": "Jake Allen",
+      "signing_team_abbrev": "NJD",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 5,
+      "cap_hit": 1800000,
+      "total_value": 9000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Re-signed as a pending UFA; runs through 2029-30. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/jake-allen-signs-5-year-deal-to-stay-with-new-jersey",
+          "title": "Allen signs 5-year, $9 million contract to remain with Devils",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/new-jersey-devils-sign-goaltender-jake-allen-to-five-year-9-million-contract-extension-1.2329666",
+          "title": "New Jersey Devils sign goaltender Jake Allen to five-year, $9 million contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476945,
+      "player_name": "Connor Hellebuyck",
+      "signing_team_abbrev": "WPG",
+      "signing_date": "2023-10-09",
+      "start_season": 20242025,
+      "length_years": 7,
+      "cap_hit": 8500000,
+      "total_value": 59500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Seven-year extension signed with Winnipeg as a pending UFA; runs through 2030-31. Traded to New Jersey on 2026-10-23 for Dawson Mercer, Nico Daws, Nick Bjugstad, the rights to Alexander Command and picks; no retained salary reported. Missed part of 2026-27 training camp before the trade, which reduces his 2026-27 pay. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/mark-scheifele-connor-hellebuyck-sign-7-year-deals-with-winnipeg",
+          "title": "Scheifele, Hellebuyck each signs 7-year, $59.5 million contract with Jets",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://clutchpoints.com/nhl/winnipeg-jets/grading-connor-hellebuyck-seven-year-contract-extension-jets",
+          "title": "Grading Connor Hellebuyck's Seven-Year, $59,500,000 Million Extension With Jets",
+          "publisher": "ClutchPoints",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/topic/trade-coverage/connor-hellebuyck-traded-to-new-jersey-devils-from-winnipeg-jets",
+          "title": "Hellebuyck traded to Devils by Jets for Mercer, Daws, Bjugstad, picks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/50258395/sources-devils-advanced-talks-acquire-g-hellebuyck-jets",
+          "title": "Devils acquire 3-time Vezina winner Connor Hellebuyck from Jets",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8484987,
+      "player_name": "Anton Silaev",
+      "reason": "Three-year entry-level contract signed 2026-06-01 (TSN, Daily Faceoff), but no public non-cap-site source read gives the cap hit or start season.",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/devils-sign-d-silayev-to-three-year-entry-level-contract/",
+          "title": "New Jersey Devils sign defenceman Anton Silayev to three-year, entry-level contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/new-jersey-devils-sign-anton-silayev-top-defensive-prospect-entry-level-contract-nhl-news",
+          "title": "Devils sign top defensive prospect Anton Silayev to entry-level contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484177,
+      "player_name": "Lenni Hameenaho",
+      "reason": "Three-year entry-level contract announced 2025-05-08, starting 2025-26 (Daily Faceoff), but no non-cap-site source read gives the cap hit.",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/new-jersey-devils-sign-lenni-hameenaho-entry-level-contract",
+          "title": "Devils sign Lenni Hameenaho to entry-level contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://newjerseyhockeynow.com/2025/05/08/new-jersey-devils-news-budding-finnish-forward-lenni-hameenaho-signs-elc/",
+          "title": "Budding Finnish Forward Signs ELC with Devils",
+          "publisher": "New Jersey Hockey Now",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ]
+}
