@@ -14,7 +14,14 @@ from nhl_core.config import get_settings
 from nhl_core.db import connect
 
 from nhl_model.aging import candidates
-from nhl_model.backtest import compare, naive_projector, reliability, shrunk_projector
+from nhl_model.backtest import (
+    compare,
+    measured_with,
+    naive_projector,
+    reliability,
+    shrunk_projector,
+    toi_prior_projector,
+)
 from nhl_model.gar import Params, season_gar
 from nhl_model.pipeline import run as run_valuation
 from nhl_model.repository import (
@@ -54,6 +61,7 @@ def main(argv: list[str] | None = None) -> int:
         default="",
         help="accepted optional logics, comma-separated: aging_curve,trend",
     )
+    v.add_argument("--price-by-position", action="store_true", help="price per goal F / D")
     args = parser.parse_args(argv)
 
     with connect(get_settings().database_url) as conn:
@@ -86,6 +94,26 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"{t}  base {fmt(b)}  {name} {fmt(c)}")
                 print(f"wins {res.wins}/{len(res.seasons)}  passed={res.passed}")
                 save_backtest(conn, name, "reliability_shrinkage", res, {})
+            more = {"toi_prior": toi_prior_projector(rel, gar)}
+            merits = Params(hd_extra=0.5, goals_per_block=0.02, goals_per_dz_start=0.01)
+            alt = {sid: season_gar(load_skater_seasons(conn, sid), merits) for sid in sorted(gar)}
+            more["defence_merits"] = measured_with(alt, lambda g: shrunk_projector(reliability(g)))
+            for name, candidate in more.items():
+                res = compare(shrunk, candidate, gar)
+                print(f"-- {name} vs reliability_shrinkage")
+                for pos in ("F", "D"):
+                    sub = {
+                        sid: [r for r in rows if r.position_group == pos]
+                        for sid, rows in gar.items()
+                    }
+                    rp = compare(shrunk, candidate, sub)
+                    print(f"   {pos}: wins {rp.wins}/{len(rp.seasons)}")
+                for t, (b, c) in sorted(res.seasons.items()):
+                    fmt = lambda v: "   -  " if v is None else f"{v:6.3f}"  # noqa: E731
+                    print(f"{t}  base {fmt(b)}  {name} {fmt(c)}")
+                print(f"wins {res.wins}/{len(res.seasons)}  passed={res.passed}")
+                params = asdict(merits) if name == "defence_merits" else {}
+                save_backtest(conn, name, "reliability_shrinkage", res, params)
         elif args.cmd == "value":
             caps = load_caps(conn)
             logics = frozenset(x for x in args.with_logic.split(",") if x)
@@ -96,6 +124,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.season,
                 load_birth_dates(conn),
                 logics,
+                price_by_position=args.price_by_position,
             )
             print(f"logics: {', '.join(sorted(logics)) or 'none'}")
             n = save_values(conn, args.season, r.market, r.sigma_per60, r.valued)
@@ -103,6 +132,14 @@ def main(argv: list[str] | None = None) -> int:
             print(f"market fit on {r.market.n} UFA/RFA contracts")
             print(f"price per goal (UFA): {r.market.price_pct * cap:,.0f} $")
             print(f"RFA saving: {-r.market.rfa_discount_pct * cap:,.0f} $")
+            for pos, m in r.market_by_position.items():
+                print(f"  {pos}: price per goal {m.price_pct * cap:,.0f} $ (n={m.n})")
+            counts: dict[tuple[str, str], int] = {}
+            for _, p, val in r.valued:
+                key = (p.position_group, val.category)
+                counts[key] = counts.get(key, 0) + 1
+            for (pos, cat), k in sorted(counts.items()):
+                print(f"  {pos} {cat:<10} {k}")
             print(f"projection sigma: {r.sigma_per60:.3f} GAR/60")
             print(f"valued {n} contracts, skipped {r.skipped} without NHL history")
             ranked = sorted(r.valued, key=lambda x: x[2].surplus)

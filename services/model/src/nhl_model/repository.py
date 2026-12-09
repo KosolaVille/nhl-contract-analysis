@@ -151,6 +151,7 @@ def load_skater_seasons(conn: psycopg.Connection, season_id: int) -> list[Skater
                         _f(sits[s]["icetime_sec"]),
                         _f(sits[s]["on_ice_xgoals_for"]),
                         _f(sits[s]["on_ice_xgoals_against"]),
+                        _f(sits[s]["data"].get("OnIce_A_highDangerxGoals")),
                     )
                     for s in GAR_SITUATIONS
                     if s in sits
@@ -161,6 +162,9 @@ def load_skater_seasons(conn: psycopg.Connection, season_id: int) -> list[Skater
                 penalties_taken=_f(d.get("penalties")),
                 takeaways=_f(d.get("I_F_takeaways")),
                 giveaways=_f(d.get("I_F_giveaways")),
+                blocks=_f(d.get("shotsBlockedByPlayer")),
+                dz_starts=_f(d.get("I_F_dZoneShiftStarts")),
+                oz_starts=_f(d.get("I_F_oZoneShiftStarts")),
             )
         )
     return out

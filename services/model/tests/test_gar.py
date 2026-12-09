@@ -94,3 +94,30 @@ def test_puck_is_measured_against_the_position_average():
     assert out[1].components["puck"] == pytest.approx(0.0)
     assert out[2].components["puck"] == pytest.approx(1.0)
     assert out[3].components["puck"] == pytest.approx(-1.0)
+
+
+def test_defence_merits_are_off_by_default():
+    rows = [skater(1, blocks=50, dz_starts=300), skater(2, blocks=10, oz_starts=300)]
+    out = {g.player_id: g for g in season_gar(rows)}
+    assert all(out[i].components[c] == 0.0 for i in (1, 2) for c in ("blocks", "usage"))
+
+
+def test_blocks_and_hard_minutes_above_position_average():
+    rows = [
+        skater(1, pos="D", blocks=50, dz_starts=300, oz_starts=100),
+        skater(2, pos="D", blocks=10, dz_starts=100, oz_starts=300),
+    ]
+    p = Params(goals_per_block=0.02, goals_per_dz_start=0.01)
+    out = {g.player_id: g for g in season_gar(rows, p)}
+    assert out[1].components["blocks"] == pytest.approx(20 * 0.02)  # avg 30 per hour
+    assert out[2].components["blocks"] == pytest.approx(-20 * 0.02)
+    assert out[1].components["usage"] == pytest.approx(200 * 0.01)  # avg net 0
+    assert out[2].components["usage"] == pytest.approx(-200 * 0.01)
+
+
+def test_high_danger_against_gets_extra_weight():
+    team = {("AAA", "5on5"): _TeamTotals(7200, 4.0, 3.0, 2.0)}
+    r = SkaterSeason(1, S, "AAA", "D", 3600.0, {"5on5": SituationRow(3600, 2.0, 1.0, 0.5)})
+    c = components(r, team, Params(hd_extra=0.5))
+    # off-ice high danger 1.5 per hour vs 0.5 on -> 1.0 goal, shared by 5, times 0.5
+    assert c["hd_defense"] == pytest.approx(0.1)

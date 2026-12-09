@@ -40,6 +40,11 @@ COMPONENTS = (
     "penalty_kill",
     "penalties",
     "puck",
+    # Defence merits (Q24); zero unless switched on in Params, kept as candidates until
+    # the backtest and Ville accept them.
+    "hd_defense",
+    "blocks",
+    "usage",
 )
 
 SKATERS_ON_ICE = {"5on5": 5, "5on4": 5, "4on5": 4}
@@ -52,6 +57,18 @@ class Params:
     goals_per_penalty: float = 0.17
     # Value of one takeaway minus giveaway; small on purpose until the backtest says otherwise.
     goals_per_puck_event: float = 0.01
+    # Candidates (0 = off):
+    # extra weight on high-danger xG against at 5v5 (0.5 = high-danger chances count 1.5x)
+    hd_extra: float = 0.0
+    # goals per blocked shot above the position average for his ice time
+    goals_per_block: float = 0.0
+    # goals per net defensive-zone start (d-zone minus o-zone starts) above the position
+    # average: credit for hard minutes
+    goals_per_dz_start: float = 0.0
+
+    @property
+    def defence_merits(self) -> bool:
+        return bool(self.hd_extra or self.goals_per_block or self.goals_per_dz_start)
 
 
 @dataclass(frozen=True)
@@ -59,6 +76,7 @@ class SituationRow:
     toi_sec: float
     on_xgf: float
     on_xga: float
+    on_hd_xga: float = 0.0  # high-danger part of on_xga
 
 
 @dataclass(frozen=True)
@@ -75,6 +93,9 @@ class SkaterSeason:
     penalties_taken: float = 0.0
     takeaways: float = 0.0
     giveaways: float = 0.0
+    blocks: float = 0.0
+    dz_starts: float = 0.0
+    oz_starts: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -99,21 +120,23 @@ class _TeamTotals:
     toi: float
     xgf: float
     xga: float
+    hd_xga: float = 0.0
 
 
 def _team_totals(rows: list[SkaterSeason]) -> dict[tuple[str, str], _TeamTotals]:
-    acc: dict[tuple[str, str], list[float]] = defaultdict(lambda: [0.0, 0.0, 0.0])
+    acc: dict[tuple[str, str], list[float]] = defaultdict(lambda: [0.0, 0.0, 0.0, 0.0])
     for r in rows:
         for sit, s in r.situations.items():
             a = acc[(r.team, sit)]
             a[0] += s.toi_sec
             a[1] += s.on_xgf
             a[2] += s.on_xga
+            a[3] += s.on_hd_xga
     out = {}
-    for (team, sit), (toi, xgf, xga) in acc.items():
+    for (team, sit), (toi, xgf, xga, hd) in acc.items():
         n = SKATERS_ON_ICE[sit]
         # Every on-ice event is counted once per skater on the ice.
-        out[(team, sit)] = _TeamTotals(toi / n, xgf / n, xga / n)
+        out[(team, sit)] = _TeamTotals(toi / n, xgf / n, xga / n, hd / n)
     return out
 
 
@@ -129,19 +152,35 @@ def _on_off(s: SituationRow, team: _TeamTotals) -> tuple[float, float]:
     return (on_f - off_f) * hours, (off_a - on_a) * hours
 
 
-def puck_rates(rows: list[SkaterSeason]) -> dict[str, float]:
-    """Average (takeaways - giveaways) per 60 by position group."""
+def position_rates(rows: list[SkaterSeason], stat) -> dict[str, float]:
+    """Average of stat(row) per 60 by position group."""
     out = {}
     for pos in ("F", "D"):
         group = [r for r in rows if r.position_group == pos]
         toi = sum(r.toi_all_sec for r in group)
-        diff = sum(r.takeaways - r.giveaways for r in group)
-        out[pos] = diff / toi * 3600 if toi else 0.0
+        out[pos] = sum(stat(r) for r in group) / toi * 3600 if toi else 0.0
     return out
 
 
+def _puck(r: SkaterSeason) -> float:
+    return r.takeaways - r.giveaways
+
+
+def _net_dz(r: SkaterSeason) -> float:
+    return r.dz_starts - r.oz_starts
+
+
+def puck_rates(rows: list[SkaterSeason]) -> dict[str, float]:
+    """Average (takeaways - giveaways) per 60 by position group."""
+    return position_rates(rows, _puck)
+
+
 def components(
-    r: SkaterSeason, teams: dict, params: Params, puck_avg: dict[str, float] | None = None
+    r: SkaterSeason,
+    teams: dict,
+    params: Params,
+    puck_avg: dict[str, float] | None = None,
+    averages: dict[str, dict[str, float]] | None = None,
 ) -> dict[str, float]:
     def effect(sit: str) -> tuple[float, float]:
         # The on-ice difference belongs to everyone on the ice; this player's share of it.
@@ -152,6 +191,19 @@ def components(
         return f / SKATERS_ON_ICE[sit], a / SKATERS_ON_ICE[sit]
 
     ev_f, ev_a = effect("5on5")
+    hd = 0.0
+    s5, t5 = r.situations.get("5on5"), teams.get((r.team, "5on5"))
+    if params.hd_extra and s5 and t5:
+        _, hd_a = _on_off(
+            SituationRow(s5.toi_sec, 0.0, s5.on_hd_xga), _TeamTotals(t5.toi, 0.0, t5.hd_xga)
+        )
+        hd = params.hd_extra * hd_a / SKATERS_ON_ICE["5on5"]
+    avg = averages or {}
+    hours = r.toi_all_sec / 3600
+
+    def above_average(name: str, value: float) -> float:
+        return value - avg.get(name, {}).get(r.position_group, 0.0) * hours
+
     pp_f, _ = effect("5on4")
     _, pk_a = effect("4on5")
     return {
@@ -167,6 +219,9 @@ def components(
             - (puck_avg or {}).get(r.position_group, 0.0) * r.toi_all_sec / 3600
         )
         * params.goals_per_puck_event,
+        "hd_defense": hd,
+        "blocks": above_average("blocks", r.blocks) * params.goals_per_block,
+        "usage": above_average("net_dz", _net_dz(r)) * params.goals_per_dz_start,
     }
 
 
@@ -188,7 +243,11 @@ def season_gar(rows: list[SkaterSeason], params: Params | None = None) -> list[G
     params = params or Params()
     teams = _team_totals(rows)
     puck_avg = puck_rates(rows)
-    comps = {r.player_id: components(r, teams, params, puck_avg) for r in rows}
+    averages = {
+        "blocks": position_rates(rows, lambda r: r.blocks),
+        "net_dz": position_rates(rows, _net_dz),
+    }
+    comps = {r.player_id: components(r, teams, params, puck_avg, averages) for r in rows}
     pool = replacement_pool(rows)
     rate: dict[str, float] = {}
     for pos in ("F", "D"):

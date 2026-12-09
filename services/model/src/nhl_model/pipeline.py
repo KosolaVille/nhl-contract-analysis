@@ -32,6 +32,7 @@ MIN_FIT_TOI_SEC = 18_000  # 300 minutes of projected ice time to enter the marke
 @dataclass(frozen=True)
 class Run:
     market: Market
+    market_by_position: dict[str, Market]
     sigma_per60: float
     valued: list[tuple[dict, Projection, Valuation]]
     skipped: int  # contracts covering the season without NHL history to project from
@@ -52,6 +53,7 @@ def run(
     target: int,
     birth_dates: dict[int, date] | None = None,
     logics: frozenset[str] = frozenset(),
+    price_by_position: bool = False,
 ) -> Run:
     """logics: accepted optional logics, from {"aging_curve", "trend"}."""
     birth_dates = birth_dates or {}
@@ -88,9 +90,17 @@ def run(
             continue
         cap, minimum = caps[s]
         samples.append(
-            MarketSample(p.gar, c["signing_status"] == "RFA", (float(c["cap_hit"]) - minimum) / cap)
+            MarketSample(
+                p.gar,
+                c["signing_status"] == "RFA",
+                (float(c["cap_hit"]) - minimum) / cap,
+                p.position_group,
+            )
         )
     market = fit_market(samples)
+    by_pos = {
+        pos: fit_market([s for s in samples if s.position_group == pos]) for pos in ("F", "D")
+    }
 
     cap, minimum = caps[target]
     year = target // 10000
@@ -103,6 +113,7 @@ def run(
         if p is None:
             skipped += 1
             continue
-        v = value_contract(p, float(c["cap_hit"]), c["signing_status"], cap, minimum, market)
+        m = by_pos[p.position_group] if price_by_position else market
+        v = value_contract(p, float(c["cap_hit"]), c["signing_status"], cap, minimum, m)
         valued.append((c, p, v))
-    return Run(market, sigma, valued, skipped)
+    return Run(market, by_pos, sigma, valued, skipped)

@@ -114,6 +114,7 @@ class MarketSample:
     projected_gar: float
     is_rfa: bool
     cap_pct_above_min: float  # (cap hit - league minimum) / cap, at signing
+    position_group: str = "F"
 
 
 @dataclass(frozen=True)
