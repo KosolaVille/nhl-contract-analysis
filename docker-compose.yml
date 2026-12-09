@@ -85,5 +85,19 @@ services:
     depends_on:
       api: { condition: service_healthy }
 
+  # Contract review page. Owner DB role, so it only listens on localhost.
+  admin:
+    build: { context: ., args: { PACKAGE: nhl-admin } }
+    command: ["streamlit", "run", "services/admin/src/nhl_admin/app.py",
+              "--server.address=0.0.0.0", "--server.port=8502", "--server.headless=true"]
+    environment:
+      <<: *db-env
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_USER: ${ADMIN_USER:-admin}
+    ports:
+      - "127.0.0.1:${ADMIN_PORT:-8502}:8502"
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
 volumes:
   pgdata:

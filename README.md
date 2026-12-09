@@ -30,6 +30,11 @@ the API and UI. Re-run the ingest any time:
 docker compose run --rm ingest                                # everything
 docker compose run --rm ingest nhl-ingest run --teams TOR,BOS # a subset
 
+# Queue agent-collected contracts, then review them at http://localhost:8502
+# (set ADMIN_PASSWORD in .env first)
+docker compose --profile tools run --rm contracts nhl-contracts import data/contracts/MIN_20262027.json
+docker compose up -d admin
+
 # Season reports for the valuation model (2015-16 onwards)
 docker compose run --rm ingest nhl-ingest backfill --to-season 20262027
 docker compose run --rm ingest nhl-ingest moneypuck --to-season 20262027
