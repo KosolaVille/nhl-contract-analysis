@@ -10,6 +10,7 @@ from nhl_model.repository import (
     load_caps,
     load_contracts,
     load_gar,
+    load_stat_samples,
     save_gar,
     save_values,
 )
@@ -38,8 +39,24 @@ def test_contract_values_round_trip(make_database):
         contracts = load_contracts(conn)
         assert len(contracts) == 1
 
-        r = run(load_gar(conn), contracts, caps, 20262027)
-        assert save_values(conn, 20262027, r.market, r.sigma_per60, r.valued) == 1
+        for sid in (20222023, 20232024, 20242025, 20252026):
+            conn.execute(
+                """INSERT INTO core.nhl_skater_season (player_id, season_id, game_type,
+                       games_played, goals, assists, points, toi_sec)
+                   VALUES (1, %s, 2, 80, 20, 30, 50, 72000)""",
+                (sid,),
+            )
+        stats = load_stat_samples(conn)
+        assert len(stats) == 4 and stats[0].points == 50 and stats[0].toi_per_game_min == 15
+
+        r = run(load_gar(conn), contracts, caps, 20262027, stat_samples=stats)
+        assert save_values(conn, 20262027, r.market, r.sigma_per60, r.valued, r.breakeven) == 1
+        years = conn.execute(
+            "SELECT year_season, cap FROM model.contract_breakeven ORDER BY year_season"
+        ).fetchall()
+        assert [y["year_season"] for y in years] == [20262027, 20272028]  # 2025-26 + 3 years
+        assert years[1]["cap"] == 113_500_000
+
         row = conn.execute(
             "SELECT category, factors, value FROM model.contract_value WHERE season_id = 20262027"
         ).fetchone()

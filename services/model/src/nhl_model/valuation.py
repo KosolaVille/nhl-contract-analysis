@@ -115,6 +115,10 @@ class MarketSample:
     is_rfa: bool
     cap_pct_above_min: float  # (cap hit - league minimum) / cap, at signing
     position_group: str = "F"
+    youth: float = 0.0  # years under YOUTH_AGE at signing (0 for older players)
+
+
+YOUTH_AGE = 26  # teams pay young players for growth the projection cannot see yet
 
 
 @dataclass(frozen=True)
@@ -122,21 +126,48 @@ class Market:
     price_pct: float  # share of the cap paid per goal above replacement (UFA)
     rfa_discount_pct: float  # share of the cap an RFA deal saves (usually negative)
     n: int
+    youth_pct: float = 0.0  # share of the cap paid per year under YOUTH_AGE
 
 
-def fit_market(samples: list[MarketSample]) -> Market:
-    """Least squares for y = price * gar + rfa * is_rfa (no intercept)."""
-    sxx = sum(s.projected_gar**2 for s in samples)
-    sxr = sum(s.projected_gar for s in samples if s.is_rfa)
-    srr = sum(1 for s in samples if s.is_rfa)
-    sxy = sum(s.projected_gar * s.cap_pct_above_min for s in samples)
-    sry = sum(s.cap_pct_above_min for s in samples if s.is_rfa)
-    det = sxx * srr - sxr * sxr
-    if srr == 0 or det == 0:  # no RFA deals (or degenerate): price only
+def _solve(a: list[list[float]], b: list[float]) -> list[float] | None:
+    """Gaussian elimination for a small square system; None if singular."""
+    n = len(b)
+    m = [row[:] + [b[i]] for i, row in enumerate(a)]
+    for col in range(n):
+        piv = max(range(col, n), key=lambda r: abs(m[r][col]))
+        if abs(m[piv][col]) < 1e-12:
+            return None
+        m[col], m[piv] = m[piv], m[col]
+        for r in range(n):
+            if r != col:
+                f = m[r][col] / m[col][col]
+                m[r] = [x - f * y for x, y in zip(m[r], m[col], strict=True)]
+    return [m[i][n] / m[i][i] for i in range(n)]
+
+
+def fit_market(samples: list[MarketSample], with_youth: bool = False) -> Market:
+    """Least squares, no intercept: y = price * gar + rfa * is_rfa [+ youth * years_under_26].
+
+    Terms whose column is all zero (no RFA deals, no young players) are dropped.
+    """
+    cols = [lambda s: s.projected_gar, lambda s: 1.0 if s.is_rfa else 0.0]
+    if with_youth:
+        cols.append(lambda s: s.youth)
+    keep = [i for i, f in enumerate(cols) if any(f(s) for s in samples)]
+    if 0 not in keep:
+        return Market(0.0, 0.0, len(samples))
+    xs = [[cols[i](s) for i in keep] for s in samples]
+    ys = [s.cap_pct_above_min for s in samples]
+    k = len(keep)
+    ata = [[sum(x[i] * x[j] for x in xs) for j in range(k)] for i in range(k)]
+    aty = [sum(x[i] * y for x, y in zip(xs, ys, strict=True)) for i in range(k)]
+    sol = _solve(ata, aty)
+    if sol is None:  # degenerate: price only
+        sxx = sum(s.projected_gar**2 for s in samples)
+        sxy = sum(s.projected_gar * s.cap_pct_above_min for s in samples)
         return Market(sxy / sxx if sxx else 0.0, 0.0, len(samples))
-    price = (sxy * srr - sxr * sry) / det
-    rfa = (sxx * sry - sxr * sxy) / det
-    return Market(price, rfa, len(samples))
+    coef = dict(zip(keep, sol, strict=True))
+    return Market(coef.get(0, 0.0), coef.get(1, 0.0), len(samples), coef.get(2, 0.0))
 
 
 def dollars(gar: float, cap: float, min_salary: float, market: Market) -> float:
