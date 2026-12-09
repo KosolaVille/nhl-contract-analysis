@@ -1,0 +1,595 @@
+{
+  "team": "STL",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8480023,
+      "player_name": "Robert Thomas",
+      "signing_team_abbrev": "STL",
+      "signing_date": "2022-07-13",
+      "start_season": 20232024,
+      "length_years": 8,
+      "cap_hit": 8125000,
+      "total_value": 65000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/robert-thomas-signs-eight-year-65-million-extension-with-st-louis-blue-334955794",
+          "title": "Thomas signs eight-year, $65 million extension with Blues",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/34237104/st-louis-blues-sign-robert-thomas-eight-year-65m-extension",
+          "title": "St. Louis Blues sign Robert Thomas, Nick Leddy to new contracts",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481598,
+      "player_name": "Philip Broberg",
+      "signing_team_abbrev": "STL",
+      "signing_date": "2026-01-10",
+      "start_season": 20262027,
+      "length_years": 6,
+      "cap_hit": 8000000,
+      "total_value": 48000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/01/blues-sign-philip-broberg-to-six-year-extension.html",
+          "title": "Blues Sign Philip Broberg To Six-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3452197",
+          "title": "Blues lock up Broberg with 6-year, $48M extension",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477402,
+      "player_name": "Pavel Buchnevich",
+      "signing_team_abbrev": "STL",
+      "signing_date": "2024-07-02",
+      "start_season": 20252026,
+      "length_years": 6,
+      "cap_hit": 8000000,
+      "total_value": 48000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/blues/news/buchnevich-signs-6-year-contract-extension",
+          "title": "Buchnevich signs 6-year contract extension",
+          "publisher": "St. Louis Blues (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/st-louis-blues-re-sign-pavel-buchnevich-to-six-year-48-million-extension-1.2143657",
+          "title": "St. Louis Blues re-sign Pavel Buchnevich to six-year, $48 million extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482077,
+      "player_name": "Dylan Holloway",
+      "signing_team_abbrev": "STL",
+      "signing_date": "2026-05-01",
+      "start_season": 20262027,
+      "length_years": 5,
+      "cap_hit": 7750000,
+      "total_value": 38750000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.firstalert4.com/2026/05/01/blues-extend-holloway-5-year-deal/",
+          "title": "Blues extend Holloway with 5 year deal",
+          "publisher": "First Alert 4 (KMOV)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.aol.com/news/blues-sign-dylan-holloway-five-212644651.html",
+          "title": "Blues sign Dylan Holloway to five-year, $38M contract extension",
+          "publisher": "AOL",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "total value reported as $38.75M and $38.5M"
+    },
+    {
+      "player_id": 8482745,
+      "player_name": "Mason McTavish",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2025-09-27",
+      "start_season": 20252026,
+      "length_years": 6,
+      "cap_hit": 7000000,
+      "total_value": 42000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": true,
+      "clause_notes": "Signed with Anaheim; traded to St. Louis on 2026-06-26, no retention. 15-team no-trade list in the last two years.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/mason-mctavish-signs-6-year-contract-with-anaheim-ducks",
+          "title": "McTavish signs 6-year contract with Ducks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/ducks-agree-to-six-year-42-million-deal-with-holdout-center-mason-mctavish",
+          "title": "Ducks agree to six-year, $42 million deal with holdout center Mason McTavish",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481580,
+      "player_name": "Connor McMichael",
+      "signing_team_abbrev": "STL",
+      "signing_date": "2026-07-16",
+      "start_season": 20262027,
+      "length_years": 6,
+      "cap_hit": 6750000,
+      "total_value": 40500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": true,
+      "clause_notes": "Acquired from Washington 2026-06-23; signed before his arbitration hearing. Three-team no-trade list in the last four years (single report).",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://sports.yahoo.com/articles/breaking-news-blues-sign-connor-212537184.html",
+          "title": "Blues Sign Connor McMichael To Six-Year, $40.5 Million Contract",
+          "publisher": "The Hockey News (Yahoo Sports)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.fultonsun.com/news/2026/jul/19/blues-sign-mcmichael-to-six-year-deal-worth-405m/",
+          "title": "Blues sign McMichael to six-year deal worth $40.5M",
+          "publisher": "Fulton Sun (AP)",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476892,
+      "player_name": "Colton Parayko",
+      "signing_team_abbrev": "STL",
+      "signing_date": "2021-09-01",
+      "start_season": 20222023,
+      "length_years": 8,
+      "cap_hit": 6500000,
+      "total_value": 52000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/st-louis-blues-colton-parayko-contract-extension-326061514",
+          "title": "Parayko agrees to eight-year, $52 million contract extension with Blues",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/32128271/defenseman-colton-parayko-thrilled-home-signs-eight-year-contract-st-louis-blues",
+          "title": "Defenseman Colton Parayko thrilled to be 'home,' signs eight-year contract",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475764,
+      "player_name": "Cam Fowler",
+      "signing_team_abbrev": "STL",
+      "signing_date": "2025-09-27",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 6100000,
+      "total_value": 18300000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/46403462/st-louis-blues-give-defenseman-cam-fowler-3-year-extension",
+          "title": "St. Louis Blues give defenseman Cam Fowler 3-year extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/st-louis-blues-sign-cam-fowler-three-year-contract-extension",
+          "title": "Blues sign Cam Fowler to three-year contract extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476412,
+      "player_name": "Jordan Binnington",
+      "signing_team_abbrev": "STL",
+      "signing_date": "2021-03-11",
+      "start_season": 20212022,
+      "length_years": 6,
+      "cap_hit": 6000000,
+      "total_value": 36000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": true,
+      "clause_notes": "Full no-trade clause in the first three years, limited no-trade in the final three.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/blues-binnington-six-year-36-million-contract-322389078",
+          "title": "Binnington signs six-year, $36 million contract with Blues",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbssports.com/nhl/news/blues-sign-goalie-jordan-binnington-to-six-year-36-million-contract-extension/",
+          "title": "Blues sign goalie Jordan Binnington to six-year, $36 million contract extension",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480459,
+      "player_name": "Pius Suter",
+      "signing_team_abbrev": "STL",
+      "signing_date": "2025-07-02",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 4125000,
+      "total_value": 8250000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/pius-suter-signs-2-year-contract-with-st-louis-blues",
+          "title": "Pius Suter signs 2-year, $8.25 million contract with Blues",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/45649846/blues-sign-free-agent-center-pius-suter-2-year-deal",
+          "title": "Blues sign free agent center Pius Suter to 2-year deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478443,
+      "player_name": "Brandon Carlo",
+      "signing_team_abbrev": "BOS",
+      "signing_date": "2021-07-28",
+      "start_season": 20212022,
+      "length_years": 6,
+      "cap_hit": 4100000,
+      "total_value": 24600000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Boston; via Toronto to St. Louis 2026-06-27. Boston retains 15% ($3.485M cap hit for St. Louis).",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49198258/blues-acquire-d-brandon-carlo-leafs-two-3rd-round-picks",
+          "title": "Leafs trade Brandon Carlo to Blues for two 3rd-round picks",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/06/blues-acquire-brandon-carlo-from-maple-leafs.html",
+          "title": "Blues Acquire Brandon Carlo From Maple Leafs",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "original signing date approximate (summer 2021); retained salary not modelled"
+    },
+    {
+      "player_id": 8482089,
+      "player_name": "Jake Neighbours",
+      "signing_team_abbrev": "STL",
+      "signing_date": "2024-10-15",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 3750000,
+      "total_value": 7500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2024/10/blues-sign-jake-neighbours-to-two-year-extension.html",
+          "title": "Blues Sign Jake Neighbours To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.yardbarker.com/nhl/articles/blues_sign_young_winger_to_two_year_extension/s1_14825_41103214",
+          "title": "Blues sign young winger to two-year extension",
+          "publisher": "Yardbarker",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date approximate (October 2024)"
+    },
+    {
+      "player_id": 8480281,
+      "player_name": "Alexey Toropchenko",
+      "signing_team_abbrev": "STL",
+      "signing_date": "2026-01-05",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 2500000,
+      "total_value": 5000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/blues/team/contracts",
+          "title": "Contracts",
+          "publisher": "St. Louis Blues (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "terms from the team's contract tracker only; signing status not confirmed"
+    },
+    {
+      "player_id": 8481013,
+      "player_name": "Jonatan Berggren",
+      "signing_team_abbrev": "STL",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 2000000,
+      "total_value": 2000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/blues/team/contracts",
+          "title": "Contracts",
+          "publisher": "St. Louis Blues (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "terms from the team's contract tracker only"
+    },
+    {
+      "player_id": 8477527,
+      "player_name": "Ross Johnston",
+      "signing_team_abbrev": "STL",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 2000000,
+      "total_value": 6000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/blues/team/contracts",
+          "title": "Contracts",
+          "publisher": "St. Louis Blues (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "terms from the team's contract tracker only"
+    },
+    {
+      "player_id": 8479346,
+      "player_name": "Dillon Dube",
+      "signing_team_abbrev": "STL",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-way contract.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://thehockeynews.com/nhl/st-louis-blues/latest-news/blues-sign-dillon-dube-to-one-year-850-000-contract",
+          "title": "Blues Sign Dillon Dube To One-Year, $850,000 Contract",
+          "publisher": "The Hockey News",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.stltoday.com/sports/professional/nhl/blues/article_8ba23611-5099-4978-b7c2-439f4ecd5d19.html",
+          "title": "Blues sign forward Dillon Dube to one-year contract",
+          "publisher": "St. Louis Post-Dispatch",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482733,
+      "player_name": "Logan Mailloux",
+      "signing_team_abbrev": "STL",
+      "signing_date": "2026-01-15",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/st-louis-blues-sign-logan-mailloux-one-year-850000-contract-extension",
+          "title": "Blues sign Logan Mailloux to one-year extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date approximate (January 2026); value from one report"
+    },
+    {
+      "player_id": 8483516,
+      "player_name": "Jimmy Snuggerud",
+      "signing_team_abbrev": "STL",
+      "signing_date": "2025-03-28",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 950000,
+      "total_value": 2850000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": false,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Performance bonuses not included.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/blues/news/blues-sign-snuggerud-to-3-year-entry-level-contract",
+          "title": "Blues sign Snuggerud to 3-year entry-level contract",
+          "publisher": "St. Louis Blues (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.uscho.com/2025/03/28/minnesotas-snuggerud-forgoes-senior-season-signs-entry-level-contract-with-nhls-st-louis-blues/",
+          "title": "Minnesota's Snuggerud signs with NHL's St. Louis Blues",
+          "publisher": "USCHO",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit from the team's contract tracker; release did not give terms"
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8480981,
+      "player_name": "Joel Hofer",
+      "reason": "Re-signed 2025-06-28 at a reported $3.4M cap hit; term and total not confirmed.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/blues/team/contracts",
+          "title": "Contracts",
+          "publisher": "St. Louis Blues (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8482111,
+      "player_name": "Justin Barron",
+      "reason": "Claimed off waivers 2026-09-27; contract terms only seen in a betting-site salary list.",
+      "sources": []
+    },
+    {
+      "player_id": 8481006,
+      "player_name": "Tyler Tucker",
+      "reason": "Contract seen only in the NHLPA salary list ($950K for 2026-27); signing details not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8480157,
+      "player_name": "Calle Rosen",
+      "reason": "Current contract terms not found in public news reports.",
+      "sources": []
+    },
+    {
+      "player_id": 8483463,
+      "player_name": "Aleksanteri Kaskimaki",
+      "reason": "Entry-level contract terms not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8484230,
+      "player_name": "Otto Stenberg",
+      "reason": "Entry-level contract terms not found.",
+      "sources": []
+    }
+  ]
+}
