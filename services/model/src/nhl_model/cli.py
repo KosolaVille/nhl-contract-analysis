@@ -174,7 +174,11 @@ def main(argv: list[str] | None = None) -> int:
                             f"      break-even {y0.breakeven_gar:.1f} GAR "
                             f"(~{y0.required.get('points', '?')} pts), expected "
                             f"{y0.expected_gar:.1f}; pays back {b.payback_season}; "
-                            f"comparables made it {b.success_pct}% (n={b.n_comparables})"
+                            + (
+                                f"comparables made it {b.success_pct}% (n={b.n_comparables})"
+                                if b.success_pct is not None
+                                else f"too few comparables (n={b.n_comparables})"
+                            )
                         )
     return 0
 
