@@ -116,6 +116,10 @@ npm run dev        # http://localhost:5173, proxies /api to localhost:8000
 npm test && npm run build
 ```
 
+The home page map is pre-projected into `src/data/mapData.ts` from Natural Earth (public domain).
+After changing `src/data/teams.json`, regenerate it with
+`node scripts/build-map.mjs <dir with ne_50m_admin_0_countries_lakes.geojson and ne_50m_admin_1_states_provinces_lakes.geojson>`.
+
 Integration tests create and drop their own temporary database and replay saved API
 responses from `services/ingest/tests/fixtures/`, so they never call the NHL API.
 
@@ -131,6 +135,7 @@ responses from `services/ingest/tests/fixtures/`, so they never call the NHL API
 - **[MoneyPuck](https://moneypuck.com/data.htm)**: expected goals, Corsi and Fenwick by
   situation. Free for non-commercial use with credit. Advanced stats courtesy of MoneyPuck.com.
 - **Salary cap figures**: [NHL.com](https://www.nhl.com/news/nhl-nhlpa-announce-team-payroll-ranges-for-next-3-seasons-through-2027-28).
+- **Map**: [Natural Earth](https://www.naturalearthdata.com/) country and state/province shapes (public domain). Arena locations and team colours are kept in `services/frontend/src/data/teams.json`.
 - **Contracts**: not available from the NHL API. Entered through the contract data service
   from public announcements, with source and approver recorded. No scraping of
   commercial cap sites.

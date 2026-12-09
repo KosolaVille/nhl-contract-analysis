@@ -1,11 +1,18 @@
+import type { CSSProperties } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getJson, useApi, type RosterPlayer, type TeamCap } from "../api";
+import { getCached, getJson, useApi, type RosterPlayer, type Team, type TeamCap } from "../api";
+import { TeamLogo } from "../components/TeamLogo";
+import { accentColor, TEAM_INFO } from "../data/teamInfo";
 import { ContractTable } from "../components/ContractTable";
 import { Status } from "../components/Status";
 import { money, season } from "../format";
 
 export function TeamPage() {
-  const { abbrev = "" } = useParams();
+  const { abbrev: rawAbbrev = "" } = useParams();
+  const abbrev = rawAbbrev.toUpperCase();
+  const teams = useApi("teams", () => getCached<Team[]>("/teams"));
+  const team = teams.data?.find((t) => t.team_abbrev === abbrev);
+  const info = TEAM_INFO[abbrev];
   const cap = useApi(`cap:${abbrev}`, () => getJson<TeamCap>(`/teams/${abbrev}/cap`));
   const roster = useApi(`roster:${abbrev}`, () => getJson<RosterPlayer[]>(`/teams/${abbrev}/roster`));
 
@@ -17,7 +24,18 @@ export function TeamPage() {
 
   return (
     <>
-      <h1>{abbrev.toUpperCase()}</h1>
+      <header
+        className="team-hero"
+        style={{ "--team": accentColor(abbrev), "--team-2": info?.secondary ?? "#7fd3ff", viewTransitionName: "team-hero" } as CSSProperties}
+      >
+        <TeamLogo abbrev={abbrev} url={team?.logo_url ?? null} className="team-hero-logo" />
+        <div>
+          <h1>{team?.name ?? abbrev}</h1>
+          <p className="muted">
+            {[team?.division && `${team.division} Division`, info?.arena, info?.city].filter(Boolean).join(" · ")}
+          </p>
+        </div>
+      </header>
       <section className="card">
         <h2>Salary cap {cap.data ? season(cap.data.season_id) : ""}</h2>
         <Status loading={cap.loading} error={cap.error} />

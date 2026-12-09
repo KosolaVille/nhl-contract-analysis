@@ -5,6 +5,7 @@ import { money, season } from "../format";
 export function ContractTable({ rows, showTeam = true }: { rows: CurrentContract[]; showTeam?: boolean }) {
   if (rows.length === 0) return <p className="muted">No approved contracts yet.</p>;
   return (
+    <div className="scroll">
     <table className="table">
       <thead>
         <tr>
@@ -33,5 +34,6 @@ export function ContractTable({ rows, showTeam = true }: { rows: CurrentContract
         ))}
       </tbody>
     </table>
+    </div>
   );
 }
