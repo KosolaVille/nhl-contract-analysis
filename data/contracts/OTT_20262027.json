@@ -1,0 +1,833 @@
+{
+  "team": "OTT",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8481606,
+      "player_name": "Jordan Spence",
+      "signing_team_abbrev": "OTT",
+      "signing_date": "2026-06-26",
+      "start_season": 20262027,
+      "length_years": 4,
+      "cap_hit": 5000000,
+      "total_value": 20000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Four-year, $20M extension signed 2026-06-26 (ESPN transaction log; CTV reported it the same day), the day Ottawa also acquired Samuel Ersson and Andre Burakovsky. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/jordan-spence-signs-four-year-contract-with-ottawa-senators",
+          "title": "Spence signs 4-year, $20 million contract with Senators",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49188277/senators-signing-jordan-spence-4-year-20m-contract",
+          "title": "Senators sign Jordan Spence to $20M deal, trade for Leafs' Ersson",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3558635/senators-sign-spence-to-4-year-20-m-extension",
+          "title": "Senators sign Spence to 4-year, $20M extension",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/team/transactions/_/name/ott/ottawa-senators",
+          "title": "Ottawa Senators 2026 Roster Transactions",
+          "publisher": "ESPN",
+          "kind": "transaction_log"
+        }
+      ]
+    },
+    {
+      "player_id": 8476393,
+      "player_name": "Nick Cousins",
+      "signing_team_abbrev": "OTT",
+      "signing_date": null,
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1587500,
+      "total_value": 3175000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension signed as a pending UFA, reported by TSN on 2026-07-01 (exact signing date not confirmed). Previous deal was one year at $825K (TSN). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/sens-extend-cousins-with-two-year-3175-million-deal/",
+          "title": "Sens extend Cousins with two-year, $3.175 million deal, sign Ersson to two-year deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value from one publisher (TSN; its body text rounds to $3.17M/$1.59M); exact signing date not confirmed; expiry status inferred"
+    },
+    {
+      "player_id": 8481035,
+      "player_name": "Samuel Ersson",
+      "signing_team_abbrev": "OTT",
+      "signing_date": null,
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 2200000,
+      "total_value": 4400000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Rights acquired from Toronto on 2026-06-26 for a 2027 fifth-round pick (ESPN transaction log); two-year deal reported by TSN on 2026-07-01 (exact signing date not confirmed). Previous contract: two years, $1.45M cap hit with Philadelphia (TSN). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/sens-extend-cousins-with-two-year-3175-million-deal/",
+          "title": "Sens extend Cousins with two-year, $3.175 million deal, sign Ersson to two-year deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/ottawa-senators-sign-sam-ersson-to-two-year-contract",
+          "title": "Senators sign Sam Ersson to two-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://ca.news.yahoo.com/ottawa-senators-sign-samuel-ersson-165243861.html",
+          "title": "Ottawa Senators sign Samuel Ersson to two-year deal to back up Linus Ullmark",
+          "publisher": "Yahoo News Canada",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/team/transactions/_/name/ott/ottawa-senators",
+          "title": "Ottawa Senators 2026 Roster Transactions",
+          "publisher": "ESPN",
+          "kind": "transaction_log"
+        }
+      ],
+      "confidence_reason": "cap hit from one publisher (TSN); exact signing date not confirmed; signing status inferred (TSN says Ottawa did not issue a qualifying offer); expiry status inferred"
+    },
+    {
+      "player_id": 8473512,
+      "player_name": "Claude Giroux",
+      "signing_team_abbrev": "OTT",
+      "signing_date": "2026-07-07",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 2000000,
+      "total_value": 2000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year deal signed 2026-07-07 (NHL.com, CTV/Canadian Press). NHL.com reports $2M plus performance bonuses that could raise the maximum value to $5M; cap_hit records the $2M base. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/claude-giroux-signs-one-year-contract-with-ottawa-senators",
+          "title": "Giroux signs 1-year, $2 million contract with Senators",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.ctvnews.ca/ottawa/article/senators-re-sign-veteran-forward-claude-giroux-to-one-year-contract/",
+          "title": "Ottawa Senators re-sign veteran forward Claude Giroux to one-year contract",
+          "publisher": "CTV News (The Canadian Press)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/team/transactions/_/name/ott/ottawa-senators",
+          "title": "Ottawa Senators 2026 Roster Transactions",
+          "publisher": "ESPN",
+          "kind": "transaction_log"
+        }
+      ],
+      "confidence_reason": "value from one acceptable publisher (NHL.com); Daily Faceoff's cap figures and clause details are credited to a cap site and were not used; whether performance bonuses count in the cap hit not confirmed"
+    },
+    {
+      "player_id": 8477444,
+      "player_name": "Andre Burakovsky",
+      "signing_team_abbrev": "SEA",
+      "signing_date": "2022-07-13",
+      "start_season": 20222023,
+      "length_years": 5,
+      "cap_hit": 5500000,
+      "total_value": 27500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Seattle as a UFA on the 2022 free-agency opening day; later traded to Chicago. Acquired by Ottawa from Chicago on 2026-06-26 for a 2027 sixth-round pick (Pro Hockey Rumors, ESPN transaction log); no retained salary reported in the sources reviewed. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/seattle-kraken-sign-andre-burakovsky-to-five-year-contract-334785118",
+          "title": "Burakovsky signs five-year, $27.5 million contract with Kraken",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/seattle-kraken-andre-burakovsky-five-year-deal-1.1825037",
+          "title": "Kraken signing Burakovsky to five-year, $27.5M deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/06/ottawa-senators-acquire-andre-burakovsky.html",
+          "title": "Senators Acquire Andre Burakovsky",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/team/transactions/_/name/ott/ottawa-senators",
+          "title": "Ottawa Senators 2026 Roster Transactions",
+          "publisher": "ESPN",
+          "kind": "transaction_log"
+        }
+      ]
+    },
+    {
+      "player_id": 8480208,
+      "player_name": "Drake Batherson",
+      "signing_team_abbrev": "OTT",
+      "signing_date": "2021-09-03",
+      "start_season": 20212022,
+      "length_years": 6,
+      "cap_hit": 4975000,
+      "total_value": 29850000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Current contract runs through 2026-27. On 2026-09-15 he signed an eight-year, $86M extension with Ottawa that starts in 2027-28 (NHL.com Senators release, TSN, National Hockey Post). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/drake-batherson-agrees-to-deal-with-ottawa-326074380",
+          "title": "Batherson agrees to six-year contract with Senators",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/ottawa-senators-drake-batherson-contract-extension-1.1689345",
+          "title": "Senators, Batherson agree on six-year, $29.85M deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.timminstoday.com/national-sports/ottawa-senators-agree-to-six-year-us2985-million-contract-with-forward-batherson-4303386",
+          "title": "Ottawa Senators agree to six-year, US$29.85-million contract with forward Batherson",
+          "publisher": "The Canadian Press (TimminsToday)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/senators/news/ottawa-senators-sign-forward-drake-batherson-to-an-eight-year-contract-extension",
+          "title": "Ottawa Senators sign forward Drake Batherson to an eight-year contract extension",
+          "publisher": "Ottawa Senators (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nationalhockeypost.com/2026/09/15/drake-batherson-signs-8-year-86m-extension-with-senators",
+          "title": "Drake Batherson signs 8-year, $86M extension with Senators",
+          "publisher": "National Hockey Post",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478020,
+      "player_name": "Michael Amadio",
+      "signing_team_abbrev": "OTT",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 2600000,
+      "total_value": 7800000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a UFA from Vegas on 2024-07-01; runs through 2026-27 (Senators release). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/senators/news/michael-amadio-signing",
+          "title": "Amadio returns",
+          "publisher": "Ottawa Senators (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.reviewjournal.com/sports/goldenknights/knights-lose-2-forwards-to-canadian-teams-in-free-agency-3078311/",
+          "title": "Anthony Mantha, Michael Amadio leave Golden Knights in free agency",
+          "publisher": "Las Vegas Review-Journal",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481528,
+      "player_name": "Dylan Cozens",
+      "signing_team_abbrev": "BUF",
+      "signing_date": null,
+      "start_season": 20232024,
+      "length_years": 7,
+      "cap_hit": 7100000,
+      "total_value": 49700000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Seven-year extension signed with Buffalo in early February 2023 (NHL.com article of 2023-02-09 says 'Tuesday'; exact date not confirmed). Acquired by Ottawa from Buffalo in a March 2025 trade (date not verified here); no retained salary reported in the sources reviewed. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/dylan-cozens-signs-seven-year-contract-with-buffalo-sabres-340793564",
+          "title": "Cozens agrees to 7-year, $49.7 million contract with Sabres",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/buffalo-sabres-sign-f-dylan-cozens-to-seven-year-49-7m-extension-1.1916110",
+          "title": "Buffalo Sabres sign F Dylan Cozens to seven-year, $49.7M extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://buffalonews.com/sports/sabres/sabres-sign-dylan-cozens-to-seven-year-extension-at-7-1-million-per-season/article_8819a586-a70f-11ed-adcf-37f08ed4b6f5.html",
+          "title": "Sabres sign Dylan Cozens to seven-year extension at $7.1 million per season",
+          "publisher": "The Buffalo News",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value confirmed by several publishers, but the exact signing date is not confirmed (early February 2023)"
+    },
+    {
+      "player_id": 8482667,
+      "player_name": "William Eklund",
+      "signing_team_abbrev": "SJS",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 5600000,
+      "total_value": 16800000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with San Jose on 2025-07-01 (NHL.com). Acquired by Ottawa from San Jose on 2026-06-23 in a trade built around the No. 9 pick of the 2026 draft (NHL.com, ESPN); no retained salary reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/william-eklund-signs-3-year-contract-with-san-jose",
+          "title": "Eklund signs 3-year, $16.8 million contract with Sharks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/45633221/sharks-sign-william-eklund-3-year-168m-extension",
+          "title": "Sharks sign William Eklund to 3-year, $16.8M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/topic/trade-coverage/william-eklund-traded-to-ottawa-senators-by-san-jose-sharks",
+          "title": "Eklund traded to Senators by Sharks for No. 9 pick in 2026 Draft",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477998,
+      "player_name": "Warren Foegele",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 3500000,
+      "total_value": 10500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Los Angeles as a UFA on 2024-07-01. Acquired by Ottawa from Los Angeles on 2026-03-05 for a 2026 second-round pick and a conditional third-round pick swap (TSN/Canadian Press, NHL.com); no retained salary reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/trade-coverage/warren-foegele-traded-to-ottawa-senators-by-los-angeles-kings",
+          "title": "Foegele traded to Senators by Kings for 2nd-round pick",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.co.uk/nhl/story/_/id/40476478/kings-sign-warren-foegele-joel-edmunson-multiyear-deals",
+          "title": "Kings sign Warren Foegele, Joel Edmundson to multiyear deals",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/senators-acquire-forward-foegele-from-kings/",
+          "title": "Senators acquire forward Warren Foegele from Kings",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482092,
+      "player_name": "Ridly Greig",
+      "signing_team_abbrev": "OTT",
+      "signing_date": "2025-01-10",
+      "start_season": 20252026,
+      "length_years": 4,
+      "cap_hit": 3250000,
+      "total_value": 13000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Four-year extension signed 2025-01-10, starting after his entry-level contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/ridly-greig-signs-4-year-contract-with-ottawa-senators",
+          "title": "Greig signs 4-year, $13 million contract with Senators",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/ottawa-senators-sign-f-ridly-greig-to-four-year-13-million-extension-1.2233289",
+          "title": "Ottawa Senators sign F Ridly Greig to four-year, $13 million extension.",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/43359087/senators-sign-ridly-greig-four-year-13m-extension",
+          "title": "Senators sign Ridly Greig to four-year, $13M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483676,
+      "player_name": "Stephen Halliday",
+      "signing_team_abbrev": "OTT",
+      "signing_date": null,
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1075000,
+      "total_value": 2150000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension reported 2026-05-05 (TSN, Pro Hockey Rumors), $1.075M AAV; exact signing date not confirmed. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/senators-sign-forward-halliday-to-two-year-contract-extension/",
+          "title": "Ottawa Senators sign forward Stephen Halliday to two-year contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/05/senators-sign-stephen-halliday-to-two-year-extension.html",
+          "title": "Senators Sign Stephen Halliday To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "exact signing date not given (reported 2026-05-05); start season inferred from the expiring entry-level deal; signing status inferred; one-way/two-way not stated"
+    },
+    {
+      "player_id": 8481596,
+      "player_name": "Shane Pinto",
+      "signing_team_abbrev": "OTT",
+      "signing_date": "2025-11-13",
+      "start_season": 20262027,
+      "length_years": 4,
+      "cap_hit": 7500000,
+      "total_value": 30000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Four-year extension announced 2025-11-13, running through 2029-30 (Senators release). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/senators/news/senators-sign-forward-shane-pinto-to-a-four-year-contract-extension",
+          "title": "Senators sign forward Shane Pinto to a four-year contract extension",
+          "publisher": "Ottawa Senators (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3396862/senators-sign-pinto-to-4-year-30-m-extension",
+          "title": "Senators sign Pinto to 4-year, $30M extension",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://ca.finance.yahoo.com/news/ottawa-senators-forward-shane-pinto-215107447.html",
+          "title": "Ottawa Senators and forward Shane Pinto agree to four-year, US$30-million extension",
+          "publisher": "The Canadian Press (Yahoo)",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482116,
+      "player_name": "Tim Stützle",
+      "signing_team_abbrev": "OTT",
+      "signing_date": "2022-09-07",
+      "start_season": 20232024,
+      "length_years": 8,
+      "cap_hit": 8350000,
+      "total_value": 66800000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension signed 2022-09-07 while on his entry-level contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com.au/nhl/story/_/id/34543098/ottawa-senators-sign-tim-stutzle-eight-year-668-million-extension",
+          "title": "Ottawa Senators sign Tim Stutzle to eight-year, $66.8 million extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbssports.com/nhl/news/senators-sign-tim-stutzle-to-eight-year-66-8-million-contract-extension/",
+          "title": "Senators sign Tim Stützle to eight-year, $66.8 million contract extension",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbc.ca/sports/hockey/nhl/nhl-notebook-sept-7-1.6574474",
+          "title": "Senators sign young centre Tim Stützle to 8-year, $66.8M contract extension",
+          "publisher": "CBC Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480188,
+      "player_name": "Fabian Zetterlund",
+      "signing_team_abbrev": "OTT",
+      "signing_date": "2025-06-19",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 4275000,
+      "total_value": 12825000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year extension signed with Ottawa on 2025-06-19 as a pending RFA, after Ottawa acquired him from San Jose during 2024-25. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/fabian-zetterlund-signs-3-year-contract-with-ottawa-senators",
+          "title": "Zetterlund signs 3-year, $12.825 million contract with Senators",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://ca.sports.yahoo.com/news/senators-fabian-zetterlund-agree-three-141009721.html",
+          "title": "Senators, Fabian Zetterlund agree to three-year, US$12.825M contract extension",
+          "publisher": "The Canadian Press (Yahoo Sports)",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478469,
+      "player_name": "Thomas Chabot",
+      "signing_team_abbrev": "OTT",
+      "signing_date": "2019-09-19",
+      "start_season": 20202021,
+      "length_years": 8,
+      "cap_hit": 8000000,
+      "total_value": 64000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension signed 2019-09-19 while on his entry-level contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nbcsports.com/nhl/news/senators-ink-chabot-to-massive-eight-year-64-million-deal",
+          "title": "Senators ink Chabot to massive eight-year, $64 million deal",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.theglobeandmail.com/sports/hockey/article-senators-sign-defenceman-thomas-chabot-to-an-eight-year-64-million/",
+          "title": "Senators sign defenceman Thomas Chabot to an eight-year, $64-million contract extension",
+          "publisher": "The Globe and Mail",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.bostonglobe.com/sports/bruins/2019/09/19/senators-thomas-chabot-agree-eight-year-million-contract-extension/wOy9oTpXxUisWbmDiaMqFK/story.html",
+          "title": "Senators, D Thomas Chabot agree on eight year, $64 million contract extension",
+          "publisher": "The Boston Globe",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482095,
+      "player_name": "Tyler Kleven",
+      "signing_team_abbrev": "OTT",
+      "signing_date": "2025-06-02",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1600000,
+      "total_value": 3200000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension signed 2025-06-02 (NHL.com, dated that Monday) at the end of his entry-level contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/tyler-kleven-signs-2-year-deal-with-ottawa",
+          "title": "Kleven signs 2-year, $3.2 million contract with Senators",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/ottawa-senators-sign-defenceman-tyler-kleven-to-two-year-3-2-million-contract-extension-1.2315690",
+          "title": "Ottawa Senators sign defenceman Tyler Kleven to two-year, $3.2 million contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484321,
+      "player_name": "Nikolas Matinpalo",
+      "signing_team_abbrev": "OTT",
+      "signing_date": null,
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 875000,
+      "total_value": 1750000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension announced in early May 2025 (theScore; The Hockey Writers dates it 2025-05-05); he was a pending RFA with arbitration rights. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.thescore.com/nhl/news/3281213",
+          "title": "Senators sign Matinpalo to 2-year, $1.75M extension",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thehockeywriters.com/senators-sign-nikolas-matinpalo-to-2-year-deal-05-05-2025/",
+          "title": "Senators Sign Nikolas Matinpalo to 2-Year Deal",
+          "publisher": "The Hockey Writers",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value from one publisher (theScore); exact signing date not confirmed (announced on a Monday in early May 2025)"
+    },
+    {
+      "player_id": 8482105,
+      "player_name": "Jake Sanderson",
+      "signing_team_abbrev": "OTT",
+      "signing_date": "2023-09-07",
+      "start_season": 20242025,
+      "length_years": 8,
+      "cap_hit": 8050000,
+      "total_value": 64400000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": true,
+      "clause_notes": "Eight-year extension signed 2023-09-07 while on his entry-level contract. Team release: 10-team no-trade clause covering the final three seasons; no NMC mentioned.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/senators/news/ottawa-senators-sign-defenceman-jake-sanderson-to-eight-year-contract-extension",
+          "title": "Ottawa Senators sign defenceman Jake Sanderson to eight-year contract extension",
+          "publisher": "Ottawa Senators (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.cbssports.com/nhl/news/jake-sanderson-senators-agree-to-eight-year-64-4-million-contract-extension/",
+          "title": "Jake Sanderson, Senators agree to eight-year, $64.4 million contract extension",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/2708356/senators-sign-defenseman-jake-sanderson-to-8-year-64-4-million-extension",
+          "title": "Senators sign defenseman Jake Sanderson to 8-year, $64.4 million extension",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482245,
+      "player_name": "Artem Zub",
+      "signing_team_abbrev": "OTT",
+      "signing_date": "2022-12-21",
+      "start_season": 20232024,
+      "length_years": 4,
+      "cap_hit": 4600000,
+      "total_value": 18400000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": true,
+      "clause_notes": "Four-year extension announced 2022-12-21; salaries $4M/$4.8M/$4.8M/$4.8M; includes a 10-team no-trade list (TSN). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/artem-zub-ottawa-senators-reach-four-year-contract-extension-1.1896283",
+          "title": "Artem Zub, Ottawa Senators reach four-year contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/senators/news/senators-sign-defenceman-artem-zub-to-four-year-contract-extension-339044590",
+          "title": "Senators sign defenceman Artem Zub to four-year contract extension",
+          "publisher": "Ottawa Senators (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "value from one publisher (TSN, citing the team's year-by-year breakdown); signing status inferred"
+    },
+    {
+      "player_id": 8476999,
+      "player_name": "Linus Ullmark",
+      "signing_team_abbrev": "OTT",
+      "signing_date": "2024-10-09",
+      "start_season": 20252026,
+      "length_years": 4,
+      "cap_hit": 8250000,
+      "total_value": 33000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Four-year extension signed 2024-10-09, after Ottawa acquired him from Boston in 2024; starts 2025-26. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/linus-ullmark-signs-4-year-deal-with-ottawa",
+          "title": "Ullmark signs 4-year, $33 million contract with Senators",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.theglobeandmail.com/sports/hockey/article-senators-sign-goalie-linus-ullmark-to-a-us33-million-four-year/",
+          "title": "Senators sign goalie Linus Ullmark to a US$33-million, four-year contract extension",
+          "publisher": "The Globe and Mail",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.foxsports.com/articles/nhl/senators-sign-goalie-ullmark-to-fouryear-contract-extension-worth-33-million",
+          "title": "Senators sign goalie Ullmark to four-year contract extension worth $33 million",
+          "publisher": "Fox Sports",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8478173,
+      "player_name": "Hayden Hodgson",
+      "reason": "Signed a two-year, two-way contract on 2025-07-02 (Belleville Sens release, Pro Hockey Rumors), but no permitted source published the salary/cap hit.",
+      "sources": [
+        {
+          "url": "https://bellevillesens.com/hodgson-signing-2025/",
+          "title": "Hodgson returns to Senators on two-year two-way NHL contract",
+          "publisher": "Belleville Senators",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/07/senators-sign-forward-hayden-hodgson-goaltenders-hunter-shepard-and-jackson-parsons.html",
+          "title": "Senators Sign Hayden Hodgson, Hunter Shepard, Jackson Parsons",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481577,
+      "player_name": "Philip Tomasino",
+      "reason": "Signed a one-year, two-way contract with Ottawa on 2026-07-01 after Philadelphia did not qualify him (Senators release, CBS Sports), but no permitted source published the salary/cap hit.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/senators/news/senators-sign-five-players-to-two-way-contracts-x5257",
+          "title": "Senators sign five players to two-way contracts",
+          "publisher": "Ottawa Senators (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.cbssports.com/fantasy/hockey/news/senators-philip-tomasino-signs-two-way-deal/",
+          "title": "Senators' Philip Tomasino: Signs two-way deal",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484759,
+      "player_name": "Carter Yakemchuk",
+      "reason": "Signed a three-year entry-level contract on 2024-08-06 (Senators release, Daily Faceoff), but no permitted source gave the cap hit or confirmed whether the deal slid a season, so the start season is unknown.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/senators/news/senators-agree-to-terms-with-defenceman-carter-yakemchuk-to-a-three-year-entry-level-contract",
+          "title": "Senators agree to terms with defenceman Carter Yakemchuk to a three-year, entry-level contract",
+          "publisher": "Ottawa Senators (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/ottawa-senators-sign-defense-prospect-carter-yakemchuk-to-three-year-entry-level-contract",
+          "title": "Ottawa Senators sign defense prospect Carter Yakemchuk to three-year, entry-level contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ]
+}

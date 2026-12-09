@@ -1,0 +1,930 @@
+{
+  "team": "PHI",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8478569,
+      "player_name": "Noel Acciari",
+      "signing_team_abbrev": "PHI",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 2800000,
+      "total_value": 5600000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as an unrestricted free agent on the first day of 2026 free agency (last with Pittsburgh). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/flyers/news/transaction-analysis-flyers-focus-within",
+          "title": "Transaction Analysis: Flyers Focus Within",
+          "publisher": "Philadelphia Flyers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49235590/nhl-free-agency-tracker-2026-contracts-teams-analysis-updates",
+          "title": "Live NHL free agency tracker: Contract details for all the latest signings",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/2026-nhl-free-agency-tracker",
+          "title": "2026 NHL Free Agency Tracker",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481533,
+      "player_name": "Trevor Zegras",
+      "signing_team_abbrev": "PHI",
+      "signing_date": "2026-07-15",
+      "start_season": 20262027,
+      "length_years": 4,
+      "cap_hit": 9125000,
+      "total_value": 36500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Four-year, $36.5M deal signed as an RFA (date per ESPN tracker); acquired from Anaheim in 2025. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/trevor-zegras-signs-4-year-contract-with-philadelphia-flyers",
+          "title": "Zegras signs 4-year, $36.5 million contract with Flyers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/flyers-sign-f-zegras-to-four-year-36m-contract-extension/",
+          "title": "Philadelphia Flyers sign forward Trevor Zegras to four-year, $36.5M contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/articles/flyers-lock-trevor-zegras-4-063818635.html",
+          "title": "Flyers lock up Trevor Zegras with a 4-year deal worth $9.125M per year",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49235590/nhl-free-agency-tracker-2026-contracts-teams-analysis-updates",
+          "title": "Live NHL free agency tracker: Contract details for all the latest signings",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482142,
+      "player_name": "Jamie Drysdale",
+      "signing_team_abbrev": "PHI",
+      "signing_date": "2026-07-17",
+      "start_season": 20262027,
+      "length_years": 4,
+      "cap_hit": 6500000,
+      "total_value": 26000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Four-year, $26M deal signed as an arbitration-eligible RFA, avoiding arbitration. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/jamie-drysdale-signs-four-year-contract-with-philadelphia-flyers",
+          "title": "Drysdale signs 4-year, $26 million contract with Flyers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49386166/flyers-jamie-drysdale-agree-4-year-26-million-deal",
+          "title": "Flyers, Jamie Drysdale agree to 4-year, $26 million deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/flyers-sign-drysdale-to-four-year-26m-deal-to-avoid-arbitration/",
+          "title": "Philadelphia Flyers sign Jamie Drysdale to four-year, $26M deal to avoid arbitration",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.inquirer.com/flyers/jamie-drysdale-contract-extension-defenseman-improvement-20260717.html",
+          "title": "Flyers sign defenseman Jamie Drysdale to a four-year contract, avoiding arbitration",
+          "publisher": "The Philadelphia Inquirer",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483733,
+      "player_name": "Nikita Grebenkin",
+      "signing_team_abbrev": "PHI",
+      "signing_date": "2026-08-06",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1100000,
+      "total_value": 2200000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year deal agreed as an RFA (ESPN tracker, 2026-08-06). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49235590/nhl-free-agency-tracker-2026-contracts-teams-analysis-updates",
+          "title": "Live NHL free agency tracker: Contract details for all the latest signings",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value from one publisher (ESPN tracker); expiry status inferred; second source not checked (fetch budget exhausted)"
+    },
+    {
+      "player_id": 8478047,
+      "player_name": "Michael Bunting",
+      "signing_team_abbrev": "PHI",
+      "signing_date": null,
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 1200000,
+      "total_value": 1200000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year, $1.2M contract signed in-season as an unrestricted free agent, reported around 2026-10-06 (exact date not confirmed). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/michael-bunting-signs-one-year-contract-with-philadelphia-flyers",
+          "title": "Bunting signs one-year, $1.2 million contract with Flyers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://allphly.com/flyers/bunting-flyers-signing-briere-tocchet-analysis/",
+          "title": "Flyers sign winger Michael Bunting to a one-year, $1.2 million contract in response to horrid start",
+          "publisher": "PHLY Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/10/philadelphia-flyers-to-sign-michael-bunting.html",
+          "title": "Flyers Sign Michael Bunting",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "exact signing date not confirmed (reported around 2026-10-06)"
+    },
+    {
+      "player_id": 8482159,
+      "player_name": "Tyson Foerster",
+      "signing_team_abbrev": "PHI",
+      "signing_date": "2025-05-29",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 3750000,
+      "total_value": 7500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year, $7.5M bridge deal signed as a pending RFA. Extension: eight years, $7.1M AAV, starting 2027-28, signed 2026-07-01 (Flyers release, ESPN tracker). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/tyson-foerster-signs-2-year-contract-with-philadelphia-flyers",
+          "title": "Foerster signs 2-year, $7.5 million contract with Flyers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3293269",
+          "title": "Flyers re-sign Foerster to 2-year, $7.5M contract",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.inquirer.com/flyers/forward-tyson-foerster-signs-contract-extension-free-agency-20250529.html",
+          "title": "Flyers sign restricted free agent winger Tyson Foerster to a two-year contract extension",
+          "publisher": "The Philadelphia Inquirer",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/flyers/news/transaction-analysis-flyers-focus-within",
+          "title": "Transaction Analysis: Flyers Focus Within",
+          "publisher": "Philadelphia Flyers (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8478435,
+      "player_name": "Dan Vladar",
+      "signing_team_abbrev": "PHI",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 3350000,
+      "total_value": 6700000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as an unrestricted free agent (last with Calgary) on the first day of 2025 free agency. Extension: five years, $5.5M AAV, starting 2027-28, signed 2026-07-01 (Flyers release, ESPN, Daily Faceoff). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/dan-vladar-signs-2-year-contract-with-philadelphia-flyers",
+          "title": "Vladar signs 2-year, $6.7 million contract with Flyers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/45633991/flyers-reach-2-year-deal-goaltender-dan-vladar",
+          "title": "Flyers reach 2-year deal with goaltender Dan Vladar",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thehockeywriters.com/philadelphia-flyers-sign-dan-vladar-two-year-contract/",
+          "title": "Philadelphia Flyers Sign Dan Vladar to 2-Year Contract with $3.35 Million AAV",
+          "publisher": "The Hockey Writers",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/flyers/news/transaction-analysis-flyers-focus-within",
+          "title": "Transaction Analysis: Flyers Focus Within",
+          "publisher": "Philadelphia Flyers (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8479361,
+      "player_name": "Joseph Woll",
+      "signing_team_abbrev": "TOR",
+      "signing_date": "2024-07-01",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 3660000,
+      "total_value": 10980000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year extension signed with Toronto. Acquired by Philadelphia from Toronto with Simon Benoit for Samuel Ersson and another player (NHL.com, ESPN); retained salary not reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/mapleleafs/news/maple-leafs-extend-goaltender-joseph-woll",
+          "title": "Maple Leafs Extend Goaltender Joseph Woll",
+          "publisher": "Toronto Maple Leafs (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/toronto-maple-leafs-sign-joseph-woll-to-three-year-10-98-million-contract-1.2142898",
+          "title": "Toronto Maple Leafs sign Joseph Woll to three-year, $10.98 million contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/leafs-re-sign-goaltender-joseph-woll-to-3-66-million-aav-contract",
+          "title": "Leafs re-sign goaltender Joseph Woll to $3.66 million AAV contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49083348/flyers-acquire-goalie-woll-defenseman-benoit-maple-leafs",
+          "title": "Flyers acquire goalie Woll, defenseman Benoit from Maple Leafs",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481122,
+      "player_name": "Simon Benoit",
+      "signing_team_abbrev": "TOR",
+      "signing_date": "2024-03-29",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 1350000,
+      "total_value": 4050000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year, $4.05M extension signed with Toronto (no signing bonuses, per Pro Hockey Rumors). Acquired by Philadelphia from Toronto with Joseph Woll (ESPN); retained salary not reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/mapleleafs/news/maple-leafs-sign-defenceman-simon-benoit-to-three-year-extension",
+          "title": "Maple Leafs Sign Defenceman Simon Benoit To Three-year Extension",
+          "publisher": "Toronto Maple Leafs (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://thehockeynews.com/nhl/toronto-maple-leafs/latest-news/why-the-maple-leafs-signed-simon-benoit-to-three-year-4-05-million-extension",
+          "title": "Why the Maple Leafs Signed Simon Benoit to Three-Year, $4.05 Million Extension",
+          "publisher": "The Hockey News",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2024/03/maple-leafs-sign-simon-benoit-to-three-year-extension.html",
+          "title": "Maple Leafs Sign Simon Benoit To Three-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49083348/flyers-acquire-goalie-woll-defenseman-benoit-maple-leafs",
+          "title": "Flyers acquire goalie Woll, defenseman Benoit from Maple Leafs",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value confirmed by Maple Leafs release, The Hockey News and Pro Hockey Rumors, but signing status (RFA vs UFA) not stated by sources and is inferred"
+    },
+    {
+      "player_id": 8476461,
+      "player_name": "Sean Couturier",
+      "signing_team_abbrev": "PHI",
+      "signing_date": "2021-08-26",
+      "start_season": 20222023,
+      "length_years": 8,
+      "cap_hit": 7750000,
+      "total_value": 62000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year, $62M extension through 2029-30, signed a year before he would have become a UFA. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/flyers/news/flyers-sign-sean-couturier-to-eight-year-contract-extension-326026982",
+          "title": "Flyers sign Sean Couturier to eight year contract extension",
+          "publisher": "Philadelphia Flyers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nhl.com/news/sean-couturier-signs-8-year-deal-with-philadelphia-326027622",
+          "title": "Couturier signs eight-year, $62 million contract extension with Flyers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbc.ca/sports/hockey/nhl/philadelphia-flyers-sign-sean-couturier-to-62-million-extension-1.6154697",
+          "title": "Flyers sign Sean Couturier to $62M US, 8-year extension",
+          "publisher": "CBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.inquirer.com/flyers/flyers-couturier-contract-extension-sign-20210826.html",
+          "title": "Flyers sign team MVP Sean Couturier to 8-year, $62 million extension",
+          "publisher": "The Philadelphia Inquirer",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478439,
+      "player_name": "Travis Konecny",
+      "signing_team_abbrev": "PHI",
+      "signing_date": "2024-07-25",
+      "start_season": 20252026,
+      "length_years": 8,
+      "cap_hit": 8750000,
+      "total_value": 70000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year, $70M extension signed a year before he would have become a UFA. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/flyers/news/flyers-sign-forward-travis-konecny-to-an-eight-year-extension",
+          "title": "Flyers sign forward Travis Konecny to an eight-year extension",
+          "publisher": "Philadelphia Flyers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/40639869/flyers-travis-konecny-gets-8-year-70m-extension",
+          "title": "Flyers' Travis Konecny gets 8-year, $70M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/flyers-sign-travis-konecny-to-eight-year-8-75-million-contract-extension",
+          "title": "Flyers sign Travis Konecny to eight-year, $8.75 million AAV contract extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.inquirer.com/flyers/flyers-travis-konecny-contract-extension-20240725.html",
+          "title": "Flyers sign Travis Konecny to an 8-year contract extension",
+          "publisher": "The Philadelphia Inquirer",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480015,
+      "player_name": "Owen Tippett",
+      "signing_team_abbrev": "PHI",
+      "signing_date": "2024-01-26",
+      "start_season": 20242025,
+      "length_years": 8,
+      "cap_hit": 6200000,
+      "total_value": 49600000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year, $49.6M extension signed during 2023-24 as a pending RFA. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/flyers/news/philadelphia-flyers-sign-forward-owen-tippett-to-an-eight-year-contract-extension",
+          "title": "Philadelphia Flyers Sign Forward Owen Tippett to an Eight-Year Contract Extension",
+          "publisher": "Philadelphia Flyers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nhl.com/news/philadephia-flyers-owen-tippett-contract",
+          "title": "Tippett signs 8-year, $49.6 million contract with Flyers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.washingtonpost.com/sports/nhl/2024/01/26/flyers-owen-tippett/2309f86c-bc80-11ee-b176-fe5fd794e716_story.html",
+          "title": "Flyers sign Owen Tippett to an 8-year, $49.6 million extension",
+          "publisher": "The Washington Post (AP)",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477948,
+      "player_name": "Travis Sanheim",
+      "signing_team_abbrev": "PHI",
+      "signing_date": "2022-10-13",
+      "start_season": 20232024,
+      "length_years": 8,
+      "cap_hit": 6250000,
+      "total_value": 50000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year, $50M extension signed a season before he would have become a UFA. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/flyers/news/philadelphia-flyers-sign-sanheim-to-eight-year-contract-extension-phil-336333850",
+          "title": "Philadelphia Flyers Sign Sanheim to Eight Year Contract Extension",
+          "publisher": "Philadelphia Flyers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://africa.espn.com/nhl/story/_/id/34791234/philadelphia-flyers-extend-travis-sanheim-8-year-50m-deal",
+          "title": "Philadelphia Flyers extend Travis Sanheim on 8-year, $50M deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.inquirer.com/flyers/flyers-travis-sanheim-contract-extension-20221013.html",
+          "title": "Flyers sign defenseman Travis Sanheim to eight-year, $50 million contract extension",
+          "publisher": "The Philadelphia Inquirer",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477499,
+      "player_name": "Rasmus Ristolainen",
+      "signing_team_abbrev": "PHI",
+      "signing_date": "2022-03-10",
+      "start_season": 20222023,
+      "length_years": 5,
+      "cap_hit": 5100000,
+      "total_value": 25500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Five-year, $25.5M extension signed as a pending UFA, after Philadelphia acquired him from Buffalo in 2021. Final season is 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/philadelphia-flyers-sign-rasmus-ristolainen-to-five-year-contract-331665804",
+          "title": "Ristolainen signs five-year, $25.5 million contract with Flyers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsportsphiladelphia.com/nhl/philadelphia-flyers/flyers-keeping-ristolainen-in-philly-signing-him-to-5-year-extension/200491/",
+          "title": "Flyers sign Rasmus Ristolainen to 5-year, $25.5 million contract extension",
+          "publisher": "NBC Sports Philadelphia",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.inquirer.com/flyers/flyers-ristolainen-25-million-contract-extension-sanheim-20220310.html",
+          "title": "Flyers sign defenseman Rasmus Ristolainen, a pending UFA, to five-year, $25.5 million extension",
+          "publisher": "The Philadelphia Inquirer",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476372,
+      "player_name": "Nick Seeler",
+      "signing_team_abbrev": "PHI",
+      "signing_date": null,
+      "start_season": 20242025,
+      "length_years": 4,
+      "cap_hit": 2700000,
+      "total_value": 10800000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": true,
+      "clause_notes": "Four-year, $10.8M extension announced around 2024-03-06/07 (exact date not confirmed) as a pending UFA. No-trade clause in the first two years only (2024-25, 2025-26), none in 2026-27 (Flyers transaction analysis).",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/nick-seeler-signs-four-year-contract-with-philadelphia-flyers",
+          "title": "Seeler signs 4-year, $10.8 million contract with Flyers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/flyers-sign-nick-seeler-to-four-year-deal",
+          "title": "Flyers sign Nick Seeler to four-year, $2.7 million AAV extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/flyers/news/transaction-analysis-flyers-trade-walker-extend-seeler",
+          "title": "Transaction Analysis: Flyers Trade Walker, Extend Seeler",
+          "publisher": "Philadelphia Flyers (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "exact signing date not confirmed (announced 2024-03-06/07); the Flyers transaction analysis gives $2.75M AAV, while NHL.com and Daily Faceoff give $2.7M ($10.8M total)"
+    },
+    {
+      "player_id": 8481546,
+      "player_name": "Cam York",
+      "signing_team_abbrev": "PHI",
+      "signing_date": null,
+      "start_season": 20252026,
+      "length_years": 5,
+      "cap_hit": 5150000,
+      "total_value": 25750000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Five-year, $25.75M deal signed as an RFA in early July 2025 (reported 2025-07-07; exact date not confirmed). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/cam-york-signs-5-year-contract-with-philadelphia-flyers",
+          "title": "York signs 5-year, $25.75 million contract with Flyers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/45688355/reports-cam-york-flyers-agree-5-year-deal-worth-2575m",
+          "title": "Cam York, Philadelphia Flyers agree on 5-year, $25.75M deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/report-cam-york-and-the-flyers-agree-to-a-5-year-deal-worth-25-75m",
+          "title": "Report: Cam York and the Flyers agree to a 5-year deal worth $25.75M",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "exact signing date not confirmed (reported 2025-07-07, NHL.com story dated 2025-07-08)"
+    },
+    {
+      "player_id": 8480220,
+      "player_name": "Noah Cates",
+      "signing_team_abbrev": "PHI",
+      "signing_date": "2025-06-03",
+      "start_season": 20252026,
+      "length_years": 4,
+      "cap_hit": 4000000,
+      "total_value": 16000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Four-year, $16M deal signed as a pending RFA; eligible for unrestricted free agency on 2029-07-01 (Flyers). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/flyers/news/transaction-analysis-cates-signs-a-four-year-extension",
+          "title": "Transaction Analysis: Cates Signs a Four-Year Extension",
+          "publisher": "Philadelphia Flyers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nhl.com/news/noah-cates-signs-4-year-deal-with-philadelphia",
+          "title": "Cates signs 4-year, $16 million contract with Flyers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/philadelphia-flyers-sign-forward-noah-cates-to-four-year-16-million-contract-extension-1.2316124",
+          "title": "Philadelphia Flyers sign forward Noah Cates to four-year, $16 million contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/flyers-sign-noah-cates-to-16-million-extension",
+          "title": "Flyers sign Noah Cates to four-year, $16 million contract extension",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477989,
+      "player_name": "Christian Dvorak",
+      "signing_team_abbrev": "PHI",
+      "signing_date": "2026-01-05",
+      "start_season": 20262027,
+      "length_years": 5,
+      "cap_hit": 5150000,
+      "total_value": 25750000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Five-year, $25.75M extension through 2030-31, signed during 2025-26 as a pending UFA; he had joined Philadelphia as a free agent in July 2025 (ESPN). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/47519531/flyers-sign-christian-dvorak-5-year-2575m-extension",
+          "title": "Flyers sign Christian Dvorak to 5-year, $25.75M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.inquirer.com/flyers/christian-dvorak-sign-contract-extension-five-years-zegras-center-hole-20260105.html",
+          "title": "Flyers sign center Christian Dvorak to five-year, $25.75 million contract extension",
+          "publisher": "The Philadelphia Inquirer",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbsnews.com/philadelphia/news/flyers-christian-dvorak-contract-extension/",
+          "title": "Philadelphia Flyers sign Christian Dvorak to a 5-year, $25.75 million contract extension",
+          "publisher": "CBS Philadelphia",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483460,
+      "player_name": "David Jiricek",
+      "signing_team_abbrev": "PHI",
+      "signing_date": "2026-04-01",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1500000,
+      "total_value": 3000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year, $3M one-way extension (Pro Hockey Rumors, per agent). Acquired by Philadelphia from Minnesota for Bobby Brink in early March 2026; originally drafted and signed by Columbus. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/04/flyers-sign-david-jiricek-to-two-year-extension.html",
+          "title": "Flyers Sign David Jiricek To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/articles/flyers-sign-recently-acquired-defenseman-015946125.html",
+          "title": "Flyers sign recently acquired defenseman to $3 million contract",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.inquirer.com/flyers/david-jiricek-contract-extension-flyers-lehigh-valley-20260401.html",
+          "title": "Flyers sign defenseman David Jiříček to two-year contract extension",
+          "publisher": "The Philadelphia Inquirer",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/philadelphia-flyers-david-jiricek-minnesota-wild-contract-extension-two-years-nhl-news-signings",
+          "title": "Flyers sign David Jiricek to two-year contract extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482783,
+      "player_name": "Aleksei Kolosov",
+      "signing_team_abbrev": "PHI",
+      "signing_date": "2026-05-15",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year extension signed as an RFA; $850K AAV per GM Daniel Briere (Flyers release). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/flyers/news/flyers-re-sign-goaltender-aleksei-kolosov-to-one-year-contract-extension",
+          "title": "Flyers Re-Sign Goaltender Aleksei Kolosov to One-Year Contract Extension",
+          "publisher": "Philadelphia Flyers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.cbsnews.com/philadelphia/news/aleksei-kolosov-flyers-contract-extension/",
+          "title": "Philadelphia Flyers re-sign goalie prospect Aleksei Kolosov to 1-year contract extension",
+          "publisher": "CBS Philadelphia",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484387,
+      "player_name": "Matvei Michkov",
+      "signing_team_abbrev": "PHI",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 950000,
+      "total_value": 2850000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year, two-way entry-level contract running 2024-25 to 2026-27; cap hit $950K before performance bonuses (Flyers transaction analysis). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/flyers/news/transaction-analysis-flyers-sign-michkov",
+          "title": "Transaction Analysis: Flyers Sign Michkov",
+          "publisher": "Philadelphia Flyers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nhl.com/flyers/news/flyers-sign-matvei-michkov-to-three-year-entry-level-contract",
+          "title": "Flyers Sign Matvei Michkov to Three-Year, Entry-Level Contract",
+          "publisher": "Philadelphia Flyers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/philadelphia-flyers-sign-matvei-michkov-to-three-year-entry-level-contract-1.2143060",
+          "title": "Philadelphia Flyers sign Matvei Michkov to three-year, entry-level contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "three-year term confirmed by the Flyers, TSN and others, but the $950K cap hit is confirmed by the Flyers only"
+    },
+    {
+      "player_id": 8484148,
+      "player_name": "Oliver Bonk",
+      "signing_team_abbrev": "PHI",
+      "signing_date": null,
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 950000,
+      "total_value": 2850000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year entry-level contract, signed around 2023-08-18/21 (exact date not confirmed). Slide-eligible for 2023-24 and 2024-25; the Flyers expected it to begin in 2025-26. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/flyers/news/transaction-analysis-explaining-bonk-s-entry-level-deal-345659582",
+          "title": "Transaction Analysis: Explaining Bonk's Entry-Level Deal",
+          "publisher": "Philadelphia Flyers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.inquirer.com/flyers/philadelphia-flyers-contract-oliver-bonk-london-knights-prospect-20230821.html",
+          "title": "Flyers sign Oliver Bonk to an entry-level deal",
+          "publisher": "The Philadelphia Inquirer",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2023/08/philadelphia-flyers-sign-oliver-bonk.html",
+          "title": "Philadelphia Flyers Sign Oliver Bonk",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit from the Flyers only; start season 2025-26 is inferred from the slide rule (the Flyers expected two more OHL seasons); signing date not confirmed (Flyers give 2023-08-18, reports dated 2023-08-21)"
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8484142,
+      "player_name": "Denver Barkey",
+      "reason": "Three-year entry-level contract announced 2024-03-03 (Flyers say it begins in 2024-25; DFO, THN, NBC Sports Philadelphia), but no reliable source gives the cap hit (one fan site gives conflicting $913K/$950K figures), so the record cannot be completed.",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/denver-barkey-signs-entry-level-contract-with-philadelphia-flyers",
+          "title": "Denver Barkey signs entry-level contract with Philadelphia Flyers",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsportsphiladelphia.com/nhl/philadelphia-flyers/flyers-sign-prospect-denver-barkey-to-3-year-entry-level-contract/568512/",
+          "title": "Flyers sign prospect Denver Barkey to 3-year entry-level contract",
+          "publisher": "NBC Sports Philadelphia",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483787,
+      "player_name": "Cole Knuble",
+      "reason": "Two-year entry-level contract starting 2026-27, announced 2026-03-17 (Flyers, Daily Faceoff, TSN), but the salary was not disclosed (Daily Faceoff), so the cap hit is unknown.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/flyers/news/flyers-sign-cole-knuble-to-entry-level-contract",
+          "title": "Flyers Sign Cole Knuble to Entry-Level Contract",
+          "publisher": "Philadelphia Flyers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/cole-knuble-philadelphia-flyers-signing-contract-two-year-entry-level",
+          "title": "Flyers sign Cole Knuble to two-year entry-level contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8485406,
+      "player_name": "Porter Martone",
+      "reason": "Three-year entry-level contract signed 2026-03-29, starting 2025-26 (Flyers release, NBC Sports Philadelphia). The cap hit is not confirmed: only Last Word On Hockey gives one ($996,667), which conflicts with its own $2.9M total and is above the 2025 ELC maximum.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/flyers/news/flyers-sign-porter-martone-to-entry-level-contract",
+          "title": "Flyers Sign Porter Martone to Entry-Level Contract",
+          "publisher": "Philadelphia Flyers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nbcsportsphiladelphia.com/nhl/philadelphia-flyers/porter-martone-signs-3-year-entry-level-contract-with-flyers/723381/",
+          "title": "Porter Martone signs 3-year entry-level contract with Flyers",
+          "publisher": "NBC Sports Philadelphia",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,981 @@
+{
+  "team": "NYR",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8477416,
+      "player_name": "Oliver Bjorkstrand",
+      "signing_team_abbrev": "NYR",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 4500000,
+      "total_value": 4500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as an unrestricted free agent (last with Tampa Bay). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.co.uk/nhl/story/_/id/49235590/nhl-free-agency-tracker-2026-contracts-teams-analysis-updates",
+          "title": "2026 NHL free agency tracker: News, contracts, grades, buzz",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://clutchpoints.com/nhl/tampa-bay-lightning/rangers-news-ny-signs-lightning-winger-contract",
+          "title": "Rangers news: NY signs ex-Lightning winger to $4.5 million contract",
+          "publisher": "ClutchPoints",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49240208/new-york-rangers-welcome-oliver-bjorkstrand-one-year-deal",
+          "title": "New York Rangers welcome Oliver Bjorkstrand on one-year deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/rangers/news/new-york-rangers-2026-free-agency",
+          "title": "New York Rangers 2026 Free Agency",
+          "publisher": "New York Rangers (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8482157,
+      "player_name": "Will Cuylle",
+      "signing_team_abbrev": "NYR",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 3900000,
+      "total_value": 7800000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year deal ($7.8M total) signed as an RFA on 2025-07-01, avoiding offer-sheet risk. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://sports.yahoo.com/article/rangers-sign-cuylle-2-7-220802436.html",
+          "title": "Rangers re-sign Will Cuylle to 2-year, $7.8 million contract, avoid offer-sheet drama",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://bvmsports.com/2025/07/01/will-cuylle-signs-2-year-7-8m-deal-with-rangers-amid-cap-crunch/",
+          "title": "Will Cuylle Signs 2-Year, $7.8M Deal with Rangers Amid Cap Crunch",
+          "publisher": "BVM Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481604,
+      "player_name": "Pavel Dorofeyev",
+      "signing_team_abbrev": "NYR",
+      "signing_date": "2026-06-30",
+      "start_season": 20262027,
+      "length_years": 7,
+      "cap_hit": 11000000,
+      "total_value": 77000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Rights acquired from Vegas on 2026-06-26 (2026 1st- and 3rd-round picks plus a conditional 2028 1st); signed seven years, $77M on 2026-06-30. Cap hit = $77M / 7. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/pavel-dorofeyev-signs-7-year-contract-with-new-york-rangers",
+          "title": "Dorofeyev signs 7-year, $77 million contract with Rangers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nationalhockeypost.com/2026/07/14/after-trade-rangers-sign-f-pavel-dorofeyev-to-7-year-77m-deal",
+          "title": "After trade, Rangers sign F Pavel Dorofeyev to 7-year, $77M deal",
+          "publisher": "National Hockey Post",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/rangers/news/new-york-rangers-2026-free-agency",
+          "title": "New York Rangers 2026 Free Agency",
+          "publisher": "New York Rangers (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8482109,
+      "player_name": "Alexis Lafrenière",
+      "signing_team_abbrev": "NYR",
+      "signing_date": null,
+      "start_season": 20252026,
+      "length_years": 7,
+      "cap_hit": 7450000,
+      "total_value": 52150000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Seven-year extension signed in early October 2024 (exact date not confirmed), running through 2031-32. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.thescore.com/nhl/news/3108527/rangers-sign-alexis-lafreni-re-to-7-year-contract-extension",
+          "title": "Rangers sign Alexis Lafrenière to 7-year contract extension",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.foxsports.com/articles/nhl/rangers-sign-alexis-lafreniere-to-7year-contract-extension",
+          "title": "Rangers sign Alexis Lafrenière to 7-year contract extension",
+          "publisher": "FOX Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/new-york-rangers-alexis-lafreniere-finalize-seven-year-extension-1.2195361",
+          "title": "New York Rangers, Alexis Lafreniere finalize seven-year extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "exact signing date not confirmed (AP says signed on a Friday, early October 2024); value from AP report citing an unnamed source; expiry status inferred"
+    },
+    {
+      "player_id": 8479390,
+      "player_name": "Taylor Raddysh",
+      "signing_team_abbrev": "NYR",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1500000,
+      "total_value": 3000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as an unrestricted free agent from Washington. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/new-york-rangers-sign-taylor-raddysh-to-two-year-1-5-million-aav-deal",
+          "title": "Rangers sign Taylor Raddysh to two-year, $1.5 million AAV deal",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.blueshirtbanter.com/taylor-raddysh-rangers-agree-to-two-year-3-million-deal/",
+          "title": "Taylor Raddysh, Rangers Agree to Two-Year, $3 Million Deal",
+          "publisher": "Blueshirt Banter",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/rangers/news/rangers-agree-to-terms-with-taylor-raddysh",
+          "title": "Rangers Agree to Terms with Taylor Raddysh",
+          "publisher": "New York Rangers (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8482460,
+      "player_name": "Matt Rempe",
+      "signing_team_abbrev": "NYR",
+      "signing_date": null,
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 975000,
+      "total_value": 1950000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension announced around 2025-06-18 (exact date not confirmed). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nbcsports.com/nhl/news/new-york-rangers-re-sign-matt-rempe-to-a-2-year-contract-worth-just-under-2-million",
+          "title": "New York Rangers re-sign Matt Rempe to a 2-year contract worth just under $2 million",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/rangers/news/rangers-agree-to-terms-with-matt-rempe",
+          "title": "Rangers Agree to Terms with Matt Rempe",
+          "publisher": "New York Rangers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.amny.com/sports/rangers-matt-rempe-extension-6-18-25/",
+          "title": "Rangers ink Matt Rempe to 2-year extension",
+          "publisher": "amNY",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value ($1.95M total, $975K cap hit) from one publisher citing an unnamed source; signing date approximate; expiry status inferred"
+    },
+    {
+      "player_id": 8484136,
+      "player_name": "Max Sasson",
+      "signing_team_abbrev": "VAN",
+      "signing_date": null,
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1000000,
+      "total_value": 2000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension signed with Vancouver midway through 2025-26 (exact date not found). Acquired by the Rangers on 2026-11-20 for a 2029 fourth-round pick; no retained salary reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/new-york-rangers-max-sasson-vancouver-canucks-nhl-trade-news-transactions",
+          "title": "Rangers acquire Max Sasson from Canucks for draft pick",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/rangers/news/rangers-acquire-max-sasson-in-exchange-for-2029-fourth-round-draft-pick",
+          "title": "Rangers Acquire Max Sasson in Exchange for 2029 Fourth-Round Draft Pick",
+          "publisher": "New York Rangers (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "cap hit from one publisher; signing date unknown (midway through 2025-26); signing status inferred"
+    },
+    {
+      "player_id": 8475765,
+      "player_name": "Vladimir Tarasenko",
+      "signing_team_abbrev": "NYR",
+      "signing_date": "2026-12-05",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 2689000,
+      "total_value": 2689000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed in-season as an unrestricted free agent (last with Minnesota in 2025-26). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/vladimir-tarasenko-signs-one-year-contract-with-new-york-rangers",
+          "title": "Tarasenko signs one-year contract with Rangers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.houseofhockey.net/nhl-team/new-york-rangers/vladimir-taresenko-s-contract-with-the-rangers-has-been-revealed",
+          "title": "Vladimir Taresenko's contract with the Rangers has been revealed",
+          "publisher": "House of Hockey",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/rangers/news/rangers-agree-to-terms-with-vladimir-tarasenko",
+          "title": "Rangers Agree to Terms with Vladimir Tarasenko",
+          "publisher": "New York Rangers (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "NHL.com says financial terms not disclosed; $2.689M cap hit from one publisher, and it is unclear whether it is a full-season or prorated figure"
+    },
+    {
+      "player_id": 8480009,
+      "player_name": "Eeli Tolvanen",
+      "signing_team_abbrev": "NYR",
+      "signing_date": "2026-09-02",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 1500000,
+      "total_value": 1500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as an unrestricted free agent (last with Seattle). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.washingtontimes.com/news/2026/sep/2/new-york-rangers-sign-winger-eeli-tolvanen-1-year-15-million/",
+          "title": "Rangers sign winger Eeli Tolvanen for 1 year, $1.5 million",
+          "publisher": "The Washington Times (AP)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/rangers-sign-winger-eeli-tolvanen-for-1-year-1-5-million",
+          "title": "Rangers sign winger Eeli Tolvanen for 1 year, $1.5 million",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/eeli-tolvanen-signs-1-year-deal-with-new-york-rangers",
+          "title": "Tolvanen signs 1-year contract with Rangers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480813,
+      "player_name": "Joseph Veleno",
+      "signing_team_abbrev": "NYR",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 1200000,
+      "total_value": 1200000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as an unrestricted free agent (last with Montreal). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.co.uk/nhl/story/_/id/49235590/nhl-free-agency-tracker-2026-contracts-teams-analysis-updates",
+          "title": "2026 NHL free agency tracker: News, contracts, grades, buzz",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/rangers/news/new-york-rangers-2026-free-agency",
+          "title": "New York Rangers 2026 Free Agency",
+          "publisher": "New York Rangers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://thehockeywriters.com/recapping-the-rangers-busy-first-day-of-2026-free-agency/",
+          "title": "Recapping the Rangers' Busy First Day of 2026 Free Agency",
+          "publisher": "The Hockey Writers",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value ($1.2M) confirmed by one permitted publisher (ESPN tracker)"
+    },
+    {
+      "player_id": 8479323,
+      "player_name": "Adam Fox",
+      "signing_team_abbrev": "NYR",
+      "signing_date": "2021-11-01",
+      "start_season": 20222023,
+      "length_years": 7,
+      "cap_hit": 9500000,
+      "total_value": 66500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Seven-year extension signed during the final year of his ELC; runs through 2028-29. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/new-york-rangers-adam-fox-contract-extension-1.1714829",
+          "title": "Rangers, Fox agree on seven-year, $66.5M extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/32528687/new-york-rangers-defenseman-adam-fox-cornerstone-our-organization-signs-historic-deal",
+          "title": "New York Rangers defenseman Adam Fox, 'a cornerstone for our organization,' signs historic deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478882,
+      "player_name": "Vladislav Gavrikov",
+      "signing_team_abbrev": "NYR",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 7,
+      "cap_hit": 7000000,
+      "total_value": 49000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as an unrestricted free agent from Los Angeles. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/vladislav-gavrikov-signs-7-year-contract-with-new-york-rangers",
+          "title": "Gavrikov signs 7-year, $49 million contract with Rangers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/new-york-rangers-sign-defenceman-vladislav-gavrikov-to-seven-year-49-million-deal-1.2329725",
+          "title": "New York Rangers sign defenceman Vladislav Gavrikov to seven-year, $49 million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481525,
+      "player_name": "Matthew Robertson",
+      "signing_team_abbrev": "NYR",
+      "signing_date": null,
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 775000,
+      "total_value": 1550000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension reported 2025-06-20 (exact signing date not confirmed): two-way in 2025-26, one-way in 2026-27, $775K NHL cap hit both years. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2025/06/rangers-sign-matthew-robertson-to-two-year-extension.html",
+          "title": "Rangers Sign Matthew Robertson To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/new-york-rangers-sign-matthew-robertson-two-year-contract-extension-nhl-ahl-hartford",
+          "title": "Rangers sign Matthew Robertson to two-year contract extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.eliteprospects.com/transfer/2025/06/20/matthew-robertson-in-a-contract-extension-to-new-york-rangers/597677",
+          "title": "Matthew Robertson extends with New York Rangers",
+          "publisher": "Elite Prospects",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit from one publisher; signing date approximate (reported 2025-06-20); expiry status inferred"
+    },
+    {
+      "player_id": 8482073,
+      "player_name": "Braden Schneider",
+      "signing_team_abbrev": "NYR",
+      "signing_date": "2026-07-13",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 5500000,
+      "total_value": 5500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year deal as an RFA. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/braden-schneider-signs-1-year-deal-with-new-york-rangers",
+          "title": "Schneider signs 1-year, $5.5 million contract with Rangers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.co.uk/nhl/story/_/id/49235590/nhl-free-agency-tracker-2026-contracts-teams-analysis-updates",
+          "title": "2026 NHL free agency tracker: News, contracts, grades, buzz",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://clutchpoints.com/nhl/new-york-rangers/rangers-news-new-york-agrees-5-5-million-contract-with-key-defenseman",
+          "title": "Rangers news: New York agrees to $5.5 million contract with key defenseman",
+          "publisher": "ClutchPoints",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478048,
+      "player_name": "Igor Shesterkin",
+      "signing_team_abbrev": "NYR",
+      "signing_date": "2024-12-06",
+      "start_season": 20252026,
+      "length_years": 8,
+      "cap_hit": 11500000,
+      "total_value": 92000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year, $92M extension signed in the final year of his previous deal; runs through 2032-33. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/new-york-rangers-agree-to-eight-year-92-million-extension-with-igor-shesterkin-1.2215989",
+          "title": "New York Rangers agree to eight-year, $92 million extension with Igor Shesterkin",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.amny.com/sports/igor-shesterkin-rangers-extension-12-6-24/",
+          "title": "Igor Shesterkin agrees to 8-year, $92M contract extension",
+          "publisher": "amNY",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476468,
+      "player_name": "J.T. Miller",
+      "signing_team_abbrev": "VAN",
+      "signing_date": "2022-09-02",
+      "start_season": 20232024,
+      "length_years": 7,
+      "cap_hit": 8000000,
+      "total_value": 56000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Seven-year, $56M extension signed with Vancouver on 2022-09-02 (NHL.com); CBS Sports says the $8M cap hit applies after his previous deal ended in 2022-23. Acquired by the Rangers from Vancouver on 2025-01-31 for Filip Chytil, Victor Mancini and a conditional 2025 first-round pick (NHL.com); no retained salary mentioned in that report. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/vancouver-canucks-trade-j-t-miller-to-new-york-rangers",
+          "title": "Miller traded to Rangers by Canucks for Chytil, Mancini, draft pick",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbssports.com/nhl/news/j-t-miller-canucks-agree-to-seven-year-contract-extension-worth-56-million/",
+          "title": "J.T. Miller, Canucks agree to seven-year contract extension worth $56 million",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2022/09/vancouver-canucks-extend-j-t-miller.html",
+          "title": "Vancouver Canucks Extend J.T. Miller",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477969,
+      "player_name": "Marcus Pettersson",
+      "signing_team_abbrev": "VAN",
+      "signing_date": "2025-02-05",
+      "start_season": 20252026,
+      "length_years": 6,
+      "cap_hit": 5500000,
+      "total_value": 33000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": true,
+      "has_ntc": true,
+      "clause_notes": "Six-year, $33M extension signed with Vancouver on Wednesday 2025-02-05 as a pending UFA, shortly after Vancouver acquired him from Pittsburgh; deal begins 2025-26 (NHL.com, theScore). theScore: full no-move clause for the first three years, 15-team no-trade clause for the last three. Acquired by the Rangers from Vancouver for a top-10-protected 2030 first-round pick, after waiving his no-move clause (The Hockey Writers, 2026 free agency day one recap).",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/marcus-pettersson-agrees-to-six-year-contract-with-vancouver",
+          "title": "Marcus Pettersson signs 6-year, $33 million contract with Canucks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3210865/canucks-sign-marcus-pettersson-to-6-year-33-m-extension",
+          "title": "Canucks sign Marcus Pettersson to 6-year, $33M extension",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thehockeywriters.com/recapping-the-rangers-busy-first-day-of-2026-free-agency/",
+          "title": "Recapping the Rangers' Busy First Day of 2026 Free Agency",
+          "publisher": "The Hockey Writers",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476914,
+      "player_name": "Joonas Korpisalo",
+      "signing_team_abbrev": "OTT",
+      "signing_date": "2023-07-01",
+      "start_season": 20232024,
+      "length_years": 5,
+      "cap_hit": 4000000,
+      "total_value": 20000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Five-year, $20M contract signed with Ottawa on Saturday 2023-07-01 as a UFA (last with Los Angeles) (NHL.com, ESPN). Acquired by the Rangers from Boston for Kalle Vaisanen and a 2028 fourth-round pick; The Hockey Writers reports two years left at $3M per season, which implies retained salary, but the retaining team and amount were not verified. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/ottawa-senators-sign-joonas-korpisalo-to-5-year-contract-344850288",
+          "title": "Korpisalo signs 5-year, $20 million contract with Senators",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/37944878/senators-sign-g-joonas-korpisalo-5-year-20m-contract",
+          "title": "Senators sign G Joonas Korpisalo to 5-year, $20M contract",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thehockeywriters.com/recapping-the-rangers-busy-first-day-of-2026-free-agency/",
+          "title": "Recapping the Rangers' Busy First Day of 2026 Free Agency",
+          "publisher": "The Hockey Writers",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480434,
+      "player_name": "Sean Durzi",
+      "signing_team_abbrev": "UTA",
+      "signing_date": "2024-06-30",
+      "start_season": 20242025,
+      "length_years": 4,
+      "cap_hit": 6000000,
+      "total_value": 24000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": true,
+      "clause_notes": "Four-year extension signed with Utah on 2024-06-30 as a pending RFA. 10-team no-trade clause starting July 2026 (Daily Faceoff, theScore); no NMC mentioned. Acquired by the Rangers from Utah with Cole Beaudoin and a 2027 third-round pick in the Vincent Trocheck trade (The Hockey Writers); retained salary not reported.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/sean-durzi-signs-4-year-contract-with-utah-hockey-club",
+          "title": "Durzi signs 4-year contract to stay with Utah Hockey Club",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/2933895",
+          "title": "Utah inks pending RFA Durzi to 4-year deal with reported $6M AAV",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/utah-hc-signs-sean-durzi-to-four-year-contract",
+          "title": "Utah HC signs Sean Durzi to four-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thehockeywriters.com/recapping-the-rangers-busy-first-day-of-2026-free-agency/",
+          "title": "Recapping the Rangers' Busy First Day of 2026 Free Agency",
+          "publisher": "The Hockey Writers",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "NHL.com did not disclose the value; $6M AAV from theScore (citing TSN's Chris Johnston) and Daily Faceoff; start season 2024-25 and expiry status inferred from the signing as a pending RFA on 2024-06-30"
+    },
+    {
+      "player_id": 8481789,
+      "player_name": "Tye Kartye",
+      "signing_team_abbrev": "SEA",
+      "signing_date": "2025-07-05",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1250000,
+      "total_value": 2500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year, $2.5M deal announced by Seattle on 2025-07-05, running through 2026-27; Pro Hockey Rumors says he was an RFA and will be an arbitration-eligible RFA at expiry. Claimed off waivers from Seattle by the Rangers on 2026-02-27 (Elite Prospects). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/seattle-kraken-sign-tye-kartye-to-two-year-2-5-million-deal-1.2331978",
+          "title": "Seattle Kraken sign Tye Kartye to two-year, $2.5 million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/kraken-sign-forward-tye-kartye-to-a-two-year-2-5-million-contract-extension",
+          "title": "Kraken sign forward Tye Kartye to a two-year, $2.5 million contract extension",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/kraken/news/seattle-kraken-sign-forward-tye-kartye-to-a-two-year-contract-pr",
+          "title": "Seattle Kraken Sign Forward Tye Kartye to Two-Year Contract",
+          "publisher": "Seattle Kraken (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/07/kraken-re-sign-tye-kartye.html",
+          "title": "Kraken Re-Sign Tye Kartye",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.eliteprospects.com/transfer/2026/02/27/tye-kartye-in-a-confirmed-transaction-to-new-york-rangers/621470",
+          "title": "Tye Kartye joins New York Rangers",
+          "publisher": "Elite Prospects",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482193,
+      "player_name": "Dylan Garand",
+      "signing_team_abbrev": "NYR",
+      "signing_date": "2026-06-21",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 875000,
+      "total_value": 1750000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension announced 2026-06-21 as an RFA: two-way in 2026-27 ($850K NHL salary), one-way in 2027-28 ($900K) per Pro Hockey Rumors citing Newsday; $875K cap hit. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/06/rangers-sign-dylan-garand-to-two-year-extension.html",
+          "title": "Rangers Sign Dylan Garand To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/rangers/news/ny-rangers-agree-to-terms-with-dylan-garand",
+          "title": "Rangers Agree to Terms with Dylan Garand",
+          "publisher": "New York Rangers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/rangers-sign-g-garand-to-two-year-contract-extension/",
+          "title": "New York Rangers sign Dylan Garand to two-year contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value from one permitted publisher (Pro Hockey Rumors, citing Newsday's NHL salaries; another outlet's figure credited a salary-cap site and was not used); expiry status inferred"
+    },
+    {
+      "player_id": 8478446,
+      "player_name": "Glenn Gawdin",
+      "signing_team_abbrev": "NYR",
+      "signing_date": null,
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 875000,
+      "total_value": 1750000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year, two-way contract signed as a UFA in early July 2026 (SI: 2026-07-01; Blueshirt Banter: team announcement 2026-07-02). Last played for the AHL Ontario Reign. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.si.com/nhl/rangers/onsi/free-agency/ny-rangers-add-quality-depth-with-2-two-way-signings",
+          "title": "NY Rangers Add Quality Depth With 2 Two-Way Signings",
+          "publisher": "Sports Illustrated",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.blueshirtbanter.com/rangers-sign-ufa-forward-glenn-gawdin-to-two-year-contract/",
+          "title": "Rangers Sign UFA Forward Glenn Gawdin to Two-Year Contract",
+          "publisher": "Blueshirt Banter",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit computed as the average of the NHL salaries ($850K, $900K) reported by one publisher (SI, citing Elliotte Friedman); signing date reported as 2026-07-01 (SI) vs announcement 2026-07-02 (Blueshirt Banter); expiry status inferred"
+    },
+    {
+      "player_id": 8482666,
+      "player_name": "Scott Morrow",
+      "signing_team_abbrev": "NYR",
+      "signing_date": null,
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year, two-way contract reported by The Hockey News on 2026-08-19 (exact signing date not stated). Acquired by the Rangers from Carolina on 2025-07-01 with a first- and second-round pick for K'Andre Miller (Rangers release). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://thehockeynews.com/nhl/new-york-rangers/latest-news/rangers-re-sign-scott-morrow-to-one-year-contract-extension",
+          "title": "Rangers Re-Sign Scott Morrow To One-Year Contract Extension",
+          "publisher": "The Hockey News",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/rangers/news/rangers-acquire-scott-morrow-first-round-pick-and-second-round-pick-in-exchange-for-k-andre-miller",
+          "title": "Rangers Acquire Scott Morrow, First-Round Pick and Second-Round Pick in Exchange for K'Andre Miller",
+          "publisher": "New York Rangers (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "value from one publisher (The Hockey News, $850K NHL / $125K AHL, unattributed); signing date not stated (reported 2026-08-19); start season, signing and expiry status inferred"
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8477320,
+      "player_name": "Anton Blidh",
+      "reason": "Pro Hockey Rumors reports a two-year, two-way extension announced 2025-04-09, but its salary figures are credited to a salary-cap site, so they were not used. Value (cap hit) not found in any permitted source checked, so the contract could not be recorded.",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2025/04/rangers-sign-anton-blidh-to-two-year-extension.html",
+          "title": "Rangers Sign Anton Blidh To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482877,
+      "player_name": "Jaroslav Chmelar",
+      "reason": "Three-year entry-level contract announced 2024-03-20 (Daily Faceoff, CBS Sports); Daily Faceoff gives an unattributed $867,500 cap hit. Neither source states the first season, so it could not be confirmed that the contract covers 2026-27.",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/new-york-rangers-sign-jaroslav-chmelar-to-entry-level-contract",
+          "title": "New York Rangers sign Jaroslav Chmelar to entry-level contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbssports.com/fantasy/hockey/news/rangers-jaroslav-chmelar-signs-entry-level-contract/",
+          "title": "Rangers' Jaroslav Chmelar: Signs entry-level contract",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475413,
+      "player_name": "Justin Dowling",
+      "reason": "Pro Hockey Rumors reports a two-year deal from 2025-26 (one-way then two-way) signed 2025-07-01 (last with New Jersey); it gives no dollar figure and credits the structure to a salary-cap site. Value (cap hit) not found in any permitted source checked, so the contract could not be recorded.",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2025/07/rangers-to-sign-justin-dowling-to-two-year-deal.html",
+          "title": "Rangers To Sign Justin Dowling To Two-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483690,
+      "player_name": "Noah Laba",
+      "reason": "Two-year entry-level contract starting 2025-26, announced 2025-03-18 (Rangers release, Daily Faceoff); neither states a value. Value (cap hit) not found in any permitted source checked, so the contract could not be recorded.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/rangers/news/rangers-agree-to-terms-with-noah-laba",
+          "title": "Rangers Agree to Terms with Noah Laba",
+          "publisher": "New York Rangers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/new-york-rangers-sign-noah-laba-two-year-entry-level-contract",
+          "title": "Rangers sign Noah Laba to two-year, entry-level contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484210,
+      "player_name": "Gabe Perreault",
+      "reason": "Three-year entry-level contract announced 2025-03-31 (Rangers release, theScore); neither states a value or the first season. Value (cap hit) not found in any permitted source checked, so the contract could not be recorded.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/rangers/news/rangers-agree-to-terms-with-gabe-perreault",
+          "title": "Rangers Agree to Terms with Gabe Perreault",
+          "publisher": "New York Rangers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3255110/gabe-perreault-joining-rangers-on-entry-level-contract",
+          "title": "Gabe Perreault joining Rangers on entry-level contract",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483669,
+      "player_name": "Adam Sykora",
+      "reason": "Pro Hockey Rumors reported an entry-level signing in July 2022 and a recall in March 2026; no permitted source checked identifies the contract covering 2026-27 or its value.",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2022/07/new-york-rangers-sign-adam-sykora.html",
+          "title": "New York Rangers Sign Adam Sykora",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/03/rangers-recall-adam-sykora-reassign-connor-mackey.html",
+          "title": "Rangers Recall Adam Sykora, Reassign Connor Mackey",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484236,
+      "player_name": "Carey Terrance",
+      "reason": "Signed a three-year entry-level contract with Anaheim in April 2025 (exact date not given) and was traded to the Rangers on 2025-06-12 with a third-round pick for Chris Kreider and a fourth-round pick (Erie Times-News via Yahoo Sports); no value or first season stated. Value (cap hit) not found in any permitted source checked, so the contract could not be recorded.",
+      "sources": [
+        {
+          "url": "https://sports.yahoo.com/article/anaheim-ducks-trade-carey-terrance-215832455.html",
+          "title": "Anaheim Ducks trade Carey Terrance two months after signing Erie Otters forward",
+          "publisher": "Erie Times-News (Yahoo Sports)",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8485957,
+      "player_name": "Alberts Smits",
+      "reason": "Three-year entry-level contract announced 2026-07-15 (Pro Hockey Rumors); no value stated. Value (cap hit) not found in any permitted source checked, so the contract could not be recorded.",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/rangers-sign-alberts-smits-to-entry-level-contract.html",
+          "title": "Rangers Sign Alberts Smits To Entry-Level Contract",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ]
+}
