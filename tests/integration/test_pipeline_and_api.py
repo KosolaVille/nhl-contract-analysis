@@ -40,13 +40,15 @@ def test_migrations_are_recorded(database_url):
         "0011_model_contract_value",
         "0012_contract_value_interval50",
         "0013_contract_breakeven",
+        "0014_defunct_teams",
     ]
 
 
 def test_ingest_loads_core_tables(ingested, database_url):
     with psycopg.connect(database_url, row_factory=dict_row) as conn:
         count = lambda t: conn.execute(f"SELECT count(*) AS n FROM {t}").fetchone()["n"]  # noqa: E731
-        assert count("core.team") == 4  # 3 from standings + DAL from the schedule
+        # 3 from standings + DAL from the schedule + defunct ARI (migration 0014)
+        assert count("core.team") == 5
         assert count("core.player") == 2
         assert count("core.game") == 2
         assert count("core.skater_season_stats") == 3  # incl. a junior row with a huge sequence

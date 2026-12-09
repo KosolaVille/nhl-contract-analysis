@@ -38,3 +38,30 @@ def test_approve_many_keeps_going_after_a_failure(conn):
     approved, failed = approve_many(conn, ids, "ville")
     assert len(approved) == 1 and len(failed) == 1
     assert len(pending_items(conn)) == 1
+
+
+def test_approve_many_survives_a_database_error(conn):
+    bob = next(i for i in pending_items(conn) if i.player_name == "Sergei Bobrovsky")
+    conn.execute(
+        """UPDATE contracts.review_item
+              SET proposed = jsonb_set(proposed, '{signing_team_abbrev}', '"ZZZ"')
+            WHERE review_item_id = %s""",
+        (bob.review_item_id,),
+    )
+    conn.commit()
+    approved, failed = approve_many(conn, [bob.review_item_id], "ville")
+    assert approved == [] and bob.review_item_id in failed
+    assert conn.execute("SELECT 1").fetchone()  # connection still usable
+
+
+def test_defunct_arizona_can_be_a_signing_team(conn):
+    bob = next(i for i in pending_items(conn) if i.player_name == "Sergei Bobrovsky")
+    conn.execute(
+        """UPDATE contracts.review_item
+              SET proposed = jsonb_set(proposed, '{signing_team_abbrev}', '"ARI"')
+            WHERE review_item_id = %s""",
+        (bob.review_item_id,),
+    )
+    conn.commit()
+    approved, failed = approve_many(conn, [bob.review_item_id], "ville")
+    assert len(approved) == 1 and failed == {}
