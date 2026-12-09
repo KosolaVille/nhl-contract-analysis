@@ -31,7 +31,8 @@
     "default": "Example Junior"
    },
    "wins": 10,
-   "losses": 8
+   "losses": 8,
+   "savePctg": 91.5
   },
   {
    "assists": 0,

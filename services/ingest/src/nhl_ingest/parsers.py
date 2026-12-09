@@ -27,6 +27,13 @@ def toi_to_seconds(value: str | None) -> int | None:
     return int(minutes) * 60 + int(seconds or 0)
 
 
+def fraction(value: float | None) -> float | None:
+    """Percentages as fractions (0.206). Some non-NHL rows come as percent (20.6, 100.0)."""
+    if value is None:
+        return None
+    return value / 100 if value > 1 else value
+
+
 def _date(value: str | None) -> date | None:
     return date.fromisoformat(value) if value else None
 
@@ -263,7 +270,7 @@ def parse_player_landing(
                     shots_against=s.get("shotsAgainst"),
                     goals_against=s.get("goalsAgainst"),
                     goals_against_avg=s.get("goalsAgainstAvg"),
-                    save_pct=s.get("savePctg"),
+                    save_pct=fraction(s.get("savePctg")),
                     shutouts=s.get("shutouts"),
                     toi_sec=toi_to_seconds(s.get("timeOnIce")),
                 )
@@ -283,8 +290,8 @@ def parse_player_landing(
                     sh_goals=s.get("shorthandedGoals"),
                     gw_goals=s.get("gameWinningGoals"),
                     toi_per_game_sec=toi_to_seconds(s.get("avgToi")),
-                    faceoff_win_pct=s.get("faceoffWinningPctg"),
-                    shooting_pct=s.get("shootingPctg"),
+                    faceoff_win_pct=fraction(s.get("faceoffWinningPctg")),
+                    shooting_pct=fraction(s.get("shootingPctg")),
                 )
             )
     return player, skaters, goalies

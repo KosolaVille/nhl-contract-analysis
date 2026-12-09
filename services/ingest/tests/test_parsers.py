@@ -1,5 +1,6 @@
 from datetime import date
 
+import pytest
 from nhl_ingest import parsers
 
 
@@ -72,3 +73,19 @@ def test_non_nhl_rows_keep_large_sequence(load):
     junior = skaters[0]
     assert junior.league == "OHF"
     assert junior.sequence == 10155234
+
+
+def test_fraction_normalizes_percent_scale():
+    assert parsers.fraction(0.206) == 0.206
+    assert parsers.fraction(20.6) == pytest.approx(0.206)
+    assert parsers.fraction(100.0) == 1.0
+    assert parsers.fraction(1.0) == 1.0
+    assert parsers.fraction(None) is None
+
+
+def test_percent_scale_rows_are_stored_as_fractions(load):
+    _, skaters, _ = parsers.parse_player_landing(load("player_8476927_landing.json"))
+    assert skaters[0].shooting_pct == 1.0
+    assert skaters[0].faceoff_win_pct == pytest.approx(0.55)
+    _, _, goalies = parsers.parse_player_landing(load("player_8475683_landing.json"))
+    assert goalies[0].save_pct == pytest.approx(0.915)
