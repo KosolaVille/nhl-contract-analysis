@@ -8,7 +8,7 @@ license = { text = "MIT" }
 dependencies = []
 
 [tool.uv.workspace]
-members = ["libs/*", "services/ingest", "services/api", "services/web", "services/contracts", "services/admin"]
+members = ["libs/*", "services/ingest", "services/api", "services/web", "services/contracts", "services/admin", "services/model"]
 
 [tool.uv.sources]
 nhl-core = { workspace = true }
@@ -17,6 +17,7 @@ nhl-api = { workspace = true }
 nhl-web = { workspace = true }
 nhl-contracts = { workspace = true }
 nhl-admin = { workspace = true }
+nhl-model = { workspace = true }
 
 [dependency-groups]
 dev = [
@@ -29,7 +30,7 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["services/ingest/tests", "services/contracts/tests", "tests"]
+testpaths = ["services/ingest/tests", "services/contracts/tests", "services/admin/tests", "services/model/tests", "tests"]
 addopts = "-ra"
 
 [tool.ruff]

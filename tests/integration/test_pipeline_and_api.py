@@ -34,6 +34,7 @@ def test_migrations_are_recorded(database_url):
         "0005_audit_user_fix",
         "0006_percentage_scale",
         "0007_season_reports",
+        "0008_model_features",
     ]
 
 

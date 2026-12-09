@@ -85,6 +85,16 @@ services:
     depends_on:
       api: { condition: service_healthy }
 
+  model:
+    build: { context: ., args: { PACKAGE: nhl-model } }
+    command: ["nhl-model", "features", "--to-season", "20262027"]
+    environment:
+      <<: *db-env
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    profiles: ["tools"]
+    restart: "no"
+
   # Contract review page. Owner DB role, so it only listens on localhost.
   admin:
     build: { context: ., args: { PACKAGE: nhl-admin } }

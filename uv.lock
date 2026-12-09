@@ -18,6 +18,7 @@ members = [
     "nhl-contracts",
     "nhl-core",
     "nhl-ingest",
+    "nhl-model",
     "nhl-web",
 ]
 
@@ -671,6 +672,17 @@ requires-dist = [
     { name = "nhl-core", editable = "libs/nhl-core" },
     { name = "tenacity", specifier = ">=9.0" },
 ]
+
+[[package]]
+name = "nhl-model"
+version = "0.1.0"
+source = { editable = "services/model" }
+dependencies = [
+    { name = "nhl-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "nhl-core", editable = "libs/nhl-core" }]
 
 [[package]]
 name = "nhl-web"
