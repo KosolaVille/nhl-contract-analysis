@@ -117,6 +117,7 @@ def submit_proposal(
     source: SourceInput | None = None,
     work_item_id: int | None = None,
     extraction_id: int | None = None,
+    meta: dict | None = None,
 ) -> tuple[int, list[Finding]]:
     """Validate and queue a proposal. Invalid proposals are queued too, with their findings,
     so a reviewer can see and fix them; they just cannot be approved as they are."""
@@ -124,6 +125,8 @@ def submit_proposal(
     proposed = proposal_to_json(proposal)
     if source is not None:
         proposed["source_id"] = add_source(conn, source)
+    if meta:
+        proposed["meta"] = meta
     row = conn.execute(
         """
         INSERT INTO contracts.review_item (work_item_id, extraction_id, proposed, validation_errors)
@@ -162,6 +165,7 @@ def approve(
         item = _pending(conn, review_item_id)
         proposed = dict(item["proposed"])
         source_id = proposed.pop("source_id", None)
+        proposed.pop("meta", None)
         proposal = proposal_from_json(proposed)
 
         findings = validate(proposal, load_context(conn, proposal))
