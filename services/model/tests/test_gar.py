@@ -64,3 +64,33 @@ def test_gar_subtracts_replacement_level():
     assert out[99].total < 0
     assert all(out[i].gar > 0 for i in range(1, 13))
     assert out[1].gar_per_60 == pytest.approx(out[1].gar / 10)
+
+
+def test_on_off_effect_is_shared_by_the_skaters_on_the_ice():
+    team = {
+        ("AAA", "5on5"): _TeamTotals(7200, 4.0, 3.0),
+        ("AAA", "4on5"): _TeamTotals(7200, 4.0, 3.0),
+    }
+    r = SkaterSeason(
+        1,
+        S,
+        "AAA",
+        "F",
+        3600.0,
+        {"5on5": SituationRow(3600, 3.0, 1.0), "4on5": SituationRow(3600, 3.0, 1.0)},
+    )
+    c = components(r, team, Params())
+    assert c["ev_offense"] == pytest.approx(2.0 / 5)
+    assert c["penalty_kill"] == pytest.approx(1.0 / 4)
+
+
+def test_puck_is_measured_against_the_position_average():
+    rows = [
+        skater(1, takeaways=10, giveaways=40),  # average carrier: -30 per hour
+        skater(2, takeaways=20, giveaways=40),  # better than average
+        skater(3, takeaways=0, giveaways=40),
+    ]
+    out = {g.player_id: g for g in season_gar(rows, Params(goals_per_puck_event=0.1))}
+    assert out[1].components["puck"] == pytest.approx(0.0)
+    assert out[2].components["puck"] == pytest.approx(1.0)
+    assert out[3].components["puck"] == pytest.approx(-1.0)

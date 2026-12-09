@@ -2,13 +2,16 @@
 
 A player's season is split into components, each measured in goals:
 
-- ev_offense   5v5 on-ice xG for per 60 minus the team's rate without him, times his 5v5 time
+- ev_offense   5v5 on-ice xG for per 60 minus the team's rate without him, times his 5v5 time,
+               shared among the skaters on the ice (divided by 5; 4 on the penalty kill)
 - ev_defense   the same for xG against (fewer against = positive)
 - finishing    goals minus expected goals on his own shots (all situations)
 - powerplay    5v4 on-ice xG for per 60 versus the team's 5v4 rate without him
 - penalty_kill 4v5 on-ice xG against per 60 versus the team's 4v5 rate without him
 - penalties    (penalties drawn - penalties taken) * goals per power play
-- puck         (takeaways - giveaways) * goals per puck event
+- puck         (takeaways - giveaways) per 60 above the position average, times his time,
+               times goals per puck event (scorers log far more giveaways than takeaways,
+               so the raw difference would punish puck carriers)
 
 The on/off components compare a player with his own teammates, so they average about zero.
 Replacement level is the per-60 total of the players outside each team's top 12 forwards
@@ -126,10 +129,27 @@ def _on_off(s: SituationRow, team: _TeamTotals) -> tuple[float, float]:
     return (on_f - off_f) * hours, (off_a - on_a) * hours
 
 
-def components(r: SkaterSeason, teams: dict, params: Params) -> dict[str, float]:
+def puck_rates(rows: list[SkaterSeason]) -> dict[str, float]:
+    """Average (takeaways - giveaways) per 60 by position group."""
+    out = {}
+    for pos in ("F", "D"):
+        group = [r for r in rows if r.position_group == pos]
+        toi = sum(r.toi_all_sec for r in group)
+        diff = sum(r.takeaways - r.giveaways for r in group)
+        out[pos] = diff / toi * 3600 if toi else 0.0
+    return out
+
+
+def components(
+    r: SkaterSeason, teams: dict, params: Params, puck_avg: dict[str, float] | None = None
+) -> dict[str, float]:
     def effect(sit: str) -> tuple[float, float]:
+        # The on-ice difference belongs to everyone on the ice; this player's share of it.
         s, t = r.situations.get(sit), teams.get((r.team, sit))
-        return _on_off(s, t) if s and t else (0.0, 0.0)
+        if not (s and t):
+            return 0.0, 0.0
+        f, a = _on_off(s, t)
+        return f / SKATERS_ON_ICE[sit], a / SKATERS_ON_ICE[sit]
 
     ev_f, ev_a = effect("5on5")
     pp_f, _ = effect("5on4")
@@ -141,7 +161,12 @@ def components(r: SkaterSeason, teams: dict, params: Params) -> dict[str, float]
         "powerplay": pp_f,
         "penalty_kill": pk_a,
         "penalties": (r.penalties_drawn - r.penalties_taken) * params.goals_per_penalty,
-        "puck": (r.takeaways - r.giveaways) * params.goals_per_puck_event,
+        "puck": (
+            r.takeaways
+            - r.giveaways
+            - (puck_avg or {}).get(r.position_group, 0.0) * r.toi_all_sec / 3600
+        )
+        * params.goals_per_puck_event,
     }
 
 
@@ -162,7 +187,8 @@ def season_gar(rows: list[SkaterSeason], params: Params | None = None) -> list[G
     """GAR for every skater in one season (all rows must share season_id)."""
     params = params or Params()
     teams = _team_totals(rows)
-    comps = {r.player_id: components(r, teams, params) for r in rows}
+    puck_avg = puck_rates(rows)
+    comps = {r.player_id: components(r, teams, params, puck_avg) for r in rows}
     pool = replacement_pool(rows)
     rate: dict[str, float] = {}
     for pos in ("F", "D"):
