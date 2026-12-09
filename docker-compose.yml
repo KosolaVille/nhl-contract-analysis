@@ -49,6 +49,9 @@ services:
   contracts:
     build: { context: ., args: { PACKAGE: nhl-contracts } }
     command: ["nhl-contracts", "sync"]
+    # Contract files collected by agents (data/contracts/*.json), read-only.
+    volumes:
+      - ./data:/app/data:ro
     environment:
       <<: *db-env
     depends_on:
