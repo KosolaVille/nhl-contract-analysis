@@ -129,12 +129,12 @@ def main() -> None:
                     st.rerun()
 
 
-main()
-
-
 def _bulk(conn, ids: list[int], note: str) -> None:
     done, failed = approve_many(conn, ids, REVIEWER, note)
     st.success(f"Approved {len(done)}.")
     for item_id, msg in failed.items():
         st.error(f"#{item_id}: {msg}")
     st.rerun()
+
+
+main()
