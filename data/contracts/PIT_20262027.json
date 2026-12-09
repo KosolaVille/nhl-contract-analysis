@@ -1,0 +1,843 @@
+{
+  "team": "PIT",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8471675,
+      "player_name": "Sidney Crosby",
+      "signing_team_abbrev": "PIT",
+      "signing_date": "2024-09-16",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 8700000,
+      "total_value": 17400000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year, $17.4M extension signed a season before he would have become a UFA; runs 2025-26 and 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/penguins/news/penguins-re-sign-sidney-crosby-to-a-two-year-contract-extension",
+          "title": "Penguins Re-Sign Sidney Crosby to a Two-Year Contract Extension",
+          "publisher": "Pittsburgh Penguins (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/41287745/penguins-re-sign-sidney-crosby-2-year-174m-extension",
+          "title": "Penguins re-sign Sidney Crosby to 2-year, $17.4M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3049483/penguins-sign-crosby-to-2-year-extension-with-8-7-m-aav",
+          "title": "Penguins sign Crosby to 2-year extension with $8.7M AAV",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbc.ca/sports/hockey/nhl/sidney-crosby-contract-extension-pittsburgh-penguins-nhl-1.7324535",
+          "title": "Sidney Crosby signs 2-year extension with Penguins for his usual $8.7M US per",
+          "publisher": "CBC Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8471215,
+      "player_name": "Evgeni Malkin",
+      "signing_team_abbrev": "PIT",
+      "signing_date": "2026-05-26",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 5500000,
+      "total_value": 5500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year, $5.5M AAV contract signed as a pending UFA for his 21st season with Pittsburgh. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/penguins/news/penguins-re-sign-forward-evgeni-malkin-to-a-one-year-contract",
+          "title": "Penguins Re-Sign Forward Evgeni Malkin to a One-Year Contract",
+          "publisher": "Pittsburgh Penguins (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nhl.com/news/evgeni-malkin-signs-one-year-contract-with-pittsburgh-penguins",
+          "title": "Malkin signs 1-year, $5.5 million contract to remain with Penguins",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/video/2026/05/26/penguins-re-sign-veteran-forward-malkin-for-one-year-55-million-deal/",
+          "title": "Penguins re-sign veteran forward Malkin for one-year, $5.5 million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482475,
+      "player_name": "Egor Chinakhov",
+      "signing_team_abbrev": "PIT",
+      "signing_date": "2026-07-05",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 6250000,
+      "total_value": 18750000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year, $18.75M deal signed as an RFA after the arbitration filing deadline (announced 2026-07-05). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/penguins-sign-f-chinakhov-three-others-to-new-contracts/",
+          "title": "Pittsburgh Penguins sign F Chinakhov, three others to new contracts",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/penguins-sign-egor-chinakhov-three-other-rfas.html",
+          "title": "Penguins Sign Egor Chinakhov, Three Other RFAs",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482758,
+      "player_name": "Ville Koivunen",
+      "signing_team_abbrev": "PIT",
+      "signing_date": "2026-08-06",
+      "start_season": 20262027,
+      "length_years": 8,
+      "cap_hit": 4000000,
+      "total_value": 32000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year, $32M contract signed as a restricted free agent. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/ville-koivunen-signs-eight-year-contract-with-pittsburgh-penguins",
+          "title": "Koivunen signs 8-year, $32 million contract with Penguins",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/penguins-sign-koivunen-to-eight-year-32m-deal/",
+          "title": "Pittsburgh Penguins sign restricted free-agent forward Ville Koivunen to eight-year, $32M deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3575898/penguins-re-sign-koivunen-to-8-year-32-m-deal",
+          "title": "Penguins re-sign Koivunen to 8-year, $32M deal",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbsnews.com/pittsburgh/news/penguins-sign-forward-ville-koivunen-to-8-year-4-million-per-season-contract/",
+          "title": "Penguins sign forward Ville Koivunen to 8-year, $4 million per season contract",
+          "publisher": "CBS Pittsburgh",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482148,
+      "player_name": "Hendrix Lapierre",
+      "signing_team_abbrev": "PIT",
+      "signing_date": "2026-07-03",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1300000,
+      "total_value": 2600000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year deal through 2027-28 signed as a restricted free agent; Pittsburgh had acquired his rights from Washington earlier in the 2026 offseason (trade details not verified). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/penguins/news/penguins-sign-forward-hendrix-lapierre-to-a-two-year-contract",
+          "title": "Penguins Sign Forward Hendrix Lapierre to a Two-Year Contract",
+          "publisher": "Pittsburgh Penguins (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://russianmachineneverbreaks.com/2026/07/04/hendrix-lapierre-pittsburgh-penguins-contract-two-years/",
+          "title": "Hendrix Lapierre signs two-year, $2.6 million contract with the Pittsburgh Penguins",
+          "publisher": "Russian Machine Never Breaks",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://triblive.com/sports/penguins-sign-restricted-free-agent-forward-hendrix-lapierre/",
+          "title": "Penguins sign restricted free agent forward Hendrix Lapierre",
+          "publisher": "TribLive",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476483,
+      "player_name": "Rickard Rakell",
+      "signing_team_abbrev": "PIT",
+      "signing_date": "2022-07-11",
+      "start_season": 20222023,
+      "length_years": 6,
+      "cap_hit": 5000000,
+      "total_value": 30000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Six-year, $30M contract signed two days before he could have become a UFA, after his 2022 deadline acquisition from Anaheim. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/penguins-sign-rickard-rakell-to-six-year-contract-334789752",
+          "title": "Rakell signs six-year, $30 million contract with Penguins",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/pittsburgh-penguins-rickard-rakell-reach-six-year-30m-extension-1.1824337",
+          "title": "Pittsburgh Penguins, Rickard Rakell reach six-year, $30M extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dkpittsburghsports.com/2022/07/11/rickard-rakell-contract-penguins-sign-news-free-agency-tlh",
+          "title": "Rickard Rakell signs six-year extension worth $30 million with Penguins",
+          "publisher": "DK Pittsburgh Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475810,
+      "player_name": "Bryan Rust",
+      "signing_team_abbrev": "PIT",
+      "signing_date": null,
+      "start_season": 20222023,
+      "length_years": 6,
+      "cap_hit": 5125000,
+      "total_value": 30750000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Six-year, $30.75M extension (2022-23 through 2027-28) signed as a pending UFA, around 2022-05-21/22 (exact date not confirmed). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/penguins/news/penguins-agree-to-terms-with-bryan-rust-on-a-six-year-contract-extensi-334235324",
+          "title": "Penguins Agree to Terms with Bryan Rust on a Six-Year Contract Extension",
+          "publisher": "Pittsburgh Penguins (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nhl.com/news/pittsburgh-penguins-sign-bryan-rust-to-six-year-contract-334235686",
+          "title": "Rust agrees to six-year contract with Penguins",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "exact signing date not confirmed (NHL.com says he signed on Saturday 2022-05-21; the Penguins announced it 2022-05-22)"
+    },
+    {
+      "player_id": 8471724,
+      "player_name": "Kris Letang",
+      "signing_team_abbrev": "PIT",
+      "signing_date": "2022-07-07",
+      "start_season": 20222023,
+      "length_years": 6,
+      "cap_hit": 6100000,
+      "total_value": 36600000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Six-year, $36.6M contract signed shortly before he could have become a UFA. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/34206823/kris-letang-pittsburgh-penguins-reach-six-year-366-million-extension",
+          "title": "Kris Letang, Pittsburgh Penguins reach six-year, $36.6 million extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/kris-letang-agrees-to-deal-with-pittsburgh-334789940",
+          "title": "Letang agrees to six-year, $36.6 million contract with Penguins",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/kris-letang-pittsburgh-penguins-contract-extension-1.1822588",
+          "title": "Penguins, Letang agree on six-year, $36.6M extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/pittsburgh-penguins-re-sign-kris-letang-to-6-year-36-6-million-extension",
+          "title": "Penguins re-sign Kris Letang to 6-year, $36.6 million contract",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8474578,
+      "player_name": "Erik Karlsson",
+      "signing_team_abbrev": "SJS",
+      "signing_date": "2019-06-17",
+      "start_season": 20192020,
+      "length_years": 8,
+      "cap_hit": 11500000,
+      "total_value": 92000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year, $92M contract signed with San Jose before he could become a UFA. Acquired by Pittsburgh from San Jose in a three-team trade with Montreal in August 2023 (NHL.com, theScore); retained salary not verified here. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ctvnews.ca/sports/erik-karlsson-signs-8-year-us-92m-deal-with-san-jose-sharks-1.4470173",
+          "title": "Erik Karlsson signs 8-year, US$92M deal with San Jose Sharks",
+          "publisher": "CTV News",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhlpa.com/news/2-13773/sharks-sign-d-erik-karlsson-to-92m-8-year-deal",
+          "title": "Sharks sign D Erik Karlsson to $92M, 8-year deal",
+          "publisher": "NHLPA",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.reviewjournal.com/sports/golden-knights-nhl/erik-karlsson-re-signs-with-sharks-for-8-years-1689146/",
+          "title": "San Jose Sharks re-sign Erik Karlsson for 8 years, $92M",
+          "publisher": "Las Vegas Review-Journal",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/erik-karlsson-traded-to-pittsburgh-in-3-team-trade-345528364",
+          "title": "Karlsson goes to Penguins in 3-team trade with Sharks, Canadiens",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479398,
+      "player_name": "Samuel Girard",
+      "signing_team_abbrev": "COL",
+      "signing_date": "2019-07-31",
+      "start_season": 20202021,
+      "length_years": 7,
+      "cap_hit": 5000000,
+      "total_value": 35000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Seven-year, $35M extension with Colorado (cap hit runs through 2026-27). Acquired by Pittsburgh from Colorado with a 2028 second-round pick for Brett Kulak in February 2026 (Penguins release, NHL.com). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nbcsports.com/nhl/news/girard-signs-seven-year-35m-extension-with-avalanche",
+          "title": "Girard signs seven-year, $35M extension with Avalanche",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/colorado-avalanche-sign-restricted-free-agent-samuel-girard-to-a-seven-year-contract-1.1344741",
+          "title": "Colorado Avalanche sign restricted free agent Samuel Girard to a seven-year contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/penguins/news/penguins-acquire-defenseman-samuel-girard-and-a-2028-second-round-draft-pick-from-the-colorado-avalanche-in-exchange-for-brett-kulak",
+          "title": "Penguins Acquire Defenseman Samuel Girard and a 2028 Second-Round Draft Pick from the Colorado Avalanche in Exchange for Brett Kulak",
+          "publisher": "Pittsburgh Penguins (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8479638,
+      "player_name": "Justin Brazeau",
+      "signing_team_abbrev": "PIT",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1500000,
+      "total_value": 3000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year, $3M contract signed as an unrestricted free agent (last with Minnesota) on the first day of 2025 free agency. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/pittsburgh-penguins-sign-forward-justin-brazeau-to-two-year-3-million-deal-1.2329865",
+          "title": "Pittsburgh Penguins sign forward Justin Brazeau to two-year, $3 million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/07/penguins-sign-justin-brazeau-to-two-year-deal.html",
+          "title": "Penguins Sign Justin Brazeau, Caleb Jones To Two-Year Deals",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/penguins-sign-winger-justin-brazeau-to-two-year-contract",
+          "title": "Penguins sign winger Justin Brazeau to two-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477845,
+      "player_name": "Trevor van Riemsdyk",
+      "signing_team_abbrev": "PIT",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 4000000,
+      "total_value": 8000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year contract through 2027-28 signed as a free agent (last with Washington) on the first day of 2026 free agency. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/penguins/news/penguins-sign-defenseman-trevor-van-riemsdyk-to-a-two-year-contract",
+          "title": "Penguins Sign Defenseman Trevor van Riemsdyk to a Two-Year Contract",
+          "publisher": "Pittsburgh Penguins (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/pittsburgh-penguins-sign-trevor-van-riemsdyk-nhl-free-agency-news",
+          "title": "Penguins sign Trevor van Riemsdyk to two-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481725,
+      "player_name": "Elmer Soderblom",
+      "signing_team_abbrev": "DET",
+      "signing_date": "2025-07-02",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1125000,
+      "total_value": 2250000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year, one-way contract with Detroit signed as an RFA. Acquired by Pittsburgh from Detroit for a 2026 third-round pick in March 2026 (Elite Prospects, Penguins). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/redwings/news/red-wings-re-sign-elmer-soderblom-to-two-year-contract",
+          "title": "Red Wings re-sign Elmer Söderblom to two-year contract",
+          "publisher": "Detroit Red Wings (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/07/red-wings-re-sign-elmer-soderblom-to-two-year-contract.html",
+          "title": "Red Wings Re-Sign Elmer Soderblom To Two-Year Contract",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.eliteprospects.com/transfer/2026/03/06/elmer-soderblom-in-a-confirmed-transaction-to-pittsburgh-penguins/621886",
+          "title": "Elmer Söderblom joins Pittsburgh Penguins",
+          "publisher": "Elite Prospects",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481668,
+      "player_name": "Arturs Silovs",
+      "signing_team_abbrev": "PIT",
+      "signing_date": "2026-07-05",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 2800000,
+      "total_value": 2800000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year deal signed as an RFA after the arbitration filing deadline (announced 2026-07-05). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/penguins-sign-f-chinakhov-three-others-to-new-contracts/",
+          "title": "Pittsburgh Penguins sign F Chinakhov, three others to new contracts",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/penguins-sign-egor-chinakhov-three-other-rfas.html",
+          "title": "Penguins Sign Egor Chinakhov, Three Other RFAs",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "TSN and Pro Hockey Rumors both give a one-year, $2.8M deal, but neither states the cap hit separately (taken as equal to the one-year total)"
+    },
+    {
+      "player_id": 8480980,
+      "player_name": "Connor Dewar",
+      "signing_team_abbrev": "PIT",
+      "signing_date": "2026-05-07",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 2250000,
+      "total_value": 4500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year, $4.5M extension through 2027-28, announced 2026-05-07 while finishing a one-year, $1.1M deal. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/05/penguins-sign-connor-dewar-to-two-year-extension.html",
+          "title": "Penguins Sign Connor Dewar To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbsnews.com/pittsburgh/news/penguins-re-sign-dewar-and-solovyov/",
+          "title": "Penguins re-sign two free agents, Connor Dewar and Ilya Solovyov",
+          "publisher": "CBS Pittsburgh",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value confirmed by Pro Hockey Rumors and CBS Pittsburgh, but signing status (pending UFA) is not stated by the sources and is inferred"
+    },
+    {
+      "player_id": 8481481,
+      "player_name": "Blake Lizotte",
+      "signing_team_abbrev": "PIT",
+      "signing_date": "2026-01-12",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 2250000,
+      "total_value": 6750000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year, $6.75M extension signed in the final season of his two-year, $3.7M deal; he joined Pittsburgh as a free agent in 2024 (TSN). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/blake-lizotte-signs-3-year-contract-with-pittsburgh-penguins",
+          "title": "Lizotte signs 3-year, $6.75 million contract with Penguins",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/penguins-sign-f-lizotte-to-three-year-contract-extension/",
+          "title": "Pittsburgh Penguins sign forward Blake Lizotte to three-year contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value confirmed by NHL.com and TSN, but signing status (pending UFA) is not stated by the sources and is inferred"
+    },
+    {
+      "player_id": 8481582,
+      "player_name": "Nick Robertson",
+      "signing_team_abbrev": "PIT",
+      "signing_date": null,
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 3250000,
+      "total_value": 6500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year, $6.5M deal agreed as an arbitration-eligible RFA, avoiding a hearing set for 2026-07-28 (reported around 2026-07-14). Pittsburgh acquired his rights from Toronto for a 2028 fourth-round pick on 2026-07-01 (Pro Hockey Rumors). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/nicholas-robertson-signs-2-year-contract-with-pittsburgh-penguins",
+          "title": "Robertson signs 2-year, $6.5 million contract with Penguins",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/penguins-sign-nick-robertson-after-arbitration.html",
+          "title": "Penguins Sign Nick Robertson To Two-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/robertson-penguins-avoid-arbitration-with-two-year-deal/",
+          "title": "Forward Nick Robertson, Pittsburgh Penguins avoid arbitration with two-year deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "exact signing date not confirmed (reported 2026-07-14); Pro Hockey Rumors says 'through 2028-29', which does not match a two-year deal starting 2026-27"
+    },
+    {
+      "player_id": 8478438,
+      "player_name": "Tommy Novak",
+      "signing_team_abbrev": "NSH",
+      "signing_date": "2024-03-04",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 3500000,
+      "total_value": 10500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year, $10.5M extension with Nashville (2024-25 to 2026-27). Acquired by Pittsburgh from Nashville with Luke Schenn for Michael Bunting and a 2026 fourth-round pick in 2025 (Penguins release). Three-year extension with Pittsburgh ($4.65M AAV) signed 2026-07-31, starting 2027-28 (ESPN). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/predators/news/predators-sign-tommy-novak-to-three-year-10-5-million-contract",
+          "title": "Predators Sign Tommy Novak to Three-Year, $10.5 Million Contract",
+          "publisher": "Nashville Predators (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2024/03/predators-to-sign-tommy-novak-to-extension.html",
+          "title": "Predators Sign Tommy Novak To Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/penguins/news/penguins-acquire-defenseman-luke-schenn-and-forward-tommy-novak-from-nashville-in-exchange-for-michael-bunting-and-a-2026-fourth-round-draft-pick",
+          "title": "Penguins Acquire Defenseman Luke Schenn and Forward Tommy Novak from Nashville in Exchange for Michael Bunting and a 2026 Fourth-Round Draft Pick",
+          "publisher": "Pittsburgh Penguins (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49497557/penguins-sign-veteran-forward-tommy-novak-3-year-extension",
+          "title": "Penguins sign veteran forward Tommy Novak to a 3-year extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value confirmed by the Predators and Pro Hockey Rumors, but signing status (pending UFA) is not stated and is inferred"
+    },
+    {
+      "player_id": 8481527,
+      "player_name": "Kaedan Korczak",
+      "signing_team_abbrev": "VGK",
+      "signing_date": "2025-07-02",
+      "start_season": 20262027,
+      "length_years": 4,
+      "cap_hit": 3250000,
+      "total_value": 13000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Four-year, $13M extension with Vegas reported 2025-07-02, running through 2029-30 per Pro Hockey Rumors. Traded to Pittsburgh for Parker Wotherspoon (Knights On Ice); trade date not verified. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/kaedan-korczak-signs-4-year-contract-with-vegas-golden-knights",
+          "title": "Korczak signs 4-year, $13 million contract with Golden Knights",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/07/golden-knights-sign-kaedan-korczak-to-four-year-deal-jeremy-davies-to-two-year-deal.html",
+          "title": "Golden Knights Sign Kaedan Korczak To Four-Year Extension, Jeremy Davies To Two-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.knightsonice.com/golden-knights-deal-kaedan-korczak-to-penguins-for-parker-wotherspoon/",
+          "title": "Golden Knights deal Kaedan Korczak to Penguins for Parker Wotherspoon",
+          "publisher": "Knights On Ice",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value confirmed by NHL.com and Pro Hockey Rumors (via AP), but start season (2026-27, as an extension while one year remained) and signing status are inferred"
+    },
+    {
+      "player_id": 8481056,
+      "player_name": "Spencer Stastney",
+      "signing_team_abbrev": "EDM",
+      "signing_date": null,
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 1525000,
+      "total_value": 1525000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year, $1.525M extension with Edmonton announced in early July 2026 (exact date not confirmed). Acquired by Pittsburgh from Edmonton for Filip Hallander (Penguins release); trade date not verified. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/mukhamadullin-signs-two-year-contract-extension-with-oilers/",
+          "title": "Mukhamadullin signs two-year contract extension with Oilers; Stastney agrees to one-year deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/oilers/news/release-oilers-extend-shakir-mukhamadullin-spencer-stastney",
+          "title": "RELEASE: Oilers extend Shakir Mukhamadullin & Spencer Stastney",
+          "publisher": "Edmonton Oilers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nhl.com/penguins/news/penguins-acquire-defenseman-spencer-stastney-from-edmonton-in-exchange-for-filip-hallander",
+          "title": "Penguins Acquire Defenseman Spencer Stastney from Edmonton in Exchange for Filip Hallander",
+          "publisher": "Pittsburgh Penguins (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "exact signing date not confirmed (announced 2026-07-04/05); signing status not stated by the sources; expiry status unknown"
+    },
+    {
+      "player_id": 8483398,
+      "player_name": "Declan Carlile",
+      "signing_team_abbrev": "PIT",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1500000,
+      "total_value": 3000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year contract through 2027-28 signed on the first day of 2026 free agency (last with Tampa Bay). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/penguins/news/penguins-sign-defenseman-declan-carlile-to-a-two-year-contract",
+          "title": "Penguins Sign Defenseman Declan Carlile to a Two-Year Contract",
+          "publisher": "Pittsburgh Penguins (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "term and value from the Penguins release only (other reports credit a salary-cap site, so not used); signing status (UFA) inferred; expiry status unknown"
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8485414,
+      "player_name": "Ben Kindel",
+      "reason": "Three-year entry-level contract signed 2025-07-08 (2025 first-round pick); cap hit and start season not found in permitted sources.",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2025/07/penguins-sign-benjamin-kindel-to-entry-level-contract.html",
+          "title": "Penguins Sign Benjamin Kindel To Entry-Level Contract",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482993,
+      "player_name": "Avery Hayes",
+      "reason": "Two-year entry-level contract signed 2025-03-13, starting 2025-26 (Daily Faceoff); cap hit not found in permitted sources.",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/pittsburgh-penguins-sign-avery-hayes-entry-level-contract",
+          "title": "Penguins sign Avery Hayes to entry-level contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483487,
+      "player_name": "Rutger McGroarty",
+      "reason": "Three-year entry-level contract signed in August 2024 after his trade from Winnipeg; the only cap figure found was credited to a salary-cap site, so it was not used.",
+      "sources": [
+        {
+          "url": "https://pittsburghhockeynow.com/pittsburgh-penguins-sign-rutger-mcgroarty/",
+          "title": "Penguins Sign Newly Acquired Top Prospect McGroarty",
+          "publisher": "Pittsburgh Hockey Now",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483703,
+      "player_name": "Sergei Murashov",
+      "reason": "Three-year entry-level contract signed 2024-07-30; cap hit and start season not found in permitted sources.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/penguins/news/penguins-sign-goaltender-sergei-murashov-to-a-three-year-entry-level-contract",
+          "title": "Penguins Sign Goaltender Sergei Murashov to a Three-Year, Entry-Level Contract",
+          "publisher": "Pittsburgh Penguins (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8483833,
+      "player_name": "Atley Calvert",
+      "reason": "Two-year entry-level contract announced 2026-07-01 (Penguins release); cap hit not disclosed and start season not stated.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/penguins/news/penguins-sign-forward-atley-calvert-to-a-two-year-entry-level-contract",
+          "title": "Penguins Sign Forward Atley Calvert to a Two-Year Entry-Level Contract",
+          "publisher": "Pittsburgh Penguins (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    }
+  ]
+}
