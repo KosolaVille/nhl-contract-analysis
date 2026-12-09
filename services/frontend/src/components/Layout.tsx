@@ -1,8 +1,10 @@
 import { NavLink, Outlet } from "react-router-dom";
+import { ScrollToTop } from "./ScrollToTop";
 
 export function Layout() {
   return (
     <div className="app">
+      <ScrollToTop />
       <header className="topbar">
         <NavLink to="/" className="brand">
           <span className="brand-mark">◆</span> NHL Contract Analysis
