@@ -4,14 +4,16 @@ from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass
+from datetime import date
 
+from nhl_model.aging import TREND_WEIGHT, age_change, aging_curve, trend
 from nhl_model.backtest import (
     GarBySeason,
     projection_rmse,
     reliability,
     shrunk_projector,
 )
-from nhl_model.features import previous_seasons
+from nhl_model.features import age_on, previous_seasons
 from nhl_model.gar import GarRow
 from nhl_model.valuation import (
     Market,
@@ -48,16 +50,33 @@ def run(
     contracts: list[dict],
     caps: dict[int, tuple[float, float]],
     target: int,
+    birth_dates: dict[int, date] | None = None,
+    logics: frozenset[str] = frozenset(),
 ) -> Run:
+    """logics: accepted optional logics, from {"aging_curve", "trend"}."""
+    birth_dates = birth_dates or {}
     rel = reliability(gar)
     sigma = projection_rmse(shrunk_projector(rel), gar)
+    curve = aging_curve(gar, birth_dates) if "aging_curve" in logics else {}
     histories: dict[int, dict[int, list[GarRow]]] = {}
+
+    def shift(h: list[GarRow], season: int) -> float:
+        value = 0.0
+        last = max(h, key=lambda r: r.season_id)
+        born = birth_dates.get(last.player_id)
+        if curve and born is not None:
+            value += age_change(
+                curve, last.position_group, age_on(born, last.season_id), age_on(born, season)
+            )
+        if "trend" in logics:
+            value += TREND_WEIGHT * trend(h)
+        return value
 
     def projection(player_id: int, season: int) -> Projection | None:
         if season not in histories:
             histories[season] = _history(gar, season)
         h = histories[season].get(player_id)
-        return project(h, season, rel, sigma) if h else None
+        return project(h, season, rel, sigma, shift(h, season)) if h else None
 
     samples = []
     for c in contracts:

@@ -7,8 +7,8 @@ Decisions (Ville, 2026-12-09):
   shown as what RFA status saved the team.
 - Value is measured above replacement: a 0-GAR player is worth the league minimum.
 - The interval comes from the projection error measured in the backtest.
-- Categories come from the interval: Bargain if all of it is above the cap hit, Overpay if
-  all of it is below, Dead money if the projection is at or below replacement while the
+- Categories come from the 50 % interval (Q21; the 90 % interval is still shown):
+  Bargain if all of it is above the cap hit, Overpay if all of it is below, Dead money if the projection is at or below replacement while the
   cap hit is over twice the minimum, otherwise Fair.
 
 The market fit, per contract signed at season s:
@@ -27,7 +27,8 @@ from nhl_model.backtest import Reliability, per60
 from nhl_model.features import SEASON_WEIGHTS, previous_seasons
 from nhl_model.gar import COMPONENTS, GarRow
 
-Z90 = 1.645  # two-sided 90 % interval
+Z90 = 1.645  # two-sided 90 % interval (shown)
+Z50 = 0.674  # two-sided 50 % interval (decides the category)
 FULL_SEASON_TOI_SEC = 72_000  # 20 min x 60 games; ice time weights cap at this
 
 
@@ -50,12 +51,21 @@ class Projection:
     gar: float
     gar_low: float
     gar_high: float
+    gar_low50: float = 0.0
+    gar_high50: float = 0.0
 
 
 def project(
-    history: list[GarRow], target: int, rel: Reliability, sigma_per60: float
+    history: list[GarRow],
+    target: int,
+    rel: Reliability,
+    sigma_per60: float,
+    rate_shift: float = 0.0,
 ) -> Projection | None:
-    """Shrunk per-60 rates from the three seasons before target, times expected ice time."""
+    """Shrunk per-60 rates from the three seasons before target, times expected ice time.
+
+    rate_shift (GAR per 60) is added on top, as the "aging" component: the aging curve
+    and, if accepted, the player's own trend."""
     by_season = {r.season_id: r for r in history}
     used = []
     for w, sid in zip(SEASON_WEIGHTS, previous_seasons(target), strict=True):
@@ -78,9 +88,12 @@ def project(
         raw = blend(lambda r, c=c: r.components[c])
         k = rel.weight.get((pos, c), 0.0)
         comps[c] = (k * raw + (1 - k) * rel.mean.get((pos, c), 0.0)) * hours
+    if rate_shift:
+        comps["aging"] = rate_shift * hours
     repl = blend(lambda r: r.replacement) * hours
     gar = sum(comps.values()) - repl
     half = Z90 * sigma_per60 * hours
+    half50 = Z50 * sigma_per60 * hours
     return Projection(
         player_id=history[0].player_id,
         target=target,
@@ -91,6 +104,8 @@ def project(
         gar=round(gar, 3),
         gar_low=round(gar - half, 3),
         gar_high=round(gar + half, 3),
+        gar_low50=round(gar - half50, 3),
+        gar_high50=round(gar + half50, 3),
     )
 
 
@@ -133,6 +148,8 @@ class Valuation:
     value: float
     value_low: float
     value_high: float
+    value_low50: float
+    value_high50: float
     surplus: float
     category: str
     rfa_saving: float | None  # what the RFA status saved, for RFA deals
@@ -161,6 +178,8 @@ def value_contract(
     v = dollars(p.gar, cap, min_salary, market)
     lo = dollars(p.gar_low, cap, min_salary, market)
     hi = dollars(p.gar_high, cap, min_salary, market)
+    lo50 = dollars(p.gar_low50, cap, min_salary, market)
+    hi50 = dollars(p.gar_high50, cap, min_salary, market)
     parts = dict(p.components)
     parts["replacement"] = -p.replacement
     factors = sorted(parts.items(), key=lambda kv: abs(kv[1]), reverse=True)[:n_factors]
@@ -168,8 +187,10 @@ def value_contract(
         value=round(v),
         value_low=round(lo),
         value_high=round(hi),
+        value_low50=round(lo50),
+        value_high50=round(hi50),
         surplus=round(v - cap_hit),
-        category=category(cap_hit, p.gar, lo, hi, min_salary),
+        category=category(cap_hit, p.gar, lo50, hi50, min_salary),
         rfa_saving=round(-market.rfa_discount_pct * cap) if signing_status == "RFA" else None,
         factors=[(k, round(g, 2)) for k, g in factors],
     )

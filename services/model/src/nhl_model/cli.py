@@ -1,7 +1,7 @@
 """nhl-model features --from-season 20182019 --to-season 20262027
 nhl-model gar --from-season 20152016 --to-season 20252026
 nhl-model backtest
-nhl-model value --season 20262027"""
+nhl-model value --season 20262027 --with aging_curve,trend"""
 
 from __future__ import annotations
 
@@ -13,11 +13,13 @@ from dataclasses import asdict
 from nhl_core.config import get_settings
 from nhl_core.db import connect
 
+from nhl_model.aging import candidates
 from nhl_model.backtest import compare, naive_projector, reliability, shrunk_projector
 from nhl_model.gar import Params, season_gar
 from nhl_model.pipeline import run as run_valuation
 from nhl_model.repository import (
     build_season,
+    load_birth_dates,
     load_caps,
     load_contracts,
     load_gar,
@@ -46,6 +48,12 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("backtest", help="Reliability-shrunk projection vs naive, 2018-19..2025-26")
     v = sub.add_parser("value", help="Price per goal and every contract's value for a season")
     v.add_argument("--season", type=int, default=20262027)
+    v.add_argument(
+        "--with",
+        dest="with_logic",
+        default="",
+        help="accepted optional logics, comma-separated: aging_curve,trend",
+    )
     args = parser.parse_args(argv)
 
     with connect(get_settings().database_url) as conn:
@@ -68,9 +76,28 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{t}  naive {fmt(b)}  shrunk {fmt(c)}")
             print(f"wins {result.wins}/{len(result.seasons)}  passed={result.passed}")
             save_backtest(conn, "reliability_shrinkage", "naive", result, asdict(Params()))
+            shrunk = shrunk_projector(rel)
+            births = load_birth_dates(conn)
+            for name, candidate in candidates(shrunk, gar, births).items():
+                res = compare(shrunk, candidate, gar)
+                print(f"-- {name} vs reliability_shrinkage")
+                for t, (b, c) in sorted(res.seasons.items()):
+                    fmt = lambda v: "   -  " if v is None else f"{v:6.3f}"  # noqa: E731
+                    print(f"{t}  base {fmt(b)}  {name} {fmt(c)}")
+                print(f"wins {res.wins}/{len(res.seasons)}  passed={res.passed}")
+                save_backtest(conn, name, "reliability_shrinkage", res, {})
         elif args.cmd == "value":
             caps = load_caps(conn)
-            r = run_valuation(load_gar(conn), load_contracts(conn), caps, args.season)
+            logics = frozenset(x for x in args.with_logic.split(",") if x)
+            r = run_valuation(
+                load_gar(conn),
+                load_contracts(conn),
+                caps,
+                args.season,
+                load_birth_dates(conn),
+                logics,
+            )
+            print(f"logics: {', '.join(sorted(logics)) or 'none'}")
             n = save_values(conn, args.season, r.market, r.sigma_per60, r.valued)
             cap = caps[args.season][0]
             print(f"market fit on {r.market.n} UFA/RFA contracts")

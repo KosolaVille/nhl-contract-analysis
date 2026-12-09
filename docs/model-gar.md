@@ -56,3 +56,21 @@ column names for penalties, takeaways and giveaways are read from the stored CSV
 4. Results go to `model.market_fit` and `model.contract_value` (top 4 components as factors).
 
 Skaters only; goalies are step 5. Contracts of players without NHL history are skipped.
+
+# Step 4: aging curves and development trend
+
+`nhl-model backtest` now also tests, against the reliability-shrunk projection:
+
+- `aging_curve`: the expected change in GAR/60 from the player's age in his latest season
+  to his age in the target season (delta method per position; the curve for a target is
+  estimated from season pairs before it only).
+- `aging_curve+trend`: the same plus half of the player's own GAR/60 slope over his prior
+  seasons ("does his production show development").
+
+A logic that passes (5 of 8 seasons) and that Ville approves is switched on with
+`nhl-model value --with aging_curve,trend`. It shows up as the `aging` component.
+
+Categories now use the 50 % interval (`value_low50`/`value_high50`); the 90 % interval is
+kept for display.
+
+Known bias: birth dates exist only for current players, so curves come from survivors.
