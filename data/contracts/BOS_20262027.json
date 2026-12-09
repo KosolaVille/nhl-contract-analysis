@@ -1,0 +1,782 @@
+{
+  "team": "BOS",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8479987,
+      "player_name": "Morgan Geekie",
+      "signing_team_abbrev": "BOS",
+      "signing_date": "2025-06-29",
+      "start_season": 20252026,
+      "length_years": 6,
+      "cap_hit": 5500000,
+      "total_value": 33000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed before free agency; runs through 2030-31. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/morgan-geekie-signs-six-year-contract-with-bruins",
+          "title": "Geekie signs 6-year, $33 million contract with Bruins",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.boston.com/sports/boston-bruins/2025/06/29/boston-bruins-morgan-geekie-contract-extension-nhl-hockey/",
+          "title": "Bruins sign Morgan Geekie to six-year, $33 million contract extension",
+          "publisher": "Boston.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8485395,
+      "player_name": "James Hagens",
+      "signing_team_abbrev": "BOS",
+      "signing_date": "2026-04-08",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 986250,
+      "total_value": 2958750,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year ELC signed out of Boston College late in 2025-26; PHR reports $1M in 'A' bonuses. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/bruins-sign-top-draft-pick-hagens-to-three-year-entry-level-contract/",
+          "title": "Boston Bruins sign top draft pick James Hagens to three-year entry-level contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/08/salary-cap-deep-dive-boston-bruins-10.html",
+          "title": "Salary Cap Deep Dive: Boston Bruins",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit and expiry (2027-28) from one publisher (PHR cap deep dive); start season inferred from expiry"
+    },
+    {
+      "player_id": 8483930,
+      "player_name": "Ivan Ivan",
+      "signing_team_abbrev": "BOS",
+      "signing_date": "2026-06-28",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year, two-way deal through 2026-27; signed the day after Boston acquired him (from Colorado's organization) for Fabian Lysell. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/bruins/news/bruins-sign-ivan-ivan-to-one-year-contract",
+          "title": "Bruins Sign Ivan Ivan to One-Year Contract",
+          "publisher": "Boston Bruins (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/06/bruins-sign-ivan-ivan-to-one-year-contract-extension.html",
+          "title": "Bruins Sign Ivan Ivan To One-Year Contract Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing status inferred; date derived from 'Sunday' in a report dated 2026-06-29"
+    },
+    {
+      "player_id": 8479661,
+      "player_name": "Tanner Jeannot",
+      "signing_team_abbrev": "BOS",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 5,
+      "cap_hit": 3400000,
+      "total_value": 17000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as an unrestricted free agent. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/tanner-jeannot-signs-5-year-contract-with-boston-bruins",
+          "title": "Jeannot signs 5-year, $17 million contract with Bruins",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/article/grading-tanner-jeannot-5-17-000807810.html",
+          "title": "Grading Tanner Jeannot's 5-year, $17 million contract with Bruins",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480355,
+      "player_name": "Mark Kastelic",
+      "signing_team_abbrev": "BOS",
+      "signing_date": "2025-01-03",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 1566667,
+      "total_value": 4700000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension through 2027-28; acquired from Ottawa in 2024. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/boston-bruins-sign-mark-kastelic-to-three-year-extension-1.2229308",
+          "title": "Boston Bruins sign Mark Kastelic to three-year extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.pressherald.com/2025/01/03/bruins-give-mark-kastelic-three-year-contract-extension/",
+          "title": "Bruins give Mark Kastelic three-year contract extension",
+          "publisher": "Portland Press Herald",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing status (RFA) inferred; start season inferred from expiry 2027-28"
+    },
+    {
+      "player_id": 8482177,
+      "player_name": "Marat Khusnutdinov",
+      "signing_team_abbrev": "BOS",
+      "signing_date": "2025-06-29",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 925000,
+      "total_value": 1850000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Acquired from Minnesota at the 2025 trade deadline. Signed a three-year, $11.85M ($3.95M AAV) extension announced 2026-10-21, expected to start 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/bruins-re-sign-marat-khusnutdinov-to-a-two-year-deal-worth-1-85-million-1.2328937",
+          "title": "Bruins re-sign Marat Khusnutdinov to a two-year deal worth $1.85 million",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/boston-bruins-sign-marat-khusnutdinov-michael-callahan-contract-nhl",
+          "title": "Bruins sign Marat Khusnutdinov, Michael Callahan to contracts",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.yardbarker.com/nhl/articles/bruins_sign_khusnutdinov_to_contract_extension/s1_16448_44457786",
+          "title": "Bruins Sign Khusnutdinov to Contract Extension",
+          "publisher": "Yardbarker",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476374,
+      "player_name": "Sean Kuraly",
+      "signing_team_abbrev": "BOS",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1850000,
+      "total_value": 3700000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Returned to Boston as a UFA from Columbus. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2025/07/bruins-to-sign-michael-eyssimont-sean-kuraly-to-two-year-deals.html",
+          "title": "Bruins Sign Michael Eyssimont, Sean Kuraly, Matej Blumel, Alex Steeves",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://bostonhockeynow.com/2025/07/01/boston-bruins-news-nhl-free-agency-sean-kuraly-eyssimont-blumel-07-01-2025/",
+          "title": "Bruins Re-Sign Sean Kuraly, Add Others for Forward Depth",
+          "publisher": "Boston Hockey Now",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit confirmed by one publisher (PHR) in two articles; second publisher not checked for value"
+    },
+    {
+      "player_id": 8477496,
+      "player_name": "Elias Lindholm",
+      "signing_team_abbrev": "BOS",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 7,
+      "cap_hit": 7750000,
+      "total_value": 54250000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a UFA (last with Vancouver); runs through 2030-31. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nbcsportsboston.com/nhl/boston-bruins/bruins-elias-lindholm-contract-nhl-free-agents/626130/",
+          "title": "2024 NHL free agents: Bruins, Elias Lindholm agree to 7-year contract",
+          "publisher": "NBC Sports Boston",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2024/07/bruins-sign-elias-lindholm-nikita-zadorov.html",
+          "title": "Bruins Sign Elias Lindholm, Nikita Zadorov",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and $54.25M total seen only in headlines/snippets; full articles not read (fetch budget exhausted)"
+    },
+    {
+      "player_id": 8483489,
+      "player_name": "Fraser Minten",
+      "signing_team_abbrev": "TOR",
+      "signing_date": "2022-10-13",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 879166,
+      "total_value": 2637498,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year ELC signed with Toronto; acquired by Boston from Toronto at the 2025 trade deadline (Brandon Carlo trade). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/mapleleafs/news/maple-leafs-sign-forward-fraser-minten-to-a-three-year-entry-level-con-336325800",
+          "title": "Maple Leafs Sign Forward Fraser Minten to a Three-year, Entry-level Contract",
+          "publisher": "Toronto Maple Leafs (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/08/salary-cap-deep-dive-boston-bruins-10.html",
+          "title": "Salary Cap Deep Dive: Boston Bruins",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit from one publisher (PHR cap deep dive); start season inferred from 2026-27 expiry (ELC slid); signing date from report date"
+    },
+    {
+      "player_id": 8479999,
+      "player_name": "Casey Mittelstadt",
+      "signing_team_abbrev": "COL",
+      "signing_date": "2024-06-25",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 5750000,
+      "total_value": 17250000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Colorado; traded to Boston on 2025-03-07 for Charlie Coyle (with prospect William Zellers and a 2025 2nd). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/40429561/avalanche-re-sign-casey-mittelstadt-three-year-contract",
+          "title": "Avalanche re-sign Casey Mittelstadt to three-year contract",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thehockeynews.com/nhl/colorado-avalanche/latest-news/avalanche-re-sign-casey-mittelstadt-to-multi-year-deal",
+          "title": "Avalanche re-sign Casey Mittelstadt to multi-year deal",
+          "publisher": "The Hockey News",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/charlie-coyle-traded-to-avalanche-by-bruins-for-casey-mittelstadt",
+          "title": "Coyle traded to Avalanche by Bruins for Mittelstadt",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477956,
+      "player_name": "David Pastrnak",
+      "signing_team_abbrev": "BOS",
+      "signing_date": "2023-03-02",
+      "start_season": 20232024,
+      "length_years": 8,
+      "cap_hit": 11250000,
+      "total_value": 90000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension through 2030-31. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.cbssports.com/nhl/news/bruins-sign-david-pastrnak-to-eight-year-90-million-contract-extension/",
+          "title": "Bruins sign David Pastrnak to eight-year, $90 million contract extension",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.boston.com/sports/boston-bruins/2023/03/02/bruins-sign-david-pastrnak-contract-extension-salary/",
+          "title": "Bruins sign David Pastrnak to 8-year, $90 million contract extension",
+          "publisher": "Boston.com",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "pending-UFA status at extension from general knowledge, not a cited source; PHR 2026 deep dive lists $11.5MM vs $90M/8 = $11.25M"
+    },
+    {
+      "player_id": 8482175,
+      "player_name": "JJ Peterka",
+      "signing_team_abbrev": "UTA",
+      "signing_date": "2025-06-26",
+      "start_season": 20252026,
+      "length_years": 5,
+      "cap_hit": 7700000,
+      "total_value": 38500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Utah the day Utah acquired him from Buffalo. Traded to Boston on 2026-06-26 for two first-round picks; no retained salary reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/utah-mammoth-swing-major-deal-acquire-f-jj-peterka-from-buffalo-sabres-1.2326997",
+          "title": "Mammoth acquire F Peterka from Sabres, sign him to five-year, $38.5M contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/topic/trade-coverage/jj-peterka-traded-to-boston-bruins-by-utah-mammoth-for-two-first-round-picks",
+          "title": "Peterka traded to Bruins by Mammoth for 2 1st-round picks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483505,
+      "player_name": "Matthew Poitras",
+      "signing_team_abbrev": "BOS",
+      "signing_date": "2026-09-16",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year, two-way contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/09/bruins-sign-matthew-poitras-to-one-year-deal.html",
+          "title": "Bruins Sign Matthew Poitras To One-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/bruins-sign-rfa-poitras-to-one-year-two-way-contract-extension/",
+          "title": "Boston Bruins sign RFA Matt Poitras to one-year, two-way contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "NHL salary ($850K) from one publisher; cap hit assumed equal to NHL salary"
+    },
+    {
+      "player_id": 8478401,
+      "player_name": "Pavel Zacha",
+      "signing_team_abbrev": "BOS",
+      "signing_date": null,
+      "start_season": 20232024,
+      "length_years": 4,
+      "cap_hit": 4750000,
+      "total_value": 19000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension through 2026-27, announced 2023-01-14/15 (exact signing date not confirmed). Acquired from New Jersey for Erik Haula (2022). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/pavel-zacha-signs-4-year-contract-with-boston-bruins-339962724",
+          "title": "Zacha signs 4-year, $19 million contract with Bruins",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.boston.com/sports/boston-bruins/2023/01/15/bruins-sign-pavel-zacha-to-four-year-19-million-contract-extension/",
+          "title": "Bruins sign Pavel Zacha to four-year, $19 million contract extension",
+          "publisher": "Boston.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481219,
+      "player_name": "Jonathan Aspirot",
+      "signing_team_abbrev": "BOS",
+      "signing_date": "2026-01-11",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 887500,
+      "total_value": 1775000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension through 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/bruins-sign-journeyman-defenceman-aspirot-to-two-year-extension/",
+          "title": "Bruins sign journeyman defenceman Jonathan Aspirot to two-year extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/01/bruins-sign-jonathan-aspirot-to-two-year-extension.html",
+          "title": "Bruins Sign Jonathan Aspirot To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing status (pending UFA) inferred; start season inferred from 'through 2027-28'"
+    },
+    {
+      "player_id": 8478840,
+      "player_name": "Will Borgen",
+      "signing_team_abbrev": "NYR",
+      "signing_date": "2025-01-25",
+      "start_season": 20252026,
+      "length_years": 5,
+      "cap_hit": 4100000,
+      "total_value": 20500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed with the Rangers as a pending UFA; traded to Boston on 2026-07-01 for a 2027 2nd and a conditional 2028 3rd. No retained salary reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/will-borgen-signs-five-year-contract-with-new-york-rangers",
+          "title": "Borgen signs 5-year, $20.5 million contract with Rangers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/new-york-rangers-sign-d-will-borgen-to-five-year-20-5-m-extension-1.2241906",
+          "title": "New York Rangers sign D Will Borgen to five-year, $20.5 M extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/bruins-acquire-will-borgen-from-rangers.html",
+          "title": "Bruins Acquire William Borgen From Rangers",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483017,
+      "player_name": "Frederic Brunet",
+      "signing_team_abbrev": "BOS",
+      "signing_date": "2026-03-09",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 875000,
+      "total_value": 1750000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-way in 2026-27, one-way in 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/03/bruins-sign-frederic-brunet-to-two-year-extension.html",
+          "title": "Bruins Sign Frederic Brunet To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/boston-bruins-sign-defenseman-frederic-brunet-two-year-contract-extension-nhl-news",
+          "title": "Bruins sign Frederic Brunet to two-year extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477365,
+      "player_name": "Connor Clifton",
+      "signing_team_abbrev": "BOS",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 2250000,
+      "total_value": 4500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Returned to Boston as an unrestricted free agent. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/connor-clifton-signs-2-year-contract-with-boston-bruins",
+          "title": "Clifton signs 2-year, $4.5 million contract with Bruins",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/bruins-sign-connor-clifton-to-two-year-deal.html",
+          "title": "Bruins Sign Connor Clifton To Two-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476854,
+      "player_name": "Hampus Lindholm",
+      "signing_team_abbrev": "BOS",
+      "signing_date": "2022-03-20",
+      "start_season": 20222023,
+      "length_years": 8,
+      "cap_hit": 6500000,
+      "total_value": 52000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed with Boston one day after his trade from Anaheim; runs through 2029-30. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/33556514/boston-bruins-new-defenseman-hampus-lindholm-reach-eight-year-52-million-extension",
+          "title": "Boston Bruins, new defenseman Hampus Lindholm reach 8-year, $52 million extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://bostonhockeynow.com/2022/03/20/hampus-lindholm-bruins-sign-lindholm-to-eight-year-52-million-contract-extension/",
+          "title": "Bruins Sign Lindholm To Eight-Year, $52 Million Contract Extension",
+          "publisher": "Boston Hockey Now",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482511,
+      "player_name": "Mason Lohrei",
+      "signing_team_abbrev": "BOS",
+      "signing_date": null,
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 3200000,
+      "total_value": 6400000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension announced around 2025-06-23 (exact date not confirmed); expires 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/mason-lohrei-signs-2-year-contract-with-boston-bruins",
+          "title": "Lohrei signs 2-year, $6.4 million contract with Bruins",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/boston-bruins-sign-defenceman-mason-lohrei-to-two-year-6-4-million-extension-1.2325548",
+          "title": "Boston Bruins sign defenceman Mason Lohrei to two-year, $6.4 million extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479325,
+      "player_name": "Charlie McAvoy",
+      "signing_team_abbrev": "BOS",
+      "signing_date": "2021-10-15",
+      "start_season": 20222023,
+      "length_years": 8,
+      "cap_hit": 9500000,
+      "total_value": 76000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension through 2029-30. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/32405417/boston-bruins-charlie-mcavoy-agree-8-year-76m-extension-source-says",
+          "title": "Boston Bruins, Charlie McAvoy reach 8-year, $76M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbssports.com/nhl/news/bruins-sign-defenseman-charlie-mcavoy-to-eight-year-76-million-contract-extension/",
+          "title": "Bruins sign defenseman Charlie McAvoy to eight-year, $76 million contract extension",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477507,
+      "player_name": "Nikita Zadorov",
+      "signing_team_abbrev": "BOS",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 6,
+      "cap_hit": 5000000,
+      "total_value": 30000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a UFA from Vancouver; runs through 2029-30. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://sports.yahoo.com/2024-nhl-free-agents-bruins-163902693.html",
+          "title": "Bruins, Nikita Zadorov agree to six-year contract in free agency",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/08/salary-cap-deep-dive-boston-bruins-10.html",
+          "title": "Salary Cap Deep Dive: Boston Bruins",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit seen in one publisher's listing (PHR); full articles not read (fetch budget exhausted)"
+    },
+    {
+      "player_id": 8480022,
+      "player_name": "Michael DiPietro",
+      "signing_team_abbrev": "BOS",
+      "signing_date": "2025-06-30",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 812500,
+      "total_value": 1625000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Expires after 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/boston-bruins-re-sign-henri-jokiharju-johnny-beecher-michael-dipietro",
+          "title": "Bruins re-sign Jokiharju, Beecher and DiPietro",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/bruins/news/bruins-agree-to-terms-with-henri-jokiharju-john-beecher-and-michael-dipietro",
+          "title": "Bruins Agree to Terms with Henri Jokiharju, John Beecher and Michael DiPietro",
+          "publisher": "Boston Bruins (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "cap hit from one publisher (Daily Faceoff); signing status inferred; date is report date"
+    },
+    {
+      "player_id": 8480280,
+      "player_name": "Jeremy Swayman",
+      "signing_team_abbrev": "BOS",
+      "signing_date": "2024-10-06",
+      "start_season": 20242025,
+      "length_years": 8,
+      "cap_hit": 8250000,
+      "total_value": 66000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Runs through 2031-32. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.co.uk/nhl/story/_/id/41640179/bruins-sign-goalie-jeremy-swayman-8-year-66m-contract",
+          "title": "Bruins sign goalie Jeremy Swayman to 8-year, $66M contract",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsportsboston.com/nhl/boston-bruins/jeremy-swayman-contract-salary-cap-hit/627984/",
+          "title": "Bruins goalie Jeremy Swayman signs eight-year, $66 million contract",
+          "publisher": "NBC Sports Boston",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ],
+  "unresolved": []
+}

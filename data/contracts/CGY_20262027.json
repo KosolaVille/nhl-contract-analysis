@@ -1,0 +1,1005 @@
+{
+  "team": "CGY",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8474150,
+      "player_name": "Mikael Backlund",
+      "signing_team_abbrev": "CGY",
+      "signing_date": "2025-09-17",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 3250000,
+      "total_value": 6500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension signed during the final season of his previous two-year deal; first season 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/flames-sign-captain-backlund-to-two-year-65-million-contract-extension/",
+          "title": "Calgary Flames sign captain Mikael Backlund to two-year, $6.5 million contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://flamesnation.ca/news/flames-sign-captain-mikael-backlund-to-two-year-extension-3-25-million-starting-in-2026-27",
+          "title": "Flames sign captain Mikael Backlund to two year extension ($3.25 million AAV) starting in 2026-27",
+          "publisher": "FlamesNation",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/flames/news/backlund-signs-two-year-extension",
+          "title": "Backlund Signs Two-Year Extension",
+          "publisher": "Calgary Flames (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8484154,
+      "player_name": "Jonathan Castagna",
+      "signing_team_abbrev": "CGY",
+      "signing_date": "2026-03-30",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 1075000,
+      "total_value": 3225000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "College signing; entry-level contract begins 2026-27 (finished 2025-26 on an AHL amateur tryout). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/flames/news/flames-sign-jonathan-castagna",
+          "title": "Flames Sign Jonathan Castagna",
+          "publisher": "Calgary Flames (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.yardbarker.com/nhl/articles/flames_sign_college_forward_jonathan_castagna_to_entry_level_deal_3_years_1075_million_aav/s1_15227_43667033",
+          "title": "Flames sign college forward Jonathan Castagna to entry-level deal (3 years, $1.075 million AAV)",
+          "publisher": "FlamesNation (via Yardbarker)",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "AAV ($1.075M) confirmed by one publisher (FlamesNation); expiry status inferred"
+    },
+    {
+      "player_id": 8482679,
+      "player_name": "Matt Coronato",
+      "signing_team_abbrev": "CGY",
+      "signing_date": "2025-05-03",
+      "start_season": 20252026,
+      "length_years": 7,
+      "cap_hit": 6500000,
+      "total_value": 45500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Seven-year extension signed at the end of his entry-level contract (no bridge deal). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/flames/news/flames-sign-matt-coronato-to-extension-03-05-25",
+          "title": "Flames Sign Matt Coronato To Extension",
+          "publisher": "Calgary Flames (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://clutchpoints.com/nhl/calgary-flames/flames-news-matt-coronato-signs-huge-7-year-45-5-million-contract-extension",
+          "title": "Flames news: Matt Coronato signs huge 7-year, $45.5 million contract extension",
+          "publisher": "ClutchPoints",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.yardbarker.com/nhl/articles/flames_re_sign_forward_matt_coronato_to_seven_year_contract_65_million_aav/s1_15227_42145768",
+          "title": "Flames re-sign forward Matt Coronato to seven-year contract ($6.5 million AAV)",
+          "publisher": "FlamesNation (via Yardbarker)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/05/flames-sign-matt-coronato-to-seven-year-extension.html",
+          "title": "Flames Sign Matt Coronato To Seven-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480797,
+      "player_name": "Joel Farabee",
+      "signing_team_abbrev": "PHI",
+      "signing_date": "2021-09-02",
+      "start_season": 20222023,
+      "length_years": 6,
+      "cap_hit": 5000000,
+      "total_value": 30000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed with Philadelphia at the end of his entry-level contract. Traded by Philadelphia to Calgary with Morgan Frost for Andrei Kuzmenko, Jakob Pelletier and picks (2025-01-30/31). No retained salary reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nbcsports.com/philadelphia/flyers/flyers-joel-farabee-signs-6-year-30-million-contract-extension",
+          "title": "Flyers' Joel Farabee signs 6-year, $30 million contract extension",
+          "publisher": "NBC Sports Philadelphia",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/32133002/after-leading-philadelphia-flyers-goals-joel-farabee-lands-six-year-extension",
+          "title": "After leading Philadelphia Flyers in goals, Joel Farabee lands six-year, $30 million extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.inquirer.com/flyers/flyers-sign-joel-farabee-extension-20210902.html",
+          "title": "Flyers betting on Joel Farabee to keep progressing, sign him to six-year, $30 million extension",
+          "publisher": "The Philadelphia Inquirer",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/flames/news/flames-acquire-frost-farabee",
+          "title": "Flames Acquire Frost, Farabee",
+          "publisher": "Calgary Flames (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8480028,
+      "player_name": "Morgan Frost",
+      "signing_team_abbrev": "CGY",
+      "signing_date": "2025-07-03",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 4375000,
+      "total_value": 8750000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Acquired from Philadelphia with Joel Farabee (January 2025), then re-signed by Calgary. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/flames/news/flames-re-sign-morgan-frost-03-07-25",
+          "title": "Flames Re-Sign Morgan Frost",
+          "publisher": "Calgary Flames (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3307650/amp",
+          "title": "Flames sign Frost to 2-year, $8.75M extension",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/calgary-flames-morgan-frost-agree-to-two-year-contract-extension-1.2330306",
+          "title": "Calgary Flames, Morgan Frost agree to two-year contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/07/flames-sign-morgan-frost-to-two-year-extension.html",
+          "title": "Flames Sign Morgan Frost To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "RFA pre-signing status inferred (end of previous contract, player under 27); not stated by sources"
+    },
+    {
+      "player_id": 8484860,
+      "player_name": "Matvei Gridin",
+      "signing_team_abbrev": "CGY",
+      "signing_date": "2024-07-05",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 975000,
+      "total_value": 2925000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "2024 first-round pick (28th overall). Entry-level contract slid for 2024-25. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/flames/news/flames-sign-gridin-to-entry-level-contract",
+          "title": "Flames Sign Gridin To Entry Level Contract",
+          "publisher": "Calgary Flames (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nhl.com/news/zayne-parekh-matvei-gridin-sign-entry-level-contracts-with-calgary-flames",
+          "title": "Parekh, Gridin each sign 3-year, entry-level contract with Flames",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/09/salary-cap-deep-dive-calgary-flames-9.html",
+          "title": "Salary Cap Deep Dive: Calgary Flames",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "NHL.com gives $975,000 AAV but a Pro Hockey Rumors cap overview lists $953,750; start season inferred (slid in 2024-25; PHR lists expiry 2027-28)"
+    },
+    {
+      "player_id": 8476456,
+      "player_name": "Jonathan Huberdeau",
+      "signing_team_abbrev": "CGY",
+      "signing_date": "2022-08-04",
+      "start_season": 20232024,
+      "length_years": 8,
+      "cap_hit": 10500000,
+      "total_value": 84000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed shortly after his acquisition from Florida (summer 2022), in the final year of his previous contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/flames-huberdeau-signs-eight-year-contract-extension-335188644",
+          "title": "Huberdeau signs eight-year, $84 million contract extension with Flames",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/34349352/calgary-flames-jonathan-huberdeau-putting-final-touches-8-year-84-million-extension",
+          "title": "Calgary Flames sign Jonathan Huberdeau to 8-year, $84 million extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbc.ca/sports/hockey/nhl/nhl-jonathan-huberdeau-calgary-flames-signs-8-year-extension-1.6542162",
+          "title": "Flames sign newly acquired star Huberdeau to 8-year, $84 million US extension",
+          "publisher": "CBC Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483609,
+      "player_name": "Adam Klapka",
+      "signing_team_abbrev": "CGY",
+      "signing_date": "2025-06-10",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1250000,
+      "total_value": 2500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.thescore.com/nhl/news/3298555",
+          "title": "Flames sign Klapka to 2-year, $2.5M contract",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/calgary-flames-sign-adam-klapka-two-year-contract-extension-nhl-free-agency",
+          "title": "Flames sign Adam Klapka to two-year extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "RFA pre-signing status inferred (end of previous contract, player under 27); not stated by sources"
+    },
+    {
+      "player_id": 8479423,
+      "player_name": "Alex Nylander",
+      "signing_team_abbrev": "CGY",
+      "signing_date": "2026-09-25",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year, two-way contract after attending training camp on a professional tryout; previously with Toronto's AHL affiliate. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/flames-sign-left-winger-nylander-to-one-year-contract/",
+          "title": "Calgary Flames sign left-winger Alex Nylander to one-year contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/flames/news/flames-sign-alex-nylander",
+          "title": "Flames Sign Alex Nylander",
+          "publisher": "Calgary Flames (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/alex-nylander-calgary-flames-one-year-nhl-contract-signing-news-transactions",
+          "title": "Flames sign Alex Nylander to one-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value ($850,000) confirmed by one publisher (TSN); signing date taken from TSN publication date"
+    },
+    {
+      "player_id": 8482747,
+      "player_name": "Brennan Othmann",
+      "signing_team_abbrev": "CGY",
+      "signing_date": "2026-09-18",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 975000,
+      "total_value": 975000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year, two-way contract. Acquired from the NY Rangers for Jacob Battaglia at the 2026 trade deadline. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/flames/news/flames-re-sign-forward-brennan-othmann",
+          "title": "Flames Re-Sign Forward Brennan Othmann",
+          "publisher": "Calgary Flames (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/09/flames-sign-brennan-othmann-to-one-year-deal.html",
+          "title": "Flames Sign Brennan Othmann To One-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thehockeynews.com/nhl/calgary-flames/latest-news/flames-re-sign-brennan-othmann-to-one-year-two-way-contract",
+          "title": "Flames Re-Sign Brennan Othmann to One-Year, Two-Way Contract",
+          "publisher": "The Hockey News",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "AAV ($975,000) from the team's announcement only; expiry status inferred"
+    },
+    {
+      "player_id": 8481028,
+      "player_name": "Martin Pospisil",
+      "signing_team_abbrev": "CGY",
+      "signing_date": "2025-07-30",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 2500000,
+      "total_value": 7500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year extension signed during his previous two-year deal; first season 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/calgary-flames-sign-martin-pospisil-three-year-contract-extension-nhl",
+          "title": "Flames sign Martin Pospisil to three-year contract extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://flamesnation.ca/news/flames-sign-forward-martin-pospisil-to-three-year-extension-2-5-million-aav",
+          "title": "Flames sign forward Martin Pospisil to three year extension ($2.5 million AAV)",
+          "publisher": "FlamesNation",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "RFA pre-signing status inferred (end of previous contract, player under 27); not stated by sources"
+    },
+    {
+      "player_id": 8481068,
+      "player_name": "Yegor Sharangovich",
+      "signing_team_abbrev": "CGY",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 5,
+      "cap_hit": 5750000,
+      "total_value": 28750000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": true,
+      "clause_notes": "Modified 10-team no-trade clause effective from 2025-26 (ClutchPoints).",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/yegor-sharangovich-signs-5-year-contract-with-calgary-flames",
+          "title": "Sharangovich signs 5-year, $28.75 million contract with Flames",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://flamesnation.ca/news/calgary-flames-sign-yegor-sharangovich-to-five-year-extension-5-75-million-aav",
+          "title": "Calgary Flames sign Yegor Sharangovich to five year extension ($5.75 million AAV)",
+          "publisher": "FlamesNation",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://ca.sports.yahoo.com/news/flames-sign-yegor-sharangovich-five-163736917.html",
+          "title": "Yegor Sharangovich agrees to five-year extension with Calgary Flames",
+          "publisher": "The Canadian Press (Yahoo Sports)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://clutchpoints.com/nhl/calgary-flames/why-flames-must-trade-yegor-sharangovich-no-trade-clause",
+          "title": "Why Flames must trade Yegor Sharangovich before no-trade clause begins",
+          "publisher": "ClutchPoints",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "start season inferred from signing date (a Pro Hockey Rumors cap overview lists expiry 2029-30, which conflicts); RFA status inferred"
+    },
+    {
+      "player_id": 8476458,
+      "player_name": "Ryan Strome",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2022-07-13",
+      "start_season": 20222023,
+      "length_years": 5,
+      "cap_hit": 5000000,
+      "total_value": 25000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Anaheim as a free agent from the NY Rangers. Acquired by Calgary from Anaheim for a draft pick at the 2026 trade deadline (2026-03-06). Retained salary not reported in headlines (cap hit reported as $5M with Calgary). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/ducks/news/ducks-sign-ryan-strome-to-five-year-contract-334977974",
+          "title": "Ducks Sign Ryan Strome to Five-Year Contract",
+          "publisher": "Anaheim Ducks (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/anaheim-ducks-sign-ryan-strome-to-five-year-contract",
+          "title": "Anaheim Ducks sign Ryan Strome to five-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/anaheim-ducks-sign-ryan-strome-five-year-contract-1.1825242",
+          "title": "Anaheim Ducks sign Ryan Strome five-year contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/calgary-flames-ryan-strome-anaheim-ducks-trade-deadline-nhl-rumors-news-transactions",
+          "title": "Flames acquire Ryan Strome from Ducks",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484234,
+      "player_name": "Aydar Suniev",
+      "signing_team_abbrev": "CGY",
+      "signing_date": "2025-04-02",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 923333,
+      "total_value": 2769999,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "College signing out of UMass; first year of the entry-level contract reported as burned in 2024-25. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://flamesnation.ca/news/flames-sign-2023-third-rounder-aydar-suniev-to-entry-level-contract",
+          "title": "Flames sign 2023 third-rounder Aydar Suniev to entry-level contract",
+          "publisher": "FlamesNation",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/04/flames-sign-aydar-suniev-to-three-year-contract.html",
+          "title": "Flames Sign Aydar Suniev To Three-Year Contract",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/flames-sign-aydar-suniev-to-entry-level-contract",
+          "title": "Flames sign Aydar Suniev to entry-level contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit ($923,333) from one publisher (FlamesNation); start season (first year burned in 2024-25) from one report; expiry status inferred"
+    },
+    {
+      "player_id": 8484958,
+      "player_name": "Maxim Tsyplakov",
+      "signing_team_abbrev": "NYI",
+      "signing_date": null,
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 2250000,
+      "total_value": 4500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year deal with the NY Islanders that avoided salary arbitration (late July 2025). Traded to New Jersey (January 2026, Ondrej Palat trade), then to Calgary with Simon Nemec on 2026-06-23. Retained salary not reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2025/07/islanders-sign-maxim-tsyplakov-to-two-year-deal.html",
+          "title": "Islanders Sign Maxim Tsyplakov To Two-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.sportskeeda.com/us/nhl/news-daddy-darche-back-again-that-s-steal-nhl-fans-react-maxim-tsyplakov-signs-2-year-4-5m-extension-islanders",
+          "title": "NHL fans react as Maxim Tsyplakov signs 2-year, $4.5M extension with Islanders",
+          "publisher": "Sportskeeda",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/new-york-islanders-sign-forward-maxim-tsyplakov-to-two-year-contract-extension-1.2339232",
+          "title": "New York Islanders sign forward Maxim Tsyplakov to two-year contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49156746/devils-deal-nemec-tsyplakov-rights-flames-picks-prospect",
+          "title": "Devils deal Nemec, Tsyplakov rights to Flames for picks, prospect",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "exact signing date not confirmed (reported 2025-07-25, days before a scheduled arbitration hearing)"
+    },
+    {
+      "player_id": 8480860,
+      "player_name": "Kevin Bahl",
+      "signing_team_abbrev": "CGY",
+      "signing_date": "2025-06-28",
+      "start_season": 20252026,
+      "length_years": 6,
+      "cap_hit": 5350000,
+      "total_value": 32100000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Originally signed with New Jersey; acquired by Calgary via trade and re-signed. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/45603656/flames-sign-defenseman-kevin-bahl-6-year-321m-extension",
+          "title": "Flames sign defenseman Kevin Bahl to 6-year, $32.1M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/calgary-flames-sign-kevin-bahl-to-six-year-32-1-million-extension-1.2328523",
+          "title": "Calgary Flames sign Kevin Bahl to six-year, $32.1 million extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/calgary-flames-re-sign-kevin-bahl-six-year-contract",
+          "title": "Flames re-sign Kevin Bahl to six-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "RFA pre-signing status inferred (end of previous contract, player under 27); not stated by sources; start season inferred (Daily Faceoff text says through 2029-30, PHR lists 2030-31)"
+    },
+    {
+      "player_id": 8477971,
+      "player_name": "Andreas Englund",
+      "signing_team_abbrev": "CGY",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 900000,
+      "total_value": 900000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year, two-way contract signed on the first day of free agency. Claimed off waivers by Detroit (2026-09-26) and reclaimed by Calgary off waivers (2026-12-07). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/flames/news/flames-announce-multiple-signings-01-07-26",
+          "title": "Flames Announce Multiple Signings",
+          "publisher": "Calgary Flames (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://flamesnation.ca/news/calgary-flames-reclaim-andreas-englund-waivers-detroit-red-wings-2026",
+          "title": "Flames claim Swedish defenceman Andreas Englund off waivers from Detroit",
+          "publisher": "FlamesNation",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/flames-claim-d-englund-off-waivers-from-red-wings/",
+          "title": "Calgary Flames claim D Andreas Englund off waivers from Red Wings",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value from the team's announcement and one news report (FlamesNation); prior team not confirmed"
+    },
+    {
+      "player_id": 8477810,
+      "player_name": "Joel Hanley",
+      "signing_team_abbrev": "CGY",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1750000,
+      "total_value": 3500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Re-signed as a pending UFA. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/flames/news/flames-re-sign-joel-hanley-01-07-25",
+          "title": "Flames Re-Sign Joel Hanley",
+          "publisher": "Calgary Flames (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://flamesnation.ca/news/flames-re-sign-blueliner-joel-hanley-to-two-year-contract-1-75-million-aav",
+          "title": "Flames re-sign blueliner Joel Hanley to two year contract ($1.75 million AAV)",
+          "publisher": "FlamesNation",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/07/flames-re-sign-joel-hanley-to-two-year-deal.html",
+          "title": "Flames Re-Sign Joel Hanley To Two-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482165,
+      "player_name": "Yan Kuznetsov",
+      "signing_team_abbrev": "CGY",
+      "signing_date": null,
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 812500,
+      "total_value": 1625000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year deal, two-way in 2025-26 converting to one-way in 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/flames/news/flames-re-sign-rory-kerins-yan-kuznetsov-and-jeremie-poirier-15-07-25",
+          "title": "Flames Re-Sign Kerins, Kuznetsov & Poirier",
+          "publisher": "Calgary Flames (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/calgary-flames-sign-kuznetsov-poirier-kerins-rfa-contracts",
+          "title": "Flames re-sign RFAs Yan Kuznetsov, Rory Kerins, and Jeremie Poirier",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/calgary-flames-sign-kerins-kuznetsov-and-poirier-to-two-way-contracts-1.2336296",
+          "title": "Calgary Flames sign Kerins, Kuznetsov and Poirier to two-way contracts",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "exact signing date unclear (team release mid-July 2025, reports dated 2025-07-17); value confirmed by Daily Faceoff and PHR overview only in text; expiry status from PHR"
+    },
+    {
+      "player_id": 8478136,
+      "player_name": "Jake Middleton",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2024-07-02",
+      "start_season": 20252026,
+      "length_years": 4,
+      "cap_hit": 4350000,
+      "total_value": 17400000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Four-year extension signed with Minnesota a year before he would have become a UFA. Traded by Minnesota to Calgary for Blake Coleman and Olli Maatta (about 2026-07-02); Calgary retained part of Coleman's salary. No retention on Middleton reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/jake-middleton-signs-4-year-contract-with-minnesota-wild",
+          "title": "Middleton signs 4-year, $17.4 million contract with Wild",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.yardbarker.com/nhl/articles/minnesota_wild_sign_jake_middleton_to_four_year_174_million_extension/s1_16958_40558265",
+          "title": "Minnesota Wild sign Jake Middleton to four-year, $17.4 million extension",
+          "publisher": "Yardbarker",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.mprnews.org/story/2026/07/02/wild-acquire-blake-coleman-olli-maatta-in-trade-with-flames",
+          "title": "Wild acquire Blake Coleman, Olli Maatta in trade with Flames",
+          "publisher": "MPR News",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483495,
+      "player_name": "Simon Nemec",
+      "signing_team_abbrev": "CGY",
+      "signing_date": "2026-07-06",
+      "start_season": 20262027,
+      "length_years": 5,
+      "cap_hit": 7250000,
+      "total_value": 36250000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Acquired from New Jersey with Maxim Tsyplakov on 2026-06-23 (two top-10-protected conditional first-round picks, a 2026 second and Etienne Morin) and signed by Calgary after his entry-level contract ended. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/simon-nemec-signs-5-year-contract-with-calgary-flames",
+          "title": "Nemec signs 5-year, $36.25 million contract with Flames",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/articles/simon-nemec-signs-36-25-182652309.html",
+          "title": "Simon Nemec signs $36.25 million contract with Flames after trade",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://flamesnation.ca/news/calgary-flames-simon-nemec-contract-signed",
+          "title": "Flames sign defenceman Simon Nemec to five year contract ($7.25 million AAV)",
+          "publisher": "FlamesNation",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481167,
+      "player_name": "Brayden Pachal",
+      "signing_team_abbrev": "CGY",
+      "signing_date": "2024-12-17",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1187500,
+      "total_value": 2375000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-way extension. Claimed off waivers from Vegas in February 2024. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://africa.espn.com/nhl/story/_/id/43025493/flames-sign-defenseman-brayden-pachal-2-year-extension",
+          "title": "Flames sign defenseman Brayden Pachal to 2-year extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2024/12/flames-sign-brayden-pachal-to-two-year-extension.html",
+          "title": "Flames Sign Brayden Pachal To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://calgary.ctvnews.ca/calgary-flames-sign-brayden-pachal-to-two-year-contract-extension-1.7148609",
+          "title": "Calgary Flames sign Brayden Pachal to two-year contract extension",
+          "publisher": "CTV News Calgary",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484768,
+      "player_name": "Zayne Parekh",
+      "signing_team_abbrev": "CGY",
+      "signing_date": "2024-07-05",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 975000,
+      "total_value": 2925000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "2024 first-round pick (9th overall). Entry-level contract slid for 2024-25. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/zayne-parekh-matvei-gridin-sign-entry-level-contracts-with-calgary-flames",
+          "title": "Parekh, Gridin each sign 3-year, entry-level contract with Flames",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/calgary-flames-sign-zayne-parekh-etienne-morin-matvei-gridin-to-three-year-entry-level-contracts-1.2144893",
+          "title": "Calgary Flames sign Zayne Parekh Etienne Morin Matvei Gridin to three-year, entry-level contracts",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/09/salary-cap-deep-dive-calgary-flames-9.html",
+          "title": "Salary Cap Deep Dive: Calgary Flames",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "NHL.com gives $975,000 AAV but a Pro Hockey Rumors cap overview lists $953,750; start season inferred (slid in 2024-25; PHR lists expiry 2027-28)"
+    },
+    {
+      "player_id": 8480727,
+      "player_name": "Zach Whitecloud",
+      "signing_team_abbrev": "VGK",
+      "signing_date": "2021-10-28",
+      "start_season": 20222023,
+      "length_years": 6,
+      "cap_hit": 2750000,
+      "total_value": 16500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed with Vegas in the final season of his previous two-year deal. Traded by Vegas to Calgary in the Rasmus Andersson trade (2025-26 season). Retained salary not reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/zach-whitecloud-signs-deal-with-vegas-327327388",
+          "title": "Whitecloud signs six-year, $16.5 million contract with Golden Knights",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.reviewjournal.com/sports/goldenknights/golden-knights-sign-defenseman-to-contract-extension-2467787/",
+          "title": "Zach Whitecloud signs 6-year extension with Golden Knights",
+          "publisher": "Las Vegas Review-Journal",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.theglobeandmail.com/sports/hockey/article-flames-trade-defenceman-andersson-to-golden-knights-for-whitecloud/",
+          "title": "Flames trade defenceman Andersson to Golden Knights for Whitecloud, draft picks",
+          "publisher": "The Globe and Mail",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value ($16.5M) stated in one publisher's headline (NHL.com); other headlines give term only"
+    },
+    {
+      "player_id": 8482445,
+      "player_name": "Devin Cooley",
+      "signing_team_abbrev": "CGY",
+      "signing_date": "2025-12-30",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1350000,
+      "total_value": 2700000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year, one-way extension signed in the second year of a two-year deal he signed as a UFA in 2024. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ctvnews.ca/calgary/article/calgary-flames-sign-goaltender-devin-cooley-to-two-year-us27-million-extension/",
+          "title": "Calgary Flames sign goaltender Devin Cooley to two-year, US$2.7 million extension",
+          "publisher": "CTV News",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://flamesnation.ca/news/flames-re-sign-backup-netminder-devin-cooley-to-two-year-extension-1-35-million-aav",
+          "title": "Flames re-sign backup netminder Devin Cooley to two year extension ($1.35 million AAV)",
+          "publisher": "FlamesNation",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/12/flames-sign-devin-cooley-to-two-year-extension.html",
+          "title": "Flames Sign Devin Cooley To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481692,
+      "player_name": "Dustin Wolf",
+      "signing_team_abbrev": "CGY",
+      "signing_date": "2025-09-09",
+      "start_season": 20262027,
+      "length_years": 7,
+      "cap_hit": 7500000,
+      "total_value": 52500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Seven-year extension signed in the final season of his previous deal; first season 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/calgary-flames-sign-g-dustin-wolf-to-seven-year-52-5-million-contract-extension-1.2357140",
+          "title": "Calgary Flames sign G Dustin Wolf to seven-year, $52.5 million contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/flames-sign-goalie-dustin-wolf-to-7-year-52-5-million-extension",
+          "title": "Flames sign goalie Dustin Wolf to 7-year, $52.5 million extension",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/calgary-flames-sign-dustin-wolf-seven-year-contract-extension",
+          "title": "Flames sign Dustin Wolf to seven-year contract extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "RFA pre-signing status inferred (end of previous contract, player under 27); not stated by sources"
+    }
+  ],
+  "unresolved": []
+}

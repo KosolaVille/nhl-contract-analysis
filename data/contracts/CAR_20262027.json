@@ -1,0 +1,839 @@
+{
+  "team": "CAR",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8478427,
+      "player_name": "Sebastian Aho",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2023-07-26",
+      "start_season": 20242025,
+      "length_years": 8,
+      "cap_hit": 9750000,
+      "total_value": 78000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed with one year left on previous deal. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/sebastian-aho-signs-eight-year-contract-with-carolina-hurricanes-345441394",
+          "title": "Aho signs 8-year, $78 million contract with Hurricanes",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://africa.espn.com/nhl/story/_/id/38074599/hurricanes-sign-sebastian-aho-8-year-78-million-extension",
+          "title": "Hurricanes sign Sebastian Aho to 8-year, $78 million extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2023/07/26/hurricanes-sign-sebastian-aho-to-an-8-year-contract-extension-worth-78-million",
+          "title": "Hurricanes sign Sebastian Aho to an 8-year contract extension worth $78 million",
+          "publisher": "NY1 (AP)",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482809,
+      "player_name": "Jackson Blake",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2025-07-24",
+      "start_season": 20262027,
+      "length_years": 8,
+      "cap_hit": 5625000,
+      "total_value": 45000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed during entry-level contract; runs through 2033-34. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nbcsports.com/nhl/news/hurricanes-jackson-blake-signs-8-year-45-million-contract-extension",
+          "title": "Hurricanes' Jackson Blake signs 8-year, $45 million contract extension",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com.au/nhl/story/_/id/45818950/hurricanes-lock-jackson-blake-8-year-45-million-deal",
+          "title": "Hurricanes lock in Jackson Blake with 8-year, $45 million deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/hurricanes/team/contract-tracker",
+          "title": "Contract Tracker",
+          "publisher": "Carolina Hurricanes (NHL.com)",
+          "kind": "dataset"
+        }
+      ]
+    },
+    {
+      "player_id": 8477478,
+      "player_name": "William Carrier",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2024-07-03",
+      "start_season": 20242025,
+      "length_years": 6,
+      "cap_hit": 2000000,
+      "total_value": 12000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a free agent (previously with Vegas). Signing date per Hurricanes contract tracker. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/william-carrier-signs-6-year-contract-with-carolina-hurricanes",
+          "title": "Carrier signs 6-year, $12 million contract with Hurricanes",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/carolina-hurricanes-ink-william-carrier-to-six-year-12m-deal-1.2144004",
+          "title": "Carolina Hurricanes ink William Carrier to six-year, $12M deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/hurricanes/team/contract-tracker",
+          "title": "Contract Tracker",
+          "publisher": "Carolina Hurricanes (NHL.com)",
+          "kind": "dataset"
+        }
+      ]
+    },
+    {
+      "player_id": 8475235,
+      "player_name": "Nicolas Deslauriers",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2026-06-20",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 875000,
+      "total_value": 1750000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Acquired from Philadelphia at the 2026 trade deadline (2026-03-06) for a 7th-round pick; signed on stage at the Stanley Cup parade. Team tracker shows $850K (2026-27) and $900K (2027-28). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/06/hurricanes-sign-nicolas-deslauriers-to-two-year-contract.html",
+          "title": "Hurricanes Sign Nicolas Deslauriers To Two-Year Contract",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/nicolas-deslauriers-signs-2-year-contract-carolina-hurricanes",
+          "title": "Deslauriers signs 2-year contract with Hurricanes at Stanley Cup parade",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/hurricanes/team/contract-tracker",
+          "title": "Contract Tracker",
+          "publisher": "Carolina Hurricanes (NHL.com)",
+          "kind": "dataset"
+        }
+      ]
+    },
+    {
+      "player_id": 8477940,
+      "player_name": "Nikolaj Ehlers",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2025-07-03",
+      "start_season": 20252026,
+      "length_years": 6,
+      "cap_hit": 8500000,
+      "total_value": 51000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a free agent from Winnipeg. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/nikolaj-ehlers-signs-6-year-deal-with-carolina",
+          "title": "Ehlers signs 6-year, $51 million contract with Hurricanes",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/carolina-hurricanes-sign-former-winnipeg-jets-winger-nikolaj-ehlers-to-six-year-51-million-deal-1.2330644",
+          "title": "Carolina Hurricanes sign former Winnipeg Jets winger Nikolaj Ehlers to six-year, $51 million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475791,
+      "player_name": "Taylor Hall",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2025-04-30",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 3166667,
+      "total_value": 9500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Acquired from Chicago 2025-01-24; extension date per Hurricanes contract tracker. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nbcsports.com/nhl/news/carolina-hurricanes-reach-3-year-9-5-million-extension-with-forward-taylor-hall",
+          "title": "Carolina Hurricanes reach 3-year, $9.5 million extension with forward Taylor Hall",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/carolina-hurricanes-sign-f-taylor-hall-to-three-year-9-5-million-extension-1.2298119",
+          "title": "Carolina Hurricanes sign F Taylor Hall to three-year, $9.5 million extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/hurricanes/team/contract-tracker",
+          "title": "Contract Tracker",
+          "publisher": "Carolina Hurricanes (NHL.com)",
+          "kind": "dataset"
+        }
+      ]
+    },
+    {
+      "player_id": 8476873,
+      "player_name": "Mark Jankowski",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2026-05-11",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1850000,
+      "total_value": 3700000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Acquired from Nashville at the 2025 trade deadline (2025-03-07); extension through 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/05/hurricanes-sign-mark-jankowski-to-two-year-extension.html",
+          "title": "Carolina Hurricanes sign Mark Jankowski to two-year extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/48741970/hurricanes-sign-forward-mark-jankowski-two-year-extension",
+          "title": "Hurricanes sign forward Mark Jankowski to two-year extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/hurricanes/team/contract-tracker",
+          "title": "Contract Tracker",
+          "publisher": "Carolina Hurricanes (NHL.com)",
+          "kind": "dataset"
+        }
+      ]
+    },
+    {
+      "player_id": 8482093,
+      "player_name": "Seth Jarvis",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2024-08-31",
+      "start_season": 20242025,
+      "length_years": 8,
+      "cap_hit": 7900000,
+      "total_value": 63200000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signing date per Hurricanes contract tracker; deal reported to include deferred structure (Daily Faceoff). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/seth-jarvis-signs-eight-year-contract-with-carolina-hurricanes",
+          "title": "Jarvis signs 8-year, $63.2 million contract with Hurricanes",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/41067533/hurricanes-sign-seth-jarvis-8-year-632m-contract",
+          "title": "Hurricanes sign Seth Jarvis to 8-year, $63.2M contract",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/hurricanes/team/contract-tracker",
+          "title": "Contract Tracker",
+          "publisher": "Carolina Hurricanes (NHL.com)",
+          "kind": "dataset"
+        }
+      ]
+    },
+    {
+      "player_id": 8480829,
+      "player_name": "Jesperi Kotkaniemi",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2022-03-21",
+      "start_season": 20222023,
+      "length_years": 8,
+      "cap_hit": 4820000,
+      "total_value": 38560000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed on 2022 trade deadline day. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/carolina-hurricanes-sign-jesperi-kotkaniemi-to-eight-year-contract-332090668",
+          "title": "Kotkaniemi signs eight-year, $38.56 million contract with Hurricanes",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/hurricanes-deadline-day-includes-max-domi-trade-8-year-extension-for-jesperi-kotkaniemi",
+          "title": "Hurricanes' deadline day includes Domi trade, 8-year extension for Kotkaniemi",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/hurricanes/team/contract-tracker",
+          "title": "Contract Tracker",
+          "publisher": "Carolina Hurricanes (NHL.com)",
+          "kind": "dataset"
+        }
+      ]
+    },
+    {
+      "player_id": 8476921,
+      "player_name": "Jordan Martinook",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 3050000,
+      "total_value": 9150000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/jordan-martinook-signs-3-year-contract-with-carolina-hurricanes",
+          "title": "Martinook signs 3-year, $9.15 million contract with Hurricanes",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/hurricanes/team/contract-tracker",
+          "title": "Contract Tracker",
+          "publisher": "Carolina Hurricanes (NHL.com)",
+          "kind": "dataset"
+        }
+      ]
+    },
+    {
+      "player_id": 8480762,
+      "player_name": "Eric Robinson",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2025-06-20",
+      "start_season": 20252026,
+      "length_years": 4,
+      "cap_hit": 1700000,
+      "total_value": 6800000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/carolina-hurricanes-sign-eric-robinson-to-four-year-contract",
+          "title": "Robinson signs 4-year, $6.8 million contract to remain with Hurricanes",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/carolina-hurricanes-sign-lw-eric-robinson-to-four-year-6-8-million-extension-1.2324467",
+          "title": "Carolina Hurricanes sign LW Eric Robinson to four-year, $6.8 million extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8473533,
+      "player_name": "Jordan Staal",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2023-06-25",
+      "start_season": 20232024,
+      "length_years": 4,
+      "cap_hit": 2900000,
+      "total_value": 11600000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed a 1-year extension for 2027-28 (announced 2026-09-16: $900K base, $4M signing bonus, up to $5.1M performance bonuses). Daily Faceoff lists a $2.975M 2026-27 cap hit, which conflicts with $11.6M/4. Signing date per Hurricanes contract tracker. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.thescore.com/nhl/news/2668759",
+          "title": "Hurricanes sign Staal to 4-year, $11.6M extension",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.wunc.org/sports/2023-06-26/nhl-carolina-hurricanes-re-sign-jordan-staal-contract-million",
+          "title": "NHL: Carolina Hurricanes re-sign captain Jordan Staal to a 4-year contract worth $11.6 million",
+          "publisher": "WUNC (AP)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/hurricanes/team/contract-tracker",
+          "title": "Contract Tracker",
+          "publisher": "Carolina Hurricanes (NHL.com)",
+          "kind": "dataset"
+        },
+        {
+          "url": "https://www.nhl.com/news/jordan-staal-signs-1-year-contract-with-carolina-hurricanes",
+          "title": "Staal signs 1-year contract worth up to $10 million with Hurricanes",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482702,
+      "player_name": "Logan Stankoven",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2025-07-01",
+      "start_season": 20262027,
+      "length_years": 8,
+      "cap_hit": 6000000,
+      "total_value": 48000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Acquired from Dallas 2025-03-07 (Rantanen trade); extension through 2033-34. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/logan-stankoven-signs-eight-year-contract-with-carolina-hurricanes",
+          "title": "Stankoven signs 8-year, $48 million contract with Hurricanes",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://ca.sports.yahoo.com/news/hurricanes-sign-logan-stankoven-8-152431107.html",
+          "title": "Hurricanes sign Logan Stankoven to 8-year, $48 million contract extension",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/hurricanes/team/contract-tracker",
+          "title": "Contract Tracker",
+          "publisher": "Carolina Hurricanes (NHL.com)",
+          "kind": "dataset"
+        }
+      ]
+    },
+    {
+      "player_id": 8480830,
+      "player_name": "Andrei Svechnikov",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2021-08-26",
+      "start_season": 20212022,
+      "length_years": 8,
+      "cap_hit": 7750000,
+      "total_value": 62000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signing date per Hurricanes contract tracker. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/32089357/carolina-hurricanes-reach-8-year-62m-deal-andrei-svechnikov",
+          "title": "Carolina Hurricanes reach 8-year, $62M deal with Andrei Svechnikov",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/andrei-svechnikov-signing-update-news-status-325807286",
+          "title": "Svechnikov agrees to eight-year, $62 million contract with Hurricanes",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/hurricanes/team/contract-tracker",
+          "title": "Contract Tracker",
+          "publisher": "Carolina Hurricanes (NHL.com)",
+          "kind": "dataset"
+        }
+      ]
+    },
+    {
+      "player_id": 8478970,
+      "player_name": "Jalen Chatfield",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2024-06-14",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 3000000,
+      "total_value": 9000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Runs through 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://canespr.com/2024/06/14/canes-re-sign-chatfield-to-three-year-contract/",
+          "title": "Canes Re-Sign Chatfield To Three-Year Contract",
+          "publisher": "Carolina Hurricanes PR",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/hurricanes-reach-3-year-9-million-deal-with-defenseman-jalen-chatfield",
+          "title": "Hurricanes reach 3-year, $9 million deal with defenseman Jalen Chatfield",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing status (pending UFA) not stated in sources"
+    },
+    {
+      "player_id": 8476906,
+      "player_name": "Shayne Gostisbehere",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 3200000,
+      "total_value": 9600000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a free agent from Detroit. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://sports.yahoo.com/shayne-gostisbehere-signs-3-9-205914566.html",
+          "title": "Shayne Gostisbehere Signs 3-year, $9.6 Million Contract with Hurricanes",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/hurricanes/news/canes-sign-gostisbehere-to-three-year-contract",
+          "title": "Canes Sign Gostisbehere To Three-Year Contract",
+          "publisher": "Carolina Hurricanes (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nhl.com/hurricanes/team/contract-tracker",
+          "title": "Contract Tracker",
+          "publisher": "Carolina Hurricanes (NHL.com)",
+          "kind": "dataset"
+        }
+      ]
+    },
+    {
+      "player_id": 8480817,
+      "player_name": "K'Andre Miller",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 8,
+      "cap_hit": 7500000,
+      "total_value": 60000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Sign-and-trade: rights acquired from the NY Rangers 2025-07-01, then signed by Carolina. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/k-andre-miller-traded-to-hurricanes-by-rangers-signs-eight-year-contract",
+          "title": "K'Andre Miller traded to Hurricanes by Rangers, signs 8-year, $60 million contract",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://bleacherreport.com/articles/25221246-kandre-miller-lands-60m-hurricanes-contract-rangers-sign-and-trade",
+          "title": "K'Andre Miller Lands $60M Hurricanes Contract in Rangers Sign-and-Trade",
+          "publisher": "Bleacher Report",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/hurricanes/team/contract-tracker",
+          "title": "Contract Tracker",
+          "publisher": "Carolina Hurricanes (NHL.com)",
+          "kind": "dataset"
+        }
+      ]
+    },
+    {
+      "player_id": 8482100,
+      "player_name": "Alexander Nikishin",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2026-10-25",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 3000000,
+      "total_value": 3000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed after a contract stalemate following his 2-year entry-level contract (2024-25 to 2025-26). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/50281076/hurricanes-alexander-nikishin-agree-one-year-3m-deal",
+          "title": "Hurricanes reach one-year, $3M deal with Alexander Nikishin",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.wral.com/sports/carolina-hurricanes-alexander-nikishin-ends-contract-stalemate-one-year-three-million-october-2026/",
+          "title": "Nikishin returns to Hurricanes on one-year, $3-million contract",
+          "publisher": "WRAL",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.hockeybuzz.com/2026/10/25/hurricanes-sign-alexander-nikishin-contract",
+          "title": "Alexander Nikishin Saga Comes to an End",
+          "publisher": "HockeyBuzz",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date approximate (reports dated 2026-10-24/25)"
+    },
+    {
+      "player_id": 8476958,
+      "player_name": "Jaccob Slavin",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2024-07-01",
+      "start_season": 20252026,
+      "length_years": 8,
+      "cap_hit": 6461250,
+      "total_value": 51690000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed with one year left on previous deal. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/jaccob-slavin-signs-8-year-contract-to-stay-with-carolina-hurricanes",
+          "title": "Slavin signs 8-year, $51.69 million contract to stay with Hurricanes",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://canespr.com/2024/07/01/canes-ink-slavin-to-eight-year-extension/",
+          "title": "Canes Ink Slavin To Eight-Year Extension",
+          "publisher": "Carolina Hurricanes PR",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/jaccob-slavin-staying-with-hurricanes-for-long-term-with-eight-year-extension-1.2142937",
+          "title": "Jaccob Slavin staying with Hurricanes for long-term with eight-year extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479976,
+      "player_name": "Juuso Välimäki",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2026-06-24",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 900000,
+      "total_value": 900000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Acquired from Utah in January 2026 (tracker: 2026-01-05) for future considerations. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/carolina-hurricanes-juuso-valimaki-utah-mammoth-contract-one-year-nhl-ahl-chicago-wolves",
+          "title": "Hurricanes sign Juuso Valimaki to one-year contract extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/hurricanes/team/contract-tracker",
+          "title": "Contract Tracker",
+          "publisher": "Carolina Hurricanes (NHL.com)",
+          "kind": "dataset"
+        }
+      ]
+    },
+    {
+      "player_id": 8480336,
+      "player_name": "Sean Walker",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 5,
+      "cap_hit": 3600000,
+      "total_value": 18000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/hurricanes-sign-sean-walker-to-five-year-18-million-contract",
+          "title": "Hurricanes sign Sean Walker to five-year, $18 million contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://canespr.com/2024/07/01/canes-sign-walker-to-five-year-contract/",
+          "title": "Canes Sign Walker To Five-Year Contract",
+          "publisher": "Carolina Hurricanes PR",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nhl.com/hurricanes/team/contract-tracker",
+          "title": "Contract Tracker",
+          "publisher": "Carolina Hurricanes (NHL.com)",
+          "kind": "dataset"
+        }
+      ]
+    },
+    {
+      "player_id": 8483548,
+      "player_name": "Brandon Bussi",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2026-02-16",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 1900000,
+      "total_value": 5700000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Claimed off waivers from Florida 2025-10-05; extension runs through 2028-29. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/47950322/hurricanes-sign-brandon-bussi-3-year-57m-extension",
+          "title": "Hurricanes sign Brandon Bussi to 3-year, $5.7M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://abc11.com/post/hurricanes-sign-brandon-bussi-3-year-57m-extension/18609351/",
+          "title": "Hurricanes sign Brandon Bussi to 3-year, $5.7M extension",
+          "publisher": "ABC11 Raleigh-Durham",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/hurricanes/team/contract-tracker",
+          "title": "Contract Tracker",
+          "publisher": "Carolina Hurricanes (NHL.com)",
+          "kind": "dataset"
+        }
+      ],
+      "confidence_reason": "signing status (pending UFA) not confirmed"
+    },
+    {
+      "player_id": 8481611,
+      "player_name": "Pyotr Kochetkov",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2022-11-03",
+      "start_season": 20232024,
+      "length_years": 4,
+      "cap_hit": 2000000,
+      "total_value": 8000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed during entry-level contract, runs through 2026-27. A further extension through 2028-29 was reported in 2026 (team tracker shows $3.9M for 2027-28 and 2028-29). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/pyotr-kochetkov-signs-deal-with-carolina-337944210",
+          "title": "Kochetkov signs four-year, $8 million contract with Hurricanes",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://fieldlevelmedia.com/news/hurricanes-g-pyotr-kochetkov-signs-4-year-extension/",
+          "title": "Hurricanes G Pyotr Kochetkov signs 4-year extension",
+          "publisher": "Field Level Media",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/hurricanes/team/contract-tracker",
+          "title": "Contract Tracker",
+          "publisher": "Carolina Hurricanes (NHL.com)",
+          "kind": "dataset"
+        }
+      ]
+    }
+  ],
+  "unresolved": []
+}

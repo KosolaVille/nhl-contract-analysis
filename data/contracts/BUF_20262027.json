@@ -1,0 +1,807 @@
+{
+  "team": "BUF",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8484145,
+      "player_name": "Zach Benson",
+      "signing_team_abbrev": "BUF",
+      "signing_date": "2026-06-24",
+      "start_season": 20262027,
+      "length_years": 7,
+      "cap_hit": 7500000,
+      "total_value": 52500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed after entry-level contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/06/sabres-sign-zach-benson-to-a-seven-year-extension.html",
+          "title": "Sabres Sign Zach Benson To A Seven-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.audacy.com/wcmf/sports/buffalo-sabres/sabres-ink-benson-to-seven-year-52-5-million-contract",
+          "title": "Sabres ink Zach Benson to seven-year, $52.5 million contract",
+          "publisher": "Audacy",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475842,
+      "player_name": "Sam Carrick",
+      "signing_team_abbrev": "NYR",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 1000000,
+      "total_value": 3000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with NY Rangers; traded to Buffalo 2026-03-06 for 2026 3rd- and 6th-round picks. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/report-rangers-to-sign-sam-carrick-to-three-year-3-million-contract",
+          "title": "Report: Rangers to sign Sam Carrick to three-year, $3 million contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/sabres/news/buffalo-sabres-rangers-trade-sam-carrick",
+          "title": "Sabres acquire forward Sam Carrick from Rangers",
+          "publisher": "Buffalo Sabres (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nhl.com/rangers/news/rangers-agree-to-terms-with-sam-carrick",
+          "title": "Rangers Agree to Terms with Sam Carrick",
+          "publisher": "New York Rangers (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8479941,
+      "player_name": "Justin Danforth",
+      "signing_team_abbrev": "BUF",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1800000,
+      "total_value": 3600000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a free agent from Columbus (team release dated 2025-07-02). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/sabres/news/buffalo-sabres-sign-justin-danforth-free-agency",
+          "title": "Sabres sign Justin Danforth to 2-year contract",
+          "publisher": "Buffalo Sabres (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/sabres-sign-forwards-justin-danforth-tyson-kozak-multi-year-contracts",
+          "title": "Sabres sign forwards Justin Danforth, Tyson Kozak to multi-year contracts",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482659,
+      "player_name": "Josh Doan",
+      "signing_team_abbrev": "BUF",
+      "signing_date": "2026-01-21",
+      "start_season": 20262027,
+      "length_years": 7,
+      "cap_hit": 6950000,
+      "total_value": 48650000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension through 2032-33. Acquired from Utah in the 2025 offseason (with Kesselring, for JJ Peterka). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/josh-doan-signs-7-year-contract-with-buffalo-sabres",
+          "title": "Doan signs 7-year, $48.65 million contract with Sabres",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/47685765/sources-sabres-josh-doan-7-year-4865m-extension",
+          "title": "Sabres, Josh Doan reach 7-year, $48.65M contract extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482896,
+      "player_name": "Tyson Kozak",
+      "signing_team_abbrev": "BUF",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 775000,
+      "total_value": 2325000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-way in 2025-26, one-way in 2026-27 and 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2025/07/sabres-sign-justin-danforth-to-two-year-deal.html",
+          "title": "Sabres Sign Justin Danforth, Tyson Kozak",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/sabres-sign-forwards-justin-danforth-tyson-kozak-multi-year-contracts",
+          "title": "Sabres sign forwards Justin Danforth, Tyson Kozak to multi-year contracts",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481522,
+      "player_name": "Peyton Krebs",
+      "signing_team_abbrev": "BUF",
+      "signing_date": "2026-07-13",
+      "start_season": 20262027,
+      "length_years": 4,
+      "cap_hit": 4500000,
+      "total_value": 18000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed to avoid a salary arbitration hearing (filed 2026-07-05). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/peyton-krebs-signs-4-year-deal-with-buffalo",
+          "title": "Krebs signs 4-year, $18 million contract with Sabres, avoids arbitration",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/articles/sabres-peyton-krebs-gets-18-154100218.html",
+          "title": "Sabres' Peyton Krebs gets $18 million contract extension after arbitration",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49235590/nhl-free-agency-tracker-2026-contracts-teams-analysis-updates",
+          "title": "Live NHL free agency tracker",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479359,
+      "player_name": "Beck Malenstyn",
+      "signing_team_abbrev": "BUF",
+      "signing_date": "2026-06-29",
+      "start_season": 20262027,
+      "length_years": 6,
+      "cap_hit": 2916667,
+      "total_value": 17500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension through 2031-32, signed as a pending UFA; replaces 2-year $1.35M AAV deal. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/06/sabres-to-extend-beck-malenstyn.html",
+          "title": "Sabres Extend Beck Malenstyn",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.fingerlakes1.com/2026/06/29/sabres-bring-back-beck-malenstyn-on-6-year-17-5-million-contract/",
+          "title": "Sabres bring back Beck Malenstyn on 6-year, $17.5 million contract",
+          "publisher": "FingerLakes1",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480802,
+      "player_name": "Ryan McLeod",
+      "signing_team_abbrev": "BUF",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 4,
+      "cap_hit": 5000000,
+      "total_value": 20000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/ryan-mcleod-signs-four-year-contract-with-buffalo-sabres",
+          "title": "McLeod signs 4-year, $20 million contract with Sabres",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/buffalo-sabres-sign-forward-ryan-mcleod-to-four-year-20-million-extension-1.2329857",
+          "title": "Buffalo Sabres sign forward Ryan McLeod to four-year, $20 million extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480064,
+      "player_name": "Josh Norris",
+      "signing_team_abbrev": "OTT",
+      "signing_date": "2022-07-14",
+      "start_season": 20222023,
+      "length_years": 8,
+      "cap_hit": 7950000,
+      "total_value": 63600000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Ottawa; traded to Buffalo 2025-03-07 (Dylan Cozens trade). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/senators-sign-josh-norris-to-eight-year-contract-334788960",
+          "title": "Norris signs eight-year, $63.6 million contract with Senators",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/2385329/senators-sign-josh-norris-to-8-year-deal-worth-63-6-m",
+          "title": "Senators sign Josh Norris to 8-year deal worth $63.6M",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482097,
+      "player_name": "Jack Quinn",
+      "signing_team_abbrev": "BUF",
+      "signing_date": "2025-06-27",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 3375000,
+      "total_value": 6750000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2025/06/sabres-sign-jack-quinn-to-two-year-extension.html",
+          "title": "Sabres Sign Jack Quinn To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/buffalo-sabres-re-sign-jack-quinn-to-a-two-year-6-75-million-deal-1.2328164",
+          "title": "Buffalo Sabres re-sign Jack Quinn to a two-year, $6.75 million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479420,
+      "player_name": "Tage Thompson",
+      "signing_team_abbrev": "BUF",
+      "signing_date": "2022-08-30",
+      "start_season": 20232024,
+      "length_years": 7,
+      "cap_hit": 7142857,
+      "total_value": 50000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed with one year left on previous deal; runs 2023-24 through 2029-30. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.cbc.ca/sports/hockey/nhl/tage-thompson-buffalo-sabres-deal-nhl-roundup-1.6567481",
+          "title": "Sabres sign Tage Thompson to 7-year, $50 million US contract extension",
+          "publisher": "CBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbssports.com/nhl/news/sabres-sign-forward-tage-thompson-to-seven-year-50-million-extension/",
+          "title": "Sabres sign forward Tage Thompson to seven-year, $50 million extension",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://spectrumlocalnews.com/nys/rochester/sabres/2022/08/30/sabres-sign-thompson-to-7-year---50m-extension",
+          "title": "Sabres sign Thompson to 7-year, $50M contract extension",
+          "publisher": "Spectrum News",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475722,
+      "player_name": "Jason Zucker",
+      "signing_team_abbrev": "BUF",
+      "signing_date": "2025-03-07",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 4750000,
+      "total_value": 9500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/jason-zucker-signs-two-year-contract-with-buffalo-sabres",
+          "title": "Zucker signs 2-year, $9.5 million contract with Sabres",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/buffalo-sabres-sign-forward-jason-zucker-to-two-year-9-5m-contract-extension-1.2266712",
+          "title": "Buffalo Sabres sign forward Jason Zucker to two-year, $9.5M contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481806,
+      "player_name": "Louis Crevier",
+      "signing_team_abbrev": "CHI",
+      "signing_date": "2025-07-17",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 900000,
+      "total_value": 1800000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year one-way deal with Chicago; traded to Buffalo in June 2026 (Byram/Greenway trade). Signed a 4-year, $4M AAV extension with Buffalo on 2026-10-01 starting 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://chicago.suntimes.com/blackhawks/2025/07/17/blackhawks-louis-crevier-contract-nhl-free-agency",
+          "title": "Blackhawks re-sign Louis Crevier to two-year contract",
+          "publisher": "Chicago Sun-Times",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/sabres/news/sabres-louis-crevier-contract-extension",
+          "title": "Sabres sign Crevier to 4-year extension",
+          "publisher": "Buffalo Sabres (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "cap hit from one source (Chicago Sun-Times)"
+    },
+    {
+      "player_id": 8480839,
+      "player_name": "Rasmus Dahlin",
+      "signing_team_abbrev": "BUF",
+      "signing_date": "2023-10-09",
+      "start_season": 20242025,
+      "length_years": 8,
+      "cap_hit": 11000000,
+      "total_value": 88000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/nhl-insider/rasmus-dahlin-signs-8-year-deal-with-buffalo",
+          "title": "Dahlin signs 8-year, $88 million contract with Sabres",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com.au/nhl/story/_/id/38613342/sabres-lock-rasmus-dahlin-8-year-88m-extension",
+          "title": "Sabres lock up Rasmus Dahlin with 8-year, $88M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476891,
+      "player_name": "Matt Grzelcyk",
+      "signing_team_abbrev": "BUF",
+      "signing_date": "2026-09-25",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a free agent (played 2025-26 with Chicago). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/09/sabres-sign-matt-grzelcyk.html",
+          "title": "Sabres Sign Matt Grzelcyk",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/sabres-sign-d-grzelcyk-to-one-year-850k-contract/",
+          "title": "Buffalo Sabres sign defenceman Matt Grzelcyk to one-year, $850,000 contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478452,
+      "player_name": "Caleb Jones",
+      "signing_team_abbrev": "PIT",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 900000,
+      "total_value": 1800000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Pittsburgh as a free agent (from Los Angeles); traded to Buffalo 2026-10-12 for Ryan Johnson and Daniel Laatsch. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/pittsburgh-penguins-sign-caleb-jones-to-two-year-contract",
+          "title": "Penguins sign Caleb Jones to two-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dkpittsburghsports.com/team/penguins/feed/topic/penguins-caleb-jones-signing-tlh",
+          "title": "Defenseman Caleb Jones signed to two-year deal",
+          "publisher": "DK Pittsburgh Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484305,
+      "player_name": "Zach Metsa",
+      "signing_team_abbrev": "BUF",
+      "signing_date": "2025-07-02",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 775000,
+      "total_value": 1550000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-way contract. Signed a 1-year, $900K one-way extension on 2026-09-04 covering 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/sabres/news/buffalo-sabres-sign-riley-fiddler-schultz-zach-metsa-zac-jones-carson-meyer",
+          "title": "Sabres sign Fiddler-Schultz to ELC, 3 others to 2-way deals",
+          "publisher": "Buffalo Sabres (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/buffalo-sabres-zach-metsa-nhl-contract-one-year-signings-transactions-news",
+          "title": "Sabres sign Zach Metsa to one-year contract extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "AAV from one source (team release); Daily Faceoff gives a 2026-27 NHL salary of $850K"
+    },
+    {
+      "player_id": 8482671,
+      "player_name": "Owen Power",
+      "signing_team_abbrev": "BUF",
+      "signing_date": "2023-10-11",
+      "start_season": 20242025,
+      "length_years": 7,
+      "cap_hit": 8350000,
+      "total_value": 58450000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed during final entry-level season. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/owen-power-signs-seven-year-contract-with-buffalo-sabres",
+          "title": "Power signs 7-year, $58.45 million contract with Sabres",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2023/10/12/sabres-follow-up-dahlin-deal-by-locking-up-owen-power-to-7-year-5845-million-contract-extension",
+          "title": "Sabres follow up Dahlin deal by locking up Owen Power to 7-year, $58.45 million contract extension",
+          "publisher": "NY1 (AP)",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480807,
+      "player_name": "Mattias Samuelsson",
+      "signing_team_abbrev": "BUF",
+      "signing_date": "2022-10-12",
+      "start_season": 20232024,
+      "length_years": 7,
+      "cap_hit": 4285714,
+      "total_value": 30000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed during final entry-level season. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/mattias-samuelsson-signs-deal-with-buffalo-336275078",
+          "title": "Samuelsson signs seven-year, $30 million contract with Sabres",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/buffalo-sabres-sign-mattias-samuelsson-seven-year-30m-deal-1.1861260",
+          "title": "Buffalo Sabres sign Mattias Samuelsson seven-year, $30M deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479982,
+      "player_name": "Conor Timmins",
+      "signing_team_abbrev": "BUF",
+      "signing_date": "2025-07-27",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 2200000,
+      "total_value": 4400000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Acquired from Pittsburgh 2025-06-28; deal avoided salary arbitration. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/conor-timmins-avoids-salary-arbitration-hearing-gets-2-year-contract-with-buffalo-sabres",
+          "title": "Timmins signs 2-year, $4.4 million contract with Sabres",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://africa.espn.com/nhl/story/_/id/45836816/sabres-conor-timmins-avoid-arbitration-2-year-contract",
+          "title": "Sabres, Conor Timmins avoid arbitration with 2-year contract",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482803,
+      "player_name": "Olen Zellweger",
+      "signing_team_abbrev": "BUF",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 3100000,
+      "total_value": 9300000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Rights acquired from Anaheim in late June 2026 (for Anton Wahlberg and the No. 45 pick); signed on expiry of his ELC. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/sabres-sign-rfa-d-zellweger-to-three-year-93-million-contract/",
+          "title": "Buffalo Sabres sign RFA defenceman Olen Zellweger to three-year, $9.3 million contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/buffalo-sabres-sign-olen-zellweger-year-contract-extension-nhl-buffalo-sabres-trade",
+          "title": "Sabres sign Olen Zellweger to three-year extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480045,
+      "player_name": "Ukko-Pekka Luukkonen",
+      "signing_team_abbrev": "BUF",
+      "signing_date": "2024-07-24",
+      "start_season": 20242025,
+      "length_years": 5,
+      "cap_hit": 4750000,
+      "total_value": 23750000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Avoided salary arbitration. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/ukko-pekka-luukkonen-signs-5-year-contract-with-sabres",
+          "title": "Luukkonen signs 5-year, $23.75 million contract with Sabres",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/sabres-sign-g-ukko-pekka-luukkonen-to-five-year-23-75m-deal-1.2152774",
+          "title": "Sabres sign G Ukko-Pekka Luukkonen to five-year, $23.75M deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479312,
+      "player_name": "Alex Lyon",
+      "signing_team_abbrev": "BUF",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1500000,
+      "total_value": 3000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a free agent from Detroit. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/alex-lyon-signs-two-year-contract-with-buffalo-sabres",
+          "title": "Lyon signs 2-year, $3 million contract with Sabres",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/buffalo-sabres-sign-goaltender-alex-lyon-to-two-year-3-million-deal-1.2329815",
+          "title": "Buffalo Sabres sign goaltender Alex Lyon to two-year, $3 million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8483468,
+      "player_name": "Jiri Kulich",
+      "reason": "Three-year entry-level contract signed 2022-07-15, running through 2026-27 (team bio); cap hit not found in permitted public sources.",
+      "sources": [
+        {
+          "url": "https://www.cbssports.com/fantasy/hockey/news/sabres-jiri-kulich-inks-entry-level-deal/",
+          "title": "Sabres' Jiri Kulich: Inks entry-level deal",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483500,
+      "player_name": "Noah Ostlund",
+      "reason": "Three-year entry-level contract signed 2022-07-15, final year 2026-27; exact cap hit not found (Pro Hockey Rumors gives a rounded $886K only). 8-year, $52.8M ($6.6M AAV) extension signed 2026-09-14 starts 2027-28.",
+      "sources": [
+        {
+          "url": "https://www.wkbw.com/sports/sabres/sabres-sign-matt-savoie-noah-ostlund-and-jiri-kulich-to-three-year-deals",
+          "title": "Sabres sign Matt Savoie, Noah Ostlund, and Jiri Kulich to three year-deals",
+          "publisher": "WKBW",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/09/sabres-sign-noah-ostlund-to-eight-year-extension.html",
+          "title": "Sabres Sign Noah Ostlund To Eight-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484797,
+      "player_name": "Konsta Helenius",
+      "reason": "Three-year entry-level contract signed 2024-07-08; cap hit and slide/start season not confirmed from permitted sources.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/sabres/news/buffalo-sabres-sign-center-konsta-helenius-to-3-year-entry-level-contract",
+          "title": "Sabres sign Helenius to 3-year, entry-level contract",
+          "publisher": "Buffalo Sabres (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8481551,
+      "player_name": "Colten Ellis",
+      "reason": "Two-year two-way extension with St. Louis signed 2025-03-06 (runs through 2026-27); claimed off waivers by Buffalo 2025-10-06; NHL salary not found in public reports.",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2025/03/st-louis-blues-sign-colten-ellis-to-two-year-extension.html",
+          "title": "St. Louis Blues Sign Colten Ellis To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.eliteprospects.com/transfer/2025/10/06/colten-ellis-in-a-confirmed-transaction-to-buffalo-sabres/611619",
+          "title": "Colten Ellis joins Buffalo Sabres",
+          "publisher": "Elite Prospects",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ]
+}
