@@ -152,6 +152,49 @@ def player_contracts(conn: Conn, player_id: int):
     ).fetchall()
 
 
+@router.get("/contracts/work-items", response_model=list[schemas.WorkItem], tags=["contracts"])
+def contract_work_items(
+    conn: Conn,
+    status: Annotated[
+        str | None, Query(description="open, in_progress, resolved, dismissed")
+    ] = "open",
+    kind: str | None = None,
+    limit: Annotated[int, Query(ge=1, le=500)] = 100,
+):
+    return conn.execute(
+        """
+        SELECT w.work_item_id, w.kind, w.player_id, p.first_name, p.last_name,
+               trim(w.team_abbrev) AS team_abbrev, w.details, w.status, w.created_at
+          FROM contracts.work_item w
+          JOIN core.player p USING (player_id)
+         WHERE (%(status)s::text IS NULL OR w.status = %(status)s)
+           AND (%(kind)s::text IS NULL OR w.kind = %(kind)s)
+         ORDER BY w.created_at, w.work_item_id
+         LIMIT %(limit)s
+        """,
+        {"status": status, "kind": kind, "limit": limit},
+    ).fetchall()
+
+
+@router.get("/contracts/review-queue", response_model=list[schemas.ReviewItem], tags=["contracts"])
+def contract_review_queue(
+    conn: Conn,
+    status: str | None = "pending",
+    limit: Annotated[int, Query(ge=1, le=500)] = 100,
+):
+    return conn.execute(
+        """
+        SELECT review_item_id, work_item_id, extraction_id, proposed, validation_errors,
+               status, reviewer, reviewed_at, decision_note, contract_id, created_at
+          FROM contracts.review_item
+         WHERE (%(status)s::text IS NULL OR status = %(status)s)
+         ORDER BY created_at, review_item_id
+         LIMIT %(limit)s
+        """,
+        {"status": status, "limit": limit},
+    ).fetchall()
+
+
 @router.get("/games", response_model=list[schemas.Game], tags=["games"])
 def list_games(
     conn: Conn,
