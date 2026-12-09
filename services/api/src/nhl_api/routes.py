@@ -1,3 +1,4 @@
+import math
 from datetime import date
 from typing import Annotated
 
@@ -330,8 +331,14 @@ def player_value(conn: Conn, player_id: int, season_id: int | None = None):
         """,
         (row["contract_id"], season_id),
     ).fetchall()
+    gp = conn.execute(
+        """SELECT games_played FROM core.nhl_skater_season
+            WHERE player_id = %s AND season_id = %s AND game_type = 2""",
+        (player_id, season_id),
+    ).fetchone()
     saving = row["rfa_saving"]
     return {
+        "games_played": gp["games_played"] if gp and row["realized_gar"] is not None else None,
         **{k: row[k] for k in schemas.PlayerValue.model_fields if k in row},
         "status": "valued",
         "market_estimate": row["value"] - saving if saving is not None else row["value"],
@@ -357,6 +364,81 @@ def model_info(conn: Conn, season_id: int | None = None):
     if row is None:
         raise HTTPException(404, "no model run for this season")
     return row
+
+
+GRADE_CUTS = ((6, "A"), (12, "B"), (20, "C"), (26, "D"))  # ranks out of 32 (Q5)
+
+
+def grade_for(rank: int, n_teams: int) -> str:
+    """A for the top 6 of 32, B 7-12, C 13-20, D 21-26, F the rest; scaled to n_teams."""
+    for cut, letter in GRADE_CUTS:
+        if rank <= math.ceil(cut * n_teams / 32):
+            return letter
+    return "F"
+
+
+@router.get("/teams/grades", response_model=list[schemas.TeamGrade], tags=["model"])
+def team_grades(conn: Conn, season_id: int | None = None):
+    """Every team's contracts, graded by total surplus against the other teams."""
+    season_id = season_id or _model_season(conn)
+    rows = conn.execute(
+        """
+        WITH inforce AS (
+            SELECT c.contract_id, c.player_id, trim(p.current_team_abbrev) AS team
+              FROM contracts.contract c
+              JOIN core.player p USING (player_id)
+             WHERE c.status = 'active' AND c.years @> (%(s)s / 10000)
+               AND p.current_team_abbrev IS NOT NULL
+        ), v AS (
+            SELECT i.team, i.player_id, cv.surplus, cv.category,
+                   p.first_name || ' ' || p.last_name AS name
+              FROM inforce i
+              JOIN model.contract_value cv
+                ON cv.contract_id = i.contract_id AND cv.season_id = %(s)s
+              JOIN core.player p ON p.player_id = i.player_id
+        )
+        SELECT trim(t.team_abbrev) AS team_abbrev, t.name,
+               coalesce(sum(v.surplus), 0) AS total_surplus,
+               count(v.surplus) AS n_valued,
+               (SELECT count(*) FROM inforce i WHERE i.team = trim(t.team_abbrev)) - count(v.surplus)
+                 AS n_unvalued,
+               count(*) FILTER (WHERE v.category = 'Bargain') AS bargains,
+               count(*) FILTER (WHERE v.category = 'Fair') AS fair,
+               count(*) FILTER (WHERE v.category = 'Overpay') AS overpays,
+               count(*) FILTER (WHERE v.category = 'Dead money') AS dead_money,
+               (array_agg(v.player_id ORDER BY v.surplus DESC))[1] AS best_player_id,
+               (array_agg(v.name ORDER BY v.surplus DESC))[1] AS best_name,
+               max(v.surplus) AS best_surplus,
+               (array_agg(v.player_id ORDER BY v.surplus ASC))[1] AS worst_player_id,
+               (array_agg(v.name ORDER BY v.surplus ASC))[1] AS worst_name,
+               min(v.surplus) AS worst_surplus
+          FROM core.team t
+          LEFT JOIN v ON v.team = trim(t.team_abbrev)
+         WHERE t.conference IS NOT NULL
+         GROUP BY t.team_abbrev, t.name
+        HAVING count(v.surplus) > 0
+         ORDER BY total_surplus DESC, t.team_abbrev
+        """,
+        {"s": season_id},
+    ).fetchall()
+    n = len(rows)
+    return [{**r, "rank": i + 1, "grade": grade_for(i + 1, n)} for i, r in enumerate(rows)]
+
+
+@router.get("/teams/{abbrev}/values", response_model=list[schemas.ContractValueRow], tags=["model"])
+def team_values(conn: Conn, abbrev: str, season_id: int | None = None):
+    """Valuations of the team's contracts (entry-level deals included), best surplus first."""
+    return contract_values(
+        conn,
+        season_id=season_id,
+        order="best",
+        position=None,
+        team=abbrev,
+        category=None,
+        signing_status=None,
+        include_elc=True,
+        limit=500,
+    )
 
 
 @router.get("/contracts/work-items", response_model=list[schemas.WorkItem], tags=["contracts"])

@@ -9,7 +9,14 @@ import pytest
 from fastapi.testclient import TestClient
 from nhl_model.gar import COMPONENTS, GarRow
 from nhl_model.pipeline import run
-from nhl_model.repository import load_caps, load_contracts, load_gar, save_gar, save_values
+from nhl_model.repository import (
+    load_caps,
+    load_contracts,
+    load_gar,
+    save_gar,
+    save_values,
+    season_progress,
+)
 from psycopg.rows import dict_row
 
 PLAYERS = [  # id, name, position, cap hit, GAR per season
@@ -27,7 +34,16 @@ def client(make_database, reader_url_for):
 
     url = make_database()
     with psycopg.connect(url, row_factory=dict_row) as conn:
-        conn.execute("INSERT INTO core.team (team_abbrev, name) VALUES ('TOR', 'Toronto')")
+        conn.execute(
+            "INSERT INTO core.team (team_abbrev, name, conference) VALUES "
+            "('TOR', 'Toronto', 'Eastern'), ('BOS', 'Boston', 'Eastern')"
+        )
+        for g in range(10):  # 2026-27 under way: 4 of 10 games played
+            conn.execute(
+                """INSERT INTO core.game (game_id, season_id, game_type, game_date, home_team,
+                       away_team, game_state) VALUES (%s, 20262027, 2, '2026-11-01', 'TOR', 'BOS', %s)""",
+                (g, "OFF" if g < 4 else "FUT"),
+            )
         for pid, name, pos, hit, gar in PLAYERS:
             conn.execute(
                 "INSERT INTO core.player (player_id, first_name, last_name, position, "
@@ -46,8 +62,17 @@ def client(make_database, reader_url_for):
                 comps = {c: 0.0 for c in COMPONENTS} | {"ev_offense": gar}
                 group = "D" if pos == "D" else "F"
                 save_gar(conn, [GarRow(pid, sid, "TOR", group, 72_000.0, comps, gar, 0.0, gar)])
-        r = run(load_gar(conn), load_contracts(conn), load_caps(conn), 20262027)
-        save_values(conn, 20262027, r.market, r.sigma_per60, r.valued, r.breakeven)
+        # Player 1 so far this season: 2 GAR in 0.4 of a season, 30 games.
+        comps = {c: 0.0 for c in COMPONENTS} | {"ev_offense": 2.0}
+        save_gar(conn, [GarRow(1, 20262027, "TOR", "F", 28_800.0, comps, 2.0, 0.0, 2.0)])
+        conn.execute(
+            """INSERT INTO core.nhl_skater_season (player_id, season_id, game_type, games_played,
+                   goals, assists, points, toi_sec) VALUES (1, 20262027, 2, 30, 5, 5, 10, 28800)"""
+        )
+        progress = season_progress(conn, 20262027)
+        assert progress == pytest.approx(0.4)
+        r = run(load_gar(conn), load_contracts(conn), load_caps(conn), 20262027, progress=progress)
+        save_values(conn, 20262027, r.market, r.sigma_per60, r.valued, r.breakeven, progress)
         conn.commit()
 
     mp = pytest.MonkeyPatch()
@@ -86,3 +111,27 @@ def test_player_value_card_and_reasons(client):
 def test_model_info(client):
     info = client.get("/api/v1/model").json()
     assert info["season_id"] == 20262027 and info["n_valued"] == 3
+
+
+def test_player_value_shows_the_season_so_far(client):
+    v = client.get("/api/v1/players/1/value").json()
+    assert float(v["realized_gar"]) == pytest.approx(2.0)
+    assert v["games_played"] == 30 and float(v["season_progress"]) == pytest.approx(0.4)
+    assert client.get("/api/v1/players/2/value").json()["realized_gar"] is None
+
+
+def test_team_values_and_grades(client):
+    rows = client.get("/api/v1/teams/TOR/values").json()
+    assert {r["last_name"] for r in rows} == {"Cheap", "Fair", "Pricey"}
+    grades = client.get("/api/v1/teams/grades").json()
+    assert len(grades) == 1  # BOS has no valued contracts
+    tor = grades[0]
+    assert tor["team_abbrev"] == "TOR" and tor["rank"] == 1 and tor["grade"] == "A"
+    assert tor["n_valued"] == 3 and tor["n_unvalued"] == 2  # goalie + rookie
+    assert tor["best_name"] == "Test Cheap" and tor["worst_name"] == "Test Pricey"
+
+
+def test_grade_cuts():
+    from nhl_api.routes import grade_for
+
+    assert [grade_for(r, 32) for r in (1, 6, 7, 12, 13, 20, 21, 26, 27, 32)] == list("AABBCCDDFF")

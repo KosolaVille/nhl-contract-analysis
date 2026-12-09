@@ -1,5 +1,5 @@
 """nhl-model features --from-season 20182019 --to-season 20262027
-nhl-model gar --from-season 20152016 --to-season 20252026
+nhl-model gar --from-season 20152016 --to-season 20262027  (current season so far included)
 nhl-model backtest
 nhl-model value --season 20262027 --with aging_curve,trend"""
 
@@ -26,6 +26,7 @@ from nhl_model.gar import Params, season_gar
 from nhl_model.pipeline import run as run_valuation
 from nhl_model.repository import (
     build_season,
+    complete_seasons_only,
     load_birth_dates,
     load_caps,
     load_contracts,
@@ -36,6 +37,7 @@ from nhl_model.repository import (
     save_features,
     save_gar,
     save_values,
+    season_progress,
 )
 
 
@@ -60,7 +62,7 @@ def main(argv: list[str] | None = None) -> int:
         "--with",
         dest="with_logic",
         default="",
-        help="accepted optional logics, comma-separated: aging_curve,trend",
+        help="accepted optional logics, comma-separated: aging_curve,aging_33plus,trend",
     )
     v.add_argument("--price-by-position", action="store_true", help="price per goal F / D")
     v.add_argument(
@@ -80,7 +82,7 @@ def main(argv: list[str] | None = None) -> int:
                 n = save_gar(conn, season_gar(load_skater_seasons(conn, season_id), Params()))
                 logging.info("gar %s: %d skaters", season_id, n)
         elif args.cmd == "backtest":
-            gar = load_gar(conn)
+            gar = complete_seasons_only(conn, load_gar(conn))
             rel = reliability(gar)
             result = compare(naive_projector, shrunk_projector(rel), gar)
             for (pos, comp), w in sorted(rel.weight.items()):
@@ -123,6 +125,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.cmd == "value":
             caps = load_caps(conn)
             logics = frozenset(x for x in args.with_logic.split(",") if x)
+            progress = season_progress(conn, args.season)
+            if progress is not None and progress < 1:
+                print(f"season {args.season} under way: {progress:.0%} of games played")
             r = run_valuation(
                 load_gar(conn),
                 load_contracts(conn),
@@ -133,9 +138,14 @@ def main(argv: list[str] | None = None) -> int:
                 price_by_position=args.price_by_position,
                 relative_category=not args.interval_category,
                 stat_samples=load_stat_samples(conn),
+                progress=progress,
             )
+            n_now = sum(1 for _, p, _ in r.valued if p.realized_gar is not None)
+            print(f"valued with this season so far: {n_now} contracts")
             print(f"logics: {', '.join(sorted(logics)) or 'none'}")
-            n = save_values(conn, args.season, r.market, r.sigma_per60, r.valued, r.breakeven)
+            n = save_values(
+                conn, args.season, r.market, r.sigma_per60, r.valued, r.breakeven, progress
+            )
             cap = caps[args.season][0]
             print(f"market fit on {r.market.n} UFA/RFA contracts")
             print(f"price per goal (UFA): {r.market.price_pct * cap:,.0f} $")

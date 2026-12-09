@@ -1,7 +1,8 @@
 import { useRef, type CSSProperties, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
-import { getJson, useApi, type Team, type TeamCap } from "../api";
+import { getCached, getJson, useApi, type Team, type TeamCap, type TeamGrade } from "../api";
+import { GradeBadge } from "./GradeBadge";
 import { accentColor, TEAM_INFO } from "../data/teamInfo";
 import { money } from "../format";
 import { ordinal, type TeamStanding } from "../standings";
@@ -29,6 +30,8 @@ export function TeamBubble({ abbrev, team, standing, x, y, originX, originY, sta
   const navigate = useNavigate();
   const cardRef = useRef<HTMLDivElement>(null);
   const cap = useApi(`cap:${abbrev}`, () => getJson<TeamCap>(`/teams/${abbrev}/cap`));
+  const grades = useApi("grades", () => getCached<TeamGrade[]>("/teams/grades"));
+  const grade = grades.data?.find((g) => g.team_abbrev === abbrev);
   const info = TEAM_INFO[abbrev];
   const accent = accentColor(abbrev);
 
@@ -86,13 +89,14 @@ export function TeamBubble({ abbrev, team, standing, x, y, originX, originY, sta
         <button className="bubble-close" onClick={onClose} aria-label="Close">×</button>
         <header className="bubble-head">
           <TeamLogo abbrev={abbrev} url={team?.logo_url ?? null} className="bubble-logo" />
-          <div>
+          <div className="bubble-title">
             <h3>{team?.name ?? abbrev}</h3>
             <p className="muted">
               {team?.division ?? "–"} Division
               {standing && <> · {ordinal(standing.divisionRank)}</>}
             </p>
           </div>
+          {grade && <GradeBadge grade={grade.grade} title={`Contract grade, #${grade.rank} of ${grades.data?.length}`} />}
         </header>
 
         {standing && (

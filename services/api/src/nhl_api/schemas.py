@@ -269,6 +269,11 @@ class PlayerValue(BaseModel):
     n_comparables: int | None = None
     breakeven: list[BreakEvenYear] = []
     built_at: datetime | None = None
+    # This season so far (Q3): GAR earned, ice time and games, and the league's progress.
+    realized_gar: Decimal | None = None
+    realized_toi_sec: Decimal | None = None
+    season_progress: Decimal | None = None
+    games_played: int | None = None
 
 
 class ModelInfo(BaseModel):
@@ -277,3 +282,25 @@ class ModelInfo(BaseModel):
     n_market_contracts: int
     n_valued: int
     price_pct: Decimal
+
+
+class TeamGrade(BaseModel):
+    """A team's contracts graded against the league by total surplus (Q5)."""
+
+    team_abbrev: str
+    name: str
+    grade: str  # A-F
+    rank: int  # 1 = most surplus
+    total_surplus: Decimal
+    n_valued: int
+    n_unvalued: int  # approved contracts in force the model could not value
+    bargains: int
+    fair: int
+    overpays: int
+    dead_money: int
+    best_player_id: int | None = None
+    best_name: str | None = None
+    best_surplus: Decimal | None = None
+    worst_player_id: int | None = None
+    worst_name: str | None = None
+    worst_surplus: Decimal | None = None

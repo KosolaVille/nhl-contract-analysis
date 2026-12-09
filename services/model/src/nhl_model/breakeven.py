@@ -171,7 +171,10 @@ def break_even(
     birth_date: date | None,
     stat_map: StatMap,
     comps: list[Comparable],
+    later_gar: float | None = None,
 ) -> BreakEven:
+    """later_gar: full-season projection for the years after the first, when the first
+    year's projected_gar mixes in GAR already earned this season."""
     hours = toi_sec / 3600
     first = remaining[0][0]
     years = []
@@ -181,7 +184,8 @@ def break_even(
             shift = age_change(
                 curve, position_group, age_on(birth_date, first), age_on(birth_date, season)
             )
-        expected = projected_gar + shift * hours
+        base = projected_gar if season == first or later_gar is None else later_gar
+        expected = base + shift * hours
         need = breakeven_gar(cap_hit, cap, minimum, price_pct)
         years.append(
             Year(

@@ -6,7 +6,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date
 
-from nhl_model.aging import TREND_WEIGHT, age_change, aging_curve, trend
+from nhl_model.aging import OLD_AGE, TREND_WEIGHT, age_change, aging_curve, trend
 from nhl_model.backtest import (
     GarBySeason,
     projection_rmse,
@@ -70,9 +70,18 @@ def run(
     price_by_position: bool = False,
     stat_samples: list[StatSample] | None = None,
     relative_category: bool = True,
+    progress: float | None = None,
 ) -> Run:
-    """logics: accepted optional logics, from {"aging_curve", "trend"}."""
+    """logics: accepted optional logics, from {"aging_curve", "aging_33plus", "trend"}.
+
+    progress: share of the target season's games played. When the season is under way
+    (0 < progress < 1) its GAR rows are the season so far: they are kept out of every fit
+    and backtest and used only to value the target season (Q1/Q7, 2026-12-10)."""
     birth_dates = birth_dates or {}
+    current: dict[int, GarRow] = {}
+    if progress is not None and 0 < progress < 1 and target in gar:
+        current = {r.player_id: r for r in gar[target]}
+        gar = {sid: rows for sid, rows in gar.items() if sid < target}
     rel = reliability(gar)
     shrunk = shrunk_projector(rel)
     sigma = projection_rmse(shrunk, gar)
@@ -84,14 +93,15 @@ def run(
         for pos in ("F", "D")
     }
     full_curve = aging_curve(gar, birth_dates)
-    curve = full_curve if "aging_curve" in logics else {}
+    curve = full_curve if logics & {"aging_curve", "aging_33plus"} else {}
+    min_age = OLD_AGE if "aging_33plus" in logics and "aging_curve" not in logics else 0.0
     histories: dict[int, dict[int, list[GarRow]]] = {}
 
     def shift(h: list[GarRow], season: int) -> float:
         value = 0.0
         last = max(h, key=lambda r: r.season_id)
         born = birth_dates.get(last.player_id)
-        if curve and born is not None:
+        if curve and born is not None and age_on(born, season) >= min_age:
             value += age_change(
                 curve, last.position_group, age_on(born, last.season_id), age_on(born, season)
             )
@@ -107,10 +117,14 @@ def run(
         if season not in histories:
             histories[season] = _history(gar, season)
         h = histories[season].get(player_id)
-        if not h:
+        now = current.get(player_id) if season == target else None
+        if not h and now is None:
             return None
-        sig = sigma_pos.get(h[0].position_group) or sigma
-        return project(h, season, rel, sig, shift(h, season))
+        group = (h[0] if h else now).position_group
+        sig = sigma_pos.get(group) or sigma
+        return project(
+            h or [], season, rel, sig, shift(h, season) if h else 0.0, now, progress or 0.0
+        )
 
     samples = []
     for c in contracts:
@@ -170,6 +184,7 @@ def run(
             cap_hit=float(c["cap_hit"]),
             position_group=p.position_group,
             projected_gar=p.gar,
+            later_gar=p.gar_full,
             toi_sec=p.toi_sec,
             remaining=cap_path(caps, target, left),
             price_pct=m.price_pct,

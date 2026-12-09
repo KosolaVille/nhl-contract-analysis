@@ -86,3 +86,25 @@ def test_relative_category_flags_the_clear_bargain_in_its_position():
     cats = {c["player_id"]: v.category for c, _, v in r.valued}
     assert cats[20] == "Bargain"
     assert cats[10] == "Fair"
+
+
+def test_season_under_way_counts_what_was_earned():
+    gar = league([y * 10000 + y + 1 for y in range(2014, 2026)])
+    # Season 2026-27 so far: 40 % played, player 20 has collapsed to almost nothing.
+    now = []
+    for r in league([20262027])[20262027]:
+        comps = {c: v * 0.4 for c, v in r.components.items()}
+        if r.player_id == 20:
+            comps["ev_offense"] = 0.5
+        g = comps["ev_offense"]
+        now.append(GarRow(r.player_id, 20262027, "AAA", "F", 0.4 * 72_000, comps, g, 0.0, g))
+    gar[20262027] = now
+    contracts = [contract(pid, "UFA", 1e6 + 0.002 * 100e6 * pid) for pid in range(1, 21)]
+    base = run(gar, contracts, CAPS, 20262027, relative_category=False)  # no progress given
+    live = run(gar, contracts, CAPS, 20262027, relative_category=False, progress=0.4)
+    p_live = next(p for c, p, _ in live.valued if c["player_id"] == 20)
+    assert p_live.realized_gar == pytest.approx(0.5)
+    assert p_live.gar < 12  # history alone says 20
+    steady = next(p for c, p, _ in live.valued if c["player_id"] == 10)
+    assert steady.gar == pytest.approx(10.0, rel=1e-3)  # on pace: same as before
+    assert live.market.price_pct == pytest.approx(base.market.price_pct, rel=1e-3)
