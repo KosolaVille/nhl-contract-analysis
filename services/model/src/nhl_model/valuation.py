@@ -1,0 +1,175 @@
+"""Contract valuation, step 3: what a skater's projected GAR is worth in dollars. Pure functions.
+
+Decisions (Ville, 2026-12-09):
+- Value = on-ice impact (projected GAR) priced at what the league pays per goal.
+- The price per goal is fitted on UFA and RFA contracts (no entry-level deals), with a
+  separate RFA term so cheaper RFA deals do not drag the price down. The RFA term is also
+  shown as what RFA status saved the team.
+- Value is measured above replacement: a 0-GAR player is worth the league minimum.
+- The interval comes from the projection error measured in the backtest.
+- Categories come from the interval: Bargain if all of it is above the cap hit, Overpay if
+  all of it is below, Dead money if the projection is at or below replacement while the
+  cap hit is over twice the minimum, otherwise Fair.
+
+The market fit, per contract signed at season s:
+    cap_pct - min_pct(s) = price * projected_gar + rfa_discount * is_rfa
+where cap_pct is the cap hit as a share of the cap in s, and projected_gar is what the
+player projected to at signing (seasons before s only). Least squares, no intercept:
+replacement level sits at the minimum by definition.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import date
+
+from nhl_model.backtest import Reliability, per60
+from nhl_model.features import SEASON_WEIGHTS, previous_seasons
+from nhl_model.gar import COMPONENTS, GarRow
+
+Z90 = 1.645  # two-sided 90 % interval
+FULL_SEASON_TOI_SEC = 72_000  # 20 min x 60 games; ice time weights cap at this
+
+
+def signing_season(signed: date | None, start_season: int) -> int:
+    """Season in force on the signing date (seasons turn over on 1 July)."""
+    if signed is None:
+        return start_season
+    y = signed.year if signed.month >= 7 else signed.year - 1
+    return y * 10000 + y + 1
+
+
+@dataclass(frozen=True)
+class Projection:
+    player_id: int
+    target: int
+    position_group: str
+    toi_sec: float  # expected ice time
+    components: dict[str, float]  # projected goals per component
+    replacement: float
+    gar: float
+    gar_low: float
+    gar_high: float
+
+
+def project(
+    history: list[GarRow], target: int, rel: Reliability, sigma_per60: float
+) -> Projection | None:
+    """Shrunk per-60 rates from the three seasons before target, times expected ice time."""
+    by_season = {r.season_id: r for r in history}
+    used = []
+    for w, sid in zip(SEASON_WEIGHTS, previous_seasons(target), strict=True):
+        r = by_season.get(sid)
+        if r and r.toi_all_sec > 0:
+            used.append((w * min(r.toi_all_sec / FULL_SEASON_TOI_SEC, 1.0), w, r))
+    if not used:
+        return None
+    pos = used[0][2].position_group
+    wsum = sum(w for w, _, _ in used)
+    # Expected ice time: plain season weights, so a short season pulls the estimate down.
+    toi = sum(base * r.toi_all_sec for _, base, r in used) / sum(base for _, base, _ in used)
+    hours = toi / 3600
+
+    def blend(value) -> float:
+        return sum(w * per60(value(r), r.toi_all_sec) for w, _, r in used) / wsum
+
+    comps = {}
+    for c in COMPONENTS:
+        raw = blend(lambda r, c=c: r.components[c])
+        k = rel.weight.get((pos, c), 0.0)
+        comps[c] = (k * raw + (1 - k) * rel.mean.get((pos, c), 0.0)) * hours
+    repl = blend(lambda r: r.replacement) * hours
+    gar = sum(comps.values()) - repl
+    half = Z90 * sigma_per60 * hours
+    return Projection(
+        player_id=history[0].player_id,
+        target=target,
+        position_group=pos,
+        toi_sec=round(toi, 1),
+        components={c: round(v, 3) for c, v in comps.items()},
+        replacement=round(repl, 3),
+        gar=round(gar, 3),
+        gar_low=round(gar - half, 3),
+        gar_high=round(gar + half, 3),
+    )
+
+
+@dataclass(frozen=True)
+class MarketSample:
+    projected_gar: float
+    is_rfa: bool
+    cap_pct_above_min: float  # (cap hit - league minimum) / cap, at signing
+
+
+@dataclass(frozen=True)
+class Market:
+    price_pct: float  # share of the cap paid per goal above replacement (UFA)
+    rfa_discount_pct: float  # share of the cap an RFA deal saves (usually negative)
+    n: int
+
+
+def fit_market(samples: list[MarketSample]) -> Market:
+    """Least squares for y = price * gar + rfa * is_rfa (no intercept)."""
+    sxx = sum(s.projected_gar**2 for s in samples)
+    sxr = sum(s.projected_gar for s in samples if s.is_rfa)
+    srr = sum(1 for s in samples if s.is_rfa)
+    sxy = sum(s.projected_gar * s.cap_pct_above_min for s in samples)
+    sry = sum(s.cap_pct_above_min for s in samples if s.is_rfa)
+    det = sxx * srr - sxr * sxr
+    if srr == 0 or det == 0:  # no RFA deals (or degenerate): price only
+        return Market(sxy / sxx if sxx else 0.0, 0.0, len(samples))
+    price = (sxy * srr - sxr * sry) / det
+    rfa = (sxx * sry - sxr * sxy) / det
+    return Market(price, rfa, len(samples))
+
+
+def dollars(gar: float, cap: float, min_salary: float, market: Market) -> float:
+    """What the league pays a UFA for this GAR: the minimum plus the price per goal."""
+    return max(0.0, min_salary + market.price_pct * cap * gar)
+
+
+@dataclass(frozen=True)
+class Valuation:
+    value: float
+    value_low: float
+    value_high: float
+    surplus: float
+    category: str
+    rfa_saving: float | None  # what the RFA status saved, for RFA deals
+    factors: list[tuple[str, float]]  # top components by size, goals
+
+
+def category(cap_hit: float, gar: float, low: float, high: float, min_salary: float) -> str:
+    if gar <= 0 and cap_hit > 2 * min_salary:
+        return "Dead money"
+    if low > cap_hit:
+        return "Bargain"
+    if high < cap_hit:
+        return "Overpay"
+    return "Fair"
+
+
+def value_contract(
+    p: Projection,
+    cap_hit: float,
+    signing_status: str,
+    cap: float,
+    min_salary: float,
+    market: Market,
+    n_factors: int = 4,
+) -> Valuation:
+    v = dollars(p.gar, cap, min_salary, market)
+    lo = dollars(p.gar_low, cap, min_salary, market)
+    hi = dollars(p.gar_high, cap, min_salary, market)
+    parts = dict(p.components)
+    parts["replacement"] = -p.replacement
+    factors = sorted(parts.items(), key=lambda kv: abs(kv[1]), reverse=True)[:n_factors]
+    return Valuation(
+        value=round(v),
+        value_low=round(lo),
+        value_high=round(hi),
+        surplus=round(v - cap_hit),
+        category=category(cap_hit, p.gar, lo, hi, min_salary),
+        rfa_saving=round(-market.rfa_discount_pct * cap) if signing_status == "RFA" else None,
+        factors=[(k, round(g, 2)) for k, g in factors],
+    )

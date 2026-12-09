@@ -1,6 +1,7 @@
 """nhl-model features --from-season 20182019 --to-season 20262027
 nhl-model gar --from-season 20152016 --to-season 20252026
-nhl-model backtest"""
+nhl-model backtest
+nhl-model value --season 20262027"""
 
 from __future__ import annotations
 
@@ -14,13 +15,17 @@ from nhl_core.db import connect
 
 from nhl_model.backtest import compare, naive_projector, reliability, shrunk_projector
 from nhl_model.gar import Params, season_gar
+from nhl_model.pipeline import run as run_valuation
 from nhl_model.repository import (
     build_season,
+    load_caps,
+    load_contracts,
     load_gar,
     load_skater_seasons,
     save_backtest,
     save_features,
     save_gar,
+    save_values,
 )
 
 
@@ -39,6 +44,8 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--from-season", type=int, default=20152016)
     g.add_argument("--to-season", type=int, required=True)
     sub.add_parser("backtest", help="Reliability-shrunk projection vs naive, 2018-19..2025-26")
+    v = sub.add_parser("value", help="Price per goal and every contract's value for a season")
+    v.add_argument("--season", type=int, default=20262027)
     args = parser.parse_args(argv)
 
     with connect(get_settings().database_url) as conn:
@@ -61,6 +68,24 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{t}  naive {fmt(b)}  shrunk {fmt(c)}")
             print(f"wins {result.wins}/{len(result.seasons)}  passed={result.passed}")
             save_backtest(conn, "reliability_shrinkage", "naive", result, asdict(Params()))
+        elif args.cmd == "value":
+            caps = load_caps(conn)
+            r = run_valuation(load_gar(conn), load_contracts(conn), caps, args.season)
+            n = save_values(conn, args.season, r.market, r.sigma_per60, r.valued)
+            cap = caps[args.season][0]
+            print(f"market fit on {r.market.n} UFA/RFA contracts")
+            print(f"price per goal (UFA): {r.market.price_pct * cap:,.0f} $")
+            print(f"RFA saving: {-r.market.rfa_discount_pct * cap:,.0f} $")
+            print(f"projection sigma: {r.sigma_per60:.3f} GAR/60")
+            print(f"valued {n} contracts, skipped {r.skipped} without NHL history")
+            ranked = sorted(r.valued, key=lambda x: x[2].surplus)
+            for label, part in (("best", reversed(ranked[-5:])), ("worst", ranked[:5])):
+                for c, p, val in part:
+                    print(
+                        f"{label:5} {c['player_id']} cap {c['cap_hit']:>11,.0f} "
+                        f"value {val.value:>11,.0f} surplus {val.surplus:>12,.0f} "
+                        f"GAR {p.gar:5.1f} {val.category}"
+                    )
     return 0
 
 
