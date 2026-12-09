@@ -1,0 +1,706 @@
+{
+  "team": "SJS",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8476885,
+      "player_name": "Jacob Trouba",
+      "signing_team_abbrev": "SJS",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 4,
+      "cap_hit": 8250000,
+      "total_value": 33000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Four-year, $33M contract signed on the first day of 2026 free agency (last with Anaheim). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/jacob-trouba-signs-four-year-contract-with-anaheim-ducks",
+          "title": "Trouba signs 4-year, $33 million contract with Sharks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsportsbayarea.com/nhl/san-jose-sharks/jacob-trouba-free-agent-contract/1947271/",
+          "title": "Free agent Jacob Trouba signs four-year, $8.25M Sharks contract",
+          "publisher": "NBC Sports Bay Area",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49239277/jacob-trouba-signs-four-year-contract-san-jose-sharks",
+          "title": "Jacob Trouba signs four-year contract with San Jose Sharks",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/sharks/news/sharks-sign-defenseman-jacob-trouba",
+          "title": "Sharks sign defenseman Jacob Trouba",
+          "publisher": "San Jose Sharks (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nhl.com/news/san-jose-sharks-roster-changes-for-2026-27-season",
+          "title": "Sharks add Trouba, Nurse to fortify defense, seek offense from Marchment",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478975,
+      "player_name": "Mason Marchment",
+      "signing_team_abbrev": "SJS",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 5,
+      "cap_hit": 6750000,
+      "total_value": 33750000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Five-year, $33.75M contract signed on the first day of 2026 free agency (played for Seattle and Columbus in 2025-26). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/mason-marchment-signs-five-year-contract-with-san-jose-sharks",
+          "title": "Marchment signs 5-year, $33.75 million contract with Sharks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/marchment-goes-to-sharks-on-five-year-35-million-contract/",
+          "title": "Sharks sign Mason Marchment to five-year, $33.75 million contract; add Jacob Trouba on four-year deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49238613/mason-marchment-joining-sharks-five-year-35m-deal",
+          "title": "Mason Marchment joining the Sharks on five-year, $33.75 ...",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/san-jose-sharks-roster-changes-for-2026-27-season",
+          "title": "Sharks add Trouba, Nurse to fortify defense, seek offense from Marchment",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475726,
+      "player_name": "Tyler Toffoli",
+      "signing_team_abbrev": "SJS",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 4,
+      "cap_hit": 6000000,
+      "total_value": 24000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Four-year, $24M contract signed on the first day of 2024 free agency (last with Winnipeg); runs through 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/tyler-toffoli-signs-4-year-contract-with-san-jose-sharks",
+          "title": "Toffoli signs 4-year, $24 million contract with Sharks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/sharks-sign-tyler-toffoli-to-four-year-24-million-deal",
+          "title": "Sharks sign Tyler Toffoli to four-year, $24 million deal",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://africa.espn.com/nhl/story/_/id/40475675/san-jose-sharks-sign-tyler-toffoli-4-year-deal",
+          "title": "Source: San Jose Sharks sign Tyler Toffoli to four-year deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475200,
+      "player_name": "Dmitry Orlov",
+      "signing_team_abbrev": "SJS",
+      "signing_date": "2025-07-03",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 6500000,
+      "total_value": 13000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year, $13M contract signed in 2025 free agency (last with Carolina); signing date per NHL.com's 2025-26 roster review; runs through 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/dmitry-orlov-signs-2-year-contract-with-san-jose-sharks",
+          "title": "Orlov signs 2-year, $13 million contract with Sharks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://abc30.com/post/sharks-sign-defenseman-dmitry-orlov-2-year-13m-contract/16936604/",
+          "title": "Sharks sign defenseman Dmitry Orlov to 2-year, $13M contract",
+          "publisher": "ABC30 Fresno",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/san-jose-sharks-roster-changes-for-2025-26-season",
+          "title": "Sharks retool by bringing in veterans Orlov, Klingberg, Skinner",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477498,
+      "player_name": "Darnell Nurse",
+      "signing_team_abbrev": "EDM",
+      "signing_date": null,
+      "start_season": 20222023,
+      "length_years": 8,
+      "cap_hit": 9250000,
+      "total_value": 74000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year, $74M extension with Edmonton announced in August 2021 (exact date not confirmed); runs 2022-23 through 2029-30. Acquired by San Jose from Edmonton on 2026-07-01 for D Shakir Mukhamadullin and D prospect Zachary Sharp; no retained salary reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/edmonton-oilers-darnell-nurse-contract-325924978",
+          "title": "Nurse signs eight-year contract extension with Oilers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://bleacherreport.com/articles/10009822-darnell-nurse-oilers-agree-to-8-year-74-million-contract-extension",
+          "title": "Darnell Nurse, Oilers Agree to 8-Year, $74 Million Contract Extension",
+          "publisher": "Bleacher Report",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://clutchpoints.com/oilers-news-star-defenseman-darnell-nurse-8-year-74-million-extension",
+          "title": "Oilers star defenseman Darnell Nurse gets 8-year, $74 million extension",
+          "publisher": "ClutchPoints",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/san-jose-sharks-roster-changes-for-2026-27-season",
+          "title": "Sharks add Trouba, Nurse to fortify defense, seek offense from Marchment",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value confirmed by NHL.com, Bleacher Report and ClutchPoints, but exact signing date not confirmed (NHL.com article dated 2021-08-07 says signed 'Friday'), start season (2022-23) and signing status inferred"
+    },
+    {
+      "player_id": 8480891,
+      "player_name": "Michael Kesselring",
+      "signing_team_abbrev": "SJS",
+      "signing_date": "2026-06-29",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 4500000,
+      "total_value": 13500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year, $13.5M contract signed 2026-06-29, after San Jose acquired him from Buffalo on 2026-06-17 (Sharks swapped the No. 20 pick in 2026 for No. 26 in the deal). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/michael-kesselring-signs-3-year-deal-with-san-jose",
+          "title": "Kesselring signs 3-year, $13.5 million contract with Sharks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3555701/report-sharks-sign-kesselring-to-3-year-deal-with-4-5-m-aav",
+          "title": "Report: Sharks sign Kesselring to 3-year deal with $4.5M",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/sharks/news/sharks-sign-michael-kesselring-to-a-three-year-contract",
+          "title": "Sharks sign Michael Kesselring to a three-year contract",
+          "publisher": "San Jose Sharks (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nhl.com/news/san-jose-sharks-roster-changes-for-2026-27-season",
+          "title": "Sharks add Trouba, Nurse to fortify defense, seek offense from Marchment",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value confirmed by NHL.com and theScore, but signing status not stated by the sources and is inferred; start season and expiry status inferred"
+    },
+    {
+      "player_id": 8480748,
+      "player_name": "Kiefer Sherwood",
+      "signing_team_abbrev": "SJS",
+      "signing_date": "2026-03-04",
+      "start_season": 20262027,
+      "length_years": 5,
+      "cap_hit": 5750000,
+      "total_value": 28750000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Five-year, $28.75M extension announced 2026-03-04, covering 2026-27 through 2030-31; he was a pending UFA. Acquired from Vancouver on 2026-01-19 for 2026 and 2027 second-round picks and D Cole Clayton. A no-trade clause was reported only via a salary-cap site and is not recorded. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nbcsportsbayarea.com/nhl/san-jose-sharks/kiefer-sherwood-contract-extension/1921448/",
+          "title": "Sharks sign newly acquired veteran forward Kiefer Sherwood to five-year, $28.75M contract extension",
+          "publisher": "NBC Sports Bay Area",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/sharks/news/sharks-sign-forward-kiefer-sherwood-to-a-five-year-contract-extension",
+          "title": "Sharks sign forward Kiefer Sherwood to a five-year contract extension",
+          "publisher": "San Jose Sharks (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/03/sharks-finalizing-five-year-extension-with-kiefer-sherwood.html",
+          "title": "Sharks Sign Kiefer Sherwood To Five-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value from NBC Sports Bay Area only (other headlines confirm five years but not value); start season inferred"
+    },
+    {
+      "player_id": 8477505,
+      "player_name": "Alexander Wennberg",
+      "signing_team_abbrev": "SJS",
+      "signing_date": null,
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 6000000,
+      "total_value": 18000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year, $18M extension announced in early January 2026 (AP report dated 2026-01-04; exact date not confirmed); follows his two-year, $10M deal signed 2024 that ran through 2025-26. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.washingtonpost.com/sports/nhl/2026/01/04/sharks-alex-wennberg/9335aa36-e9b1-11f0-91a9-9928b22be817_story.html",
+          "title": "San Jose Sharks sign Alexander Wennberg to a three-year, $18M contract extension",
+          "publisher": "The Washington Post (AP)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.foxsports.com/articles/nhl/san-jose-sharks-sign-alexander-wennberg-to-a-threeyear-18m-contract-extension",
+          "title": "San Jose Sharks sign Alexander Wennberg to a three-year, $18M contract extension",
+          "publisher": "Fox Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/47504925/san-jose-sharks-give-alexander-wennberg-three-year-extension",
+          "title": "San Jose Sharks give Alexander Wennberg three-year extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value confirmed by AP (Washington Post) and Fox Sports, but exact signing date not confirmed (early January 2026), signing status not stated by the sources and is inferred; start season inferred"
+    },
+    {
+      "player_id": 8476624,
+      "player_name": "Barclay Goodrow",
+      "signing_team_abbrev": "NYR",
+      "signing_date": "2021-07-22",
+      "start_season": 20212022,
+      "length_years": 6,
+      "cap_hit": 3641667,
+      "total_value": 21850000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Six-year, $21.85M contract with the NY Rangers announced 2021-07-22, days after New York acquired his rights from Tampa Bay for a seventh-round pick; runs through 2026-27. Later claimed off waivers by San Jose (date not verified here). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://thehockeynews.com/news/rangers-goodrow-agree-to-six-year-extension",
+          "title": "Rangers, Goodrow Agree to Six-Year Extension",
+          "publisher": "The Hockey News",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/new-york-rangers-sign-barclay-goodrow-to-six-year-contract",
+          "title": "New York Rangers sign Barclay Goodrow to six-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "$21.85M total from The Hockey News only (Daily Faceoff gives a different, salary-cap-site-derived figure that was not used); signing status inferred"
+    },
+    {
+      "player_id": 8477968,
+      "player_name": "Alex Nedeljkovic",
+      "signing_team_abbrev": "SJS",
+      "signing_date": "2026-03-06",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 3000000,
+      "total_value": 6000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year, $6M extension, announced about 2026-03-06 (AP report date; exact date not confirmed). He had been acquired from Pittsburgh on 2025-07-01 for a 2028 third-round pick while on a two-year, $5M Penguins deal ending 2025-26. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.washingtonpost.com/sports/nhl/2026/03/06/sharks-alex-nedeljkovic/85fe2038-197b-11f1-aef0-0aac8e8e94db_story.html",
+          "title": "The Sharks sign goalie Alex Nedeljkovic to a 2-year, $6 million contract extension",
+          "publisher": "The Washington Post (AP)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/sharks-sign-goalie-alex-nedeljkovic-to-two-year-6-million-contract-extension",
+          "title": "Sharks sign goalie Alex Nedeljkovic to two-year, $6 million contract extension",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/sharks/news/sharks-sign-goaltender-alex-nedeljkovic-to-a-two-year-contract-extension",
+          "title": "Sharks sign goaltender Alex Nedeljkovic to a two-year contract extension",
+          "publisher": "San Jose Sharks (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "term and value confirmed by AP (Washington Post) and NBC Sports, but signing date approximate (AP report date), signing status not stated by the sources and is inferred; start season inferred"
+    },
+    {
+      "player_id": 8482137,
+      "player_name": "Yaroslav Askarov",
+      "signing_team_abbrev": "SJS",
+      "signing_date": "2024-08-23",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 2000000,
+      "total_value": 4000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year, $4M extension signed 2024-08-23 right after San Jose acquired him from Nashville; runs 2025-26 and 2026-27. Any later extension was not checked. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/san-jose-sharks-sign-yaroslav-askarov-to-two-year-2-million-aav-extension",
+          "title": "San Jose Sharks sign Yaroslav Askarov to two-year, $2 million AAV extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/sharks-sign-newly-acquired-yaroslav-223006684.html",
+          "title": "Sharks Sign Newly Acquired Yaroslav Askarov To A Two-Year Extension",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/sharks/news/sharks-acquire-goaltender-yaroslav-askarov-from-nashville",
+          "title": "Sharks acquire goaltender Yaroslav Askarov from Nashville",
+          "publisher": "San Jose Sharks (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "term and value from Daily Faceoff only (Yahoo headline confirms two years); start season, signing and expiry status inferred"
+    },
+    {
+      "player_id": 8480848,
+      "player_name": "Ty Dellandrea",
+      "signing_team_abbrev": "SJS",
+      "signing_date": "2026-03-13",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1625000,
+      "total_value": 3250000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year, $3.25M extension announced 2026-03-13; he was a pending RFA with arbitration rights and becomes a UFA in 2028. Originally acquired from Dallas (rights) for a 2024 fourth-round pick. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/03/sharks-sign-ty-dellandrea-to-two-year-extension.html",
+          "title": "Sharks Sign Ty Dellandrea To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/48197678/sharks-sign-forward-ty-dellandrea-2-year-extension",
+          "title": "Sharks sign forward Ty Dellandrea to 2-year extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/sharks/news/sharks-sign-forward-ty-dellandrea-to-two-year-contract-extension",
+          "title": "Sharks sign forward Ty Dellandrea to two-year contract extension",
+          "publisher": "San Jose Sharks (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "value from Pro Hockey Rumors only (ESPN and the Sharks confirm two years); signing date is the announcement date"
+    },
+    {
+      "player_id": 8482859,
+      "player_name": "Zack Ostapchuk",
+      "signing_team_abbrev": "SJS",
+      "signing_date": "2026-06-27",
+      "start_season": 20262027,
+      "length_years": 4,
+      "cap_hit": 2350000,
+      "total_value": 9400000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Four-year, $9.4M contract signed Saturday 2026-06-27 (NHL.com, dated 2026-06-28); he could have become an RFA on July 1. Drafted by Ottawa (2021, No. 39); trade to San Jose not verified here. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/zack-ostapchuk-signs-four-year-contract-with-sharks",
+          "title": "Ostapchuk signs 4-year, $9.4 million contract with Sharks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/sharks/news/sharks-sign-forward-zack-ostapchuk-to-a-four-year-contract",
+          "title": "Sharks sign forward Zack Ostapchuk to a four-year contract",
+          "publisher": "San Jose Sharks (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/san-jose-sharks-sign-zack-ostapchuk-four-year-contract-extension-nhl",
+          "title": "Sharks sign Zack Ostapchuk to four-year extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value from NHL.com only; start season inferred; expiry status not found"
+    },
+    {
+      "player_id": 8482700,
+      "player_name": "Nolan Allan",
+      "signing_team_abbrev": "SJS",
+      "signing_date": "2026-06-23",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 875000,
+      "total_value": 1750000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year contract (two-way in 2026-27, one-way in 2027-28) announced 2026-06-23; he was a pending RFA without arbitration rights. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/06/sharks-sign-nolan-allan-to-two-year-contract.html",
+          "title": "Sharks Sign Nolan Allan To Two-Year Contract",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/sharks/news/sharks-re-sign-defenseman-nolan-allan",
+          "title": "Sharks re-sign defenseman Nolan Allan",
+          "publisher": "San Jose Sharks (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/san-jose-sharks-re-sign-nolan-allan-two-year-contract-nhl-ahl-barracuda",
+          "title": "Sharks re-sign Nolan Allan to two-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "salaries ($850K, $900K) from Pro Hockey Rumors only; cap hit computed as their average; start season inferred; signing date is the announcement date"
+    },
+    {
+      "player_id": 8484911,
+      "player_name": "Collin Graf",
+      "signing_team_abbrev": "SJS",
+      "signing_date": null,
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 4250000,
+      "total_value": 12750000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year, $12.75M contract reported 2026-07-31 (exact signing date not confirmed); originally signed by San Jose in 2024 as an undrafted free agent. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/sharks-re-sign-graf-to-three-year-1275m-contract-extension/",
+          "title": "San Jose Sharks re-sign Collin Graf to three-year, $12.75M contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/articles/sharks-sign-top-remaining-free-155229292.html",
+          "title": "Sharks sign top remaining free agent to 3-year, $12.75 contract extension",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/sharks/news/sharks-re-sign-forward-collin-graf-to-a-three-year-contract",
+          "title": "Sharks re-sign forward Collin Graf to a three-year contract",
+          "publisher": "San Jose Sharks (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "term and value confirmed by TSN and Yahoo Sports, but exact signing date not confirmed (TSN article 2026-07-31), start season and signing status not stated by the sources and is inferred"
+    },
+    {
+      "player_id": 8478874,
+      "player_name": "Adam Gaudette",
+      "signing_team_abbrev": "SJS",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 2000000,
+      "total_value": 4000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year contract ($2M per season) signed on the first day of 2025 free agency (last with Ottawa); runs through 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.fearthefin.com/every-sharks-move-on-day-1-of-free-agency-2025/",
+          "title": "Every Sharks move on day 1 of free agency 2025",
+          "publisher": "Fear the Fin",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/san-jose-sharks-roster-changes-for-2025-26-season",
+          "title": "Sharks retool by bringing in veterans Orlov, Klingberg, Skinner",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "$2M per season from Fear the Fin only (NHL.com confirms two years); signing status inferred"
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8484801,
+      "player_name": "Macklin Celebrini",
+      "reason": "Three-year entry-level contract signed 2024-07-06 (2024-25 to 2026-27); cap hit was found only in figures credited to a salary-cap site, so it was not used. Five-year, $94M ($18.8M AAV) extension starting 2027-28 reported 2026-07-29 (TSN, NBC).",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/macklin-celebrini-signs-entry-level-contract-with-san-jose-sharks",
+          "title": "Celebrini signs 3-year, entry-level contract with Sharks, has 'alpha mentality'",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/celebrini-sharks-agree-to-five-year-94m-extension/",
+          "title": "Macklin Celebrini, San Jose Sharks agree to five-year, $94M extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcbayarea.com/news/sports/nhl/san-jose-sharks/macklin-celebrini-signs-record-five-year-18-8m-aav-sharks-contract-extension/4120506/",
+          "title": "Macklin Celebrini signs five-year Sharks contract extension worth NHL-record $18.8M per season",
+          "publisher": "NBC Bay Area",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484227,
+      "player_name": "Will Smith",
+      "reason": "Entry-level contract (signed in spring 2024, exact date not confirmed) presumed to run through 2026-27; cap hit not found in permitted sources. Whether he has signed an extension was not confirmed.",
+      "sources": []
+    },
+    {
+      "player_id": 8486103,
+      "player_name": "Ivar Stenberg",
+      "reason": "Three-year entry-level contract signed 2026-07-02 (NHL.com); cap hit not stated in permitted sources.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/san-jose-sharks-roster-changes-for-2026-27-season",
+          "title": "Sharks add Trouba, Nurse to fortify defense, seek offense from Marchment",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8485402,
+      "player_name": "Michael Misa",
+      "reason": "Entry-level contract presumed (2025 draft pick); term, date and cap hit not found in permitted sources within the search budget.",
+      "sources": []
+    },
+    {
+      "player_id": 8484806,
+      "player_name": "Sam Dickinson",
+      "reason": "Entry-level contract presumed; term, start season and cap hit not found in permitted sources within the search budget.",
+      "sources": []
+    },
+    {
+      "player_id": 8484994,
+      "player_name": "Igor Chernyshov",
+      "reason": "Entry-level contract presumed; term, start season and cap hit not found in permitted sources within the search budget.",
+      "sources": []
+    },
+    {
+      "player_id": 8483481,
+      "player_name": "Cam Lund",
+      "reason": "Contract covering 2026-27 not found in permitted sources within the search budget.",
+      "sources": []
+    },
+    {
+      "player_id": 8484152,
+      "player_name": "Luca Cagnoni",
+      "reason": "Contract covering 2026-27 not found in permitted sources within the search budget.",
+      "sources": []
+    }
+  ]
+}

@@ -1,0 +1,768 @@
+{
+  "team": "SEA",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8482665,
+      "player_name": "Matty Beniers",
+      "signing_team_abbrev": "SEA",
+      "signing_date": "2024-08-20",
+      "start_season": 20242025,
+      "length_years": 7,
+      "cap_hit": 7142857,
+      "total_value": 50000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Seven-year, $50M extension signed as he came off his entry-level contract; runs through 2030-31. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/kraken/news/kraken-beniers-agree-on-seven-year-deal",
+          "title": "Kraken, Beniers Agree on Next Contract",
+          "publisher": "Seattle Kraken (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.elisportsnetwork.com/2024/08/21/matty-beniers-signs-seven-year-50-million-contract-with-kraken/",
+          "title": "Matty Beniers signs seven year $50 million contract with Kraken",
+          "publisher": "Eli Sports Network",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://russianmachineneverbreaks.com/2024/08/20/matty-beniers-signs-seven-year-50-million-contract-extension-with-seattle-kraken/",
+          "title": "Matty Beniers signs seven-year, $50 million contract extension with Seattle Kraken",
+          "publisher": "Russian Machine Never Breaks",
+          "kind": "news_article"
+        },
+        {
+          "url": "http://www.thetelegraph.com/sports/article/seattle-kraken-agree-to-7-year-contract-extension-19667099.php",
+          "title": "Seattle Kraken agree to 7-year contract extension with Matty Beniers worth $50 million",
+          "publisher": "The Telegraph (AP)",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8474586,
+      "player_name": "Jordan Eberle",
+      "signing_team_abbrev": "SEA",
+      "signing_date": "2026-03-06",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 5500000,
+      "total_value": 11000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension ($5.5M AAV) covering 2026-27 and 2027-28, announced on trade-deadline day 2026-03-06. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/kraken/news/seattle-kraken-captain-jordan-eberle-signs-contract-extension-bn",
+          "title": "Jordan Eberle Signs Two-Year Kraken Extension",
+          "publisher": "Seattle Kraken (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.espn.com.au/nhl/story/_/id/48124213/kraken-sign-captain-jordan-eberle-two-year-contract-extension",
+          "title": "Kraken sign captain Jordan Eberle to two-year contract extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.fox13seattle.com/sports/kraken-sign-jordan-eberle-two-year-5-5-million-extension",
+          "title": "Seattle Kraken sign captain Jordan Eberle to two-year, $5.5 million extension",
+          "publisher": "FOX 13 Seattle",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and $5.5M AAV confirmed by the Kraken and ESPN, but signing status not stated by the sources and is inferred"
+    },
+    {
+      "player_id": 8477919,
+      "player_name": "Frederick Gaudreau",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2023-04-13",
+      "start_season": 20232024,
+      "length_years": 5,
+      "cap_hit": 2100000,
+      "total_value": 10500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Five-year, $10.5M extension with Minnesota (announced Thursday 2023-04-13, Wild's regular-season finale), runs through 2027-28. Traded to Seattle on 2025-06-26 for a 2025 fourth-round pick; no retained salary reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/frederick-gaudreau-signs-5-year-105-million-contract-with-minnesota-wild/c-343496304",
+          "title": "Gaudreau signs 5-year, $10.5 million contract with Wild",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.co.uk/nhl/story/_/id/36183130/wild-sign-frederick-gaudreau-5-year-contract-extension",
+          "title": "Wild sign Frederick Gaudreau to 5-year contract extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/06/seattle-kraken-to-acquire-frederick-gaudreau.html",
+          "title": "Seattle Kraken Acquire Frédérick Gaudreau",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/seattle-kraken-acquire-centre-frederick-gaudreau-from-the-minnesota-wild-for-2025-fourth-round-pick-1.2327167",
+          "title": "Seattle Kraken acquire centre Frederick Gaudreau from the Minnesota Wild for 2025 fourth-round pick",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481554,
+      "player_name": "Kaapo Kakko",
+      "signing_team_abbrev": "SEA",
+      "signing_date": "2025-07-22",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 4525000,
+      "total_value": 13575000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year, $13.575M deal reached to avoid salary arbitration; runs through 2027-28. Kakko had been acquired from the NY Rangers in December 2024 (trade details not verified here). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/kaapo-kakko-signs-three-year-contract-with-seattle-kraken",
+          "title": "Kakko signs 3-year, $13.575 million contract with Kraken",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/seattle-kraken-f-kaapo-kakko-agree-on-three-year-13-575m-deal-to-avoid-arbitration-1.2338104",
+          "title": "Seattle Kraken, F Kaapo Kakko agree on three-year, $13.575M deal to avoid arbitration",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477955,
+      "player_name": "Jared McCann",
+      "signing_team_abbrev": "SEA",
+      "signing_date": null,
+      "start_season": 20222023,
+      "length_years": 5,
+      "cap_hit": 5000000,
+      "total_value": 25000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Five-year, $25M extension signed in March 2022 (exact date not confirmed); runs through 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/seattle-kraken-sign-jared-mccann-to-five-year-contract-331585322",
+          "title": "McCann signs five-year, $25 million contract with Kraken",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/33453444/seattle-kraken-sign-jared-mccann-5-year-extension-averaging-5-million-season",
+          "title": "Seattle Kraken sign leading scorer Jared McCann to 5-year extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/kraken-re-signs-jared-mccann-with-5-year-25m-deal",
+          "title": "Kraken re-signs Jared McCann with 5-year, $25M deal",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value confirmed by NHL.com, ESPN and NBC Sports, but exact signing date not confirmed (March 2022) and signing status not stated by the sources and is inferred"
+    },
+    {
+      "player_id": 8482259,
+      "player_name": "Bobby McMann",
+      "signing_team_abbrev": "SEA",
+      "signing_date": "2026-06-21",
+      "start_season": 20262027,
+      "length_years": 6,
+      "cap_hit": 5750000,
+      "total_value": 34500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Six-year, $34.5M deal signed 2026-06-21 before he could reach unrestricted free agency, announced with the Samoskevich trade; runs through 2031-32. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://lethbridgenewsnow.com/2026/06/21/kraken-acquire-mackie-samoskevich-from-panthers-re-sign-bobby-mcmann/",
+          "title": "Kraken acquire Mackie Samoskevich from Panthers, re-sign Bobby McMann",
+          "publisher": "The Associated Press (via Lethbridge News Now)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.washingtonpost.com/sports/nhl/2026/06/24/kraken-mcmann-contract-extension/b18aeb4a-7007-11f1-8730-e7fd0e2a6404_story.html",
+          "title": "After signing 6-year extension with Kraken, Bobby McMann confident in franchise's future",
+          "publisher": "The Washington Post",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "six-year, $34.5M from the AP report only (Washington Post headline confirms six years but not value); start season inferred from 'through 2031-32'"
+    },
+    {
+      "player_id": 8482874,
+      "player_name": "Jacob Melanson",
+      "signing_team_abbrev": "SEA",
+      "signing_date": "2026-09-04",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 1450000,
+      "total_value": 4350000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year contract ($1.45M AAV) starting 2026-27, announced 2026-09-04. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/kraken/news/jacob-melanson-signs-three-year-deal",
+          "title": "Melanson Signs Three-Year Deal",
+          "publisher": "Seattle Kraken (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://pacificnorthhockey.com/seattle/2026/09/04/kraken-melanson/",
+          "title": "Kraken Sign Feisty Melanson To A 3-Year Deal",
+          "publisher": "Pacific North Hockey",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and $1.45M AAV from the Kraken release only; signing status not stated by the sources and is inferred; expiry status inferred"
+    },
+    {
+      "player_id": 8483570,
+      "player_name": "Ben Meyers",
+      "signing_team_abbrev": "SEA",
+      "signing_date": "2026-02-24",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1000000,
+      "total_value": 2000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension through 2027-28 announced 2026-02-24; he was set to be an unrestricted free agent. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.fox13seattle.com/sports/kraken-reach-extensions-meyers-winterton",
+          "title": "Seattle Kraken reach two-year extensions with Ben Meyers, Ryan Winterton",
+          "publisher": "FOX 13 Seattle",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and $1M per season from FOX 13 only"
+    },
+    {
+      "player_id": 8482751,
+      "player_name": "Ryan Winterton",
+      "signing_team_abbrev": "SEA",
+      "signing_date": "2026-02-24",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1125000,
+      "total_value": 2250000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension through 2027-28 announced 2026-02-24, replacing his expiring entry-level contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.fox13seattle.com/sports/kraken-reach-extensions-meyers-winterton",
+          "title": "Seattle Kraken reach two-year extensions with Ben Meyers, Ryan Winterton",
+          "publisher": "FOX 13 Seattle",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and $1.125M per season from FOX 13 only; expiry status inferred"
+    },
+    {
+      "player_id": 8482713,
+      "player_name": "Mackie Samoskevich",
+      "signing_team_abbrev": "SEA",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 3850000,
+      "total_value": 11550000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year, $11.55M contract signed as an RFA on 2026-07-01, after Seattle acquired his rights from Florida on 2026-06-21 for the No. 25 pick in 2026 and a 2027 second-round pick. Expiry status taken as RFA (Pro Hockey Rumors). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/mackie-samoskevich-signs-three-year-contract-with-seattle-kraken",
+          "title": "Samoskevich signs 3-year, $11.5 million contract with Kraken",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/kraken-sign-f-samoskevich-to-three-year-1155m-deal/",
+          "title": "Seattle Kraken sign forward Mackie Samoskevich to three-year, $11.55M deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476905,
+      "player_name": "Chandler Stephenson",
+      "signing_team_abbrev": "SEA",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 7,
+      "cap_hit": 6250000,
+      "total_value": 43750000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Seven-year, $43.75M contract signed on the first day of 2024 free agency (last with Vegas). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/brandon-montour-signs-7-year-contract-with-seattle-kraken",
+          "title": "Kraken sign Montour, Stephenson to 7-year contracts",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://komonews.com/sports/seattle-kraken/kraken-sign-defenseman-brandon-montour-to-7-year-50-million-contract",
+          "title": "Kraken sign Brandon Montour, Chandler Stephenson to 7-year contracts",
+          "publisher": "KOMO News",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value from NHL.com only (second publisher confirms seven years but not value)"
+    },
+    {
+      "player_id": 8477986,
+      "player_name": "Brandon Montour",
+      "signing_team_abbrev": "SEA",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 7,
+      "cap_hit": 7142857,
+      "total_value": 50000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Seven-year, $50M contract signed on the first day of 2024 free agency (last with Florida). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/brandon-montour-signs-7-year-contract-with-seattle-kraken",
+          "title": "Kraken sign Montour, Stephenson to 7-year contracts",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://komonews.com/sports/seattle-kraken/kraken-sign-defenseman-brandon-montour-to-7-year-50-million-contract",
+          "title": "Kraken sign Brandon Montour, Chandler Stephenson to 7-year contracts (7-year, $50 million)",
+          "publisher": "KOMO News",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.co.uk/nhl/story/_/id/40474240/seattle-kraken-sign-defenseman-brandon-montour-7-years",
+          "title": "Seattle Kraken sign defenseman Brandon Montour for 7 years",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478407,
+      "player_name": "Vince Dunn",
+      "signing_team_abbrev": "SEA",
+      "signing_date": "2023-07-21",
+      "start_season": 20232024,
+      "length_years": 4,
+      "cap_hit": 7350000,
+      "total_value": 29400000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Four-year, $29.4M contract signed as an RFA, avoiding arbitration; runs through 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/vince-dunn-signs-four-year-contract-with-seattle-kraken-344900042",
+          "title": "Dunn signs 4-year, $29.4 million contract with Kraken",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.co.uk/nhl/story/_/id/38049263/kraken-vince-dunn-gets-4-year-294m-deal-career-year",
+          "title": "Kraken's Vince Dunn gets 4-year, $29.4M deal off career year",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.kiro7.com/sports/nhl/seattle-kraken/seattle-kraken-lock-up-defenseman-vince-dunn-with-4-year-294-million-contract/WBNB3GC7BZCWBGQCQDATXU3OHY/",
+          "title": "Seattle Kraken lock up defenseman Vince Dunn with 4-year, $29.4 million contract",
+          "publisher": "KIRO 7",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482858,
+      "player_name": "Ryker Evans",
+      "signing_team_abbrev": "SEA",
+      "signing_date": "2025-08-11",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 2050000,
+      "total_value": 4100000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year, $4.1M contract through 2026-27 signed as an RFA. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2025/08/seattle-kraken-sign-ryker-evans-to-two-year-deal.html",
+          "title": "Seattle Kraken Sign Ryker Evans To Two-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value from Pro Hockey Rumors only; expiry status inferred"
+    },
+    {
+      "player_id": 8479985,
+      "player_name": "Cale Fleury",
+      "signing_team_abbrev": "SEA",
+      "signing_date": "2025-06-20",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 890000,
+      "total_value": 1780000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year, one-way extension ($890K AAV) announced 2025-06-20; runs 2025-26 and 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://thehockeynews.com/nhl/seattle-kraken/latest-news/kraken-announce-two-year-one-way-contract-with-cale-fleury",
+          "title": "Kraken Announce Two-Year, One-Way Contract With Cale Fleury",
+          "publisher": "The Hockey News",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/06/kraken-sign-cale-fleury-to-two-year-extension.html",
+          "title": "Kraken Sign Cale Fleury To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and $890K AAV from The Hockey News only; signing status not stated and inferred; start season inferred"
+    },
+    {
+      "player_id": 8476457,
+      "player_name": "Adam Larsson",
+      "signing_team_abbrev": "SEA",
+      "signing_date": "2024-09-10",
+      "start_season": 20252026,
+      "length_years": 4,
+      "cap_hit": 5250000,
+      "total_value": 21000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Four-year, $21M extension signed a season before his previous deal expired; runs 2025-26 through 2028-29. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/adam-larsson-signs-4-year-contract-with-seattle-kraken",
+          "title": "Larsson signs 4-year, $21 million contract with Kraken",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://africa.espn.com/nhl/story/_/id/41206488/reports-kraken-d-adam-larsson-gets-4-year-21m-extension",
+          "title": "Kraken, D Adam Larsson agree to 4-year, $21M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/seattle-kraken-sign-d-adam-larsson-to-four-year-21-million-deal-1.2171599",
+          "title": "Seattle Kraken sign D Adam Larsson to four-year, $21 million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value confirmed by NHL.com, ESPN and TSN, but signing status not stated by the sources and is inferred"
+    },
+    {
+      "player_id": 8479324,
+      "player_name": "Ryan Lindgren",
+      "signing_team_abbrev": "SEA",
+      "signing_date": null,
+      "start_season": 20252026,
+      "length_years": 4,
+      "cap_hit": 4500000,
+      "total_value": 18000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Four-year, $18M contract signed as a free agent in summer 2025 (previously with the NY Rangers and Colorado); exact date not confirmed. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/ryan-lindgren-signs-4-year-contract-with-seattle-kraken",
+          "title": "Lindgren signs 4-year, $18 million contract with Kraken",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/seattle-kraken-sign-defenceman-ryan-lindgren-to-four-year-18-million-contract-1.2329743",
+          "title": "Seattle Kraken sign defenceman Ryan Lindgren to four-year, $18 million contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thehockeynews.com/nhl/new-york-rangers/latest-news/former-rangers-defenseman-ryan-lindgren-signs-four-year-18-million-contract-with-kraken",
+          "title": "Former Rangers Defenseman Ryan Lindgren Signs Four-Year, $18 Million Contract With Kraken",
+          "publisher": "The Hockey News",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value confirmed by NHL.com, TSN and The Hockey News, but exact signing date not confirmed (2025 free agency)"
+    },
+    {
+      "player_id": 8482866,
+      "player_name": "Ville Ottavainen",
+      "signing_team_abbrev": "SEA",
+      "signing_date": "2026-07-10",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year, two-way contract for 2026-27 announced 2026-07-10. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://thehockeynews.com/nhl/seattle-kraken/latest-news/ville-ottavainen-signs-one-year-deal-with-the-kraken",
+          "title": "Ville Ottavainen Signs One-Year Deal With The Kraken",
+          "publisher": "The Hockey News",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbssports.com/fantasy/hockey/news/krakens-ville-ottavainen-inks-one-year-deal/",
+          "title": "Kraken's Ville Ottavainen: Inks one-year deal",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and $850K from The Hockey News only; signing status not stated by the sources and is inferred; expiry status inferred"
+    },
+    {
+      "player_id": 8478916,
+      "player_name": "Joey Daccord",
+      "signing_team_abbrev": "SEA",
+      "signing_date": "2024-10-09",
+      "start_season": 20252026,
+      "length_years": 5,
+      "cap_hit": 5000000,
+      "total_value": 25000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Five-year, $25M extension signed 2024-10-09; runs 2025-26 through 2029-30. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/kraken-sign-g-joey-daccord-to-five-year-25m-extension-1.2186483",
+          "title": "Kraken sign G Joey Daccord to five-year, $25M extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.co.uk/nhl/story/_/id/41700739/kraken-give-goalie-joey-daccord-5-year-25m-deal",
+          "title": "Kraken give goalie Joey Daccord 5-year, $25M deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://soundofhockey.com/2024/10/09/daccord-accord-kraken-sign-joey-to-five-year-25-million-contract-extension/",
+          "title": "Daccord Accord - Kraken sign Joey to five-year, $25 million contract extension",
+          "publisher": "Sound Of Hockey",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value confirmed by TSN and ESPN, but signing status not stated by the sources and is inferred"
+    },
+    {
+      "player_id": 8475831,
+      "player_name": "Philipp Grubauer",
+      "signing_team_abbrev": "SEA",
+      "signing_date": "2021-07-28",
+      "start_season": 20212022,
+      "length_years": 6,
+      "cap_hit": 5900000,
+      "total_value": 35400000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Six-year, $35.4M contract signed as an unrestricted free agent from Colorado on 2021-07-28; runs through 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/philipp-grubauer-signing-update-news-status-325806002",
+          "title": "Grubauer signs six-year, $35.4 million contract with Kraken",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://bleacherreport.com/articles/2944375-report-philipp-grubauer-signs-6-year-59m-aav-contract-with-kraken",
+          "title": "Report: Philipp Grubauer Signs 6-Year, $5.9M AAV Contract with Kraken",
+          "publisher": "Bleacher Report",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.spokesman.com/stories/2021/jul/28/kraken-signs-star-goalie-philipp-grubauer-to-six-y/",
+          "title": "Kraken signs star goalie Philipp Grubauer to six-year deal",
+          "publisher": "The Spokesman-Review",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8484800,
+      "player_name": "Berkly Catton",
+      "reason": "Three-year entry-level contract signed July 2024 (max $975K cap hit before slide, Pro Hockey Rumors); the contract slid one year, and the post-slide cap hit was found only via a salary-cap site, so it was not used.",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2024/07/kraken-sign-berkly-catton-to-entry-level-deal.html",
+          "title": "Kraken Sign Berkly Catton To Entry-Level Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483442,
+      "player_name": "Jagger Firkus",
+      "reason": "Entry-level contract with Seattle (Kraken release); start season and cap hit not found in permitted sources within the search budget.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/kraken/news/seattle-kraken-agree-to-terms-with-jagger-firkus-on-entry-level-contra-343978418",
+          "title": "Seattle Kraken Agree to Terms With Jagger Firkus on Entry-Level Contract",
+          "publisher": "Seattle Kraken (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8483668,
+      "player_name": "Nikke Kokko",
+      "reason": "Entry-level contract with Seattle presumed; term, start season and cap hit not found in permitted sources within the search budget.",
+      "sources": []
+    },
+    {
+      "player_id": 8480876,
+      "player_name": "Curtis Douglas",
+      "reason": "Contract covering 2026-27 not found in permitted sources within the search budget.",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/players/curtis-douglas",
+          "title": "Curtis Douglas",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479372,
+      "player_name": "Josh Mahura",
+      "reason": "Only his 2024-25 one-year, $775K deal (signed 2024-07-03) was found; the contract covering 2026-27 was not found in permitted sources.",
+      "sources": [
+        {
+          "url": "https://www.fox13seattle.com/sports/seattle-kraken-adding-defenseman-josh-mahura",
+          "title": "Kraken adding defenseman Josh Mahura on one-year deal",
+          "publisher": "FOX 13 Seattle",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484241,
+      "player_name": "Matthew Wood",
+      "reason": "Acquired from Nashville on 2026-11-01 for Shane Wright (TSN); his entry-level contract with Nashville (term, start season, cap hit) was not verified in permitted sources.",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/predators-acquire-f-wright-from-kraken-for-f-wood/",
+          "title": "Nashville Predators acquire 2022 fourth-overall pick Shane Wright from Seattle Kraken for Matthew Wood",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ]
+}
