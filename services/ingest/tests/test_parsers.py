@@ -89,3 +89,22 @@ def test_percent_scale_rows_are_stored_as_fractions(load):
     assert skaters[0].faceoff_win_pct == pytest.approx(0.55)
     _, _, goalies = parsers.parse_player_landing(load("player_8475683_landing.json"))
     assert goalies[0].save_pct == pytest.approx(0.915)
+
+
+@pytest.mark.parametrize(
+    ("url", "expected"),
+    [
+        (
+            "https://assets.nhle.com/logos/nhl/svg/WSH_secondary_light.svg",
+            "https://assets.nhle.com/logos/nhl/svg/WSH_light.svg",
+        ),
+        (
+            "https://assets.nhle.com/logos/nhl/svg/MIN_light.svg",
+            "https://assets.nhle.com/logos/nhl/svg/MIN_light.svg",
+        ),
+        (None, None),
+        ("", None),
+    ],
+)
+def test_primary_logo(url, expected):
+    assert parsers.primary_logo(url) == expected

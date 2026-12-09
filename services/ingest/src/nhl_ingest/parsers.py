@@ -10,6 +10,14 @@ from datetime import date, datetime
 from typing import Any
 
 
+def primary_logo(url: str | None) -> str | None:
+    """Prefer a team's primary logo. Standings give Washington its secondary logo
+    (WSH_secondary_light.svg); the primary one lives at the same path without it."""
+    if not url:
+        return None
+    return url.replace("_secondary_", "_")
+
+
 def text(value: Any) -> str | None:
     """The API wraps localized strings as {"default": "...", "fr": "..."}."""
     if value is None:
@@ -167,7 +175,7 @@ def parse_standings(payload: dict) -> tuple[list[Team], list[Standing]]:
                 common_name=text(row.get("teamCommonName")),
                 conference=row.get("conferenceName"),
                 division=row.get("divisionName"),
-                logo_url=row.get("teamLogo"),
+                logo_url=primary_logo(row.get("teamLogo")),
             )
         )
         standings.append(
@@ -313,7 +321,7 @@ def parse_schedule(payload: dict) -> tuple[list[Game], list[Team]]:
                         x for x in (text(t.get("placeName")), text(t.get("commonName"))) if x
                     ),
                     common_name=text(t.get("commonName")),
-                    logo_url=t.get("logo"),
+                    logo_url=primary_logo(t.get("logo")),
                     nhl_team_id=t.get("id"),
                 ),
             )

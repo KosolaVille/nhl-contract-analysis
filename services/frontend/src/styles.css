@@ -131,5 +131,7 @@ h1, h2, h3 { margin: 0 0 0.5rem; line-height: 1.2; }
 .capbar-used { height: 100%; background: var(--accent); }
 
 .team-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.5rem; list-style: none; padding: 0; margin: 0; }
-.team-list a { display: block; padding: 0.55rem 0.75rem; border-radius: 6px; background: var(--panel-2); color: var(--text); }
+.team-list a { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.75rem; border-radius: 6px; background: var(--panel-2); color: var(--text); }
 .team-list a:hover { background: var(--border); text-decoration: none; }
+.team-logo { width: 32px; height: 32px; flex: none; object-fit: contain; }
+.team-list small { display: block; font-size: 0.78rem; }
