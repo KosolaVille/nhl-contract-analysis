@@ -1,0 +1,504 @@
+{
+  "team": "VGK",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8478403,
+      "player_name": "Jack Eichel",
+      "signing_team_abbrev": "VGK",
+      "signing_date": "2025-10-08",
+      "start_season": 20262027,
+      "length_years": 8,
+      "cap_hit": 13500000,
+      "total_value": 108000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/46534442/sources-jack-eichel-golden-knights-reach-8-year-extension",
+          "title": "Jack Eichel, Golden Knights reach 8-year, $108M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/jack-eichel-vegas-golden-knights-agree-eight-year-contract-extension-nhl",
+          "title": "Golden Knights sign Jack Eichel to eight-year extension at $13.5 million AAV",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478483,
+      "player_name": "Mitch Marner",
+      "signing_team_abbrev": "TOR",
+      "signing_date": "2025-06-30",
+      "start_season": 20252026,
+      "length_years": 8,
+      "cap_hit": 12000000,
+      "total_value": 96000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Sign-and-trade: signed with Toronto and traded to Vegas for Nicolas Roy.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/mitch-marner-traded-from-toronto-to-vegas-after-signing-8-year-96m-deal",
+          "title": "Marner traded to Golden Knights by Maple Leafs, signs 8-year, $96 million contract",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/45621303/maple-leafs-deal-mitch-marner-golden-knights",
+          "title": "Maple Leafs trade Mitch Marner to Golden Knights",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475913,
+      "player_name": "Mark Stone",
+      "signing_team_abbrev": "VGK",
+      "signing_date": "2019-03-08",
+      "start_season": 20192020,
+      "length_years": 8,
+      "cap_hit": 9500000,
+      "total_value": 76000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Vegas extended him two years at $9M AAV starting 2027-28 (reported September 2026). This record is the contract in force for 2026-27.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/mark-stone-signs-eight-year-contract-with-vegas-golden-knights-305597396",
+          "title": "Stone signs eight-year, $76 million contract with Golden Knights",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbssports.com/nhl/news/mark-stone-signs-eight-year-76-million-extension-with-vegas-golden-knights/",
+          "title": "Mark Stone signs eight-year, $76 million extension with Vegas Golden Knights",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date not confirmed in the sources found"
+    },
+    {
+      "player_id": 8478397,
+      "player_name": "Rasmus Andersson",
+      "signing_team_abbrev": "VGK",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 7,
+      "cap_hit": 8500000,
+      "total_value": 59500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Acquired from Calgary in January 2026.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49240387/golden-knights-keep-rasmus-andersson-7-year-deal",
+          "title": "Source: Golden Knights keep Rasmus Andersson on 7-year deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://clutchpoints.com/nhl/vegas-golden-knights/golden-knights-news-vegas-rasmus-andersson-59-5-million-contract-extension",
+          "title": "Golden Knights lock up Rasmus Andersson to massive $59.5 million contract extension",
+          "publisher": "ClutchPoints",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477447,
+      "player_name": "Shea Theodore",
+      "signing_team_abbrev": "VGK",
+      "signing_date": "2024-10-24",
+      "start_season": 20252026,
+      "length_years": 7,
+      "cap_hit": 7425000,
+      "total_value": 51975000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/41985099/golden-knights-sign-d-shea-theodore-7-year-519m-extension",
+          "title": "Golden Knights sign D Shea Theodore to 7-year, $51.9M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/vegas-golden-knights-sign-d-shea-theodore-to-seven-year-extension-1.2194783",
+          "title": "Vegas Golden Knights sign D Shea Theodore to seven-year extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478396,
+      "player_name": "Noah Hanifin",
+      "signing_team_abbrev": "VGK",
+      "signing_date": "2024-04-12",
+      "start_season": 20242025,
+      "length_years": 8,
+      "cap_hit": 7350000,
+      "total_value": 58800000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": true,
+      "clause_notes": "Full no-trade clause for six years, then a 15-team list (The Athletic via ClutchPoints).",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/noah-hanifin-signs-8-year-contract-with-vegas-golden-knights",
+          "title": "Hanifin signs 8-year, $58.8 million contract with Golden Knights",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thehockeywriters.com/golden-knights-noah-hanifin-8-year-extension/",
+          "title": "Golden Knights Sign Noah Hanifin to 8-year, $58.8 Million Extension",
+          "publisher": "The Hockey Writers",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "announcement date differs between reports (April 11/12)"
+    },
+    {
+      "player_id": 8476881,
+      "player_name": "Tomas Hertl",
+      "signing_team_abbrev": "SJS",
+      "signing_date": "2022-03-08",
+      "start_season": 20222023,
+      "length_years": 8,
+      "cap_hit": 8137500,
+      "total_value": 65100000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": true,
+      "has_ntc": false,
+      "clause_notes": "Signed with San Jose; traded to Vegas on 2024-03-08 with San Jose retaining 17% ($6.75M cap hit for Vegas). NMC in the first three years.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/39686313/vegas-acquires-tomas-hertl-blockbuster-trade-sharks",
+          "title": "Vegas acquires Tomas Hertl in blockbuster trade with Sharks",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsportsbayarea.com/nhl/san-jose-sharks/tomas-hertl-trade-vegas-golden-knights/1710939/",
+          "title": "Sharks trade two-time NHL All-Star Tomas Hertl to rival Golden Knights",
+          "publisher": "NBC Sports Bay Area",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "original signing date approximate; retained salary not modelled"
+    },
+    {
+      "player_id": 8478499,
+      "player_name": "Adin Hill",
+      "signing_team_abbrev": "VGK",
+      "signing_date": "2025-03-14",
+      "start_season": 20252026,
+      "length_years": 6,
+      "cap_hit": 6250000,
+      "total_value": 37500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/adin-hill-signs-6-year-deal-with-vegas",
+          "title": "Hill signs 6-year, $37.5 million contract with Golden Knights",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://africa.espn.com/nhl/story/_/id/44250067/golden-knights-sign-g-adin-hill-6-year-375m-extension",
+          "title": "Golden Knights sign G Adin Hill to 6-year, $37.5M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477964,
+      "player_name": "Ivan Barbashev",
+      "signing_team_abbrev": "VGK",
+      "signing_date": "2023-06-28",
+      "start_season": 20232024,
+      "length_years": 5,
+      "cap_hit": 5000000,
+      "total_value": 25000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://lasvegassun.com/news/2023/jun/28/vgk-golden-knights-sign-barbashev-to-five-year/",
+          "title": "Golden Knights sign Barbashev to five-year extension",
+          "publisher": "Las Vegas Sun",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.foxnews.com/sports/golden-knights-trade-reilly-smith-penguins-re-sign-forward-ivan-barbashev-five-year-contract",
+          "title": "Golden Knights trade Reilly Smith to Penguins, re-sign forward Ivan Barbashev to five-year contract",
+          "publisher": "Fox News",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478468,
+      "player_name": "Jeremy Lauzon",
+      "signing_team_abbrev": "VGK",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 6,
+      "cap_hit": 4000000,
+      "total_value": 24000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Front-loaded: $5.7M, $4.3M, then $3.5M per year.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/golden-knights-sign-d-lauzon-to-extension/",
+          "title": "Vegas Golden Knights sign defenceman Jeremy Lauzon to six-year extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3555713/report-golden-knights-ink-lauzon-to-6-year-24-m-contract",
+          "title": "Report: Golden Knights ink Lauzon to 6-year, $24M contract",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479353,
+      "player_name": "Brett Howden",
+      "signing_team_abbrev": "VGK",
+      "signing_date": "2024-11-22",
+      "start_season": 20252026,
+      "length_years": 5,
+      "cap_hit": 2500000,
+      "total_value": 12500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.reviewjournal.com/sports/goldenknights/knights-keep-contracts-coming-sign-forward-to-5-year-extension-3216752/",
+          "title": "Golden Knights sign Brett Howden to 5-year contract extension",
+          "publisher": "Las Vegas Review-Journal",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thehockeywriters.com/golden-knights-brett-howden-5-year-extension/",
+          "title": "Golden Knights Sign Brett Howden to 5-Year Extension",
+          "publisher": "The Hockey Writers",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479394,
+      "player_name": "Carter Hart",
+      "signing_team_abbrev": "VGK",
+      "signing_date": "2025-10-25",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 2000000,
+      "total_value": 4000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/carter-hart-signs-two-year-deal-with-vegas-golden-knights",
+          "title": "Hart signs 2-year, $4 million contract with Golden Knights",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/46712707/carter-hart-golden-knights-sign-2-year-4-million-contract",
+          "title": "Golden Knights sign goalie Hart to 2-year, $4 million contract",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478109,
+      "player_name": "Victor Olofsson",
+      "signing_team_abbrev": "VGK",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 1637500,
+      "total_value": 1637500,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/vegas-golden-knights-sign-victor-olofsson-dylan-coghlan-contracts-nhl-free-agency-news",
+          "title": "Golden Knights sign Victor Olofsson, Dylan Coghlan to contracts",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/topic/team-resets/vegas-golden-knights-roster-changes-for-2026-27-season",
+          "title": "Golden Knights hire Craig as coach, sign Olofsson to help replace Dorofeyev",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value reported as about $1.638M; exact figure not confirmed"
+    },
+    {
+      "player_id": 8479639,
+      "player_name": "Dylan Coghlan",
+      "signing_team_abbrev": "VGK",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 875000,
+      "total_value": 1750000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-way contract.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/vegas-golden-knights-sign-victor-olofsson-dylan-coghlan-contracts-nhl-free-agency-news",
+          "title": "Golden Knights sign Victor Olofsson, Dylan Coghlan to contracts",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.knightsonice.com/golden-knights-kelly-mccrimmon-discusses-free-agency-offseason-activity/",
+          "title": "Golden Knights' Kelly McCrimmon discusses free agency, offseason activity",
+          "publisher": "Knights On Ice",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value from one report"
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8476448,
+      "player_name": "William Karlsson",
+      "reason": "Current eight-year deal (signed 2019) not verified from public news in this pass; two-year $13.5M extension starts 2027-28.",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/golden-knights-sign-f-karlsson-to-two-year-135-million-contract-extension/",
+          "title": "Vegas Golden Knights sign William Karlsson to two-year, $13.5 million contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475188,
+      "player_name": "Brayden McNabb",
+      "reason": "Extension terms only found on a cap site.",
+      "sources": []
+    },
+    {
+      "player_id": 8475343,
+      "player_name": "Nic Dowd",
+      "reason": "Acquired from Washington 2026-03-05; contract terms not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8478450,
+      "player_name": "Parker Wotherspoon",
+      "reason": "Acquired from Pittsburgh 2026-06-30 with 50% retained; original contract terms not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8483553,
+      "player_name": "Marc Gatcomb",
+      "reason": "Current contract terms not found in public news reports.",
+      "sources": []
+    },
+    {
+      "player_id": 8481534,
+      "player_name": "Raphael Lavoie",
+      "reason": "Current contract terms not found in public news reports.",
+      "sources": []
+    },
+    {
+      "player_id": 8484803,
+      "player_name": "Trevor Connelly",
+      "reason": "Entry-level contract terms not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8483890,
+      "player_name": "Braeden Bowman",
+      "reason": "Entry-level contract terms not found.",
+      "sources": []
+    }
+  ]
+}

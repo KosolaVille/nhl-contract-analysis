@@ -1,0 +1,554 @@
+{
+  "team": "VAN",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8480012,
+      "player_name": "Elias Pettersson",
+      "signing_team_abbrev": "VAN",
+      "signing_date": "2024-03-02",
+      "start_season": 20242025,
+      "length_years": 8,
+      "cap_hit": 11600000,
+      "total_value": 92800000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Team did not disclose terms. Clauses not verified.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/elias-pettersson-agrees-to-8-year-contract-with-vancouver-canucks",
+          "title": "Pettersson signs 8-year, $92.8 million contract with Canucks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbssports.com/nhl/news/elias-pettersson-canucks-agree-to-eight-year-contract-extension/",
+          "title": "Elias Pettersson, Canucks agree to eight-year contract extension",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date approximate (early March 2024); terms from media reports"
+    },
+    {
+      "player_id": 8478444,
+      "player_name": "Brock Boeser",
+      "signing_team_abbrev": "VAN",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 7,
+      "cap_hit": 7250000,
+      "total_value": 50750000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/canucks/news/canucks-agree-to-terms-with-forward-brock-boeser-on-a-seven-year-contract",
+          "title": "Canucks agree to terms with forward Brock Boeser on a seven-year contract",
+          "publisher": "Vancouver Canucks (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nhl.com/news/brock-boeser-signs-7-year-contract-with-vancouver-canucks",
+          "title": "Boeser signs 7-year, $50.75 million contract to remain with Canucks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477967,
+      "player_name": "Thatcher Demko",
+      "signing_team_abbrev": "VAN",
+      "signing_date": "2025-07-01",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 8500000,
+      "total_value": 25500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": true,
+      "has_ntc": false,
+      "clause_notes": "Full no-movement clause reported.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/canucks/news/canucks-agree-to-terms-with-thatcher-demko-on-a-three-year-contract-extension",
+          "title": "Canucks agree to terms with Thatcher Demko on a three-year contract extension",
+          "publisher": "Vancouver Canucks (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/vancouver-canucks-sign-thatcher-demko-three-year-contract-extension-nhl",
+          "title": "Canucks sign Thatcher Demko to three-year contract extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479425,
+      "player_name": "Filip Hronek",
+      "signing_team_abbrev": "VAN",
+      "signing_date": "2024-06-18",
+      "start_season": 20242025,
+      "length_years": 8,
+      "cap_hit": 7250000,
+      "total_value": 58000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": true,
+      "has_ntc": true,
+      "clause_notes": "No-movement/trade protection early, then a 15-team modified no-trade clause (Seravalli via Canucks Army).",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/filip-hronek-signs-8-year-contract-with-canucks",
+          "title": "Hronek signs 8-year, $58 million contract with Canucks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/vancouver-canucks-filip-hronek-agree-to-eight-year-58-million-deal-1.2136499",
+          "title": "Vancouver Canucks, Filip Hronek agree to eight-year, $58 million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478498,
+      "player_name": "Jake DeBrusk",
+      "signing_team_abbrev": "VAN",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 7,
+      "cap_hit": 5500000,
+      "total_value": 38500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/jake-debrusk-signs-7-year-contract-with-vancouver-canucks",
+          "title": "DeBrusk signs 7-year, $38.5 million contract with Canucks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/vancouver-canucks-sign-jake-debrusk-to-seven-year-38-5-million-deal-1.2142970",
+          "title": "Vancouver Canucks sign Jake DeBrusk to seven-year, $38.5 million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482079,
+      "player_name": "Marco Rossi",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2025-08-22",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 5000000,
+      "total_value": 15000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Minnesota; traded to Vancouver on 2025-12-12 in the Quinn Hughes trade.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhltraderumor.com/marco-rossi-minnesota-wild-contract-trade-rumors/",
+          "title": "From Trade Bait to a $15 Million Bet: The Marco Rossi Saga Ends",
+          "publisher": "NHL Trade Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thecanuckway.com/vancouver-canucks-3-best-contracts-for-2026-27-01m12nva71fj",
+          "title": "Vancouver Canucks' 3 Best Contracts for 2026-27",
+          "publisher": "The Canuck Way",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing reported by a beat reporter and secondary outlets; no team release found"
+    },
+    {
+      "player_id": 8475848,
+      "player_name": "Brendan Gallagher",
+      "signing_team_abbrev": "MTL",
+      "signing_date": "2020-10-21",
+      "start_season": 20212022,
+      "length_years": 6,
+      "cap_hit": 6500000,
+      "total_value": 39000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Montreal; traded to Vancouver on 2026-06-29 with Montreal retaining 50% ($3.25M cap hit for Vancouver in 2026-27).",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/canucks-acquire-gallagher-from-canadiens/",
+          "title": "Vancouver Canucks acquire Brendan Gallagher from Montreal Canadiens",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbc.ca/news/canada/montreal/brendan-gallagher-habs-canucks-9.7252705",
+          "title": "Montreal Canadiens trade Brendan Gallagher to Canucks",
+          "publisher": "CBC News",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "original signing date approximate (October 2020); retained salary not modelled"
+    },
+    {
+      "player_id": 8476467,
+      "player_name": "Jamie Oleksiak",
+      "signing_team_abbrev": "VAN",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 5000000,
+      "total_value": 10000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": true,
+      "clause_notes": "12-team no-trade list reported.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://canucksarmy.com/news/vancouver-canucks-sign-defenceman-jamie-oleksiak-two-year-5m-aav-contract",
+          "title": "Canucks sign defenceman Jamie Oleksiak to a two-year, $5M AAV contract",
+          "publisher": "Canucks Army",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/canucks-sign-jamie-oleksiak.html",
+          "title": "Canucks Sign Jamie Oleksiak",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480947,
+      "player_name": "Kevin Lankinen",
+      "signing_team_abbrev": "VAN",
+      "signing_date": "2025-02-21",
+      "start_season": 20252026,
+      "length_years": 5,
+      "cap_hit": 4500000,
+      "total_value": 22500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": true,
+      "has_ntc": true,
+      "clause_notes": "NMC for the first two years, then a 15-team no-trade list (Daily Hive).",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://africa.espn.com/nhl/story/_/id/43952977/canucks-kevin-lankinen-agree-5-year-225m-extension",
+          "title": "Canucks, Kevin Lankinen agree to 5-year, $22.5M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/canucks-sign-g-kevin-lankinen-to-five-year-22-5m-contract-extension-1.2255415",
+          "title": "Canucks sign G Kevin Lankinen to five-year, $22.5M contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482055,
+      "player_name": "Drew O'Connor",
+      "signing_team_abbrev": "VAN",
+      "signing_date": "2025-02-18",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 2500000,
+      "total_value": 5000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": true,
+      "clause_notes": "Modified 12-team no-trade clause.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2025/02/canucks-sign-drew-oconnor-to-two-year-extension.html",
+          "title": "Canucks Sign Drew O'Connor To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.vancouverisawesome.com/canucks-hockey/why-the-vancouver-canucks-re-signed-drew-oconnor-to-a-25-million-cap-hit-contract-10252810",
+          "title": "Why the Canucks re-signed Drew O'Connor to a $2.5 million cap hit",
+          "publisher": "Vancouver Is Awesome",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481024,
+      "player_name": "Linus Karlsson",
+      "signing_team_abbrev": "VAN",
+      "signing_date": "2026-01-15",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 2250000,
+      "total_value": 4500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/canucks/news/canucks-agree-to-terms-with-linus-karlsson-on-a-two-year-contract-extension",
+          "title": "Canucks agree to terms with Linus Karlsson on a two-year contract extension",
+          "publisher": "Vancouver Canucks (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://thehockeynews.com/nhl/vancouver-canucks/players/linus-karlsson-is-proving-why-the-canucks-signed-him-to-a-4-5-million-dollar-contract",
+          "title": "Linus Karlsson Is Proving Why The Canucks Signed Him To A 4.5 Million-Dollar Contract",
+          "publisher": "The Hockey News",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date approximate (January 2026); signing status not confirmed"
+    },
+    {
+      "player_id": 8474568,
+      "player_name": "Luke Schenn",
+      "signing_team_abbrev": "VAN",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 2250000,
+      "total_value": 2250000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/luke-schenn-signs-1-year-deal-with-vancouver",
+          "title": "Luke Schenn signs 1-year, $2.25 million contract with Canucks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/canucks/news/canucks-add-experience-leadership-and-depth-on-opening-day-of-free-agency",
+          "title": "Canucks Add Experience, Leadership, and Depth on Opening Day of Free Agency",
+          "publisher": "Vancouver Canucks (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "value from one report"
+    },
+    {
+      "player_id": 8484798,
+      "player_name": "Zeev Buium",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2025-04-13",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 966667,
+      "total_value": 2900000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": false,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Minnesota; traded to Vancouver on 2025-12-12. Vancouver extended him for eight years at $9.38M AAV starting 2027-28. This record is the ELC in force for 2026-27.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2025/04/wild-expected-to-sign-zeev-buium-in-coming-days.html",
+          "title": "Wild Sign Zeev Buium To Entry-Level Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.startribune.com/wild-sign-defenseman-zeev-buium-to-three-year-contract-that-starts-immediately/601330102",
+          "title": "Minnesota Wild sign Zeev Buium to entry-level contract",
+          "publisher": "Star Tribune",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/zeev-buium-eight-year-contract-nhl-vancouver-canucks-signings",
+          "title": "Canucks sign Zeev Buium to eight-year extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit differs slightly between reports ($966.5K-$975K)"
+    },
+    {
+      "player_id": 8484240,
+      "player_name": "Tom Willander",
+      "signing_team_abbrev": "VAN",
+      "signing_date": "2025-05-14",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 950000,
+      "total_value": 2850000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": false,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Performance bonuses not included.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/canucks/news/canucks-agree-to-terms-with-defenceman-tom-willander-on-three-year-entry-level-contract",
+          "title": "Canucks agree to terms with defenceman Tom Willander on three-year, entry-level contract",
+          "publisher": "Vancouver Canucks (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://canucksarmy.com/news/breaking-down-tom-willanders-entry-level-contract-vancouver-canucks",
+          "title": "Breaking down Tom Willander's entry-level contract with the Canucks",
+          "publisher": "Canucks Army",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "team did not disclose terms; value from one report"
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8480078,
+      "player_name": "Filip Chytil",
+      "reason": "Four-year deal signed with the Rangers in March 2023 (about $4.44M AAV); terms only found on a cap site.",
+      "sources": []
+    },
+    {
+      "player_id": 8484901,
+      "player_name": "Jacob Quillan",
+      "reason": "One-year $850K deal signed with Toronto (figure from a cap site via one blog); acquired 2026-10-15; signing date not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8483395,
+      "player_name": "Arshdeep Bains",
+      "reason": "Two-year contract signed June 2025; value not found in public news reports.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/canucks/news/canucks-agree-to-terms-with-arshdeep-bains-on-a-two-year-contract-extension",
+          "title": "Canucks agree to terms with Arshdeep Bains on a two-year contract extension",
+          "publisher": "Vancouver Canucks (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8481032,
+      "player_name": "Paul Cotter",
+      "reason": "One-year contract signed 2026-07-01; value not found in public news reports.",
+      "sources": []
+    },
+    {
+      "player_id": 8482447,
+      "player_name": "Leevi MerilÃ¤inen",
+      "reason": "One-year contract signed with Ottawa (July 2026); claimed off waivers 2026-09-25; value only found on a cap site.",
+      "sources": []
+    },
+    {
+      "player_id": 8485385,
+      "player_name": "Braeden Cootes",
+      "reason": "Three-year ELC signed 2025-07-09; cap hit not found in public news reports.",
+      "sources": []
+    },
+    {
+      "player_id": 8481163,
+      "player_name": "Chase Wouters",
+      "reason": "One-year two-way deal (June 2026); value not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8478465,
+      "player_name": "Guillaume Brisebois",
+      "reason": "One-year two-way deal (2026-06-30); value not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8481133,
+      "player_name": "Cole Reinhardt",
+      "reason": "Claimed off waivers from Florida 2026-11-23; contract terms not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8483467,
+      "player_name": "Kirill Kudryavtsev",
+      "reason": "Current contract terms not found in public news reports.",
+      "sources": []
+    },
+    {
+      "player_id": 8484406,
+      "player_name": "Ty Mueller",
+      "reason": "Current contract terms not found in public news reports.",
+      "sources": []
+    },
+    {
+      "player_id": 8480075,
+      "player_name": "Cameron Crotty",
+      "reason": "Claimed off waivers from Minnesota 2026-11-10; contract terms not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8483678,
+      "player_name": "Elias Pettersson",
+      "reason": "Defenceman (born 2004); entry-level contract terms not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8483476,
+      "player_name": "Jonathan LekkerimÃ¤ki",
+      "reason": "Entry-level contract terms not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8483499,
+      "player_name": "Liam Ohgren",
+      "reason": "Entry-level contract (signed with Minnesota) terms not found.",
+      "sources": []
+    }
+  ]
+}
