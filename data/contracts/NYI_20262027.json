@@ -1,0 +1,849 @@
+{
+  "team": "NYI",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8478445,
+      "player_name": "Mathew Barzal",
+      "signing_team_abbrev": "NYI",
+      "signing_date": "2022-10-04",
+      "start_season": 20232024,
+      "length_years": 8,
+      "cap_hit": 9150000,
+      "total_value": 73200000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension through 2030-31. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/34725434/sources-new-york-islanders-mathew-barzal-8-year-732m-deal",
+          "title": "Sources: New York Islanders, Mathew Barzal have 8-year, $73.2M deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.usnews.com/news/sports/articles/2022-10-04/islanders-agree-to-terms-with-barzal-on-8-year-extension",
+          "title": "Islanders Agree to Terms With Barzal on 8-Year Extension",
+          "publisher": "Associated Press (U.S. News)",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value ($73.2M) from one publisher's headline (ESPN); second source (AP via U.S. News) confirms term only; signing status inferred"
+    },
+    {
+      "player_id": 8477407,
+      "player_name": "Anthony Duclair",
+      "signing_team_abbrev": "NYI",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 4,
+      "cap_hit": 3500000,
+      "total_value": 14000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as an unrestricted free agent (last with Tampa Bay). Signing date approximate (2024 free agency opening). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.co.uk/nhl/story/_/id/40475459/islanders-sign-anthony-duclair-4-year-14m-contract",
+          "title": "Islanders sign Anthony Duclair to 4-year, $14M contract",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbssports.com/fantasy/hockey/news/islanders-anthony-duclair-secures-four-year-contract/",
+          "title": "Islanders' Anthony Duclair: Secures four-year contract",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/05/offseason-checklist-new-york-islanders-6.html",
+          "title": "Offseason Checklist: New York Islanders",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value in one headline (ESPN); CBS Sports confirms term and Pro Hockey Rumors the $3.5M cap hit separately; signing date approximate (opening of 2024 free agency)"
+    },
+    {
+      "player_id": 8481601,
+      "player_name": "Simon Holmstrom",
+      "signing_team_abbrev": "NYI",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 3625000,
+      "total_value": 7250000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension through 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://sports.yahoo.com/article/islanders-keep-20-goal-winger-220405495.html",
+          "title": "Islanders keep 20-goal winger on $7.25M deal",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thehockeynews.com/nhl/new-york-islanders/latest-news/sources-islanders-ink-simon-holmstrom-to-two-year-extension",
+          "title": "Sources: Islanders Ink Simon Holmstrom To Two-Year Extension",
+          "publisher": "The Hockey News",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.eliteprospects.com/transfer/2025/07/01/simon-holmstrom-in-a-contract-extension-to-new-york-islanders/599449",
+          "title": "Simon Holmstrom extends with New York Islanders",
+          "publisher": "Elite Prospects",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "total value ($7.25M) from one headline (Yahoo Sports); cap hit computed as total/2; signing status inferred; expiry status not confirmed"
+    },
+    {
+      "player_id": 8477500,
+      "player_name": "Bo Horvat",
+      "signing_team_abbrev": "NYI",
+      "signing_date": "2023-02-05",
+      "start_season": 20232024,
+      "length_years": 8,
+      "cap_hit": 8500000,
+      "total_value": 68000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension signed days after New York acquired him from Vancouver (pending UFA at the time). Signing date approximate. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://bleacherreport.com/articles/10064306-bo-horvat-islanders-agree-to-8-year-contract-extension-worth-reported-68m",
+          "title": "Bo Horvat, Islanders Agree to 8-Year Contract Extension Worth Reported $68M",
+          "publisher": "Bleacher Report",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbc.ca/sports/hockey/nhl/bo-horvat-contract-extension-islanders-nhl-1.6737911",
+          "title": "Islanders move swiftly, agreeing to 8-year contract extension with newcomer Horvat",
+          "publisher": "CBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/islanders-sign-bo-horvat-to-8-year-deal-after-trading-for-him",
+          "title": "Islanders sign Bo Horvat to 8-year deal after trading for him",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value ('reported $68M') from one headline (Bleacher Report); other publishers confirm term only; signing date and status inferred from coverage"
+    },
+    {
+      "player_id": 8476419,
+      "player_name": "Jean-Gabriel Pageau",
+      "signing_team_abbrev": "NYI",
+      "signing_date": "2026-03-06",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 4850000,
+      "total_value": 14550000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year extension signed at the 2026 trade deadline, through 2028-29. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/isles-extend-pageau-on-three-year-1455m-deal/",
+          "title": "New York Islanders extend Jean-Gabriel Pageau on three-year, $14.55M deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/jean-gabriel-pageau-signs-3-year-deal-with-new-york-islanders",
+          "title": "Pageau signs 3-year contract to stay with Islanders",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://lastwordonsports.com/hockey/2026/03/06/new-york-islanders-signs-veteran-leader-forward/",
+          "title": "The New York Islander Reliable Veteran Signs a 3-Year Extension",
+          "publisher": "Last Word On Sports",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value ($14.55M) from one headline (TSN); NHL.com and others confirm term only; signing status inferred"
+    },
+    {
+      "player_id": 8476292,
+      "player_name": "Ondrej Palat",
+      "signing_team_abbrev": "NJD",
+      "signing_date": "2022-07-14",
+      "start_season": 20222023,
+      "length_years": 5,
+      "cap_hit": 6000000,
+      "total_value": 30000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with New Jersey as a UFA from Tampa Bay. Traded to the Islanders with draft picks for Maxim Tsyplakov on 2026-01-27; retained salary not reported in sources reviewed. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/ondrej-palat-signs-five-year-contract-with-devils-334790834",
+          "title": "Palat signs five-year, $30 million contract with Devils",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.wtsp.com/article/sports/nhl/lightning/ondrej-palat-tampa-bay-lightning-new-jersey-devils/67-f824b3ef-a1a1-4865-a94a-ef498bcf08a6",
+          "title": "Former Lightning star Ondrej Palat signs $30 million, 5-year contract with Devils",
+          "publisher": "WTSP",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/47748677/devils-trade-ondrej-palat-picks-islanders-maxim-tsyplakov",
+          "title": "Devils trade Ondrej Palat, picks to Islanders for Maxim Tsyplakov",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.usnews.com/news/sports/articles/2026-01-27/devils-trade-ondrej-palat-and-picks-to-the-islanders-for-maxim-tsyplakov",
+          "title": "Devils Trade Ondrej Palat and Picks to the Islanders for Maxim Tsyplakov",
+          "publisher": "Associated Press (U.S. News)",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475170,
+      "player_name": "Brayden Schenn",
+      "signing_team_abbrev": "STL",
+      "signing_date": "2019-10-04",
+      "start_season": 20202021,
+      "length_years": 8,
+      "cap_hit": 6500000,
+      "total_value": 52000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension with St. Louis through 2027-28. Traded to the Islanders on 2026-03-06 for Jonathan Drouin and two draft picks; retained salary not reported in sources reviewed. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/brayden-schenn-eight-year-deal-st-louis-blues-309737792",
+          "title": "Schenn signs eight-year, $52 million contract with Blues",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.washingtontimes.com/news/2019/oct/4/blues-sign-brayden-schenn-to-8-year-52m-contract-e/",
+          "title": "Blues sign Brayden Schenn to 8-year, $52M contract extension",
+          "publisher": "Washington Times (AP)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://bleacherreport.com/articles/2856595-brayden-schenn-blues-agree-to-8-year-52-million-contract-extension",
+          "title": "Brayden Schenn, Blues Agree to 8-Year $52 Million Contract Extension",
+          "publisher": "Bleacher Report",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/topic/trade-coverage/brayden-schenn-traded-to-new-york-islanders-by-st-louis-blues",
+          "title": "Schenn traded to Islanders by Blues for Drouin, 2 draft picks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477950,
+      "player_name": "Tony DeAngelo",
+      "signing_team_abbrev": "NYI",
+      "signing_date": "2026-06-26",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 4500000,
+      "total_value": 9000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year re-signing through 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/islanders-re-sign-d-deangleo-to-two-year-9-million-deal/",
+          "title": "New York Islanders re-sign Tony DeAngelo to two-year, $9 million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/articles/islanders-reward-tony-deangelo-two-181506429.html",
+          "title": "Islanders reward Tony DeAngelo with two-year, $9 million contract",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.eliteprospects.com/transfer/2026/06/26/tony-deangelo-in-a-contract-extension-to-new-york-islanders/638319",
+          "title": "Tony DeAngelo extends with New York Islanders",
+          "publisher": "Elite Prospects",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481014,
+      "player_name": "Alexander Romanov",
+      "signing_team_abbrev": "NYI",
+      "signing_date": "2025-06-20",
+      "start_season": 20252026,
+      "length_years": 8,
+      "cap_hit": 6250000,
+      "total_value": 50000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension, inferred to run 2025-26 through 2032-33. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/new-york-islanders-sign-defenceman-alexander-romanov-to-eight-year-50m-contract-extension-1.2329321",
+          "title": "New York Islanders sign defenceman Alexander Romanov to eight-year, $50M contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/article/islanders-sign-alexander-romanov-eight-202527827.html",
+          "title": "Islanders sign Alexander Romanov to eight-year, $50 million contract extension",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.amny.com/sports/alex-romanov-islanders-8yr-deal-6-20-25/",
+          "title": "Islanders Sign Romanov to Long-Term Eight-Year Deal",
+          "publisher": "amNY",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value confirmed by TSN and Yahoo Sports; start season (2025-26) and signing status (RFA) inferred from the June 2025 signing date"
+    },
+    {
+      "player_id": 8479378,
+      "player_name": "Logan Stanley",
+      "signing_team_abbrev": "NYI",
+      "signing_date": "2026-09-27",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 1500000,
+      "total_value": 1500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as an unrestricted free agent (last with Winnipeg) shortly before the season. Signing date approximate. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.si.com/nhl/islanders/onsi/news/ny-islanders-sign-logan-stanley-to-one-year-1-5-million-deal",
+          "title": "NY Islanders Sign Logan Stanley to One-Year, $1.5 Million Deal",
+          "publisher": "Sports Illustrated",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/50042124/islanders-sign-logan-stanley-one-year-contract",
+          "title": "Islanders sign Logan Stanley to one-year contract",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/new-york-islanders-sign-logan-stanley-one-year-nhl-contract",
+          "title": "Islanders sign Logan Stanley to one-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value ($1.5M) from one headline (Sports Illustrated); ESPN and Daily Faceoff confirm one-year term only; signing date approximate"
+    },
+    {
+      "player_id": 8478009,
+      "player_name": "Ilya Sorokin",
+      "signing_team_abbrev": "NYI",
+      "signing_date": "2023-07-01",
+      "start_season": 20242025,
+      "length_years": 8,
+      "cap_hit": 8250000,
+      "total_value": 66000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension signed July 1, 2023, through 2031-32. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://clutchpoints.com/nhl/new-york-islanders/grading-ilya-sorokins-massive-8-year-66-million-contract-extension-with-islanders-in-nhl-free-agency",
+          "title": "Grading Ilya Sorokin's Massive 8-year, $66 Million Contract Extension With Islanders",
+          "publisher": "ClutchPoints",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbssports.com/fantasy/hockey/news/islanders-ilya-sorokin-signs-eight-year-extension/",
+          "title": "Islanders' Ilya Sorokin: Signs eight-year extension",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/new-york-islanders-sign-g-sorokin-to-eight-year-extension-ink-varlamov-mayfield-engvall-long-term-1.1979816",
+          "title": "New York Islanders sign G Sorokin to eight-year extension; ink Varlamov, Mayfield, Engvall long term",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value together in one headline (ClutchPoints); CBS Sports confirms term and HockeyFeed the $66M value separately; signing status inferred"
+    },
+    {
+      "player_id": 8475151,
+      "player_name": "Kyle Palmieri",
+      "signing_team_abbrev": "NYI",
+      "signing_date": "2025-05-30",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 4750000,
+      "total_value": 9500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year re-signing through 2026-27, signed before he could reach free agency. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.com.au/nhl/story/_/id/45393331/islanders-sign-f-kyle-palmieri-d-adam-boqvist-deals",
+          "title": "Islanders sign F Kyle Palmieri, D Adam Boqvist to deals",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/kyle-palmieri-signs-2-year-contract-to-remain-with-new-york-islanders",
+          "title": "Palmieri signs 2-year contract to remain with Islanders",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/islanders-sign-forward-kyle-palmieri-to-two-year-deal-also-extend-adam-boqvist",
+          "title": "Islanders sign forward Kyle Palmieri to two-year deal, also extend Adam Boqvist",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit ($4.75M) from one publisher (ESPN); NHL.com and NBC Sports confirm term only; signing status (pending UFA) and expiry status inferred"
+    },
+    {
+      "player_id": 8481711,
+      "player_name": "Matias Maccelli",
+      "signing_team_abbrev": "NYI",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 2250000,
+      "total_value": 2250000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as an unrestricted free agent (last with Toronto) on the opening day of 2026 free agency. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/new-york-islanders-matias-maccelli-vitek-vanecek-matt-kessel-nhl-signings-ufa-transactions",
+          "title": "Islanders sign Maccelli, Vanecek, Kessel to one-year contracts",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/islanders-ink-f-maccelli-g-vanecek-to-one-year-deals/",
+          "title": "New York Islanders ink forward Matias Maccelli, goaltender Vitek Vanecek to one-year deals",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.amny.com/sports/islanders-matias-maccelli-vanecek-7-1-26/",
+          "title": "Islanders sign Matias Maccelli, Vitek Vanecek, Matthew Kessel to start NHL free agency moves",
+          "publisher": "amNY",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/matias-maccelli-signs-1-year-contract-with-new-york-islanders",
+          "title": "Maccelli, Vanecek sign 1-year contracts with Islanders",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482516,
+      "player_name": "Matthew Kessel",
+      "signing_team_abbrev": "NYI",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year, one-way contract signed on the opening day of 2026 free agency (last in the St. Louis organization). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/new-york-islanders-matias-maccelli-vitek-vanecek-matt-kessel-nhl-signings-ufa-transactions",
+          "title": "Islanders sign Maccelli, Vanecek, Kessel to one-year contracts",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.amny.com/sports/islanders-matias-maccelli-vanecek-7-1-26/",
+          "title": "Islanders sign Matias Maccelli, Vitek Vanecek, Matthew Kessel to start NHL free agency moves",
+          "publisher": "amNY",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and $850,000 value confirmed by Daily Faceoff and amNY (Sportsnet report), but signing status (UFA) inferred: signed with a new team in free agency, status not stated"
+    },
+    {
+      "player_id": 8482476,
+      "player_name": "Emil Heineman",
+      "signing_team_abbrev": "NYI",
+      "signing_date": "2025-07-02",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1100000,
+      "total_value": 2200000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year re-signing as an RFA through 2026-27, after New York acquired him from Montreal in the Noah Dobson trade (June 2025). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://thehockeynews.com/nhl/new-york-islanders/latest-news/islanders-sign-forward-emil-heineman-to-two-year-deal",
+          "title": "Islanders Sign Forward Emil Heineman To Two-Year Deal",
+          "publisher": "The Hockey News",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbssports.com/fantasy/hockey/news/islanders-emil-heineman-inks-two-year-deal-with-islanders/",
+          "title": "Islanders' Emil Heineman: Inks two-year deal with Islanders",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/07/islanders-sign-emil-heineman-to-two-year-deal.html",
+          "title": "Islanders Sign Emil Heineman To Two-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/new-york-islanders-sign-emil-heineman-to-two-year-deal-1.2330224",
+          "title": "New York Islanders sign Emil Heineman to two-year deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475231,
+      "player_name": "Casey Cizikas",
+      "signing_team_abbrev": "NYI",
+      "signing_date": "2021-09-01",
+      "start_season": 20212022,
+      "length_years": 6,
+      "cap_hit": 2500000,
+      "total_value": 15000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Six-year re-signing announced 2021-09-01, inferred to run 2021-22 through 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nbcsports.com/nhl/news/islanders-keep-beauvillier-cizikas-palmieri-sorokin-with-multi-year-deals",
+          "title": "Islanders keep Beauvillier, Cizikas, Palmieri, Sorokin with multi-year deals",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and total ($15M) from one publisher (NBC Sports, citing Sportsnet); cap hit computed as total/6; start season and statuses inferred"
+    },
+    {
+      "player_id": 8476917,
+      "player_name": "Adam Pelech",
+      "signing_team_abbrev": "NYI",
+      "signing_date": "2021-08-06",
+      "start_season": 20212022,
+      "length_years": 8,
+      "cap_hit": 5750000,
+      "total_value": 46000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year contract agreed as an RFA ahead of a scheduled arbitration hearing, inferred to run 2021-22 through 2028-29. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nysportsday.com/2021/08/06/islanders-lock-up-defenseman-adam-pelech-with-an-eight-year-deal-worth-46-million/",
+          "title": "Islanders Lock Up Defenseman Adam Pelech With An Eight Year Deal Worth $46 Million",
+          "publisher": "NY Sports Day",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/new-york-islanders-adam-pelech-contract-325923208",
+          "title": "Pelech agrees to eight-year contract with Islanders",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/31972683/new-york-islanders-adam-pelech-agree-8-year-contract",
+          "title": "New York Islanders, Adam Pelech agree on 8-year contract",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value ($46M, $5.75M AAV) from one publisher (NY Sports Day); NHL.com and ESPN confirm term only (terms not disclosed); start season and expiry status inferred"
+    },
+    {
+      "player_id": 8477506,
+      "player_name": "Ryan Pulock",
+      "signing_team_abbrev": "NYI",
+      "signing_date": "2021-10-13",
+      "start_season": 20222023,
+      "length_years": 8,
+      "cap_hit": 6150000,
+      "total_value": 49200000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": true,
+      "clause_notes": "Eight-year extension, inferred to run 2022-23 through 2029-30. Signing date is the reported agreement date (deal not yet official when reported). Full no-trade clause for the first five years and limited no-trade for the final three (TSN report via Pro Hockey Rumors); NMC not reported.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2021/10/islanders-agree-to-terms-on-eight-year-extension-with-ryan-pulock.html",
+          "title": "Islanders Agree To Terms On Eight-Year Extension With Ryan Pulock",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit ($6.15M) from one publisher (Pro Hockey Rumors, citing Sportsnet); start season, statuses and exact signing date inferred"
+    },
+    {
+      "player_id": 8476429,
+      "player_name": "Scott Mayfield",
+      "signing_team_abbrev": "NYI",
+      "signing_date": "2023-07-01",
+      "start_season": 20232024,
+      "length_years": 7,
+      "cap_hit": 3500000,
+      "total_value": 24500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Seven-year re-signing on the opening day of 2023 free agency, through 2029-30. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.lighthousehockey.com/2023/7/2/23781414/ny-islanders-free-agency-news-engvall-sorokin-varlamov-debrincat-duchene-gudas",
+          "title": "Islanders Free Agency News: Everyone re-signs",
+          "publisher": "Lighthouse Hockey",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbssports.com/fantasy/hockey/news/islanders-scott-mayfield-inks-seven-year-deal/",
+          "title": "Islanders' Scott Mayfield: Inks seven-year deal",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/new-york-islanders-sign-ilya-sorokin-scott-mayfield-semyon-varlamov-and-pierre-engvall-to-long-term-contracts",
+          "title": "New York Islanders sign Ilya Sorokin, Scott Mayfield, Semyon Varlamov and Pierre Engvall to long-term contracts",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "total ($24.5M) from one publisher (Lighthouse Hockey); CBS Sports and Daily Faceoff confirm term only; cap hit computed as total/7; statuses inferred"
+    },
+    {
+      "player_id": 8473575,
+      "player_name": "Semyon Varlamov",
+      "signing_team_abbrev": "NYI",
+      "signing_date": "2023-07-01",
+      "start_season": 20232024,
+      "length_years": 4,
+      "cap_hit": 2750000,
+      "total_value": 11000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Four-year re-signing on the opening day of 2023 free agency, through 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.lighthousehockey.com/2023/7/2/23781414/ny-islanders-free-agency-news-engvall-sorokin-varlamov-debrincat-duchene-gudas",
+          "title": "Islanders Free Agency News: Everyone re-signs",
+          "publisher": "Lighthouse Hockey",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/new-york-islanders-sign-ilya-sorokin-scott-mayfield-semyon-varlamov-and-pierre-engvall-to-long-term-contracts",
+          "title": "New York Islanders sign Ilya Sorokin, Scott Mayfield, Semyon Varlamov and Pierre Engvall to long-term contracts",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "total ($11M) from one publisher (Lighthouse Hockey); Daily Faceoff confirms term only; cap hit computed as total/4; statuses inferred"
+    },
+    {
+      "player_id": 8478115,
+      "player_name": "Pierre Engvall",
+      "signing_team_abbrev": "NYI",
+      "signing_date": "2023-07-01",
+      "start_season": 20232024,
+      "length_years": 7,
+      "cap_hit": 3000000,
+      "total_value": 21000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Seven-year re-signing on the opening day of 2023 free agency (acquired from Toronto at the 2023 deadline), through 2029-30. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/new-york-islanders-sign-ilya-sorokin-scott-mayfield-semyon-varlamov-and-pierre-engvall-to-long-term-contracts",
+          "title": "New York Islanders sign Ilya Sorokin, Scott Mayfield, Semyon Varlamov and Pierre Engvall to long-term contracts",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.lighthousehockey.com/2023/7/2/23781414/ny-islanders-free-agency-news-engvall-sorokin-varlamov-debrincat-duchene-gudas",
+          "title": "Islanders Free Agency News: Everyone re-signs",
+          "publisher": "Lighthouse Hockey",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/islanders/news/islanders-sign-engvall-345166280",
+          "title": "Islanders Sign Engvall",
+          "publisher": "New York Islanders (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "term and value confirmed by two publishers (Daily Faceoff: $3M AAV; Lighthouse Hockey: $21M total), but signing and expiry status inferred"
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8477018,
+      "player_name": "Ben Hutton",
+      "reason": "One-year, one-way contract announced 2026-11-05 after a PTO. Cap hit reported only with attribution to a salary-cap database (excluded source); not confirmed from a permitted source.",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/islanders-sign-d-hutton-to-one-year-contract/",
+          "title": "New York Islanders sign D Ben Hutton to one-year contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/11/islanders-sign-ben-hutton-to-pto.html",
+          "title": "Islanders Sign Ben Hutton To One-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482070,
+      "player_name": "Mitchell Chaffee",
+      "reason": "One-year contract announced 2026-07-01 (UFA, last with Tampa Bay). Cap hit reported only with attribution to a salary-cap database (excluded source); not confirmed from a permitted source.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/islanders/news/islanders-sign-chaffee",
+          "title": "Islanders Sign Chaffee",
+          "publisher": "New York Islanders (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8485388,
+      "player_name": "Victor Eklund",
+      "reason": "Three-year entry-level contract announced 2025-07-14 (start season, given a possible European loan/slide, not confirmed). Cap hit reported only with attribution to a salary-cap database (excluded source); not confirmed from a permitted source.",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/new-york-islanders-sign-2025-nhl-draft-pick-victor-eklund-elc",
+          "title": "Islanders sign Victor Eklund to three-year, entry-level contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8485366,
+      "player_name": "Matthew Schaefer",
+      "reason": "Three-year entry-level contract announced 2025-08-04 (2025 first overall pick). Cap hit reported only with attribution to a salary-cap database (excluded source); not confirmed from a permitted source.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/matthew-schaefer-signs-three-year-entry-level-contract-with-new-york-islanders",
+          "title": "Schaefer signs 3-year, entry-level contract with Islanders",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.amny.com/sports/matthew-schaefer-islanders-elc-8-4-25/",
+          "title": "Matthew Schaefer signs 3-year entry level deal with Islanders",
+          "publisher": "amNY",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ]
+}
