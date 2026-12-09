@@ -26,7 +26,12 @@ def test_migrations_are_recorded(database_url):
             r["version"]
             for r in conn.execute("SELECT version FROM ops.schema_migration ORDER BY 1")
         ]
-    assert versions[:3] == ["0001_core", "0002_contracts", "0003_readonly_role"]
+    assert versions[:4] == [
+        "0001_core",
+        "0002_contracts",
+        "0003_readonly_role",
+        "0004_stats_sequence_integer",
+    ]
 
 
 def test_ingest_loads_core_tables(ingested, database_url):
@@ -35,8 +40,8 @@ def test_ingest_loads_core_tables(ingested, database_url):
         assert count("core.team") == 4  # 3 from standings + DAL from the schedule
         assert count("core.player") == 2
         assert count("core.game") == 2
-        assert count("core.skater_season_stats") == 2
-        assert count("core.goalie_season_stats") == 1
+        assert count("core.skater_season_stats") == 3  # incl. a junior row with a huge sequence
+        assert count("core.goalie_season_stats") == 2
         rates = conn.execute(
             "SELECT points_per_60 FROM core.v_skater_rates WHERE player_id = 8476927 AND season_id = 20262027"
         ).fetchone()

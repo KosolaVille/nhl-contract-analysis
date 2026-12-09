@@ -51,8 +51,8 @@ def test_parse_goalie_landing(load):
     player, skaters, goalies = parsers.parse_player_landing(load("player_8475683_landing.json"))
     assert player.position == "G"
     assert skaters == []
-    assert goalies[0].save_pct == 0.880597
-    assert goalies[0].toi_sec == 960 * 60 + 33
+    assert goalies[-1].save_pct == 0.880597
+    assert goalies[-1].toi_sec == 960 * 60 + 33
 
 
 def test_parse_schedule(load):
@@ -65,3 +65,10 @@ def test_parse_schedule(load):
     ids = {t.team_abbrev: t.nhl_team_id for t in teams}
     assert ids == {"TOR": 10, "MTL": 8, "DAL": 25}
     assert next(t for t in teams if t.team_abbrev == "MTL").name == "Montréal Canadiens"
+
+
+def test_non_nhl_rows_keep_large_sequence(load):
+    _, skaters, _ = parsers.parse_player_landing(load("player_8476927_landing.json"))
+    junior = skaters[0]
+    assert junior.league == "OHF"
+    assert junior.sequence == 10155234

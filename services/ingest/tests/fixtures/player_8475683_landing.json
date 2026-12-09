@@ -1,4 +1,60 @@
-{"playerId":8475683,"isActive":true,"currentTeamId":10,"currentTeamAbbrev":"TOR","firstName":{"default":"Sergei"},"lastName":{"default":"Bobrovsky"},"sweaterNumber":72,"position":"G","headshot":"https://assets.nhle.com/mugs/nhl/20262027/TOR/8475683.png","heightInCentimeters":188,"weightInKilograms":85,"birthDate":"1988-09-20","birthCity":{"default":"Novokuznetsk"},"birthCountry":"RUS","shootsCatches":"L",
- "seasonTotals":[
-  {"assists":0,"gameTypeId":2,"gamesPlayed":16,"gamesStarted":16,"goals":0,"goalsAgainst":56,"goalsAgainstAvg":3.497996,"leagueAbbrev":"NHL","losses":10,"otLosses":3,"pim":2,"savePctg":0.880597,"season":20262027,"sequence":1,"shotsAgainst":469,"shutouts":0,"teamName":{"default":"Toronto Maple Leafs"},"timeOnIce":"960:33","wins":3}
- ]}
+{
+ "playerId": 8475683,
+ "isActive": true,
+ "currentTeamId": 10,
+ "currentTeamAbbrev": "TOR",
+ "firstName": {
+  "default": "Sergei"
+ },
+ "lastName": {
+  "default": "Bobrovsky"
+ },
+ "sweaterNumber": 72,
+ "position": "G",
+ "headshot": "https://assets.nhle.com/mugs/nhl/20262027/TOR/8475683.png",
+ "heightInCentimeters": 188,
+ "weightInKilograms": 85,
+ "birthDate": "1988-09-20",
+ "birthCity": {
+  "default": "Novokuznetsk"
+ },
+ "birthCountry": "RUS",
+ "shootsCatches": "L",
+ "seasonTotals": [
+  {
+   "gameTypeId": 2,
+   "gamesPlayed": 20,
+   "leagueAbbrev": "RUS-2",
+   "season": 20052006,
+   "sequence": 10200001,
+   "teamName": {
+    "default": "Example Junior"
+   },
+   "wins": 10,
+   "losses": 8
+  },
+  {
+   "assists": 0,
+   "gameTypeId": 2,
+   "gamesPlayed": 16,
+   "gamesStarted": 16,
+   "goals": 0,
+   "goalsAgainst": 56,
+   "goalsAgainstAvg": 3.497996,
+   "leagueAbbrev": "NHL",
+   "losses": 10,
+   "otLosses": 3,
+   "pim": 2,
+   "savePctg": 0.880597,
+   "season": 20262027,
+   "sequence": 1,
+   "shotsAgainst": 469,
+   "shutouts": 0,
+   "teamName": {
+    "default": "Toronto Maple Leafs"
+   },
+   "timeOnIce": "960:33",
+   "wins": 3
+  }
+ ]
+}
