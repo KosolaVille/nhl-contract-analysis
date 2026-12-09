@@ -1,0 +1,932 @@
+{
+  "team": "COL",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8481550,
+      "player_name": "Adam Beckman",
+      "signing_team_abbrev": "COL",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 875000,
+      "total_value": 1750000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-way contract signed in free agency (previously in the NY Islanders organization). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/colorado-avalanche-sign-adam-beckman-two-year-two-way-contract-ufa-free-agent-islanders",
+          "title": "Avalanche sign Adam Beckman to two-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/articles/avalanche-chance-30-goal-ahl-194905100.html",
+          "title": "Avalanche Take a Chance on 30-Goal AHL Scorer in Quiet Depth Move",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit from one publisher (Daily Faceoff); pre-signing UFA status inferred"
+    },
+    {
+      "player_id": 8486171,
+      "player_name": "T.J. Hughes",
+      "signing_team_abbrev": "COL",
+      "signing_date": "2026-04-11",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 952500,
+      "total_value": 952500,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": false,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year entry-level contract signed as a college free agent (Michigan); begins 2026-27. Includes signing and games-played bonuses. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.yardbarker.com/nhl/articles/avalanche_sign_tj_hughes/s1_14825_43716302",
+          "title": "Avalanche Sign T.J. Hughes",
+          "publisher": "Pro Hockey Rumors (Yardbarker)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/avalanche/news/avalanche-signs-t-j-hughes",
+          "title": "Avalanche Signs T.J. Hughes",
+          "publisher": "Colorado Avalanche (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://mgoblue.com/news/2026/4/11/ice-hockey-avalanche-sign-hughes-to-entry-level-contract",
+          "title": "Avalanche Sign Hughes to Entry-Level Contract",
+          "publisher": "University of Michigan Athletics",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap charge from one publisher (Pro Hockey Rumors via Yardbarker)"
+    },
+    {
+      "player_id": 8475172,
+      "player_name": "Nazem Kadri",
+      "signing_team_abbrev": "CGY",
+      "signing_date": "2022-08-18",
+      "start_season": 20222023,
+      "length_years": 7,
+      "cap_hit": 7000000,
+      "total_value": 49000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Calgary as a free agent (from Colorado). Traded back to Colorado on 2026-03-06 for Victor Olofsson, Max Curran and picks; Calgary retained 20 percent of the salary (TSN). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/nazem-kadri-signs-seven-year-contract-with-flames-335317582",
+          "title": "Kadri signs seven-year, $49 million contract with Flames",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbc.ca/sports/hockey/nhl/nhl-calgary-flames-sign-nazem-kadri-trade-sean-monahan-to-canadiens-1.6555160",
+          "title": "Flames sign Kadri to 7-year, $49M US deal, trade Monahan to Canadiens",
+          "publisher": "CBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/avalanche-re-acquire-kadri-from-flames/",
+          "title": "Colorado Avalanche re-acquire Nazem Kadri from Calgary Flames",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480448,
+      "player_name": "Parker Kelly",
+      "signing_team_abbrev": "COL",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 4,
+      "cap_hit": 1700000,
+      "total_value": 6800000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Four-year deal through 2029-30, signed after playing 2024-25 on a one-year deal. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2025/07/avalanche-sign-parker-kelly-to-four-year-contract.html",
+          "title": "Avalanche Sign Parker Kelly To Four-Year Contract",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://gazette.com/2025/07/01/colorado-avalanche-sign-parker-kelly-to-4-year-contract-extension-through-2030/",
+          "title": "Colorado Avalanche sign Parker Kelly to 4-year contract extension through 2030",
+          "publisher": "Colorado Springs Gazette",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value ($6.8M) from one publisher (Pro Hockey Rumors citing Sportsnet); pre-signing status inferred"
+    },
+    {
+      "player_id": 8482742,
+      "player_name": "Zachary L'Heureux",
+      "signing_team_abbrev": "NSH",
+      "signing_date": "2026-03-18",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 875000,
+      "total_value": 1750000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year one-way extension with Nashville at the end of his entry-level contract. Traded to Colorado with Fedor Svechkov for Jack Drury, Chase Bradley and a 2029 third-round pick (2026-06-24). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/03/predators-sign-zachary-lheureux-to-two-year-extension.html",
+          "title": "Predators Sign Zachary L'Heureux To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/zachary-l-heureux-lheureux-contract-signing-two-year-nashville-predators",
+          "title": "Predators sign Zachary L'Heureux to two-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thehockeynews.com/nhl/nashville-predators/latest-news/nashville-predators-trade-fedor-svechkov-zach-l-heureux-to-colorado-avalanche",
+          "title": "Nashville Predators Trade Fedor Svechkov, Zach L'Heureux to Colorado Avalanche",
+          "publisher": "The Hockey News",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value from one publisher (Pro Hockey Rumors); signing date from article date"
+    },
+    {
+      "player_id": 8476455,
+      "player_name": "Gabriel Landeskog",
+      "signing_team_abbrev": "COL",
+      "signing_date": "2021-07-27",
+      "start_season": 20212022,
+      "length_years": 8,
+      "cap_hit": 7000000,
+      "total_value": 56000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": true,
+      "has_ntc": true,
+      "clause_notes": "Re-signed the night before free agency. Full NMC in years 1-4 and modified NTC in years 5-8 (per TSN's Bob McKenzie via Pro Hockey Rumors); 2026-27 falls in the modified-NTC period.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2021/07/gabriel-landeskog-signs-eight-year-extension.html",
+          "title": "Gabriel Landeskog Signs Eight-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbsnews.com/colorado/news/gabriel-landeskog-heart-colorado-avalanche-contract-signed-denver/",
+          "title": "'My Heart Is In Colorado': Gabriel Landeskog Signs 8-Year, $56 Million Contract With Avalanche",
+          "publisher": "CBS Colorado",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thehockeywriters.com/avalanche-landeskog-8-years-7-million-contract/",
+          "title": "Colorado Avalanche Re-Sign Gabriel Landeskog to 8-Year, $56 Million Deal",
+          "publisher": "The Hockey Writers",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477476,
+      "player_name": "Artturi Lehkonen",
+      "signing_team_abbrev": "COL",
+      "signing_date": "2022-07-13",
+      "start_season": 20222023,
+      "length_years": 5,
+      "cap_hit": 4500000,
+      "total_value": 22500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Five-year deal after winning the 2022 Cup (acquired from Montreal in March 2022). Expires after 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/34237862/forward-arturri-lehkonen-stays-colorado-avalanche-signs-five-year-extension-champs",
+          "title": "Forward Arturri Lehkonen stays with Colorado Avalanche, signs five-year extension with champs",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://coloradohockeynow.com/2022/07/13/artturi-lehkonen-avalanche-new-contract/",
+          "title": "Artturi Lehkonen Gets 5-Year, $22.5 Million Contract With Avalanche",
+          "publisher": "Colorado Hockey Now",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "pre-signing RFA status not stated in sources; signing date from article dates"
+    },
+    {
+      "player_id": 8477492,
+      "player_name": "Nathan MacKinnon",
+      "signing_team_abbrev": "COL",
+      "signing_date": "2022-09-20",
+      "start_season": 20232024,
+      "length_years": 8,
+      "cap_hit": 12600000,
+      "total_value": 100800000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed with one year left on his previous seven-year deal. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/34630487/colorado-avalanche-give-nathan-mackinnon-eight-year-extension",
+          "title": "Sources: Colorado Avalanche give Nathan MacKinnon 8-year, $100.8M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://denvergazette.com/sports/colorado-avalanche/avalanche-sign-nathan-mackinnon-to-8-year-100-8-million-extension-to-become-nhl-s/article_b5c851ec-3902-11ed-b160-df2b9d7969b2.html",
+          "title": "Avalanche sign Nathan MacKinnon to 8-year, $100.8 million extension to become NHL's highest-paid player",
+          "publisher": "Denver Gazette",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482953,
+      "player_name": "Taylor Makar",
+      "signing_team_abbrev": "COL",
+      "signing_date": "2026-06-29",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 875000,
+      "total_value": 1750000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension after his one-year entry-level contract; two-way in 2026-27, one-way in 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/avalanche/news/avalanche-re-signs-taylor-makar",
+          "title": "Avalanche Re-Signs Taylor Makar",
+          "publisher": "Colorado Avalanche (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/colorado-avalanche-sign-taylor-makar-two-year-contract-extension-nhl-ahl-eagles",
+          "title": "Avalanche sign Taylor Makar to two-year extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit from one publisher (Daily Faceoff); pre-signing status inferred"
+    },
+    {
+      "player_id": 8480039,
+      "player_name": "Martin Necas",
+      "signing_team_abbrev": "COL",
+      "signing_date": "2025-10-30",
+      "start_season": 20262027,
+      "length_years": 8,
+      "cap_hit": 11500000,
+      "total_value": 92000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": true,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension signed while a pending 2026 UFA (acquired from Carolina in January 2025). NMC 2026-27 through 2032-33 per Pro Hockey Rumors; no NTC reported.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2025/10/avalanche-sign-martin-necas-to-eight-year-extension.html",
+          "title": "Avalanche Sign Martin Necas To Eight-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/avs-sign-f-necas-to-eight-year-92-million-contract-extension/",
+          "title": "Colorado Avalanche sign forward Martin Necas to eight-year, $92 million contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbssports.com/nhl/news/after-getting-burned-last-year-avalanche-agree-to-eight-year-92-million-contract-extension-for-martin-necas/",
+          "title": "After getting burned last year, Avalanche agree to eight-year, $92 million contract extension for Martin Necas",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475754,
+      "player_name": "Brock Nelson",
+      "signing_team_abbrev": "COL",
+      "signing_date": "2025-06-04",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 7500000,
+      "total_value": 22500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Re-signed as a pending UFA (acquired from the NY Islanders in March 2025). Runs through 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/colorado-avalanche-re-sign-pending-ufa-brock-nelson-on-three-year-22-5-deal-1.2316671",
+          "title": "Colorado Avalanche re-sign pending UFA Brock Nelson on three-year, $22.5 deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.co.uk/nhl/story/_/id/45450514/avalanche-sign-forward-brock-nelson-3-year-contract-extension",
+          "title": "Source: Avalanche forward Brock Nelson signs $22.5M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/06/avalanche-sign-brock-nelson-to-three-year-extension.html",
+          "title": "Avalanche Sign Brock Nelson To Three-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481186,
+      "player_name": "Logan O'Connor",
+      "signing_team_abbrev": "COL",
+      "signing_date": "2024-09-23",
+      "start_season": 20252026,
+      "length_years": 6,
+      "cap_hit": 2500000,
+      "total_value": 15000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Six-year extension through 2030-31. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/colorado-avalanche-sign-f-logan-o-connor-to-six-year-15m-extension-1.2178409",
+          "title": "Colorado Avalanche sign F Logan O'Connor to six-year, $15M extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/41406613/colorado-avalanche-sign-f-logan-oconnor-6-year-extension",
+          "title": "Colorado Avalanche sign F Logan O'Connor to 6-year extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/avalanche/news/avalanche-signs-o-connor-to-six-year-extension",
+          "title": "Avalanche Signs O'Connor to Six-Year Extension",
+          "publisher": "Colorado Avalanche (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "value ($15M) from one publisher headline (TSN); signing date from article date; pre-signing status inferred"
+    },
+    {
+      "player_id": 8478462,
+      "player_name": "Nicolas Roy",
+      "signing_team_abbrev": "VGK",
+      "signing_date": "2022-08-08",
+      "start_season": 20222023,
+      "length_years": 5,
+      "cap_hit": 3000000,
+      "total_value": 15000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Vegas as an RFA. Later traded to Toronto, then traded by Toronto to Colorado on 2026-03-05 for a conditional 2027 first-round pick and a conditional 2026 fifth-round pick; retention not reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/nicolas-roy-signs-five-year-contract-with-vegas-golden-knights-335217682",
+          "title": "Roy signs five-year, $15 million contract with Golden Knights",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/vegas-golden-knights-nicolas-roy-1.1834297",
+          "title": "Golden Knights sign Roy to five-year extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/avalanche/news/avalanche-acquire-nicolas-roy",
+          "title": "Avalanche Acquire Nicolas Roy",
+          "publisher": "Colorado Avalanche (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "value from one publisher (NHL.com); retained salary in the Colorado trade not reported"
+    },
+    {
+      "player_id": 8475768,
+      "player_name": "Jaden Schwartz",
+      "signing_team_abbrev": "COL",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 3250000,
+      "total_value": 9750000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a free agent from Seattle. Daily Faceoff reported no confirmed bonuses or clauses; NHL.com lists the date as July 2. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/avs-add-f-schwartz-on-three-year-975-million-contract/",
+          "title": "Colorado Avalanche add forward Jaden Schwartz on three-year, $9.75 million contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/colorado-avalanche-jaden-schwartz-noah-juulsen-signing-contract-free-agency",
+          "title": "Avalanche sign Jaden Schwartz, Noah Juulsen to contracts",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/jaden-schwartz-signs-3-year-contract-with-colorado-avalanche",
+          "title": "Schwartz signs 3-year contract with Avalanche",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482768,
+      "player_name": "Fedor Svechkov",
+      "signing_team_abbrev": "NSH",
+      "signing_date": "2026-03-23",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1250000,
+      "total_value": 2500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension with Nashville at the end of his entry-level contract. Traded to Colorado with Zachary L'Heureux for Jack Drury, Chase Bradley and a 2029 third-round pick (2026-06-24). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/predators/news/predators-sign-fedor-svechkov-to-two-year-2-5-million-contract-2026-03-23",
+          "title": "Predators Sign Fedor Svechkov to Two-Year, $2.5 Million Contract",
+          "publisher": "Nashville Predators (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://dicksoncountysource.com/predators-sign-fedor-svechkov-to-two-year-2-5-million-contract/",
+          "title": "Predators Sign Fedor Svechkov to Two-Year, $2.5 Million Contract",
+          "publisher": "Dickson County Source",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/03/predators-sign-fedor-svechkov-to-two-year-extension.html",
+          "title": "Predators Sign Fedor Svechkov To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8470613,
+      "player_name": "Brent Burns",
+      "signing_team_abbrev": "COL",
+      "signing_date": "2026-06-26",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year deal signed before free agency; performance bonuses up to roughly $2.15M (Daily Faceoff). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/avalanche-bring-back-kulak-on-five-year-deal-burns-on-one-year-contract/",
+          "title": "Colorado Avalanche bring back Brett Kulak on five-year deal, Brent Burns on one-year contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/brent-burns-brett-kulak-colorado-avalanche-contract-extension-free-agency",
+          "title": "Avalanche sign Burns, Kulak to extensions",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/brent-burns-brett-kulak-each-sign-contract-with-colorado-avalanche",
+          "title": "Burns, Kulak each signs contract with Avalanche",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap_hit recorded as the $850,000 base salary; up to about $2.15M in performance bonuses reported and the resulting cap charge not stated"
+    },
+    {
+      "player_id": 8478454,
+      "player_name": "Noah Juulsen",
+      "signing_team_abbrev": "COL",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1100000,
+      "total_value": 2200000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a free agent from Philadelphia. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/colorado-avalanche-jaden-schwartz-noah-juulsen-signing-contract-free-agency",
+          "title": "Avalanche sign Jaden Schwartz, Noah Juulsen to contracts",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thehockeynews.com/nhl/colorado-avalanche/latest-news/avalanche-sign-defensemen-noah-juulsen-to-a-two-year-contract",
+          "title": "Avalanche Sign Defensemen Noah Juulsen To A Two-Year Contract",
+          "publisher": "The Hockey News",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit from one publisher (Daily Faceoff)"
+    },
+    {
+      "player_id": 8476967,
+      "player_name": "Brett Kulak",
+      "signing_team_abbrev": "COL",
+      "signing_date": "2026-06-26",
+      "start_season": 20262027,
+      "length_years": 5,
+      "cap_hit": 4500000,
+      "total_value": 22500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": true,
+      "clause_notes": "Re-signed before free agency after being acquired from Pittsburgh at the 2026 deadline (for Samuel Girard and a pick). Full no-trade clause for the first three seasons, then a 15-team no-trade list (Daily Faceoff).",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/avalanche-bring-back-kulak-on-five-year-deal-burns-on-one-year-contract/",
+          "title": "Colorado Avalanche bring back Brett Kulak on five-year deal, Brent Burns on one-year contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/brent-burns-brett-kulak-colorado-avalanche-contract-extension-free-agency",
+          "title": "Avalanche sign Burns, Kulak to extensions",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://gazette.com/2026/06/26/avalanche-re-sign-brett-kulak-to-5-year-contract-bring-back-brent-burns-on-1-year-deal/",
+          "title": "Avalanche re-sign Brett Kulak to 5-year contract, bring back Brent Burns on 1-year deal",
+          "publisher": "The Gazette",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480069,
+      "player_name": "Cale Makar",
+      "signing_team_abbrev": "COL",
+      "signing_date": "2021-07-24",
+      "start_season": 20212022,
+      "length_years": 6,
+      "cap_hit": 9000000,
+      "total_value": 54000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Re-signed after his entry-level contract. Signed an eight-year extension on 2026-08-28 that starts in 2027-28 (reported $163.2M total; theScore: $20.4M AAV). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/31875002/colorado-avalanche-re-sign-cale-makar-six-year-54m-contract",
+          "title": "Colorado Avalanche re-sign Cale Makar to six-year, $54M contract",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://coloradohockeynow.com/2021/07/24/cale-makar-signs-with-colorado-avalanche/",
+          "title": "DONE DEAL: Cale Makar signs 6-year, $54 million contract with Colorado Avalanche",
+          "publisher": "Colorado Hockey Now",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/08/avalanche-sign-cale-makar-to-an-eight-year-extension.html",
+          "title": "Avalanche Sign Cale Makar To An Eight-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://au.sports.yahoo.com/cale-makar-avalanche-agree-to-8-year-1632-million-contract-extension-213621524.html",
+          "title": "Cale Makar, Avalanche agree to 8-year, $163.2 million contract extension",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484258,
+      "player_name": "Sam Malinski",
+      "signing_team_abbrev": "COL",
+      "signing_date": "2026-01-27",
+      "start_season": 20262027,
+      "length_years": 4,
+      "cap_hit": 4750000,
+      "total_value": 19000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Four-year extension through 2029-30. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/47745575/avs-give-sam-malinski-4-year-extension-breakout-season",
+          "title": "Avs give Sam Malinski 4-year extension with breakout season",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://clutchpoints.com/nhl/colorado-avalanche/avalanche-news-colorado-re-signs-breakout-defenseman-19-million-contract",
+          "title": "Avalanche re-sign breakout defenseman to $19 million contract extension",
+          "publisher": "ClutchPoints",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/avalanche/news/avalanche-signs-malinski-four-year-contract",
+          "title": "Avalanche Signs Malinski",
+          "publisher": "Colorado Avalanche (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "pre-signing RFA status and expiry status inferred"
+    },
+    {
+      "player_id": 8476312,
+      "player_name": "Josh Manson",
+      "signing_team_abbrev": "COL",
+      "signing_date": "2025-07-10",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 3950000,
+      "total_value": 7900000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension signed a year before his previous deal expired. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://clutchpoints.com/nhl/colorado-avalanche/avalanche-news-colorado-locks-up-defenseman-josh-manson",
+          "title": "Avalanche lock up veteran defenseman to $7.9 million contract extension",
+          "publisher": "ClutchPoints",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/colorado-avalanche-sign-josh-manson-two-year-contract",
+          "title": "Avalanche sign Josh Manson to two-year contract extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://coloradohockeynow.com/2025/07/10/avalanche-sign-josh-manson-to-two-year-extension/",
+          "title": "Avalanche Sign Josh Manson to Two-Year Extension",
+          "publisher": "Colorado Hockey Now",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value ($7.9M) from one publisher headline (ClutchPoints); signing date from article date; pre-signing status inferred"
+    },
+    {
+      "player_id": 8476422,
+      "player_name": "Mike Reilly",
+      "signing_team_abbrev": "CAR",
+      "signing_date": "2026-09-10",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year two-way deal ($450K AHL) returning to Carolina. Claimed off waivers by Colorado on 2026-11-15. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/carolina-hurricanes-sign-mike-reilly-one-year-contract-nhl-news",
+          "title": "Hurricanes sign Mike Reilly to one-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/09/hurricanes-sign-mike-reilly-2.html",
+          "title": "Hurricanes Sign Mike Reilly",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/colorado-avalanche-claim-mike-reilly-off-nhl-waivers-carolina-hurricanes-news",
+          "title": "Avalanche claim Mike Reilly off waivers from Hurricanes",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "NHL salary from one publisher (Daily Faceoff); 're-signed' inferred from him returning to Carolina"
+    },
+    {
+      "player_id": 8478038,
+      "player_name": "Devon Toews",
+      "signing_team_abbrev": "COL",
+      "signing_date": "2023-10-13",
+      "start_season": 20242025,
+      "length_years": 7,
+      "cap_hit": 7250000,
+      "total_value": 50750000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Seven-year extension signed with one year left on his previous deal; runs through 2030-31. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/38651910/avalanche-lock-defenseman-devon-toews-7-year-deal",
+          "title": "Avalanche lock up defenseman Devon Toews with 7-year deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbssports.com/nhl/news/avalanche-devon-toews-agree-to-seven-year-50-75-contract-extension/",
+          "title": "Avalanche, Devon Toews agree to seven-year, $50.75 contract extension",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.washingtontimes.com/news/2023/oct/13/avalanche-sign-defenseman-devon-toews-to-seven-yea/",
+          "title": "Avalanche sign defenseman Devon Toews to a seven-year extension worth $50.75 million",
+          "publisher": "Washington Times (AP)",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478406,
+      "player_name": "Mackenzie Blackwood",
+      "signing_team_abbrev": "COL",
+      "signing_date": "2024-12-27",
+      "start_season": 20252026,
+      "length_years": 5,
+      "cap_hit": 5250000,
+      "total_value": 26250000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed shortly after he was acquired from San Jose in December 2024. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.washingtonpost.com/sports/nhl/2024/12/27/avalanche-blackwood-contract-extension/4bd1473e-c484-11ef-a1ab-d6b7af7c1978_story.html",
+          "title": "Avalanche reward newly acquired goalie Blackwood with 5-year, $26.25 million contract extension",
+          "publisher": "The Washington Post (AP)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbc.ca/sports/hockey/nhl/avalanche-blackwood-contract-extension-1.7419516",
+          "title": "Avalanche reward newly acquired goalie Blackwood with 5-year, $26.25M US contract extension",
+          "publisher": "CBC Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475809,
+      "player_name": "Scott Wedgewood",
+      "signing_team_abbrev": "COL",
+      "signing_date": "2025-11-13",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 2500000,
+      "total_value": 2500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year extension covering 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/colorado-avalanche-sign-scott-wedgewood-one-year-contract-extension-nhl",
+          "title": "Avalanche sign Scott Wedgewood to one-year, $2.5 million extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/46959329/avs-give-scott-wedgewood-1-year-extension-strong-start",
+          "title": "Avs give Scott Wedgewood 1-year extension after strong start",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thehockeynews.com/nhl/colorado-avalanche/latest-news/wedgewood-signs-one-year-extension-with-avalanche-through-2026-27-after-stellar-start",
+          "title": "Wedgewood Signs One-Year Extension With Avalanche Through 2026-27 After Stellar Start",
+          "publisher": "The Hockey News",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value from one publisher (Daily Faceoff); pre-signing status inferred"
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8484996,
+      "player_name": "Ilya Nabokov",
+      "reason": "Two-year entry-level contract signed 2025-05-30, running through 2026-27, confirmed. No source found gives the cap hit.",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/colorado-avalanche-sign-ilya-nabokov-nhl-two-year-entry-level-contract",
+          "title": "Avalanche sign Ilya Nabokov to two-year, entry-level contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/05/avalanche-sign-ilya-nabokov-to-entry-level-contract.html",
+          "title": "Avalanche Sign Ilya Nabokov To Entry-Level Contract",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ]
+}

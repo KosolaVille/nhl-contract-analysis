@@ -1,0 +1,701 @@
+{
+  "team": "ANA",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8484153,
+      "player_name": "Leo Carlsson",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2026-07-09",
+      "start_season": 20262027,
+      "length_years": 5,
+      "cap_hit": 18000000,
+      "total_value": 90000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Ducks matched a five-year offer sheet signed with Philadelphia (tendered 2026-07-03); runs through 2030-31. Replaced his three-year ELC signed 2023-07-12. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/leo-carlsson-signs-5-year-contract-with-ducks-match-flyers-offer-sheet",
+          "title": "Ducks match Carlsson 5-year, $90 million offer sheet from Flyers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49281762/anaheim-ducks-re-sign-pavel-mintyukov-five-year-contract",
+          "title": "Anaheim Ducks re-sign Pavel Mintyukov to five-year contract",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481538,
+      "player_name": "Judd Caulfield",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 875000,
+      "total_value": 1750000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": null,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-way contract through 2027-28: NHL $850K/$900K, AHL $175K/$250K. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/ducks/news/ducks-sign-caulfield-to-two-year-two-way-contract",
+          "title": "Ducks Sign Caulfield to Two-Year, Two-Way Contract",
+          "publisher": "Anaheim Ducks (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/anaheim-ducks-sign-laurent-brossoit-judd-caulfield-ahl-nhl-free-agency",
+          "title": "Ducks sign six depth players to contracts",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit derived from reported NHL salaries ($850K/$900K) in one source; signing status inferred (played 2025-26 with AHL San Diego)"
+    },
+    {
+      "player_id": 8482118,
+      "player_name": "Sam Colangelo",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2025-08-04",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 850000,
+      "total_value": 1700000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-way in 2025-26 (AHL $375K), one-way in 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.thesportingtribune.com/2025/08/04/anaheim-ducks-sam-colangelo-tim-washe-rfa",
+          "title": "Ducks sign RFAs Colangelo, Washe to two-year deals",
+          "publisher": "The Sporting Tribune",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/08/ducks-sign-sam-colangelo-tim-washe-to-two-year-deals.html",
+          "title": "Ducks Sign Sam Colangelo, Tim Washe To Two-Year Deals",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit from one publisher (Sporting Tribune); PHR confirms term only"
+    },
+    {
+      "player_id": 8483445,
+      "player_name": "Cutter Gauthier",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2026-09-15",
+      "start_season": 20262027,
+      "length_years": 6,
+      "cap_hit": 13500000,
+      "total_value": 81000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Runs through 2031-32; Ducks statement issued 2026-09-15 (reports dated 2026-09-16). Acquired from PHI in Jan 2024 for Jamie Drysdale. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.aol.com/articles/cutter-gauthier-signs-six-81-123236000.html",
+          "title": "Cutter Gauthier signs six-year, $81 million contract with Anaheim Ducks",
+          "publisher": "USA TODAY via AOL",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://heavy.com/sports/nhl/anaheim-ducks/cutter-gauthier-reacts-new-ducks-contract/",
+          "title": "Cutter Gauthier Reacts to New Ducks Contract",
+          "publisher": "Heavy",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475798,
+      "player_name": "Mikael Granlund",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 7000000,
+      "total_value": 21000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a free agent from Dallas. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/anaheim-ducks-sign-forward-mikael-granlund-to-a-three-year-21-million-contract-1.2329833",
+          "title": "Anaheim Ducks sign forward Mikael Granlund to a three-year, $21 million contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/07/ducks-sign-mikael-granlund-to-three-year-deal.html",
+          "title": "Ducks Sign Mikael Granlund To Three-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478421,
+      "player_name": "A.J. Greer",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2026-06-30",
+      "start_season": 20262027,
+      "length_years": 4,
+      "cap_hit": 4250000,
+      "total_value": 17000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Pending UFA whose rights Anaheim acquired from Florida on 2026-06-29 for the rights to Radko Gudas; signed before free agency. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/ducks-greer-agree-to-four-year-17-million-deal/",
+          "title": "Ducks, Greer agree to four-year, $17-million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3555712/report-ducks-sign-greer-to-4-year-17-m-contract",
+          "title": "Report: Ducks sign Greer to 4-year, $17M contract",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8473986,
+      "player_name": "Alex Killorn",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2023-07-01",
+      "start_season": 20232024,
+      "length_years": 4,
+      "cap_hit": 6250000,
+      "total_value": 25000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a free agent from Tampa Bay. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/anaheim-ducks-sign-alex-killorn-to-four-year-25-million-deal-1.1979800",
+          "title": "Anaheim Ducks sign Alex Killorn to four-year, $25 million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/2671844/ducks-sign-killorn-to-4-year-pact-worth-reported-25-m",
+          "title": "Ducks sign Killorn to 4-year pact worth reported $25M",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482408,
+      "player_name": "Jeff Malott",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 1850000,
+      "total_value": 5550000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a free agent; previously with Los Angeles. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/ducks-to-sign-jeff-malott.html",
+          "title": "Ducks Sign Jeff Malott",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.yardbarker.com/nhl/articles/ducks_sign_forward_jeff_malott_to_three_year_deal/s1_16958_44017279",
+          "title": "Ducks sign forward Jeff Malott to three-year deal",
+          "publisher": "Daily Faceoff via Yardbarker",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481754,
+      "player_name": "Nikita Nesterenko",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2025-06-18",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 787500,
+      "total_value": 1575000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-way contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/anaheim-ducks-sign-f-nikita-nesterenko-to-two-year-one-way-deal-1.2323597",
+          "title": "Report: Ducks sign F Nesterenko to two-year, one-way deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/ducks/news/ducks-sign-nesterenko-to-two-year-contract-extension",
+          "title": "Ducks Sign Nesterenko to Two-Year Contract Extension",
+          "publisher": "Anaheim Ducks (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "cap hit from one publisher (TSN); team release confirms term and one-way only"
+    },
+    {
+      "player_id": 8480068,
+      "player_name": "Ryan Poehling",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2026-03-05",
+      "start_season": 20262027,
+      "length_years": 4,
+      "cap_hit": 3750000,
+      "total_value": 15000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed as a pending UFA; acquired from Philadelphia in the 2025 Trevor Zegras trade. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/48116391/ducks-ryan-poehling-agree-four-year-15-million-extension",
+          "title": "Ducks, Ryan Poehling agree to four-year, $15 million extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3492368/ducks-sign-poehling-to-4-year-extension",
+          "title": "Ducks sign Poehling to 4-year extension",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484762,
+      "player_name": "Beckett Sennecke",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2024-07-05",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 972500,
+      "total_value": 2917500,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year ELC; slid one year (2024-25 in OHL). Up to $1M/yr performance bonuses. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2024/07/ducks-sign-beckett-sennecke-stian-solberg-to-entry-level-contracts.html",
+          "title": "Ducks Sign Beckett Sennecke, Stian Solberg To Entry-Level Contracts",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/ducks-sign-beckett-sennecke-stian-solberg-to-entry-level-contracts",
+          "title": "Ducks sign Beckett Sennecke, Stian Solberg to entry-level contracts",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit derived from base salary $875K + signing bonus $97.5K (PHR); another outlet lists $950K; slide to 2025-26 from one source"
+    },
+    {
+      "player_id": 8478873,
+      "player_name": "Troy Terry",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2023-08-02",
+      "start_season": 20232024,
+      "length_years": 7,
+      "cap_hit": 7000000,
+      "total_value": 49000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Avoided arbitration; runs through 2029-30. Signing date is the announcement date. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.cbssports.com/nhl/news/ducks-troy-terry-agree-to-seven-year-49-million-contract-to-avoid-arbitration/",
+          "title": "Ducks, Troy Terry agree to seven-year, $49 million contract to avoid arbitration",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbsnews.com/losangeles/news/all-star-forward-troy-terry-gets-a-7-year-49-million-contract-extension-from-the-anaheim-ducks-3/",
+          "title": "All-Star forward Troy Terry gets a 7-year, $49 million contract extension from the Anaheim Ducks",
+          "publisher": "CBS Los Angeles (AP)",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478366,
+      "player_name": "Frank Vatrano",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2025-01-05",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 4570000,
+      "total_value": 13710000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension through 2027-28: $18M nominal ($3M/yr salary plus $9M deferred, paid $900K/yr over 10 years from 2035); cap hit ~ $4.57M. total_value set to cap_hit x length. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/frank-vatrano-signs-3-year-contract-with-anaheim-ducks",
+          "title": "Vatrano signs 3-year, $18 million contract with Ducks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thesportingtribune.com/2025/01/05/anaheim-ducks-frank-vatrano-extension",
+          "title": "Ducks sign Vatrano to 3-year, $18M extension with deferred payments",
+          "publisher": "The Sporting Tribune",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit reported only as approximately $4.57M (deferred-money structure); exact dollar figure not published; start season inferred"
+    },
+    {
+      "player_id": 8485512,
+      "player_name": "Tim Washe",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2025-08-04",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 812500,
+      "total_value": 1625000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-way in 2025-26 (NHL $775K), one-way $850K in 2026-27. Signed a four-year, $9M ($2.25M AAV) extension on 2026-09-19 starting 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.thesportingtribune.com/2025/08/04/anaheim-ducks-sam-colangelo-tim-washe-rfa",
+          "title": "Ducks sign RFAs Colangelo, Washe to two-year deals",
+          "publisher": "The Sporting Tribune",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/09/ducks-sign-tim-washe-to-four-year-extension.html",
+          "title": "Ducks Sign Tim Washe To Four-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit from Sporting Tribune; PHR figures partly attributed to a cap site; signing date is the team announcement date"
+    },
+    {
+      "player_id": 8481563,
+      "player_name": "Drew Helleson",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2025-07-18",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1100000,
+      "total_value": 2200000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Settled before salary arbitration. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2025/07/ducks-sign-drew-helleson-to-two-year-deal.html",
+          "title": "Ducks Sign Drew Helleson To Two-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thesportingtribune.com/2025/07/18/anaheim-ducks-drew-helleson-two-year-contract-arbitration",
+          "title": "Drew Helleson signs 2-year deal, as Ducks avoid both arbitration cases",
+          "publisher": "The Sporting Tribune",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482731,
+      "player_name": "Tyson Hinds",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2026-07-07",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 900000,
+      "total_value": 1800000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-way contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/ducks-sign-tyson-hinds-to-two-year-deal.html",
+          "title": "Ducks Sign Tyson Hinds To Two-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/anaheim-ducks-sign-tyson-hinds-two-year-contract-nhl-news",
+          "title": "Ducks sign Tyson Hinds to two-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481605,
+      "player_name": "Jackson LaCombe",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2025-10-03",
+      "start_season": 20262027,
+      "length_years": 8,
+      "cap_hit": 9000000,
+      "total_value": 72000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension through 2033-34; date is the announcement date. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nbcsports.com/nhl/news/ducks-sign-promising-young-defenseman-jackson-lacombe-to-8-year-72-million-contract-extension",
+          "title": "Ducks sign promising young defenseman Jackson LaCombe to 8-year, $72 million contract extension",
+          "publisher": "NBC Sports (AP)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.co.uk/nhl/story/_/id/46467490/source-ducks-sign-jackson-lacombe-8-year-72m-extension",
+          "title": "Source: Ducks sign Jackson LaCombe to 8-year, $72M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483490,
+      "player_name": "Pavel Mintyukov",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2026-07-05",
+      "start_season": 20262027,
+      "length_years": 5,
+      "cap_hit": 7200000,
+      "total_value": 36000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Runs through 2030-31. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49281762/anaheim-ducks-re-sign-pavel-mintyukov-five-year-contract",
+          "title": "Anaheim Ducks re-sign Pavel Mintyukov to five-year contract",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://lastwordonsports.com/hockey/2026/07/05/pavel-mintyukov-re-signs/",
+          "title": "Anaheim Avoids an Offer Sheet, Pavel Mintyukov Re-Signs",
+          "publisher": "Last Word on Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482178,
+      "player_name": "Ian Moore",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2026-06-25",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1150000,
+      "total_value": 2300000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/06/ducks-sign-ian-moore-to-two-year-contract.html",
+          "title": "Ducks Sign Ian Moore To Two-Year Contract",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/anaheim-ducks-sign-ian-moore-two-year-contract-extension-nhl-news",
+          "title": "Ducks sign Ian Moore to two-year contract extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "start season and signing status inferred (extension signed before his prior deal expired)"
+    },
+    {
+      "player_id": 8480843,
+      "player_name": "Lukas Dostal",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2025-07-17",
+      "start_season": 20252026,
+      "length_years": 5,
+      "cap_hit": 6500000,
+      "total_value": 32500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "RFA who had elected arbitration; runs through 2029-30. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/anaheim-ducks-re-sign-lukas-dostal-five-year-contract-nhl-gibson",
+          "title": "Ducks re-sign Lukas Dostal to five-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thesportingtribune.com/2025/07/18/anaheim-ducks-drew-helleson-two-year-contract-arbitration",
+          "title": "Drew Helleson signs 2-year deal, as Ducks avoid both arbitration cases",
+          "publisher": "The Sporting Tribune",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478024,
+      "player_name": "Ville Husso",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2025-06-29",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 2200000,
+      "total_value": 4400000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Re-signed after a February 2025 trade from Detroit. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.thescore.com/nhl/news/3305688",
+          "title": "Ducks re-up Husso on 2-year, $4.4M deal",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/ville-husso-signs-2-year-contract-to-remain-with-anaheim-ducks",
+          "title": "Husso signs 2-year contract to remain with Ducks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value confirmed by one publisher (theScore); second source confirms term only"
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8483482,
+      "player_name": "Tristan Luneau",
+      "reason": "Three-year ELC signed 2023-09-05 (final year 2026-27); cap hit not found in public news reports. Signed a six-year, $43.2M extension (2026-10-01) starting 2027-28.",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/anaheim-ducks-sign-defenseman-tristan-luneau-to-entry-level-contract",
+          "title": "Anaheim Ducks sign defenseman Tristan Luneau to entry-level contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/10/ducks-sign-tristan-luneau-to-six-year-extension.html",
+          "title": "Ducks Sign Tristan Luneau To Six-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484859,
+      "player_name": "Stian Solberg",
+      "reason": "Three-year ELC signed 2024-07-05; cap hit and start season (slide) not found in public news reports.",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/ducks-sign-beckett-sennecke-stian-solberg-to-entry-level-contracts",
+          "title": "Ducks sign Beckett Sennecke, Stian Solberg to entry-level contracts",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ]
+}

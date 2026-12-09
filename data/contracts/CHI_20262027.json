@@ -1,0 +1,779 @@
+{
+  "team": "CHI",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8484144,
+      "player_name": "Connor Bedard",
+      "signing_team_abbrev": "CHI",
+      "signing_date": "2026-07-18",
+      "start_season": 20262027,
+      "length_years": 5,
+      "cap_hit": 15000000,
+      "total_value": 75000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Five-year extension signed after his three-year entry-level contract (2023-24 to 2025-26) ended. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/connor-bedard-signs-five-year-contract-with-chicago-blackhawks",
+          "title": "Bedard signs 5-year, $75 million contract with Blackhawks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://abc7chicago.com/post/nhl-news-chicago-blackhawks-star-connor-bedard-agrees-5-year-75-million-extension-deal/19534586/",
+          "title": "Chicago Blackhawks star Connor Bedard agrees to $75 million, 5-year contract extension deal",
+          "publisher": "ABC7 Chicago",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.theticket.com/2026/07/18/blackhawks-sign-connor-bedard-to-5-year-75m-extension/",
+          "title": "Blackhawks sign Connor Bedard to 5-year, $75M extension",
+          "publisher": "The Ticket (syndicated)",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date taken from syndicated report dates (2026-07-18), not from a team release"
+    },
+    {
+      "player_id": 8477479,
+      "player_name": "Tyler Bertuzzi",
+      "signing_team_abbrev": "CHI",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 4,
+      "cap_hit": 5500000,
+      "total_value": 22000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a free agent from Toronto. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/teuvo-teravainen-signs-3-year-contract-with-chicago-blackhawks",
+          "title": "Bertuzzi, Teravainen each sign with Blackhawks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://bleacherreport.com/articles/10124546-nhl-rumors-tyler-bertuzzi-blackhawks-agree-to-22m-contract-after-maple-leafs-exit",
+          "title": "Tyler Bertuzzi, Blackhawks Agree to $22M Contract After Maple Leafs Exit",
+          "publisher": "Bleacher Report",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2024/07/blackhawks-expected-to-sign-tyler-bertuzzi-to-four-year-deal.html",
+          "title": "Blackhawks Sign Tyler Bertuzzi To Four-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477987,
+      "player_name": "Ryan Donato",
+      "signing_team_abbrev": "CHI",
+      "signing_date": "2025-06-18",
+      "start_season": 20252026,
+      "length_years": 4,
+      "cap_hit": 4000000,
+      "total_value": 16000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Re-signed as a pending UFA before free agency. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/45540251/blackhawks-re-sign-ryan-donato-16m-4-year-contract",
+          "title": "Blackhawks re-sign Ryan Donato to four-year, $16M contract",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/chicago-blackhawks-re-sign-ryan-donato-to-four-year-16-million-deal-1.2323630",
+          "title": "Chicago Blackhawks re-sign Ryan Donato to four-year, $16 million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyherald.com/20250618/chicago-blackhawks/blackhawks-re-sign-ryan-donato-to-4-year-16-million-contract-extension/",
+          "title": "Blackhawks re-sign Ryan Donato to 4-year, $16 million contract extension",
+          "publisher": "Daily Herald",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478413,
+      "player_name": "Jordan Greenway",
+      "signing_team_abbrev": "BUF",
+      "signing_date": null,
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 4000000,
+      "total_value": 8000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension signed with Buffalo during 2024-25. Traded by Buffalo to Chicago with Bowen Byram for the No. 4 overall pick (2026-06-23). Retained salary not reported in headlines. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/jordan-greenway-signs-two-year-contract-with-buffalo-sabres",
+          "title": "Greenway signs 2-year, $8 million contract with Sabres",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/44127018/buffalo-sabres-re-sign-jordan-greenway",
+          "title": "Sabres re-sign Jordan Greenway for $8 million over 2 years",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbsnews.com/chicago/news/blackhawks-acquire-byram-greenway-trades-no-4-overall-pick/",
+          "title": "Blackhawks acquire Byram, Greenway, trades No. 4 overall pick ahead of 2026 NHL Draft",
+          "publisher": "CBS Chicago",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "exact signing date not confirmed (extension reported in early 2025); pre-signing status inferred from expiring contract"
+    },
+    {
+      "player_id": 8474141,
+      "player_name": "Patrick Kane",
+      "signing_team_abbrev": "CHI",
+      "signing_date": "2026-07-23",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 8000000,
+      "total_value": 16000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Returned to Chicago as a free agent (previously Detroit). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/patrick-kane-signs-two-year-contract-with-chicago-blackhawks",
+          "title": "Kane returns to Blackhawks, signs 2-year, $16 million contract",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/blackhawks-bring-back-franchise-icon-kane-on-two-year-16m-deal/",
+          "title": "Chicago Blackhawks bring back franchise icon Patrick Kane on two-year, $16M deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.usnews.com/news/sports/articles/2026-07-23/patrick-kane-rejoins-the-chicago-blackhawks-agreeing-to-a-16-million-2-year-contract",
+          "title": "Patrick Kane Rejoins the Chicago Blackhawks, Agreeing to a $16 Million, 2-Year Contract",
+          "publisher": "U.S. News (AP)",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478233,
+      "player_name": "Andrew Mangiapane",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 3600000,
+      "total_value": 7200000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Edmonton as a free agent (from Washington). Traded to Chicago with a first-round pick for Jason Dickinson and Colton Dach (2026-03-04). Retained salary not reported in headlines. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/andrew-mangiapane-signs-2-year-contract-with-edmonton-oilers",
+          "title": "Mangiapane signs 2-year, $7.2 million contract with Oilers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/edmonton-oilers-sign-andrew-mangiapane-two-year-7-2-million-contract",
+          "title": "Oilers sign Andrew Mangiapane to two-year, $7.2-million contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.yardbarker.com/nhl/articles/blackhawks_acquire_first_round_pick_and_mangiapane_from_edmonton_for_dickinson_and_dach/s1_17299_43554093",
+          "title": "Blackhawks acquire first-round pick and Mangiapane from Edmonton for Dickinson and Dach",
+          "publisher": "Yardbarker",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483493,
+      "player_name": "Frank Nazar",
+      "signing_team_abbrev": "CHI",
+      "signing_date": "2025-08-22",
+      "start_season": 20262027,
+      "length_years": 7,
+      "cap_hit": 6600000,
+      "total_value": 46200000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed during his entry-level contract; first season 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.forbes.com/sites/carolschram/2025/08/22/amid-changing-nhl-salary-landscape-the-blackhawks-extend-frank-nazar/",
+          "title": "Amid Changing NHL Salary Landscape, The Blackhawks Extend Frank Nazar",
+          "publisher": "Forbes",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://bleacherreport.com/articles/25240432-frank-nazar-blackhawks-reportedly-agree-7-year-462m-contract-extension",
+          "title": "Frank Nazar, Blackhawks Agree to 7-Year, $46.2M Contract Extension",
+          "publisher": "Bleacher Report",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.detroitnews.com/story/sports/other/2025/08/23/fridays-hockey-nazar-signs-46m-contract-with-hawks-big-ten-releases-schedule/85789002007/",
+          "title": "Friday's hockey: Nazar signs $46M contract with Hawks",
+          "publisher": "The Detroit News",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482062,
+      "player_name": "Cole Smith",
+      "signing_team_abbrev": "CHI",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 3000000,
+      "total_value": 9000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a free agent from Vegas (acquired by Vegas from Nashville at the 2026 deadline). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.grandforksherald.com/sports/und-hockey/cole-smith-signs-3-year-9-million-deal-with-chicago-blackhawks",
+          "title": "Cole Smith signs 3-year, $9-million deal with Chicago Blackhawks",
+          "publisher": "Grand Forks Herald",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/chicago-blackhawks-sign-cole-smith-ian-cole-three-year-one-year-contracts-nhl-ufa-free-agent-vegas-utah",
+          "title": "Blackhawks sign Cole Smith, Ian Cole, Connor Mackey to contracts",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/blackhawks-sign-cole-smith.html",
+          "title": "Blackhawks Sign Cole Smith",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476882,
+      "player_name": "Teuvo Teravainen",
+      "signing_team_abbrev": "CHI",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 5400000,
+      "total_value": 16200000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a free agent from Carolina (return to Chicago). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/teuvo-teravainen-signs-3-year-contract-with-chicago-blackhawks",
+          "title": "Bertuzzi, Teravainen each sign with Blackhawks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyherald.com/20240709/chicago-blackhawks/lets-get-to-work-teravainen-excited-to-be-back-with-hawks/",
+          "title": "'Let's get to work': Teravainen excited to be back with Hawks",
+          "publisher": "Daily Herald",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value ($16.2M/$5.4M AAV) not stated in a second publisher's headline"
+    },
+    {
+      "player_id": 8481524,
+      "player_name": "Bowen Byram",
+      "signing_team_abbrev": "BUF",
+      "signing_date": null,
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 6250000,
+      "total_value": 12500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year deal with Buffalo signed to avoid salary arbitration (July 2025). Traded to Chicago with Jordan Greenway for the No. 4 overall pick (2026-06-23). Signed a six-year extension with Chicago (reported 2026-07-02; theScore headline: $12.5M AAV) starting 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/bowen-byram-signs-two-year-contract-with-buffalo-sabres",
+          "title": "Byram signs 2-year, $12.5 million contract with Sabres",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/sabres-avoid-arbitration-with-bowen-byram-by-signing-him-to-a-2-year-12-5m-contract",
+          "title": "Sabres avoid arbitration with Bowen Byram by signing him to a 2-year, $12.5M contract",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3555715/blackhawks-sign-byram-to-6-year-extension-with-12-5-m-aav",
+          "title": "Blackhawks sign Byram to 6-year extension with $12.5M AAV",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "exact signing date not confirmed (July 2025, avoided arbitration); expiry status inferred"
+    },
+    {
+      "player_id": 8474013,
+      "player_name": "Ian Cole",
+      "signing_team_abbrev": "CHI",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 4000000,
+      "total_value": 4000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a free agent from Utah. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/chicago-blackhawks-sign-cole-smith-ian-cole-three-year-one-year-contracts-nhl-ufa-free-agent-vegas-utah",
+          "title": "Blackhawks sign Cole Smith, Ian Cole, Connor Mackey to contracts",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/blackhawks-sign-ian-cole.html",
+          "title": "Blackhawks Sign Ian Cole To A One-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit from one publisher (Daily Faceoff $4M); another report says $4.75M"
+    },
+    {
+      "player_id": 8482807,
+      "player_name": "Ethan Del Mastro",
+      "signing_team_abbrev": "CHI",
+      "signing_date": null,
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 950000,
+      "total_value": 1900000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Last unsigned Chicago RFA; signed around 2026-09-16. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://sports.yahoo.com/articles/chicago-blackhawks-sign-defenseman-ethan-151000687.html",
+          "title": "Chicago Blackhawks sign defenseman Ethan Del Mastro, their last restricted free agent, to a 2-year, $1.9M deal",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.bleachernation.com/blackhawks/2026/09/16/blackhawks-finally-sign-ethan-del-mastro/",
+          "title": "Blackhawks (Finally) Sign Ethan Del Mastro",
+          "publisher": "Bleacher Nation",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value from one publisher headline; signing date approximate (mid-September 2026, day before training camp); expiry status inferred"
+    },
+    {
+      "player_id": 8482176,
+      "player_name": "Wyatt Kaiser",
+      "signing_team_abbrev": "CHI",
+      "signing_date": "2025-09-17",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1700000,
+      "total_value": 3400000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/blackhawks/news/release-blackhawks-sign-wyatt-kaiser-to-two-year-contract-extension",
+          "title": "RELEASE: Blackhawks Sign Wyatt Kaiser to Two-Year Contract",
+          "publisher": "Chicago Blackhawks (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://chicago.suntimes.com/blackhawks/2025/09/17/blackhawks-wyatt-kaiser-contract-nhl-free-agency-training-camp",
+          "title": "Blackhawks sign Wyatt Kaiser to two-year contract, avoiding training-camp holdout",
+          "publisher": "Chicago Sun-Times",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/article/blackhawks-announce-3-4-million-043408496.html",
+          "title": "Blackhawks announce $3.4 million move on defenseman after career year",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value ($3.4M) from one publisher headline; expiry status inferred"
+    },
+    {
+      "player_id": 8482067,
+      "player_name": "Connor Mackey",
+      "signing_team_abbrev": "CHI",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 937500,
+      "total_value": 1875000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-way contract signed in free agency. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/chicago-blackhawks-sign-cole-smith-ian-cole-three-year-one-year-contracts-nhl-ufa-free-agent-vegas-utah",
+          "title": "Blackhawks sign Cole Smith, Ian Cole, Connor Mackey to contracts",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/blackhawks/news/release-blackhawks-sign-dylan-anhorn-and-connor-mackey-to-two-way-contracts",
+          "title": "RELEASE: Blackhawks Sign Dylan Anhorn and Connor Mackey to Two-Way Contracts",
+          "publisher": "Chicago Blackhawks (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "cap hit from one publisher (Daily Faceoff); prior team not confirmed"
+    },
+    {
+      "player_id": 8481568,
+      "player_name": "Alex Vlasic",
+      "signing_team_abbrev": "CHI",
+      "signing_date": null,
+      "start_season": 20242025,
+      "length_years": 6,
+      "cap_hit": 4600000,
+      "total_value": 27600000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Six-year extension signed in April 2024 at the end of his entry-level contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/blackhawks-alex-vlasic-agree-on-six-year-extension-with-4-6-aav-1.2109654",
+          "title": "Blackhawks, Alex Vlasic agree on six-year extension with $4.6 AAV",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2024/04/blackhawks-to-sign-alex-vlasic-to-six-year-extension.html",
+          "title": "Blackhawks Sign Alex Vlasic To Six-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "exact signing date not confirmed (April 2024); value from one headline (TSN)"
+    },
+    {
+      "player_id": 8481519,
+      "player_name": "Spencer Knight",
+      "signing_team_abbrev": "CHI",
+      "signing_date": "2025-09-13",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 5830000,
+      "total_value": 17490000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Acquired from Florida in the March 2025 Seth Jones trade. This three-year extension starts in 2026-27 and replaced his previous three-year deal signed with Florida. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/blackhawks-knight-agree-to-three-year-1749-million-deal/",
+          "title": "Chicago Blackhawks, Spencer Knight agree to three-year, $17.49 million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://chicago.suntimes.com/blackhawks/2025/09/13/blackhawks-spencer-knight-contract-extension-frank-nazar-connor-bedard",
+          "title": "Blackhawks get another big contract done, signing Spencer Knight to three-year extension",
+          "publisher": "Chicago Sun-Times",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/09/blackhawks-expected-to-sign-spencer-knight-to-extension.html",
+          "title": "Blackhawks Sign Spencer Knight To Three-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value ($17.49M) from one publisher headline (TSN); signing date from report date; statuses inferred"
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8485554,
+      "player_name": "Dillon Boucher",
+      "reason": "Two-way contract with Chicago reported (On Tap Sports Net, CBS Sports); term and cap hit not found in headlines. Search/fetch budget ran out.",
+      "sources": [
+        {
+          "url": "https://www.cbssports.com/fantasy/hockey/news/blackhawks-dillon-boucher-inks-first-two-way-deal/",
+          "title": "Blackhawks' Dillon Boucher: Inks first two-way deal",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8485391,
+      "player_name": "Anton Frondell",
+      "reason": "Three-year entry-level contract signed 2025-07-15 (No. 3 pick 2025; played in Sweden 2025-26, so start season may have slid); cap hit not found in headlines.",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/chicago-blackhawks-sign-anton-frondell-three-year-entry-level-contract",
+          "title": "Blackhawks sign Anton Frondell to three-year, entry-level contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://chicago.suntimes.com/blackhawks/2025/07/15/blackhawks-anton-frondell-signs-nhl-entry-level-contract",
+          "title": "Blackhawks' Anton Frondell signs entry-level contract but will play in Sweden in 2025-26",
+          "publisher": "Chicago Sun-Times",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476822,
+      "player_name": "Luke Glendening",
+      "reason": "Signed a one-year contract with the NY Rangers (Oct 2026) after a tryout; claimed off waivers by Chicago (2026-11-22). Cap hit not found in headlines.",
+      "sources": [
+        {
+          "url": "https://www.blueshirtbanter.com/rangers-sign-luke-glendening-to-one-year-contract/",
+          "title": "Rangers Sign Luke Glendening to One-Year Contract",
+          "publisher": "Blueshirt Banter",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/11/rangers-place-luke-glendening-on-waivers.html",
+          "title": "Blackhawks Claim Luke Glendening Off Waivers",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483450,
+      "player_name": "Ryan Greene",
+      "reason": "Three-year entry-level contract signed 2025-04-13, starting 2024-25 (theScore), so runs through 2026-27; cap hit not found in headlines.",
+      "sources": [
+        {
+          "url": "https://www.thescore.com/nhl/news/3266111",
+          "title": "Blackhawks sign Greene to 3-year ELC starting this season",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://chicago.suntimes.com/blackhawks/2025/04/13/blackhawks-ryan-greene-nhl-prospects-boston-university",
+          "title": "Blackhawks sign prospect Ryan Greene, who's expected to make NHL debut Monday",
+          "publisher": "Chicago Sun-Times",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484390,
+      "player_name": "Roman Kantserov",
+      "reason": "Three-year entry-level contract (team release); signing date and cap hit not confirmed.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/blackhawks/news/release-blackhawks-agree-to-terms-with-roman-kantserov-on-three-year-entry-level-contract",
+          "title": "RELEASE: Blackhawks Agree to Terms with Roman Kantserov on Three-Year, Entry-Level Contract",
+          "publisher": "Chicago Blackhawks (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8484197,
+      "player_name": "Oliver Moore",
+      "reason": "Entry-level contract signed March 2025; five-year, $21.25M ($4.25M AAV) extension signed 2026-09-24. Could not confirm whether the extension starts in 2026-27 or 2027-28, or the ELC cap hit.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/oliver-moore-signs-5-year-contract-with-chicago-blackhawks",
+          "title": "Moore signs 5-year, $21.25 million contract with Blackhawks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://chicago.suntimes.com/blackhawks/2026/09/24/blackhawks-oliver-moore-contract-nhl-salary-cap-cost-certainty",
+          "title": "Blackhawks get cost certainty on Oliver Moore's new five-year contract",
+          "publisher": "Chicago Sun-Times",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/chicago-blackhawks-sign-prospects-sam-rinzel-and-oliver-moore-to-entry-level-deals-1.2278823",
+          "title": "Chicago Blackhawks sign prospects Sam Rinzel and Oliver Moore to entry-level deals",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482172,
+      "player_name": "Landon Slaggert",
+      "reason": "Two-year extension with Chicago (team release) following his 2024 entry-level deal; cap hit and dates not found in headlines.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/blackhawks/news/release-blackhawks-sign-slaggert-to-two-year-extension",
+          "title": "RELEASE: Blackhawks Sign Slaggert to Two-Year Extension",
+          "publisher": "Chicago Blackhawks (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8483466,
+      "player_name": "Kevin Korchinski",
+      "reason": "Two-year contract signed late August 2026 (team release; Bleacher Nation 2026-08-29) after his ELC; cap hit not found in headlines.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/blackhawks/news/release-blackhawks-sign-kevin-korchinski-to-two-year-contract",
+          "title": "RELEASE: Blackhawks Sign Kevin Korchinski to Two-Year Contract",
+          "publisher": "Chicago Blackhawks (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49767267/blackhawks-agree-two-year-contract-kevin-korchinski",
+          "title": "Blackhawks agree to two-year contract with Kevin Korchinski",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484783,
+      "player_name": "Artyom Levshunov",
+      "reason": "Three-year entry-level contract signed 2024-07-06 (No. 2 pick 2024); cap hit not found in headlines.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/chicago-blackhawks-sign-second-overall-pick-artyom-levshunov",
+          "title": "Levshunov signs 3-year, entry-level contract with Blackhawks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://chicago.suntimes.com/blackhawks/2024/07/06/blackhawks-sign-artyom-levshunov-contract-rockford-ahl-nhl-michigan-state",
+          "title": "Blackhawks sign Artyom Levshunov to entry-level contract",
+          "publisher": "Chicago Sun-Times",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483506,
+      "player_name": "Sam Rinzel",
+      "reason": "Entry-level contract signed late March 2025; term, start season and cap hit not confirmed from headlines.",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/chicago-blackhawks-sign-prospects-sam-rinzel-and-oliver-moore-to-entry-level-deals-1.2278823",
+          "title": "Chicago Blackhawks sign prospects Sam Rinzel and Oliver Moore to entry-level deals",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/03/blackhawks-to-sign-sam-rinzel.html",
+          "title": "Blackhawks Sign Sam Rinzel",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482123,
+      "player_name": "Drew Commesso",
+      "reason": "Two-year extension with Chicago signed early July 2026 (reports 2026-07-06); cap hit not found in headlines.",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/chicago-blackhawks-sign-drew-commesso-two-year-contract-nhl-news",
+          "title": "Blackhawks sign Drew Commesso to two-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/blackhawks-sign-drew-commesso-to-two-year-extension.html",
+          "title": "Blackhawks Sign Drew Commesso To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ]
+}

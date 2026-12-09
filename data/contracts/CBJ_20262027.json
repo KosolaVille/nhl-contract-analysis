@@ -1,0 +1,773 @@
+{
+  "team": "CBJ",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8475745,
+      "player_name": "Charlie Coyle",
+      "signing_team_abbrev": "CBJ",
+      "signing_date": "2026-05-12",
+      "start_season": 20262027,
+      "length_years": 6,
+      "cap_hit": 6000000,
+      "total_value": 36000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed as a pending UFA, runs through 2031-32; signing date is the NHL.com article date. Acquired by Columbus from Colorado (2025-06-27 per NHL.com). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/charlie-coyle-signs-6-year-contract-with-columbus-blue-jackets",
+          "title": "Coyle signs 6-year, $36 million contract to stay with Blue Jackets",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/48750526/blue-jackets-give-charlie-coyle-6-year-36-million-deal",
+          "title": "Blue Jackets give Charlie Coyle 6-year, $36 million deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/bluejackets/news/blue-jackets-sign-charlie-coyle-to-six-year-contract",
+          "title": "Blue Jackets sign Charlie Coyle to six-year contract through 2031-32 season",
+          "publisher": "Columbus Blue Jackets (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8484166,
+      "player_name": "Adam Fantilli",
+      "signing_team_abbrev": "CBJ",
+      "signing_date": null,
+      "start_season": 20262027,
+      "length_years": 6,
+      "cap_hit": 13750000,
+      "total_value": 82500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed after his entry-level contract expired (RFA), reported in late September 2026 (around 2026-09-25); exact signing date not confirmed. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://thehockeynews.com/news/latest-news/blue-jackets-sign-adam-fantilli-to-six-year-82-5-million-extension",
+          "title": "Blue Jackets Sign Adam Fantilli To Six-Year, $82.5-Million Extension",
+          "publisher": "The Hockey News",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.640wxsm.com/2026/09/25/jackets-sign-f-adam-fantilli-to-6-year-82-5m-extension/",
+          "title": "Jackets sign F Adam Fantilli to 6-year, $82.5M extension",
+          "publisher": "640 WXSM",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/09/blue-jackets-sign-adam-fantilli-to-six-year-deal.html",
+          "title": "Blue Jackets Sign Adam Fantilli To Six-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478856,
+      "player_name": "Conor Garland",
+      "signing_team_abbrev": "VAN",
+      "signing_date": "2025-07-01",
+      "start_season": 20262027,
+      "length_years": 6,
+      "cap_hit": 6000000,
+      "total_value": 36000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": true,
+      "has_ntc": false,
+      "clause_notes": "Extension signed with Vancouver in July 2025 (reported 2025-07-01) while a pending UFA; runs 2026-27 through 2031-32. Traded to Columbus around 2026-03-06 for a 2026 3rd and 2028 2nd-round pick; no retained salary mentioned. ESPN: full no-movement clause in the first three seasons. NTC not verified.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/48118697/blue-jackets-acquire-conor-garland-2-draft-picks",
+          "title": "Blue Jackets acquire Conor Garland for 2 draft picks",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/vancouver-canucks-sign-goalie-thatcher-demko-winger-conor-garland-to-extensions-1.2329635",
+          "title": "Vancouver Canucks sign goalie Thatcher Demko, winger Conor Garland to extensions",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://ca.news.yahoo.com/canucks-set-sign-conor-garland-014512286.html",
+          "title": "Canucks set to sign Conor Garland to $36 million deal: report",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "$6M cap hit stated by one publisher (ESPN) in full text; other headlines give term or $36M total separately; signing date from report date"
+    },
+    {
+      "player_id": 8482660,
+      "player_name": "Kent Johnson",
+      "signing_team_abbrev": "CBJ",
+      "signing_date": null,
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 1800000,
+      "total_value": 5400000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed July 2024 (PHR); runs through 2026-27. Exact signing date not confirmed. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/columbus-blue-jackets-sign-forward-kent-johnson-to-three-year-5-4-million-contract-1.2154474",
+          "title": "Columbus Blue Jackets sign forward Kent Johnson to three-year, $5.4-million contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3044428",
+          "title": "Blue Jackets ink Johnson to 3-year, $5.4M contract",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/bluejackets/news/blue-jackets-sign-kent-johnson-to-three-year-contract",
+          "title": "Blue Jackets sign Kent Johnson to three-year contract",
+          "publisher": "Columbus Blue Jackets (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8482720,
+      "player_name": "Matthew Knies",
+      "signing_team_abbrev": "TOR",
+      "signing_date": null,
+      "start_season": 20252026,
+      "length_years": 6,
+      "cap_hit": 7750000,
+      "total_value": 46500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Toronto in July 2025 (exact date not confirmed); runs through 2030-31. Traded to Columbus in late September 2026 (Daily Faceoff, 2026-09-28) with Steven Lorentz, Emil Andrae and a conditional 2027 2nd for Kirill Marchenko, Elvis Merzlikins and Miles Wood; Columbus retained 18% of Merzlikins; no retention on Knies reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://bleacherreport.com/articles/25219091-matthew-knies-maple-leafs-agree-6-year-465m-contract-extension",
+          "title": "Matthew Knies, Maple Leafs Agree to 6-Year, $46.5M Contract Extension",
+          "publisher": "Bleacher Report",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.yardbarker.com/nhl/articles/reports_maple_leafs_sign_f_matthew_knies_to_6_year_465_contract_extension/s1_17050_42393176",
+          "title": "Reports: Maple Leafs sign F Matthew Knies to 6-year, $46.5 contract extension",
+          "publisher": "Yardbarker",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/07/matthew-knies-maple-leafs-agree-to-six-year-extension.html",
+          "title": "Maple Leafs Sign Matthew Knies To Six-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/toronto-maple-leafs-columbus-blue-jackets-kirill-marchenko-matthew-knies-trade-nhl-merzlikins",
+          "title": "Blue Jackets, Maple Leafs swap Marchenko, Knies in blockbuster six-player trade",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479066,
+      "player_name": "Ryan Lomberg",
+      "signing_team_abbrev": "CBJ",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1300000,
+      "total_value": 2600000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a free agent from Calgary on the first day of 2026 free agency. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/blue-jackets-sign-ryan-lomberg-to-two-year-deal.html",
+          "title": "Blue Jackets Sign Ryan Lomberg To Two-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/bluejackets/news/blue-jackets-sign-ryan-lomberg-to-two-year-contract",
+          "title": "Blue Jackets sign forward Ryan Lomberg to two-year contract",
+          "publisher": "Columbus Blue Jackets (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "cap hit ($1.3M AAV, $2.6M total) from one publisher (PHR citing TSN); date is the report date"
+    },
+    {
+      "player_id": 8480806,
+      "player_name": "Isac Lundeström",
+      "signing_team_abbrev": "CBJ",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1300000,
+      "total_value": 2600000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a free agent after Anaheim did not tender a qualifying offer. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2025/07/blue-jackets-sign-isac-lundestrom-to-two-year-deal.html",
+          "title": "Blue Jackets Sign Isac Lundeström To Two-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/bluejackets/news/blue-jackets-sign-isac-lundestrom-to-two-year-contract",
+          "title": "Blue Jackets sign C Isac Lundestrom to two-year contract",
+          "publisher": "Columbus Blue Jackets (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "cap hit from one publisher (PHR citing The Athletic); UFA status inferred from Anaheim not qualifying him; start season inferred"
+    },
+    {
+      "player_id": 8477497,
+      "player_name": "Sean Monahan",
+      "signing_team_abbrev": "CBJ",
+      "signing_date": null,
+      "start_season": 20242025,
+      "length_years": 5,
+      "cap_hit": 5500000,
+      "total_value": 27500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a free agent (from Winnipeg) in July 2024; exact date not confirmed. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/sean-monahan-signs-5-year-deal-with-columbus",
+          "title": "Monahan signs 5-year, $27.5 million contract with Blue Jackets",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/blue-jackets-sign-sean-monahan-to-five-year-27-5-million-contract",
+          "title": "Blue Jackets sign Sean Monahan to five-year, $27.5 million contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477501,
+      "player_name": "Valeri Nichushkin",
+      "signing_team_abbrev": "COL",
+      "signing_date": null,
+      "start_season": 20222023,
+      "length_years": 8,
+      "cap_hit": 6125000,
+      "total_value": 49000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Colorado in July 2022 (reported 2022-07-11/12); runs through 2029-30. Acquired by Columbus on 2026-06-25 for a 2026 2nd, 2027 3rd and 2028 5th-round pick; retained salary not mentioned in the team release. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://nhl.nbcsports.com/2022/07/11/colorado-avalanche-re-sign-valeri-nichushkin-to-8-year-49-million-contract/",
+          "title": "Avalanche re-sign Valeri Nichushkin to 8-year, $49 million contract",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbsnews.com/colorado/news/valeri-nichushkin-colorado-avalanche-contract/",
+          "title": "Valeri Nichushkin signs eight-year, $49 million contract with Colorado Avalanche",
+          "publisher": "CBS Colorado",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/bluejackets/news/blue-jackets-acquire-valeri-nichushkin-from-colorado",
+          "title": "Blue Jackets acquire RW Valeri Nichushkin from Colorado",
+          "publisher": "Columbus Blue Jackets (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8479671,
+      "player_name": "Mathieu Olivier",
+      "signing_team_abbrev": "CBJ",
+      "signing_date": "2025-03-05",
+      "start_season": 20252026,
+      "length_years": 6,
+      "cap_hit": 3000000,
+      "total_value": 18000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed while a pending UFA; runs through 2030-31 (ESPN). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.in/nhl/story/_/id/44120624/blue-jackets-sign-mathieu-olivier-6-year-18m-extension",
+          "title": "Blue Jackets sign Mathieu Olivier to 6-year, $18M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/blue-jackets-sign-mathieu-olivier-to-a-6-year-18-million-contract-extension",
+          "title": "Blue Jackets sign Mathieu Olivier to a 6-year, $18 million contract extension",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/mathieu-olivier-signs-six-year-contract-with-columbus-blue-jackets",
+          "title": "Olivier signs 6-year, $18 million contract with Blue Jackets",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482705,
+      "player_name": "Cole Sillinger",
+      "signing_team_abbrev": "CBJ",
+      "signing_date": "2026-07-24",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 4625000,
+      "total_value": 13875000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed to avoid salary arbitration after his two-year, $4.5M deal (2024-25 to 2025-26) expired. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.thescore.com/nhl/news/3569989/blue-jackets-sign-sillinger-to-3-year-deal",
+          "title": "Blue Jackets sign Sillinger to 3-year deal",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://africa.espn.com/nhl/story/_/id/49442101/blue-jackets-cole-sillinger-reach-3-year-deal-avoid-arbitration",
+          "title": "Blue Jackets, Sillinger reach 3-year deal to avoid arbitration",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.eliteprospects.com/transfer/2026/07/24/cole-sillinger-in-a-contract-extension-to-columbus-blue-jackets/643016",
+          "title": "Cole Sillinger extends with Columbus Blue Jackets",
+          "publisher": "Elite Prospects",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit from one publisher (theScore, citing team announcement); start season inferred from end of prior two-year deal; date from Elite Prospects transfer entry"
+    },
+    {
+      "player_id": 8481716,
+      "player_name": "Dmitri Voronkov",
+      "signing_team_abbrev": "CBJ",
+      "signing_date": null,
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 4175000,
+      "total_value": 8350000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed July 2025 to avoid arbitration; runs through 2026-27. Exact date not confirmed. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/dmitri-voronkov-signs-two-year-contract-with-blue-jackets",
+          "title": "Voronkov signs 2-year, $8.35 million contract with Blue Jackets",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://cwcolumbus.com/sports/content/columbus-blue-jackets-secure-dmitri-voronkov-with-two-year-835m-contract-nhl-hockey-cbj-5th-line",
+          "title": "Columbus Blue Jackets secure Dmitri Voronkov with two-year, $8.35M contract",
+          "publisher": "CW Columbus",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481161,
+      "player_name": "Jake Christiansen",
+      "signing_team_abbrev": "CBJ",
+      "signing_date": "2025-01-17",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 975000,
+      "total_value": 1950000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension runs 2025-26 through 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2025/01/blue-jackets-sign-jake-christiansen-to-two-year-extension.html",
+          "title": "Blue Jackets Sign Jake Christiansen To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/columbus-blue-jackets-sign-jake-202836086.html",
+          "title": "Columbus Blue Jackets sign Jake Christiansen to two-year contract extension",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value ($1.95M total, $975K AAV) confirmed by one publisher (PHR, citing the team announcement)"
+    },
+    {
+      "player_id": 8479371,
+      "player_name": "Dante Fabbro",
+      "signing_team_abbrev": "CBJ",
+      "signing_date": null,
+      "start_season": 20252026,
+      "length_years": 4,
+      "cap_hit": 4125000,
+      "total_value": 16500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Re-signed as a pending UFA in June 2025 (PHR); exact date not confirmed. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/columbus-blue-jackets-re-sign-dante-fabbro-to-four-year-16-5-million-deal-1.2328924",
+          "title": "Columbus Blue Jackets re-sign Dante Fabbro to four-year, $16.5 million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.co.uk/nhl/story/_/id/45609590/blue-jackets-sign-dante-fabbro-four-year-165m-deal",
+          "title": "Blue Jackets sign Dante Fabbro to four-year, $16.5M deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475790,
+      "player_name": "Erik Gudbranson",
+      "signing_team_abbrev": "CBJ",
+      "signing_date": null,
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 1750000,
+      "total_value": 1750000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Re-signed in July 2026; exact date not confirmed. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/erik-gudbranson-signs-1-year-contract-with-columbus-blue-jackets",
+          "title": "Gudbranson signs 1-year, $1.75 million contract with Blue Jackets",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.1stohiobattery.com/columbus-blue-jackets-news/2026/07/10092/blue-jackets-bringing-back-veteran-defenseman-erik-gudbranson",
+          "title": "Blue Jackets Bringing Back Veteran Defenseman Erik Gudbranson On One-Year Contract Worth $1.75 Million",
+          "publisher": "1st Ohio Battery",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478500,
+      "player_name": "Ivan Provorov",
+      "signing_team_abbrev": "CBJ",
+      "signing_date": null,
+      "start_season": 20252026,
+      "length_years": 7,
+      "cap_hit": 8500000,
+      "total_value": 59500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed as a pending UFA in early July 2025; exact date not confirmed. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/ivan-provorov-signs-7-year-contract-with-columbus-blue-jackets",
+          "title": "Provorov signs 7-year, $59.5 million contract with Blue Jackets",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/article/blue-jackets-sign-ivan-provorov-224327999.html",
+          "title": "Blue Jackets sign Ivan Provorov to seven-year extension worth $59.5 million",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476923,
+      "player_name": "Damon Severson",
+      "signing_team_abbrev": "NJD",
+      "signing_date": "2023-06-09",
+      "start_season": 20232024,
+      "length_years": 8,
+      "cap_hit": 6250000,
+      "total_value": 50000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Sign-and-trade: signed by New Jersey and traded to Columbus for a 3rd-round pick on 2023-06-09. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/damon-severson-traded-to-columbus-344794714",
+          "title": "Severson traded to Blue Jackets after signing 8-year contract with Devils",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.allaboutthejersey.com/2023/6/9/23755650/new-jersey-devils-trade-damon-severson-columbus-third-round-pick-sign-severson-50-million-8-seasons",
+          "title": "New Jersey Devils Trade Damon Severson to Columbus for 3rd Round Pick; Severson Signed for $50 Million, 8 Seasons",
+          "publisher": "All About The Jersey",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.washingtonpost.com/sports/nhl/2023/06/09/devils-blue-jackets-severson-trade/cfe9d992-06d9-11ee-b74a-5bdd335d4fa2_story.html",
+          "title": "Blue Jackets acquire D Damon Severson from Devils after he signs 8-year deal",
+          "publisher": "The Washington Post (AP)",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "$50M value stated in one publisher's headline (All About The Jersey); term confirmed by NHL.com and AP"
+    },
+    {
+      "player_id": 8478460,
+      "player_name": "Zach Werenski",
+      "signing_team_abbrev": "CBJ",
+      "signing_date": null,
+      "start_season": 20222023,
+      "length_years": 6,
+      "cap_hit": 9583333,
+      "total_value": 57500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed in summer 2021 with one year left on his previous deal; runs 2022-23 through 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nbcsports.com/nhl/news/colunbus-blue-jackets-re-sign-werenski-to-monster-6-year-57-5-million-contract",
+          "title": "Blue Jackets re-sign Werenski to monster 6-year, $57.5 million contract",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.co.uk/nhl/story/_/id/31915912/columbus-blue-jackets-sign-zach-werenski-6-year-575-million-extension",
+          "title": "Columbus Blue Jackets sign Zach Werenski to 6-year, $57.5 million extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "pending-RFA status at signing from general knowledge, not a cited source; exact signing date not confirmed"
+    },
+    {
+      "player_id": 8482982,
+      "player_name": "Jet Greaves",
+      "signing_team_abbrev": "CBJ",
+      "signing_date": "2026-07-23",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 5000000,
+      "total_value": 15000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed to avoid salary arbitration; date per Elite Prospects transfer entry and same-day reports. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/jet-greaves-signs-three-year-contract-with-columbus-blue-jackets",
+          "title": "Greaves signs 3-year, $15 million contract with Blue Jackets",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.sportskeeda.com/us/nhl/news-steal-blue-jackets-nhl-fans-react-jet-greaves-signs-3-year-15m-deal-columbus",
+          "title": "NHL fans react as Jet Greaves signs 3 year, 15M deal with Columbus",
+          "publisher": "Sportskeeda",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.eliteprospects.com/transfer/2026/07/23/jet-greaves-in-a-contract-extension-to-columbus-blue-jackets/642833",
+          "title": "Jet Greaves extends with Columbus Blue Jackets",
+          "publisher": "Elite Prospects",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475660,
+      "player_name": "Cam Talbot",
+      "signing_team_abbrev": "CBJ",
+      "signing_date": null,
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 950000,
+      "total_value": 950000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a free agent (previously Detroit) just before 2026 training camp (reports dated mid-September 2026); exact date not confirmed. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.therx.com/nhl/blue-jackets-sign-veteran-goaltender-cam-talbot-to-1-year-950k-contract/47544/",
+          "title": "Blue Jackets sign veteran goaltender Cam Talbot to 1-year, $950K contract",
+          "publisher": "The Rx",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.ginohard.com/cam-talbot-signing-blue-jackets-950k/",
+          "title": "Cam Talbot Signing: Blue Jackets Add Him for $950K",
+          "publisher": "Gino Hard",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/cam-talbot-signs-1-year-contract-with-columbus-blue-jackets",
+          "title": "Talbot signs 1-year contract with Blue Jackets",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8483432,
+      "player_name": "Luca Del Bel Belluz",
+      "reason": "An extension (December 2025) was reported but term and value could not be confirmed from an allowed source (fetch/search budget exhausted).",
+      "sources": [
+        {
+          "url": "https://www.eliteprospects.com/transfer/2025/12/03/luca-del-bel-belluz-in-a-recall-reassignment-to-columbus-blue-jackets/615423",
+          "title": "Luca Del Bel Belluz extends with Columbus Blue Jackets",
+          "publisher": "Elite Prospects",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482451,
+      "player_name": "Mikael Pyyhtia",
+      "reason": "Re-signed as an RFA around 2026-06-25, but reports conflict on term (one vs two years) and the only cap figure found was attributed to a salary-cap site, so it was not used.",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/06/blue-jackets-re-sign-mikael-pyyhtia.html",
+          "title": "Blue Jackets Re-Sign Mikael Pyyhtia",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://unionandblue.com/blue-jackets-re-sign-forward-mikael-pyyhtia-to-a-one-year-two-way-contract-extension",
+          "title": "Blue Jackets re-sign forward Mikael Pyyhtia to a one year, two-way contract extension",
+          "publisher": "Union and Blue",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8485469,
+      "player_name": "Jack Williams",
+      "reason": "Two-year, two-way extension through 2027-28 reported 2026-06-29, but the only value found was attributed to a salary-cap site, so it was not used.",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/06/blue-jackets-sign-jack-williams-to-two-year-deal.html",
+          "title": "Blue Jackets Sign Jack Williams To Two-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/bluejackets/news/blue-jackets-sign-forward-jack-williams-to-two-year-contract",
+          "title": "Blue Jackets sign Jack Williams to two-year contract extension",
+          "publisher": "Columbus Blue Jackets (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8483485,
+      "player_name": "Denton Mateychuk",
+      "reason": "Three-year entry-level contract (signed 2022) found, but its cap hit and the seasons it covers after sliding could not be confirmed (pages unavailable, budget exhausted).",
+      "sources": [
+        {
+          "url": "https://www.1stohiobattery.com/columbus-blue-jackets-news/2022/07/7041/news-blue-jackets-sign-2022-first-round-picks-david-jiricek-and-denton-mateychuk-to-three-year-entry-level",
+          "title": "Blue Jackets Sign 2022 First-round Picks David Jiricek and Denton Mateychuk to Three-year, Entry-level Contracts",
+          "publisher": "1st Ohio Battery",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ]
+}
