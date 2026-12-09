@@ -1,0 +1,26 @@
+8479638|Justin Brazeau|R
+8483833|Atley Calvert|C
+8482475|Egor Chinakhov|R
+8471675|Sidney Crosby|C
+8480980|Connor Dewar|C
+8482993|Avery Hayes|R
+8485414|Ben Kindel|C
+8482758|Ville Koivunen|R
+8482148|Hendrix Lapierre|C
+8481481|Blake Lizotte|C
+8471215|Evgeni Malkin|C
+8483487|Rutger McGroarty|R
+8478438|Tommy Novak|C
+8476483|Rickard Rakell|R
+8481582|Nick Robertson|L
+8475810|Bryan Rust|R
+8481725|Elmer Soderblom|L
+8483398|Declan Carlile|D
+8479398|Samuel Girard|D
+8474578|Erik Karlsson|D
+8481527|Kaedan Korczak|D
+8471724|Kris Letang|D
+8481056|Spencer Stastney|D
+8477845|Trevor van Riemsdyk|D
+8483703|Sergei Murashov|G
+8481668|Arturs Silovs|G

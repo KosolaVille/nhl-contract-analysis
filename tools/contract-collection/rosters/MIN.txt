@@ -1,0 +1,25 @@
+8478864|Kirill Kaprizov|X
+8480800|Quinn Hughes|X
+8481557|Matt Boldy|X
+8482122|Brock Faber|X
+8478493|Joel Eriksson Ek|X
+8476463|Jonas Brodin|X
+8474716|Jared Spurgeon|X
+8479406|Filip Gustavsson|X
+8482661|Jesper Wallstedt|X
+8475220|Marcus Foligno|X
+8473422|Nick Foligno|X
+8474567|Zach Bogosian|X
+8476399|Blake Coleman|X
+8476874|Olli Maatta|X
+8481553|Bobby Brink|X
+8477451|Ryan Hartman|X
+8477446|Michael McCarron|X
+8475752|Tyler Pitlick|X
+8485702|Maxim Shabanov|X
+8481477|Nico Sturm|X
+8478508|Yakov Trenin|X
+8483525|Danila Yurov|X
+8482641|Matt Kiersted|X
+8483766|David Spacek|X
+8479580|Dylan Gambrell|C
