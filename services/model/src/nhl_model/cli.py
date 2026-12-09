@@ -63,6 +63,11 @@ def main(argv: list[str] | None = None) -> int:
         help="accepted optional logics, comma-separated: aging_curve,trend",
     )
     v.add_argument("--price-by-position", action="store_true", help="price per goal F / D")
+    v.add_argument(
+        "--interval-category",
+        action="store_true",
+        help="old rule: category from the 50 %% interval (default is position-relative)",
+    )
     args = parser.parse_args(argv)
 
     with connect(get_settings().database_url) as conn:
@@ -126,6 +131,7 @@ def main(argv: list[str] | None = None) -> int:
                 load_birth_dates(conn),
                 logics,
                 price_by_position=args.price_by_position,
+                relative_category=not args.interval_category,
                 stat_samples=load_stat_samples(conn),
             )
             print(f"logics: {', '.join(sorted(logics)) or 'none'}")

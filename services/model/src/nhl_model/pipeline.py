@@ -30,7 +30,9 @@ from nhl_model.valuation import (
     Projection,
     Valuation,
     fit_market,
+    prob_worth_cap_hit,
     project,
+    relative_categories,
     signing_season,
     value_contract,
 )
@@ -67,6 +69,7 @@ def run(
     logics: frozenset[str] = frozenset(),
     price_by_position: bool = False,
     stat_samples: list[StatSample] | None = None,
+    relative_category: bool = True,
 ) -> Run:
     """logics: accepted optional logics, from {"aging_curve", "trend"}."""
     birth_dates = birth_dates or {}
@@ -147,6 +150,15 @@ def run(
         m = by_pos[p.position_group] if price_by_position else market
         v = value_contract(p, float(c["cap_hit"]), c["signing_status"], cap, minimum, m)
         valued.append((c, p, v))
+
+    if relative_category:
+        items = []
+        for c, p, v in valued:
+            m = by_pos[p.position_group] if price_by_position else market
+            prob = prob_worth_cap_hit(p, float(c["cap_hit"]), cap, minimum, m)
+            items.append((p.position_group, prob, float(c["cap_hit"]), v))
+        new = relative_categories(items)
+        valued = [(c, p, nv) for (c, p, _), nv in zip(valued, new, strict=True)]
 
     stat_map = fit_stat_map(stat_samples or [])
     comps = comparables(gar, birth_dates)

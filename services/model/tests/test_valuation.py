@@ -106,3 +106,44 @@ def test_value_contract_reports_surplus_rfa_saving_and_factors():
     assert v.category == "Fair"  # low = 4.0M is not above the cap hit
     assert v.rfa_saving == 1_000_000
     assert v.factors[:3] == [("ev_offense", 6.0), ("powerplay", 3.0), ("replacement", -1.0)]
+
+
+def _val(surplus, category="Fair"):
+    from nhl_model.valuation import Valuation
+
+    return Valuation(0, 0, 0, 0, 0, surplus, category, None, [])
+
+
+def test_relative_categories_rank_each_position_against_itself():
+    from nhl_model.valuation import relative_categories
+
+    # D surpluses are larger in dollars, but each position gets its own top and bottom.
+    f = [("F", 0.9, 1e6, _val(s)) for s in range(-5, 6)]  # -5 .. 5 (x1)
+    d = [("D", 0.9, 1e6, _val(s * 2)) for s in range(-5, 6)]
+    out = relative_categories(f + d)
+    cats = [v.category for v in out]
+    assert cats[10] == "Bargain" and cats[21] == "Bargain"  # best F and best D
+    assert cats[5] == "Fair"
+    # bottom needs the overpay to be likely: prob 0.9 of being worth it -> stays Fair
+    assert cats[0] == "Fair"
+
+
+def test_relative_categories_need_probability_and_keep_dead_money():
+    from nhl_model.valuation import relative_categories
+
+    items = [("F", 0.1, 1e6, _val(s)) for s in range(-5, 6)]
+    items[3] = ("F", 0.1, 1e6, _val(-2, "Dead money"))
+    out = relative_categories(items)
+    assert out[0].category == "Overpay"  # worst surplus, only 10 % likely to be worth it
+    assert out[10].category == "Fair"  # best surplus but unlikely -> not a bargain
+    assert out[3].category == "Dead money"
+
+
+def test_prob_worth_cap_hit_is_half_at_break_even():
+    from nhl_model.valuation import Z50, Projection, prob_worth_cap_hit
+
+    m = Market(0.004, 0.0, 10)
+    p = Projection(1, 20262027, "F", 60000.0, {}, 0.0, 5.0, 0, 0, 5.0 - Z50, 5.0 + Z50)
+    hit = MIN + 0.004 * CAP * 5.0
+    assert prob_worth_cap_hit(p, hit, CAP, MIN, m) == pytest.approx(0.5)
+    assert prob_worth_cap_hit(p, hit - 0.004 * CAP, CAP, MIN, m) == pytest.approx(0.8413, abs=1e-3)
