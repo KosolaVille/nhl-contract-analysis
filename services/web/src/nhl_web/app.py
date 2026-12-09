@@ -143,6 +143,7 @@ with st.sidebar:
     st.title("🏒 NHL Contract Analysis")
     page = st.radio("Page", list(PAGES))
     st.caption("Data: NHL web API (api-web.nhle.com), unofficial. Personal, non-commercial use.")
+    st.caption("Advanced stats courtesy of [MoneyPuck.com](https://moneypuck.com).")
 
 try:
     PAGES[page]()

@@ -266,3 +266,35 @@ def _upsert(
     )
     with conn.cursor() as cur:
         cur.executemany(query, rows)
+
+
+# ------------------------------------------------------- season reports
+SEASON_REPORT_TABLES = {
+    "SkaterSummary": ("core.nhl_skater_season", {"player_id", "season_id", "game_type"}),
+    "SkaterTimeOnIce": ("core.nhl_skater_season", {"player_id", "season_id", "game_type"}),
+    "SkaterShooting": ("core.nhl_skater_season", {"player_id", "season_id", "game_type"}),
+    "GoalieSummary": ("core.nhl_goalie_season", {"player_id", "season_id", "game_type"}),
+    "MoneyPuckSkater": (
+        "core.moneypuck_skater_season",
+        {"player_id", "season_id", "game_type", "situation"},
+    ),
+    "MoneyPuckGoalie": (
+        "core.moneypuck_goalie_season",
+        {"player_id", "season_id", "game_type", "situation"},
+    ),
+}
+
+
+def upsert_report_rows(conn: psycopg.Connection, rows: list) -> int:
+    """Upsert parsed report rows. Each report fills only its own columns of the shared row."""
+    if not rows:
+        return 0
+    table, keys = SEASON_REPORT_TABLES[type(rows[0]).__name__]
+    dicts = []
+    for r in rows:
+        d = asdict(r)
+        if "data" in d:
+            d["data"] = Jsonb(d["data"])
+        dicts.append(d)
+    _upsert(conn, table, list(dicts[0].keys()), keys, dicts)
+    return len(rows)

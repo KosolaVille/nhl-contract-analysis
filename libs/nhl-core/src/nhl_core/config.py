@@ -27,6 +27,10 @@ class Settings(BaseSettings):
     nhl_api_min_interval_seconds: float = 0.3
     nhl_api_max_retries: int = 5
     ingest_teams: str = ""
+    # NHL stats REST (season reports, all players since 2015-16) and MoneyPuck CSVs.
+    nhl_stats_base_url: str = "https://api.nhle.com"
+    moneypuck_base_url: str = "https://moneypuck.com"
+    moneypuck_min_interval_seconds: float = 2.0
 
     @property
     def reader_url(self) -> str:

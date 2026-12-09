@@ -32,4 +32,31 @@ Records come in through the contract data service (`services/contracts`), each w
 
 ## Historical backfill
 
-To do: pick an openly licensed historical dataset and record its license here before use.
+`nhl-ingest backfill` loads four season reports from the NHL stats REST API
+(`https://api.nhle.com/stats/rest/en/{skater|goalie}/{report}`) for each season:
+
+| Report | Table | Used for |
+| --- | --- | --- |
+| `skater/summary` | `core.nhl_skater_season` | EV / PP / SH goals and points |
+| `skater/timeonice` | `core.nhl_skater_season` | EV / PP / SH ice time (season totals, seconds) |
+| `skater/summaryshooting` | `core.nhl_skater_season` | Shot attempts (SAT = Corsi, USAT = Fenwick), all situations |
+| `goalie/summary` | `core.nhl_goalie_season` | Save %, shots against, games started |
+
+Pages hold at most 100 rows; the client pages with `start=` and `sort=playerId`.
+Filter: `cayenneExp=seasonId=YYYYYYYY and gameTypeId=2`. Rows are aggregated over all
+teams a player played for in the season (`team_abbrevs` lists them).
+
+## MoneyPuck
+
+`nhl-ingest moneypuck` downloads the season-summary CSVs linked from
+<https://moneypuck.com/data.htm>:
+`/moneypuck/playerData/seasonSummary/{startYear}/regular/{skaters|goalies}.csv`.
+One row per player, season and situation (`all`, `5on5`, `5on4`, `4on5`, `other`).
+Selected columns are typed; the whole row is kept in `data` (jsonb).
+
+Terms: free for non-commercial use, and MoneyPuck must be credited wherever the data is
+shown. Only these published files are downloaded, nothing else on the site is scraped.
+The test fixtures `moneypuck_*_2024.csv` use the real column names with made-up values.
+
+`core.v_skater_season_rates` joins both sources into the model's starting features:
+EV and PP points per 60, ice time per game by strength, and 5v5 Corsi / Fenwick / xGoals %.
