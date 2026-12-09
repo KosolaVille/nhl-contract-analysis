@@ -33,7 +33,9 @@
    "sequence": 10155234,
    "teamName": {
     "default": "Example Bantam AAA"
-   }
+   },
+   "shootingPctg": 100.0,
+   "faceoffWinningPctg": 55.0
   },
   {
    "assists": 8,
