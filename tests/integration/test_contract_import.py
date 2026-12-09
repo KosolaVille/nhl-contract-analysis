@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import copy
+
 import psycopg
 import pytest
 from nhl_contracts import importer, review
@@ -81,8 +83,26 @@ def test_import_queues_flags_and_is_idempotent(conn):
     ).fetchone()
     assert src == {"url": "https://example.org/news/1", "kind": "news_article"}
 
+    # Re-import refreshes pending items instead of duplicating them.
+    newer = copy.deepcopy(DOC)
+    newer["contracts"][0]["confidence"] = "medium"
+    again = importer.import_contracts(conn, newer)
+    assert again.queued == [] and sorted(again.updated) == sorted(summary.queued)
+    item = conn.execute(
+        "SELECT proposed FROM contracts.review_item WHERE review_item_id = %s",
+        (summary.queued[0],),
+    ).fetchone()
+    assert item["proposed"]["meta"]["confidence"] == "medium"
+    n = conn.execute("SELECT count(*) AS n FROM contracts.review_item").fetchone()["n"]
+    assert n == 2
+
+
+def test_reimport_skips_approved(conn):
+    summary = importer.import_contracts(conn, DOC)
+    review.approve(conn, summary.queued[0], reviewer="ville")
     again = importer.import_contracts(conn, DOC)
-    assert again.queued == [] and sorted(again.skipped) == ["Sergei Bobrovsky", "Unknown Player"]
+    assert again.skipped == ["Sergei Bobrovsky"]
+    assert again.updated == [summary.queued[1]]
 
 
 def test_imported_proposal_can_be_approved(conn):

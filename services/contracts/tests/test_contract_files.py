@@ -20,6 +20,12 @@ def test_contract_file_is_valid(path):
     for entry in doc["contracts"]:
         assert entry["sources"], f"{entry['player_name']} has no source"
         assert entry["confidence"] in {"high", "medium", "low"}
+        publishers = {s["publisher"] for s in entry["sources"]}
+        if entry["confidence"] == "high":
+            # Two-source rule: high only when two different publishers confirm it.
+            assert len(publishers) >= 2, f"{entry['player_name']}: high needs 2 publishers"
+        else:
+            assert entry.get("confidence_reason"), f"{entry['player_name']}: say why not high"
         p = proposal_from_json({k: v for k, v in entry.items() if k in PROPOSAL_FIELDS})
         errors = [f for f in validate(p, ctx) if f.severity == "error"]
         assert not errors, (entry["player_name"], errors)
