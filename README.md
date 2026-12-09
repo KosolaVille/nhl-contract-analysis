@@ -29,6 +29,10 @@ the API and UI. Re-run the ingest any time:
 ```bash
 docker compose run --rm ingest                                # everything
 docker compose run --rm ingest nhl-ingest run --teams TOR,BOS # a subset
+
+# Season reports for the valuation model (2015-16 onwards)
+docker compose run --rm ingest nhl-ingest backfill --to-season 20262027
+docker compose run --rm ingest nhl-ingest moneypuck --to-season 20262027
 ```
 
 ## Architecture
@@ -102,6 +106,11 @@ responses from `services/ingest/tests/fixtures/`, so they never call the NHL API
   Unofficial and undocumented; community reference:
   [Zmalski/NHL-API-Reference](https://github.com/Zmalski/NHL-API-Reference).
   Used for personal, non-commercial purposes. All NHL data belongs to the NHL.
+- **NHL stats REST** (`api.nhle.com/stats/rest`): season reports for every skater and
+  goalie since 2015-16 (even-strength / power-play / shorthanded points and ice time,
+  shot attempts). Same terms as above.
+- **[MoneyPuck](https://moneypuck.com/data.htm)**: expected goals, Corsi and Fenwick by
+  situation. Free for non-commercial use with credit. Advanced stats courtesy of MoneyPuck.com.
 - **Salary cap figures**: [NHL.com](https://www.nhl.com/news/nhl-nhlpa-announce-team-payroll-ranges-for-next-3-seasons-through-2027-28).
 - **Contracts**: not available from the NHL API. Entered through the contract data service
   from public announcements, with source and approver recorded. No scraping of
@@ -114,7 +123,7 @@ Details: [docs/data-sources.md](docs/data-sources.md).
 - [x] Schema, migrations, read-only role
 - [x] Ingest with retries, rate limiting, raw archive, change detection
 - [x] FastAPI + Streamlit skeleton, CI
-- [ ] Historical backfill from an openly licensed dataset
+- [x] Historical season reports since 2015-16 (NHL stats REST + MoneyPuck)
 - [ ] Contract data service: work queue, LLM extraction with per-field confidence, approval UI
 - [ ] Fair value model: cap hit % of cap vs. expected from prior-season production, age, position, RFA/UFA
 - [ ] Aging curve and contract classification (bargain / fair / overpay / dead money)
