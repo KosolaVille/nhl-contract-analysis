@@ -7,13 +7,16 @@ from collections import defaultdict
 import psycopg
 from psycopg.types.json import Jsonb
 
+from nhl_model.backtest import Comparison
 from nhl_model.features import (
     RATE_FEATURES,
     FeatureRow,
     SeasonRow,
     build_features,
+    position_group,
     previous_seasons,
 )
+from nhl_model.gar import GarRow, SituationRow, SkaterSeason
 
 
 def load_history(conn: psycopg.Connection, season_id: int) -> dict[int, list[SeasonRow]]:
@@ -99,3 +102,134 @@ def save_features(conn: psycopg.Connection, rows: list[FeatureRow]) -> int:
         )
     conn.commit()
     return len(rows)
+
+
+# ---------------------------------------------------------------- GAR and backtests
+
+GAR_SITUATIONS = ("5on5", "5on4", "4on5")
+
+
+def _f(value) -> float:
+    try:
+        return float(value) if value not in (None, "") else 0.0
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def load_skater_seasons(conn: psycopg.Connection, season_id: int) -> list[SkaterSeason]:
+    """MoneyPuck regular-season rows for one season, one SkaterSeason per player."""
+    rows = conn.execute(
+        """
+        SELECT player_id, situation, team, position, icetime_sec,
+               on_ice_xgoals_for, on_ice_xgoals_against, data
+          FROM core.moneypuck_skater_season
+         WHERE season_id = %s AND game_type = 2
+           AND situation IN ('all', '5on5', '5on4', '4on5')
+        """,
+        (season_id,),
+    ).fetchall()
+    by_player: dict[int, dict[str, dict]] = defaultdict(dict)
+    for r in rows:
+        by_player[r["player_id"]][r["situation"]] = r
+    out = []
+    for pid, sits in by_player.items():
+        allrow = sits.get("all")
+        pos = position_group(allrow["position"] if allrow else None)
+        if allrow is None or pos is None:
+            continue
+        d = allrow["data"]
+        out.append(
+            SkaterSeason(
+                player_id=pid,
+                season_id=season_id,
+                team=allrow["team"] or "",
+                position_group=pos,
+                toi_all_sec=_f(allrow["icetime_sec"]),
+                situations={
+                    s: SituationRow(
+                        _f(sits[s]["icetime_sec"]),
+                        _f(sits[s]["on_ice_xgoals_for"]),
+                        _f(sits[s]["on_ice_xgoals_against"]),
+                    )
+                    for s in GAR_SITUATIONS
+                    if s in sits
+                },
+                goals=_f(d.get("I_F_goals")),
+                xgoals=_f(d.get("I_F_xGoals")),
+                penalties_drawn=_f(d.get("penaltiesDrawn")),
+                penalties_taken=_f(d.get("penalties")),
+                takeaways=_f(d.get("I_F_takeaways")),
+                giveaways=_f(d.get("I_F_giveaways")),
+            )
+        )
+    return out
+
+
+def save_gar(conn: psycopg.Connection, rows: list[GarRow]) -> int:
+    with conn.cursor() as cur:
+        cur.executemany(
+            """
+            INSERT INTO model.skater_gar (player_id, season_id, team, position_group, toi_sec,
+                                          components, total, replacement, gar)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+            ON CONFLICT (player_id, season_id) DO UPDATE SET
+                team = EXCLUDED.team, position_group = EXCLUDED.position_group,
+                toi_sec = EXCLUDED.toi_sec, components = EXCLUDED.components,
+                total = EXCLUDED.total, replacement = EXCLUDED.replacement,
+                gar = EXCLUDED.gar, built_at = now()
+            """,
+            [
+                (
+                    r.player_id,
+                    r.season_id,
+                    r.team,
+                    r.position_group,
+                    r.toi_all_sec,
+                    Jsonb(r.components),
+                    r.total,
+                    r.replacement,
+                    r.gar,
+                )
+                for r in rows
+            ],
+        )
+    conn.commit()
+    return len(rows)
+
+
+def load_gar(conn: psycopg.Connection) -> dict[int, list[GarRow]]:
+    rows = conn.execute(
+        """SELECT player_id, season_id, team, position_group, toi_sec, components,
+                  total, replacement, gar FROM model.skater_gar"""
+    ).fetchall()
+    out: dict[int, list[GarRow]] = defaultdict(list)
+    for r in rows:
+        out[r["season_id"]].append(
+            GarRow(
+                player_id=r["player_id"],
+                season_id=r["season_id"],
+                team=r["team"],
+                position_group=r["position_group"],
+                toi_all_sec=float(r["toi_sec"]),
+                components={k: float(v) for k, v in r["components"].items()},
+                total=float(r["total"]),
+                replacement=float(r["replacement"]),
+                gar=float(r["gar"]),
+            )
+        )
+    return out
+
+
+def save_backtest(
+    conn: psycopg.Connection, logic: str, baseline: str, result: Comparison, params: dict
+) -> int:
+    seasons = {
+        str(t): {"baseline": b, "candidate": c} for t, (b, c) in sorted(result.seasons.items())
+    }
+    row = conn.execute(
+        """INSERT INTO model.backtest_run (logic, baseline, seasons, wins, passed, params)
+           VALUES (%s, %s, %s, %s, %s, %s) RETURNING run_id""",
+        (logic, baseline, Jsonb(seasons), result.wins, result.passed, Jsonb(params)),
+    ).fetchone()
+    conn.commit()
+    return row["run_id"]
