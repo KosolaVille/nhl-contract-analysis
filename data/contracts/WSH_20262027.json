@@ -1,0 +1,597 @@
+{
+  "team": "WSH",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8477949,
+      "player_name": "Alex Tuch",
+      "signing_team_abbrev": "BUF",
+      "signing_date": "2026-06-24",
+      "start_season": 20262027,
+      "length_years": 8,
+      "cap_hit": 10500000,
+      "total_value": 84000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Sign-and-trade: signed with Buffalo and traded to Washington for David Kampf and a 2027 third-round pick.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/alex-tuch-traded-to-washington-capitals-by-buffalo-sabres",
+          "title": "Tuch traded to Capitals by Sabres, signs 8-year, $84 million contract",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbc.ca/sports/hockey/nhl/alex-tuch-trade-capitals-sabres-nhl-draft-9.7248908",
+          "title": "Sabres move skilled and hard-nosed Tuch to Capitals in sign-and-trade deal",
+          "publisher": "CBC Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479345,
+      "player_name": "Jakob Chychrun",
+      "signing_team_abbrev": "WSH",
+      "signing_date": "2025-03-25",
+      "start_season": 20252026,
+      "length_years": 8,
+      "cap_hit": 9000000,
+      "total_value": 72000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": true,
+      "has_ntc": true,
+      "clause_notes": "Full NMC for the first three years, then a 21-team no-trade list.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/washington-capitals-sign-defenceman-jakob-chychrun-to-eight-year-72-million-extension-1.2276459",
+          "title": "Washington Capitals sign defenceman Jakob Chychrun to eight-year, $72 million extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com.au/nhl/story/_/id/44400751/capitals-commit-jakob-chychrun-8-year-72m-extension",
+          "title": "Capitals commit to Jakob Chychrun with 8-year, $72M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date approximate (late March 2025)"
+    },
+    {
+      "player_id": 8479400,
+      "player_name": "Pierre-Luc Dubois",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2023-06-27",
+      "start_season": 20232024,
+      "length_years": 8,
+      "cap_hit": 8500000,
+      "total_value": 68000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Los Angeles right after Winnipeg traded his rights there (eight-year term allowed); traded to Washington in June 2024 for Darcy Kuemper, no retention.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/pierre-luc-dubois-traded-to-capitals-by-kings-for-darcy-kuemper",
+          "title": "Dubois traded to Capitals by Kings for Kuemper",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.spectorshockey.net/2024/06/kings-trade-pierre-luc-dubois-to-capitals-for-darcy-kuemper/",
+          "title": "Kings Trade Pierre-Luc Dubois To Capitals for Darcy Kuemper",
+          "publisher": "Spector's Hockey",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479385,
+      "player_name": "Jordan Kyrou",
+      "signing_team_abbrev": "STL",
+      "signing_date": "2022-09-01",
+      "start_season": 20232024,
+      "length_years": 8,
+      "cap_hit": 8125000,
+      "total_value": 65000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": true,
+      "clause_notes": "Signed with St. Louis; traded to Washington on 2026-06-23 after waiving his no-trade clause.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/jordan-kyrou-traded-to-washington-capitals-by-st-louis-blues",
+          "title": "Kyrou traded to Capitals by Blues for McMichael, 1st-round pick",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49157621/caps-add-kyrou-send-mcmichael-gastrin-no-16-pick-blues",
+          "title": "Caps add Kyrou, send McMichael, Gastrin, No. 16 pick to Blues",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date approximate (September 2022); terms from trade coverage"
+    },
+    {
+      "player_id": 8476880,
+      "player_name": "Tom Wilson",
+      "signing_team_abbrev": "WSH",
+      "signing_date": "2023-08-04",
+      "start_season": 20242025,
+      "length_years": 7,
+      "cap_hit": 6500000,
+      "total_value": 45500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.cbssports.com/nhl/news/capitals-tom-wilson-agree-to-seven-year-contract-extension-worth-45-5-million/",
+          "title": "Capitals, Tom Wilson agree to seven-year contract extension worth $45.5 million",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/washington-capitals-sign-forward-tom-wilson-to-seven-year-45-5-million-extension-1.1992313",
+          "title": "Washington Capitals sign forward Tom Wilson to seven-year, $45.5 million extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480796,
+      "player_name": "Martin FehÃ©rvÃ¡ry",
+      "signing_team_abbrev": "WSH",
+      "signing_date": "2025-07-01",
+      "start_season": 20262027,
+      "length_years": 7,
+      "cap_hit": 6000000,
+      "total_value": 42000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/45632515/capitals-sign-martin-fehervary-extension-2032-33-season",
+          "title": "Capitals sign Martin Fehervary to extension through 2032-33 season",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.washingtontimes.com/news/2025/jul/1/washington-capitals-sign-defenseman-martin-fehervary-7-year-42/",
+          "title": "Washington Capitals sign defenseman Martin Fehervary to 7-year, $42 million extension",
+          "publisher": "The Washington Times",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing status at signing not confirmed"
+    },
+    {
+      "player_id": 8480313,
+      "player_name": "Logan Thompson",
+      "signing_team_abbrev": "WSH",
+      "signing_date": "2025-01-27",
+      "start_season": 20252026,
+      "length_years": 6,
+      "cap_hit": 5850000,
+      "total_value": 35100000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": true,
+      "clause_notes": "15-team no-trade list for three years, then 10 teams (single secondary report).",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/logan-thompson-signs-6-year-deal-with-washington",
+          "title": "Thompson signs 6-year, $35.1 million contract with Capitals",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/washington-capitals-extend-logan-thompson-on-six-year-35-1-million-deal-1.2242624",
+          "title": "Washington Capitals extend Logan Thompson on six-year, $35.1 million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476432,
+      "player_name": "Boone Jenner",
+      "signing_team_abbrev": "WSH",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 4,
+      "cap_hit": 5750000,
+      "total_value": 23000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/boone-jenner-signs-4-year-contract-with-washington-capitals",
+          "title": "Jenner signs 4-year, $23 million contract with Capitals",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/boone-jenner-washington-capitals-columbus-blue-jackets-four-year-nhl-contract-free-agency",
+          "title": "Capitals sign Boone Jenner to four-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478911,
+      "player_name": "Matt Roy",
+      "signing_team_abbrev": "WSH",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 6,
+      "cap_hit": 5750000,
+      "total_value": 34500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/senators-trade-jakob-chychrun-to-capitals",
+          "title": "Capitals get Roy on 6-year contract, trade for Chychrun",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://russianmachineneverbreaks.com/2024/07/01/capitals-sign-defenseman-matt-roy-to-six-year-34-5-million-deal/",
+          "title": "Capitals sign defenseman Matt Roy to six-year, $34.5 million deal",
+          "publisher": "Russian Machine Never Breaks",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478440,
+      "player_name": "Dylan Strome",
+      "signing_team_abbrev": "WSH",
+      "signing_date": "2023-02-03",
+      "start_season": 20232024,
+      "length_years": 5,
+      "cap_hit": 5000000,
+      "total_value": 25000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/35582487/capitals-sign-dylan-strome-25-million-5-year-extension",
+          "title": "Capitals sign Dylan Strome to 5-year, $25 million extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/washington-capitals-sign-dylan-strome-to-five-year-25m-extension-1.1914737",
+          "title": "Washington Capitals sign Dylan Strome to five-year, $25M extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480873,
+      "player_name": "Rasmus Sandin",
+      "signing_team_abbrev": "WSH",
+      "signing_date": "2024-03-06",
+      "start_season": 20242025,
+      "length_years": 5,
+      "cap_hit": 4600000,
+      "total_value": 23000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/washington-capitals-sign-rasmus-sandin-to-five-year-4-6-million-aav-extension",
+          "title": "Washington Capitals sign Rasmus Sandin to five-year, $4.6 million AAV extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.washingtontimes.com/news/2024/mar/6/rasmus-sandin-capitals-defenseman-re-signed-to-5-y/",
+          "title": "Rasmus Sandin, Capitals defenseman, re-signed to a 5-year contract worth $23 million",
+          "publisher": "The Washington Times",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8471214,
+      "player_name": "Alex Ovechkin",
+      "signing_team_abbrev": "WSH",
+      "signing_date": "2026-07-02",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 4250000,
+      "total_value": 4250000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "$1M salary + $3.25M signing bonus; a $4.75M games-played bonus is not included (would count against the 2027-28 cap if earned).",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/capitals/news/capitals-re-sign-alex-ovechkin",
+          "title": "Capitals Re-Sign Alex Ovechkin",
+          "publisher": "Washington Capitals (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3555686/ovechkin-re-signs-with-capitals-on-1-year-deal",
+          "title": "Ovechkin re-signs with Capitals on 1-year deal",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479576,
+      "player_name": "Vincent Desharnais",
+      "signing_team_abbrev": "WSH",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 4,
+      "cap_hit": 4200000,
+      "total_value": 16800000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49241060/capitals-sign-boone-jenner-vincent-desharnais-4-year-deals",
+          "title": "Capitals sign Boone Jenner, Vincent Desharnais to 4-year deals",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://russianmachineneverbreaks.com/2026/07/01/vincent-desharnais-contract-capitals-four-years/",
+          "title": "Capitals sign right-handed defender Vincent Desharnais to a four-year, $16.8 million contract",
+          "publisher": "Russian Machine Never Breaks",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481656,
+      "player_name": "Aliaksei Protas",
+      "signing_team_abbrev": "WSH",
+      "signing_date": "2024-01-19",
+      "start_season": 20242025,
+      "length_years": 5,
+      "cap_hit": 3375000,
+      "total_value": 16875000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/capitals/news/capitals-re-sign-aliaksei-protas",
+          "title": "Capitals Re-sign Aliaksei Protas",
+          "publisher": "Washington Capitals (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.washingtonpost.com/sports/2024/01/19/aliaksei-protas-capitals-contact-extension/",
+          "title": "Capitals sign Aliaksei Protas to a five-year contract extension",
+          "publisher": "The Washington Post",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480043,
+      "player_name": "Timothy Liljegren",
+      "signing_team_abbrev": "WSH",
+      "signing_date": "2026-05-20",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 3250000,
+      "total_value": 6500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/capitals/news/capitals-re-sign-timothy-liljegren",
+          "title": "Capitals Re-Sign Timothy Liljegren",
+          "publisher": "Washington Capitals (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "signing status at signing not confirmed; value from one search summary"
+    },
+    {
+      "player_id": 8478463,
+      "player_name": "Anthony Beauvillier",
+      "signing_team_abbrev": "WSH",
+      "signing_date": "2025-07-03",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 2750000,
+      "total_value": 5500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/washington-capitals-re-sign-anthony-beauvillier-to-two-year-5-5-million-deal-1.2330796",
+          "title": "Washington Capitals re-sign Anthony Beauvillier to two-year, $5.5 million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/washington-capitals-sign-anthony-beauvillier-two-year-5-5-million-contract-extension",
+          "title": "Capitals sign Anthony Beauvillier to two-year, $5.5 million contract extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484186,
+      "player_name": "Ryan Leonard",
+      "signing_team_abbrev": "WSH",
+      "signing_date": "2025-03-31",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 950000,
+      "total_value": 2850000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": false,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year $84M extension ($10.5M AAV) starts 2027-28. This record is the ELC in force for 2026-27.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2025/03/capitals-expected-to-sign-ryan-leonard.html",
+          "title": "Capitals Sign Ryan Leonard To Entry-Level Contract",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/ryan-leonard-washington-capitals-eight-year-extension-nhl-contract-news",
+          "title": "Capitals sign Ryan Leonard to eight-year extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date approximate (late March 2025)"
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8479292,
+      "player_name": "Charlie Lindgren",
+      "reason": "Contract through 2027-28 (about $3M) seen only in a roster salary list; signing details not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8483430,
+      "player_name": "Ryan Chesley",
+      "reason": "Entry-level contract terms not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8484873,
+      "player_name": "Cole Hutson",
+      "reason": "Entry-level contract terms not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8484999,
+      "player_name": "Ilya Protas",
+      "reason": "Entry-level contract terms not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8483491,
+      "player_name": "Ivan Miroshnichenko",
+      "reason": "Entry-level contract terms not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8483573,
+      "player_name": "Ethen Frank",
+      "reason": "Extension dated 2026-03-04 seen in a transfers list; term and value not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8481030,
+      "player_name": "Jack St. Ivany",
+      "reason": "Current $850K contract (claimed from Winnipeg 2026-10-24) not found; two-year $2.35M extension starts 2027-28.",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/50574271/capitals-re-sign-defenseman-jack-st-ivany-two-year-deal",
+          "title": "Capitals re-sign defenseman Jack St. Ivany to 2-year, $2.35M deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482088,
+      "player_name": "Justin Sourdif",
+      "reason": "Current contract terms not found in public news reports.",
+      "sources": []
+    },
+    {
+      "player_id": 8483532,
+      "player_name": "Clay Stevenson",
+      "reason": "Current contract terms not found in public news reports.",
+      "sources": []
+    }
+  ]
+}

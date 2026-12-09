@@ -1,0 +1,510 @@
+{
+  "team": "WPG",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8478398,
+      "player_name": "Kyle Connor",
+      "signing_team_abbrev": "WPG",
+      "signing_date": "2025-10-08",
+      "start_season": 20262027,
+      "length_years": 8,
+      "cap_hit": 12000000,
+      "total_value": 96000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "$41M of the total paid as signing bonuses (TSN).",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/kyle-connor-signs-eight-year-contract-with-winnipeg-jets",
+          "title": "Connor signs 8-year, $96 million contract with Jets",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/jets-signing-connor-to-eight-year-96-million-contract-extension/",
+          "title": "Winnipeg Jets signing Kyle Connor to eight-year, $96 million contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476460,
+      "player_name": "Mark Scheifele",
+      "signing_team_abbrev": "WPG",
+      "signing_date": "2023-10-09",
+      "start_season": 20242025,
+      "length_years": 7,
+      "cap_hit": 8500000,
+      "total_value": 59500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.cbssports.com/nhl/news/jets-sign-connor-hellebuyck-mark-scheifele-to-seven-year-59-5-million-contract-extensions/",
+          "title": "Jets sign Connor Hellebuyck, Mark Scheifele to seven-year, $59.5 million contract extensions",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/2637530",
+          "title": "Jets sign Scheifele, Hellebuyck to matching 7-year, $59.5M",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date approximate (October 2023)"
+    },
+    {
+      "player_id": 8480014,
+      "player_name": "Gabriel Vilardi",
+      "signing_team_abbrev": "WPG",
+      "signing_date": "2025-07-18",
+      "start_season": 20252026,
+      "length_years": 6,
+      "cap_hit": 7500000,
+      "total_value": 45000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/jets/news/jets-sign-forward-gabriel-vilardi-to-a-six-year-contract-extension",
+          "title": "Gabriel Vilardi signs six-year contract extension",
+          "publisher": "Winnipeg Jets (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://africa.espn.com/nhl/story/_/id/45771151/jets-sign-forward-gabriel-vilardi-6-year-45-million-extension",
+          "title": "Jets sign forward Gabriel Vilardi to a 6-year, $45 million extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480145,
+      "player_name": "Neal Pionk",
+      "signing_team_abbrev": "WPG",
+      "signing_date": "2025-04-17",
+      "start_season": 20252026,
+      "length_years": 6,
+      "cap_hit": 7000000,
+      "total_value": 42000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/jets/news/pionk-signs-six-year-contract-extension-with-jets",
+          "title": "Pionk signs six-year contract extension with Jets",
+          "publisher": "Winnipeg Jets (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://ca.news.yahoo.com/jets-sign-pionk-6-contract-182511240.html",
+          "title": "Jets sign Pionk to 6-year contract extension, paying $7M per year",
+          "publisher": "Yahoo News Canada",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477504,
+      "player_name": "Josh Morrissey",
+      "signing_team_abbrev": "WPG",
+      "signing_date": "2019-09-12",
+      "start_season": 20202021,
+      "length_years": 8,
+      "cap_hit": 6250000,
+      "total_value": 50000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/winnipeg-jets-josh-morrissey-agree-to-eight-year-deal-309081890",
+          "title": "Morrissey agrees to eight-year, $50 million contract extension with Jets",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/27600783/jets-sign-morrissey-8-year-50m-extension",
+          "title": "Jets sign Morrissey to 8-year, $50M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482149,
+      "player_name": "Cole Perfetti",
+      "signing_team_abbrev": "WPG",
+      "signing_date": "2026-07-15",
+      "start_season": 20262027,
+      "length_years": 5,
+      "cap_hit": 6000000,
+      "total_value": 30000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Avoided a July 20 arbitration hearing.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/cole-perfetti-signs-5-year-deal-with-winnipeg-jets",
+          "title": "Perfetti signs 5-year, $30 million contract with Jets",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49369676/source-jets-perfetti-avoid-arbitration-agree-5-year-deal",
+          "title": "Source: Jets, Perfetti avoid arbitration, agree to 5-year deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date approximate (mid-July 2026)"
+    },
+    {
+      "player_id": 8480049,
+      "player_name": "Dylan Samberg",
+      "signing_team_abbrev": "WPG",
+      "signing_date": "2025-07-28",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 5750000,
+      "total_value": 17250000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Avoided arbitration.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/dylan-samberg-avoids-arbitration-signs-3-year-contract-with-winnipeg-jets",
+          "title": "Samberg signs 3-year, $17.25 million contract with Jets, avoids arbitration",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/winnipeg-jets-dylan-samberg-reach-three-year-deal-ahead-of-arbitration-hearing-1.2340980",
+          "title": "Winnipeg Jets, Dylan Samberg reach three-year deal ahead of arbitration hearing",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date approximate (late July 2025)"
+    },
+    {
+      "player_id": 8476392,
+      "player_name": "Adam Lowry",
+      "signing_team_abbrev": "WPG",
+      "signing_date": "2025-11-01",
+      "start_season": 20262027,
+      "length_years": 5,
+      "cap_hit": 5000000,
+      "total_value": 25000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2025/11/jets-sign-adam-lowry-to-five-year-contract-extension.html",
+          "title": "Jets Sign Adam Lowry To Five-Year Contract Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/article/adam-lowry-jets-grades-25-053836894.html",
+          "title": "Adam Lowry, Jets grades for $25 million contract extension",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date approximate (November 2025)"
+    },
+    {
+      "player_id": 8476331,
+      "player_name": "Dylan DeMelo",
+      "signing_team_abbrev": "WPG",
+      "signing_date": "2024-06-25",
+      "start_season": 20242025,
+      "length_years": 4,
+      "cap_hit": 4900000,
+      "total_value": 19600000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": true,
+      "clause_notes": "10-team no-trade list reported.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2024/06/jets-sign-dylan-demelo-to-four-year-extension.html",
+          "title": "Jets Sign Dylan DeMelo To Four-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://globalnews.ca/news/10586678/four-more-years-winnipeg-jets-extend-veteran-defenceman-dylan-demelo/",
+          "title": "Four more years: Winnipeg Jets extend veteran defenceman Dylan DeMelo",
+          "publisher": "Global News",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482110,
+      "player_name": "Dawson Mercer",
+      "signing_team_abbrev": "NJD",
+      "signing_date": "2024-09-20",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 4000000,
+      "total_value": 12000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with New Jersey; traded to Winnipeg on 2026-10-23 in the Connor Hellebuyck trade.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/devils/news/devils-mercer-agree-to-3-year-contract-release-9-20-24",
+          "title": "Devils, Mercer Agree to 3-Year Contract",
+          "publisher": "New Jersey Devils (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/new-jersey-devils-sign-rfa-dawson-mercer-to-three-year-12m-deal-1.2177020",
+          "title": "New Jersey Devils sign RFA Dawson Mercer to three-year, $12M deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479983,
+      "player_name": "Mario Ferraro",
+      "signing_team_abbrev": "WPG",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 4000000,
+      "total_value": 12000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/jets/news/jets-sign-defenceman-mario-ferraro-to-a-three-year-contract",
+          "title": "Jets sign defenceman Mario Ferraro to a three-year contract",
+          "publisher": "Winnipeg Jets (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49243134/winnipeg-jets-give-mario-ferraro-3-year-12-million-deal",
+          "title": "Winnipeg Jets give Mario Ferraro 3-year, $12 million deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479973,
+      "player_name": "Stuart Skinner",
+      "signing_team_abbrev": "WPG",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 3750000,
+      "total_value": 7500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/stuart-skinner-signs-two-year-contract-with-winnipeg-jets",
+          "title": "Stuart Skinner signs 2-year, $7.5 million contract with Jets",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://lastwordonsports.com/hockey/2026/07/01/stuart-skinner-contract/",
+          "title": "Winnipeg Jets Sign Stuart Skinner Contract for Two Seasons",
+          "publisher": "Last Word on Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480113,
+      "player_name": "Alex Iafallo",
+      "signing_team_abbrev": "WPG",
+      "signing_date": "2025-04-01",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 3666666,
+      "total_value": 11000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/jets/news/jets-sign-iafallo-to-a-three-year-contract-extension",
+          "title": "Jets sign Iafallo to a three-year contract extension",
+          "publisher": "Winnipeg Jets (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://jetsnation.ca/news/jets-sign-iafallo-to-three-year-extension",
+          "title": "Jets sign Iafallo to three-year extension",
+          "publisher": "Jets Nation",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date approximate (April 2025)"
+    },
+    {
+      "player_id": 8476480,
+      "player_name": "Vladislav Namestnikov",
+      "signing_team_abbrev": "WPG",
+      "signing_date": "2025-02-21",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 3000000,
+      "total_value": 6000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/43967305/jets-sign-f-vladislav-namestnikov-2-year-6m-extension",
+          "title": "Jets sign F Vladislav Namestnikov to 2-year, $6M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3223780/jets-sign-namestnikov-to-2-year-6-m-extension",
+          "title": "Jets sign Namestnikov to 2-year, $6M extension",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date approximate (February 2025)"
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8482076,
+      "player_name": "Nico Daws",
+      "reason": "Acquired from New Jersey 2026-10-23; reported $1.1M cap hit through 2027-28, signing details not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8480289,
+      "player_name": "Morgan Barron",
+      "reason": "Current contract terms not found in public news reports.",
+      "sources": []
+    },
+    {
+      "player_id": 8477938,
+      "player_name": "Haydn Fleury",
+      "reason": "Current contract terms not found in public news reports.",
+      "sources": []
+    },
+    {
+      "player_id": 8481567,
+      "player_name": "Henry Thrun",
+      "reason": "Current contract terms not found in public news reports.",
+      "sources": []
+    },
+    {
+      "player_id": 8482459,
+      "player_name": "Tyrel Bauer",
+      "reason": "Current contract terms not found in public news reports.",
+      "sources": []
+    },
+    {
+      "player_id": 8481043,
+      "player_name": "Cole Koepke",
+      "reason": "Current contract terms not found in public news reports.",
+      "sources": []
+    },
+    {
+      "player_id": 8482765,
+      "player_name": "Isak Rosen",
+      "reason": "Current contract terms not found in public news reports.",
+      "sources": []
+    },
+    {
+      "player_id": 8484242,
+      "player_name": "Brayden Yager",
+      "reason": "Entry-level contract terms not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8483510,
+      "player_name": "Elias Salomonsson",
+      "reason": "Entry-level contract terms not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8486025,
+      "player_name": "Viggo BjÃ¶rck",
+      "reason": "Entry-level contract terms not found.",
+      "sources": []
+    }
+  ]
+}
