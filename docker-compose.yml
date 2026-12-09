@@ -77,7 +77,7 @@ services:
   web:
     build: { context: ., args: { PACKAGE: nhl-web } }
     command: ["streamlit", "run", "services/web/src/nhl_web/app.py",
-              "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
+              "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true", "--browser.gatherUsageStats=false"]
     environment:
       API_URL: http://api:8000
     ports:
@@ -89,7 +89,7 @@ services:
   admin:
     build: { context: ., args: { PACKAGE: nhl-admin } }
     command: ["streamlit", "run", "services/admin/src/nhl_admin/app.py",
-              "--server.address=0.0.0.0", "--server.port=8502", "--server.headless=true"]
+              "--server.address=0.0.0.0", "--server.port=8502", "--server.headless=true", "--browser.gatherUsageStats=false"]
     environment:
       <<: *db-env
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
