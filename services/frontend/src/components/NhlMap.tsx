@@ -32,7 +32,7 @@ export function NhlMap() {
   const byAbbrev = useMemo(() => new Map((teams.data ?? []).map((t) => [t.team_abbrev, t])), [teams.data]);
 
   const [division, setDivision] = useState<string | null>(null);
-  const [hovered, setHovered] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<{ abbrev: string; x: number; y: number } | null>(null);
   const [selected, setSelected] = useState<Selected | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
 
@@ -53,6 +53,14 @@ export function NhlMap() {
       document.removeEventListener("pointerdown", onPointer);
     };
   }, [selected]);
+
+  /** Tooltip lives in the flat stage, not the tilted plane, so the map cannot cover it. */
+  function hover(abbrev: string, el: HTMLElement) {
+    const stage = stageRef.current!.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    setHovered({ abbrev, x: r.left + r.width / 2 - stage.left, y: r.top - stage.top });
+  }
+  const unhover = (abbrev: string) => setHovered((h) => (h?.abbrev === abbrev ? null : h));
 
   function open(abbrev: string, el: HTMLElement) {
     if (selected?.abbrev === abbrev) return setSelected(null);
@@ -128,22 +136,25 @@ export function NhlMap() {
                   ["--team" as string]: accentColor(abbrev),
                 }}
                 aria-label={team?.name ?? abbrev}
-                onMouseEnter={() => setHovered(abbrev)}
-                onMouseLeave={() => setHovered((h) => (h === abbrev ? null : h))}
-                onFocus={() => setHovered(abbrev)}
-                onBlur={() => setHovered((h) => (h === abbrev ? null : h))}
+                onMouseEnter={(e) => hover(abbrev, e.currentTarget)}
+                onMouseLeave={() => unhover(abbrev)}
+                onFocus={(e) => hover(abbrev, e.currentTarget)}
+                onBlur={() => unhover(abbrev)}
                 onClick={(e) => open(abbrev, e.currentTarget)}
               >
                 <span className="map-marker-face">
                   <TeamLogo abbrev={abbrev} url={team?.logo_url ?? null} />
                 </span>
-                {hovered === abbrev && selected?.abbrev !== abbrev && (
-                  <span className="map-tooltip">{team?.name ?? abbrev}</span>
-                )}
               </button>
             );
           })}
         </div>
+
+        {hovered && selected?.abbrev !== hovered.abbrev && (
+          <span className="map-tooltip" style={{ left: hovered.x, top: hovered.y }} role="tooltip">
+            {byAbbrev.get(hovered.abbrev)?.name ?? hovered.abbrev}
+          </span>
+        )}
 
         {selected && (
           <TeamBubble
