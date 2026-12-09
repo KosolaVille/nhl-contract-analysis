@@ -38,3 +38,21 @@ time. The two per-event values are starting points for the backtest to check.
 Known approximations: a traded player is compared with his last team only; MoneyPuck
 column names for penalties, takeaways and giveaways are read from the stored CSV row
 (`penaltiesDrawn`, `penalties`, `I_F_takeaways`, `I_F_giveaways`) and count as zero if absent.
+
+# Step 3: price per goal, value and categories
+
+    uv run nhl-model value --season 20262027
+
+1. Reliability and the projection error (RMSE of GAR per 60, all backtest seasons) are
+   computed from `model.skater_gar`.
+2. Every approved UFA/RFA contract is paired with what the player projected to at signing
+   (seasons before the signing season; seasons turn over on 1 July). Least squares, no
+   intercept: `(cap hit - minimum) / cap = price x GAR + rfa x is_RFA`. A 0-GAR player is
+   worth the minimum.
+3. Each contract in force in the season is valued: `minimum + price x cap x projected GAR`,
+   with a 90 % interval from the projection error. Category: Bargain (whole interval above
+   the cap hit), Overpay (whole interval below), Dead money (projection at or below
+   replacement and cap hit over twice the minimum), otherwise Fair.
+4. Results go to `model.market_fit` and `model.contract_value` (top 4 components as factors).
+
+Skaters only; goalies are step 5. Contracts of players without NHL history are skipped.

@@ -17,6 +17,7 @@ from nhl_model.features import (
     previous_seasons,
 )
 from nhl_model.gar import GarRow, SituationRow, SkaterSeason
+from nhl_model.valuation import Market, Projection, Valuation
 
 
 def load_history(conn: psycopg.Connection, season_id: int) -> dict[int, list[SeasonRow]]:
@@ -233,3 +234,75 @@ def save_backtest(
     ).fetchone()
     conn.commit()
     return row["run_id"]
+
+
+# ---------------------------------------------------------------- contract valuation
+
+
+def load_caps(conn: psycopg.Connection) -> dict[int, tuple[float, float]]:
+    """season_id -> (cap upper limit, league minimum salary)."""
+    rows = conn.execute(
+        """SELECT season_id, salary_cap_upper, league_min_salary FROM core.season
+            WHERE salary_cap_upper IS NOT NULL AND league_min_salary IS NOT NULL"""
+    ).fetchall()
+    return {
+        r["season_id"]: (float(r["salary_cap_upper"]), float(r["league_min_salary"])) for r in rows
+    }
+
+
+def load_contracts(conn: psycopg.Connection) -> list[dict]:
+    """Approved, non-voided contracts."""
+    return conn.execute(
+        """SELECT contract_id, player_id, signing_date, start_season, length_years,
+                  cap_hit, signing_status, years
+             FROM contracts.contract WHERE status <> 'voided'"""
+    ).fetchall()
+
+
+def save_values(
+    conn: psycopg.Connection,
+    season_id: int,
+    market: Market,
+    sigma_per60: float,
+    rows: list[tuple[dict, Projection, Valuation]],
+) -> int:
+    conn.execute(
+        """INSERT INTO model.market_fit (season_id, price_pct, rfa_discount_pct, n_contracts,
+                                         sigma_per60)
+           VALUES (%s, %s, %s, %s, %s)
+           ON CONFLICT (season_id) DO UPDATE SET price_pct = EXCLUDED.price_pct,
+               rfa_discount_pct = EXCLUDED.rfa_discount_pct, n_contracts = EXCLUDED.n_contracts,
+               sigma_per60 = EXCLUDED.sigma_per60, built_at = now()""",
+        (season_id, market.price_pct, market.rfa_discount_pct, market.n, sigma_per60),
+    )
+    conn.execute("DELETE FROM model.contract_value WHERE season_id = %s", (season_id,))
+    with conn.cursor() as cur:
+        cur.executemany(
+            """INSERT INTO model.contract_value
+                   (contract_id, season_id, player_id, cap_hit, projected_gar, gar_low, gar_high,
+                    value, value_low, value_high, surplus, category, rfa_saving, factors,
+                    components)
+               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
+            [
+                (
+                    c["contract_id"],
+                    season_id,
+                    c["player_id"],
+                    c["cap_hit"],
+                    p.gar,
+                    p.gar_low,
+                    p.gar_high,
+                    v.value,
+                    v.value_low,
+                    v.value_high,
+                    v.surplus,
+                    v.category,
+                    v.rfa_saving,
+                    Jsonb(v.factors),
+                    Jsonb(p.components | {"replacement": -p.replacement}),
+                )
+                for c, p, v in rows
+            ],
+        )
+    conn.commit()
+    return len(rows)

@@ -147,3 +147,22 @@ def compare(
     }
     wins = sum(1 for b, c in seasons.values() if b is not None and c is not None and c < b)
     return Comparison(seasons=seasons, wins=wins, passed=wins >= PASS_MIN_WINS)
+
+
+def projection_rmse(
+    projector: Projector, gar: GarBySeason, targets: list[int] | None = None
+) -> float:
+    """Ice-time-weighted RMSE of GAR per 60 over all target seasons (for intervals)."""
+    num = den = 0.0
+    for target in targets or TARGET_SEASONS:
+        history: dict[int, list[GarRow]] = defaultdict(list)
+        for sid in reversed(previous_seasons(target)):
+            for r in gar.get(sid, []):
+                history[r.player_id].append(r)
+        for r in gar.get(target, []):
+            h = history.get(r.player_id)
+            if r.toi_all_sec < MIN_TOI_SEC or not h:
+                continue
+            num += (projector(h, target) - r.gar_per_60) ** 2 * r.toi_all_sec
+            den += r.toi_all_sec
+    return (num / den) ** 0.5 if den else 0.0

@@ -1,0 +1,89 @@
+"""Valuation run: from GAR history, contracts and caps to valued contracts. No I/O."""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from dataclasses import dataclass
+
+from nhl_model.backtest import (
+    GarBySeason,
+    projection_rmse,
+    reliability,
+    shrunk_projector,
+)
+from nhl_model.features import previous_seasons
+from nhl_model.gar import GarRow
+from nhl_model.valuation import (
+    Market,
+    MarketSample,
+    Projection,
+    Valuation,
+    fit_market,
+    project,
+    signing_season,
+    value_contract,
+)
+
+MIN_FIT_TOI_SEC = 18_000  # 300 minutes of projected ice time to enter the market fit
+
+
+@dataclass(frozen=True)
+class Run:
+    market: Market
+    sigma_per60: float
+    valued: list[tuple[dict, Projection, Valuation]]
+    skipped: int  # contracts covering the season without NHL history to project from
+
+
+def _history(gar: GarBySeason, target: int) -> dict[int, list[GarRow]]:
+    out: dict[int, list[GarRow]] = defaultdict(list)
+    for sid in reversed(previous_seasons(target)):
+        for r in gar.get(sid, []):
+            out[r.player_id].append(r)
+    return out
+
+
+def run(
+    gar: GarBySeason,
+    contracts: list[dict],
+    caps: dict[int, tuple[float, float]],
+    target: int,
+) -> Run:
+    rel = reliability(gar)
+    sigma = projection_rmse(shrunk_projector(rel), gar)
+    histories: dict[int, dict[int, list[GarRow]]] = {}
+
+    def projection(player_id: int, season: int) -> Projection | None:
+        if season not in histories:
+            histories[season] = _history(gar, season)
+        h = histories[season].get(player_id)
+        return project(h, season, rel, sigma) if h else None
+
+    samples = []
+    for c in contracts:
+        if c["signing_status"] not in ("UFA", "RFA"):
+            continue
+        s = signing_season(c["signing_date"], c["start_season"])
+        p = projection(c["player_id"], s)
+        if s not in caps or p is None or p.toi_sec < MIN_FIT_TOI_SEC:
+            continue
+        cap, minimum = caps[s]
+        samples.append(
+            MarketSample(p.gar, c["signing_status"] == "RFA", (float(c["cap_hit"]) - minimum) / cap)
+        )
+    market = fit_market(samples)
+
+    cap, minimum = caps[target]
+    year = target // 10000
+    valued, skipped = [], 0
+    for c in contracts:
+        first = c["start_season"] // 10000
+        if not first <= year < first + c["length_years"]:
+            continue
+        p = projection(c["player_id"], target)
+        if p is None:
+            skipped += 1
+            continue
+        v = value_contract(p, float(c["cap_hit"]), c["signing_status"], cap, minimum, market)
+        valued.append((c, p, v))
+    return Run(market, sigma, valued, skipped)

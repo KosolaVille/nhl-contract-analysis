@@ -1,0 +1,60 @@
+from datetime import date
+
+import pytest
+from nhl_model.gar import COMPONENTS, GarRow
+from nhl_model.pipeline import run
+
+CAPS = {y * 10000 + y + 1: (100e6, 1e6) for y in range(2014, 2027)}
+
+
+def league(seasons):
+    """20 forwards whose GAR per 60 is steady at pid/20 (only ev_offense)."""
+    out = {}
+    for sid in seasons:
+        rows = []
+        for pid in range(1, 21):
+            comps = {c: 0.0 for c in COMPONENTS}
+            comps["ev_offense"] = pid / 20 * 20  # 20 hours
+            rows.append(
+                GarRow(
+                    pid,
+                    sid,
+                    "AAA",
+                    "F",
+                    72_000.0,
+                    comps,
+                    comps["ev_offense"],
+                    0.0,
+                    comps["ev_offense"],
+                )
+            )
+        out[sid] = rows
+    return out
+
+
+def contract(pid, status, cap_hit, start=20252026, length=3, signed=date(2025, 7, 1)):
+    return {
+        "contract_id": pid,
+        "player_id": pid,
+        "signing_date": signed,
+        "start_season": start,
+        "length_years": length,
+        "cap_hit": cap_hit,
+        "signing_status": status,
+    }
+
+
+def test_run_prices_goals_and_values_contracts_in_force():
+    gar = league([y * 10000 + y + 1 for y in range(2014, 2026)])
+    # The market pays 0.2 % of the cap per goal over the minimum (steady players project exactly).
+    contracts = [contract(pid, "UFA", 1e6 + 0.002 * 100e6 * pid) for pid in range(1, 21)]
+    contracts.append(contract(99, "UFA", 5e6))  # no NHL history: skipped
+    contracts.append(contract(50, "UFA", 5e6, start=20202021, length=2))  # expired: ignored
+    r = run(gar, contracts, CAPS, 20262027)
+    assert r.market.price_pct == pytest.approx(0.002, rel=1e-6)
+    assert r.skipped == 1
+    assert len(r.valued) == 20
+    c, p, v = next(x for x in r.valued if x[0]["player_id"] == 10)
+    assert p.gar == pytest.approx(10.0, rel=1e-6)
+    assert v.value == pytest.approx(3e6, rel=1e-6)
+    assert v.category == "Fair"

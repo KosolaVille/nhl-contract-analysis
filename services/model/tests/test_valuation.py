@@ -1,0 +1,102 @@
+from datetime import date
+
+import pytest
+from nhl_model.backtest import Reliability
+from nhl_model.gar import COMPONENTS, GarRow
+from nhl_model.valuation import (
+    Market,
+    MarketSample,
+    Projection,
+    category,
+    dollars,
+    fit_market,
+    project,
+    signing_season,
+    value_contract,
+)
+
+CAP, MIN = 100_000_000.0, 1_000_000.0
+
+
+def test_signing_season_turns_over_on_july_first():
+    assert signing_season(date(2025, 7, 1), 20262027) == 20252026
+    assert signing_season(date(2025, 6, 30), 20262027) == 20242025
+    assert signing_season(None, 20262027) == 20262027
+
+
+def test_fit_market_recovers_price_and_rfa_discount():
+    samples = [
+        MarketSample(g, rfa, 0.004 * g - (0.01 if rfa else 0.0))
+        for g in (2.0, 5.0, 8.0, 12.0)
+        for rfa in (False, True)
+    ]
+    m = fit_market(samples)
+    assert m.price_pct == pytest.approx(0.004)
+    assert m.rfa_discount_pct == pytest.approx(-0.01)
+    assert m.n == 8
+
+
+def test_fit_market_without_rfa_deals():
+    m = fit_market([MarketSample(10.0, False, 0.05)])
+    assert m.price_pct == pytest.approx(0.005) and m.rfa_discount_pct == 0.0
+
+
+def test_replacement_player_is_worth_the_minimum():
+    m = Market(0.004, -0.01, 10)
+    assert dollars(0.0, CAP, MIN, m) == MIN
+    assert dollars(10.0, CAP, MIN, m) == pytest.approx(MIN + 4_000_000)
+    assert dollars(-1000.0, CAP, MIN, m) == 0.0
+
+
+@pytest.mark.parametrize(
+    ("cap_hit", "gar", "low", "high", "expected"),
+    [
+        (3e6, 8.0, 4e6, 9e6, "Bargain"),
+        (10e6, 8.0, 4e6, 9e6, "Overpay"),
+        (6e6, 8.0, 4e6, 9e6, "Fair"),
+        (5e6, -0.5, 0.0, 2e6, "Dead money"),
+        (1.5e6, -0.5, 0.0, 2e6, "Fair"),  # cheap depth player is not dead money
+    ],
+)
+def test_category(cap_hit, gar, low, high, expected):
+    assert category(cap_hit, gar, low, high, MIN) == expected
+
+
+def _row(sid, rate, toi=72_000.0):
+    comps = {c: 0.0 for c in COMPONENTS}
+    comps["ev_offense"] = rate * toi / 3600
+    return GarRow(7, sid, "AAA", "F", toi, comps, comps["ev_offense"], 0.0, comps["ev_offense"])
+
+
+def test_projection_shrinks_and_has_an_interval():
+    rel = Reliability(
+        weight={("F", "ev_offense"): 0.5},
+        mean={("F", c): 0.0 for c in COMPONENTS},
+        replacement={"F": 0.0},
+    )
+    history = [_row(s, 1.0) for s in (20232024, 20242025, 20252026)]
+    p = project(history, 20262027, rel, sigma_per60=0.2)
+    assert p.toi_sec == pytest.approx(72_000)
+    assert p.gar == pytest.approx(10.0)  # 1.0/60 shrunk by half, times 20 h
+    assert p.gar_high - p.gar == pytest.approx(1.645 * 0.2 * 20)
+    assert project([], 20262027, rel, 0.2) is None
+
+
+def test_value_contract_reports_surplus_rfa_saving_and_factors():
+    p = Projection(
+        1,
+        20262027,
+        "F",
+        72_000,
+        {c: 0.0 for c in COMPONENTS} | {"powerplay": 3.0, "ev_offense": 6.0},
+        1.0,
+        8.0,
+        6.0,
+        10.0,
+    )
+    v = value_contract(p, 4_000_000, "RFA", CAP, MIN, Market(0.005, -0.01, 50))
+    assert v.value == 5_000_000
+    assert v.surplus == 1_000_000
+    assert v.category == "Fair"  # low = 4.0M is not above the cap hit
+    assert v.rfa_saving == 1_000_000
+    assert v.factors[:3] == [("ev_offense", 6.0), ("powerplay", 3.0), ("replacement", -1.0)]
