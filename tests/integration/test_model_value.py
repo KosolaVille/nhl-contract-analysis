@@ -5,7 +5,14 @@ from datetime import date
 import psycopg
 from nhl_model.gar import COMPONENTS, GarRow
 from nhl_model.pipeline import run
-from nhl_model.repository import load_caps, load_contracts, load_gar, save_gar, save_values
+from nhl_model.repository import (
+    load_birth_dates,
+    load_caps,
+    load_contracts,
+    load_gar,
+    save_gar,
+    save_values,
+)
 from psycopg.rows import dict_row
 
 
@@ -41,3 +48,13 @@ def test_contract_values_round_trip(make_database):
         assert (
             conn.execute("SELECT n_contracts FROM model.market_fit").fetchone()["n_contracts"] == 1
         )
+
+
+def test_birth_dates_load(make_database):
+    url = make_database()
+    with psycopg.connect(url, row_factory=dict_row) as conn:
+        conn.execute(
+            "INSERT INTO core.player (player_id, first_name, last_name, position, birth_date) "
+            "VALUES (2, 'Young', 'Player', 'C', '2004-05-01')"
+        )
+        assert load_birth_dates(conn) == {2: date(2004, 5, 1)}

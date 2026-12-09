@@ -79,7 +79,11 @@ def test_projection_shrinks_and_has_an_interval():
     assert p.toi_sec == pytest.approx(72_000)
     assert p.gar == pytest.approx(10.0)  # 1.0/60 shrunk by half, times 20 h
     assert p.gar_high - p.gar == pytest.approx(1.645 * 0.2 * 20)
+    assert p.gar_high50 - p.gar == pytest.approx(0.674 * 0.2 * 20)
     assert project([], 20262027, rel, 0.2) is None
+    aged = project(history, 20262027, rel, 0.2, rate_shift=0.1)
+    assert aged.components["aging"] == pytest.approx(2.0)
+    assert aged.gar == pytest.approx(12.0)
 
 
 def test_value_contract_reports_surplus_rfa_saving_and_factors():
@@ -93,6 +97,8 @@ def test_value_contract_reports_surplus_rfa_saving_and_factors():
         8.0,
         6.0,
         10.0,
+        gar_low50=6.0,
+        gar_high50=9.0,
     )
     v = value_contract(p, 4_000_000, "RFA", CAP, MIN, Market(0.005, -0.01, 50))
     assert v.value == 5_000_000

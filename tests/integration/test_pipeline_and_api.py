@@ -38,6 +38,7 @@ def test_migrations_are_recorded(database_url):
         "0009_salary_cap_history",
         "0010_model_gar",
         "0011_model_contract_value",
+        "0012_contract_value_interval50",
     ]
 
 

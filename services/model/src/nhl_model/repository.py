@@ -250,6 +250,13 @@ def load_caps(conn: psycopg.Connection) -> dict[int, tuple[float, float]]:
     }
 
 
+def load_birth_dates(conn: psycopg.Connection) -> dict:
+    rows = conn.execute(
+        "SELECT player_id, birth_date FROM core.player WHERE birth_date IS NOT NULL"
+    ).fetchall()
+    return {r["player_id"]: r["birth_date"] for r in rows}
+
+
 def load_contracts(conn: psycopg.Connection) -> list[dict]:
     """Approved, non-voided contracts."""
     return conn.execute(
@@ -281,8 +288,8 @@ def save_values(
             """INSERT INTO model.contract_value
                    (contract_id, season_id, player_id, cap_hit, projected_gar, gar_low, gar_high,
                     value, value_low, value_high, surplus, category, rfa_saving, factors,
-                    components)
-               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
+                    components, value_low50, value_high50)
+               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
             [
                 (
                     c["contract_id"],
@@ -300,6 +307,8 @@ def save_values(
                     v.rfa_saving,
                     Jsonb(v.factors),
                     Jsonb(p.components | {"replacement": -p.replacement}),
+                    v.value_low50,
+                    v.value_high50,
                 )
                 for c, p, v in rows
             ],
