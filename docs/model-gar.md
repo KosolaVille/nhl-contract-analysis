@@ -89,3 +89,24 @@ F and D separately:
 
 `nhl-model value --price-by-position` fits the price per goal for forwards and defence
 separately. The run prints both prices and the category counts by position either way.
+
+# Break-even (Q27, Q28) and two refinements
+
+`nhl-model value` now also writes, for every valued contract and each remaining season,
+`model.contract_breakeven`: the cap (official, then +5 % a year), the break-even GAR
+(`(cap hit - minimum) / (price per goal x cap)`), the expected GAR (today's projection
+moved along the aging curve), and both as goals, assists, points and minutes per game
+(a linear map from GAR fitted per position on past seasons). `model.contract_value` gets
+`payback_season` (first season expected >= break-even) and `success_pct`: of players of
+the same position, within a year of his age and within 2 GAR of his projection, the share
+whose next seasons (up to 3) averaged at least the break-even.
+
+The aging curve did not improve one-season projections in the backtest, so it is not in
+the value itself; it is used here because break-even looks years ahead.
+
+Refinements:
+- Projection error is measured per position, so a defenceman's interval is not widened
+  by forwards' noise (categories were inconsistent between F and D).
+- The market fit is also run with a youth term (years under 26 at signing). Teams pay
+  young RFAs for growth the projection cannot see; without the term that premium leaks
+  into the RFA coefficient and makes "RFA saving" negative. The run prints both fits.

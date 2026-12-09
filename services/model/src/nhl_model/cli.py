@@ -31,6 +31,7 @@ from nhl_model.repository import (
     load_contracts,
     load_gar,
     load_skater_seasons,
+    load_stat_samples,
     save_backtest,
     save_features,
     save_gar,
@@ -125,13 +126,23 @@ def main(argv: list[str] | None = None) -> int:
                 load_birth_dates(conn),
                 logics,
                 price_by_position=args.price_by_position,
+                stat_samples=load_stat_samples(conn),
             )
             print(f"logics: {', '.join(sorted(logics)) or 'none'}")
-            n = save_values(conn, args.season, r.market, r.sigma_per60, r.valued)
+            n = save_values(conn, args.season, r.market, r.sigma_per60, r.valued, r.breakeven)
             cap = caps[args.season][0]
             print(f"market fit on {r.market.n} UFA/RFA contracts")
             print(f"price per goal (UFA): {r.market.price_pct * cap:,.0f} $")
             print(f"RFA saving: {-r.market.rfa_discount_pct * cap:,.0f} $")
+            if r.market_with_youth:
+                y = r.market_with_youth
+                print(
+                    f"with youth term: price {y.price_pct * cap:,.0f} $, "
+                    f"RFA saving {-y.rfa_discount_pct * cap:,.0f} $, "
+                    f"per year under 26 {y.youth_pct * cap:,.0f} $"
+                )
+            for pos, sg in r.sigma_by_position.items():
+                print(f"  {pos}: projection sigma {sg:.3f} GAR/60")
             for pos, m in r.market_by_position.items():
                 print(f"  {pos}: price per goal {m.price_pct * cap:,.0f} $ (n={m.n})")
             counts: dict[tuple[str, str], int] = {}
@@ -150,6 +161,15 @@ def main(argv: list[str] | None = None) -> int:
                         f"value {val.value:>11,.0f} surplus {val.surplus:>12,.0f} "
                         f"GAR {p.gar:5.1f} {val.category}"
                     )
+                    b = r.breakeven.get(c["contract_id"])
+                    if b and b.years:
+                        y0 = b.years[0]
+                        print(
+                            f"      break-even {y0.breakeven_gar:.1f} GAR "
+                            f"(~{y0.required.get('points', '?')} pts), expected "
+                            f"{y0.expected_gar:.1f}; pays back {b.payback_season}; "
+                            f"comparables made it {b.success_pct}% (n={b.n_comparables})"
+                        )
     return 0
 
 

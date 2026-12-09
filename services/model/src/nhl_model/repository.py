@@ -8,6 +8,7 @@ import psycopg
 from psycopg.types.json import Jsonb
 
 from nhl_model.backtest import Comparison
+from nhl_model.breakeven import BreakEven, StatSample
 from nhl_model.features import (
     RATE_FEATURES,
     FeatureRow,
@@ -270,12 +271,38 @@ def load_contracts(conn: psycopg.Connection) -> list[dict]:
     ).fetchall()
 
 
+def load_stat_samples(conn: psycopg.Connection) -> list[StatSample]:
+    """GAR next to the box-score stats of the same regular season (for break-even maps)."""
+    rows = conn.execute(
+        """
+        SELECT g.position_group, g.gar, n.goals, n.assists, n.points,
+               n.toi_sec::float / NULLIF(n.games_played, 0) / 60 AS toi_per_game_min
+          FROM model.skater_gar g
+          JOIN core.nhl_skater_season n
+            ON n.player_id = g.player_id AND n.season_id = g.season_id AND n.game_type = 2
+         WHERE g.toi_sec >= 30000 AND n.games_played > 0
+        """
+    ).fetchall()
+    return [
+        StatSample(
+            r["position_group"],
+            float(r["gar"]),
+            float(r["goals"] or 0),
+            float(r["assists"] or 0),
+            float(r["points"] or 0),
+            float(r["toi_per_game_min"] or 0),
+        )
+        for r in rows
+    ]
+
+
 def save_values(
     conn: psycopg.Connection,
     season_id: int,
     market: Market,
     sigma_per60: float,
     rows: list[tuple[dict, Projection, Valuation]],
+    breakeven: dict[int, BreakEven] | None = None,
 ) -> int:
     conn.execute(
         """INSERT INTO model.market_fit (season_id, price_pct, rfa_discount_pct, n_contracts,
@@ -315,6 +342,37 @@ def save_values(
                     v.value_high50,
                 )
                 for c, p, v in rows
+            ],
+        )
+        be = breakeven or {}
+        cur.executemany(
+            """UPDATE model.contract_value
+                  SET payback_season = %s, success_pct = %s, n_comparables = %s
+                WHERE contract_id = %s AND season_id = %s""",
+            [
+                (b.payback_season, b.success_pct, b.n_comparables, cid, season_id)
+                for cid, b in be.items()
+            ],
+        )
+        cur.execute("DELETE FROM model.contract_breakeven WHERE season_id = %s", (season_id,))
+        cur.executemany(
+            """INSERT INTO model.contract_breakeven
+                   (contract_id, season_id, year_season, cap, breakeven_gar, expected_gar,
+                    required, expected)
+               VALUES (%s, %s, %s, %s, %s, %s, %s, %s)""",
+            [
+                (
+                    cid,
+                    season_id,
+                    y.season_id,
+                    y.cap,
+                    y.breakeven_gar,
+                    y.expected_gar,
+                    Jsonb(y.required),
+                    Jsonb(y.expected),
+                )
+                for cid, b in be.items()
+                for y in b.years
             ],
         )
     conn.commit()
