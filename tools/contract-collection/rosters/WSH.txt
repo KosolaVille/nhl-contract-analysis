@@ -1,0 +1,26 @@
+8478463|Anthony Beauvillier|R
+8479400|Pierre-Luc Dubois|C
+8483573|Ethen Frank|R
+8476432|Boone Jenner|C
+8479385|Jordan Kyrou|R
+8484186|Ryan Leonard|R
+8483491|Ivan Miroshnichenko|L
+8471214|Alex Ovechkin|L
+8481656|Aliaksei Protas|L
+8484999|Ilya Protas|L
+8482088|Justin Sourdif|C
+8478440|Dylan Strome|C
+8477949|Alex Tuch|R
+8476880|Tom Wilson|R
+8483430|Ryan Chesley|D
+8479345|Jakob Chychrun|D
+8479576|Vincent Desharnais|D
+8480796|Martin Fehérváry|D
+8484873|Cole Hutson|D
+8480043|Timothy Liljegren|D
+8478911|Matt Roy|D
+8480873|Rasmus Sandin|D
+8481030|Jack St. Ivany|D
+8479292|Charlie Lindgren|G
+8483532|Clay Stevenson|G
+8480313|Logan Thompson|G

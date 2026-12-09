@@ -1,0 +1,766 @@
+{
+  "team": "MIN",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8478864,
+      "player_name": "Kirill Kaprizov",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2025-09-30",
+      "start_season": 20262027,
+      "length_years": 8,
+      "cap_hit": 17000000,
+      "total_value": 136000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/wild/news/minnesota-wild-signs-kirill-kaprizov-to-an-eight-year-contract-extension-093025",
+          "title": "Minnesota Wild Signs Kirill Kaprizov to an Eight-year Contract Extension",
+          "publisher": "Minnesota Wild (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/46434933/wild-sign-kirill-kaprizov-nhl-record-136m-extension",
+          "title": "Wild sign Kirill Kaprizov to NHL-record $136M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480800,
+      "player_name": "Quinn Hughes",
+      "signing_team_abbrev": "VAN",
+      "signing_date": "2021-10-03",
+      "start_season": 20212022,
+      "length_years": 6,
+      "cap_hit": 7850000,
+      "total_value": 47100000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Vancouver; acquired by Minnesota in a trade on 2025-12-12. No trade protection (theScore).",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/quinn-hughes-traded-to-minnesota-wild-by-vancouver-canucks",
+          "title": "Hughes traded to Wild by Canucks in blockbuster deal",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3426031/canucks-trade-hughes-to-wild-in-blockbuster",
+          "title": "Canucks trade Hughes to Wild in blockbuster",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481557,
+      "player_name": "Matt Boldy",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2023-01-16",
+      "start_season": 20232024,
+      "length_years": 7,
+      "cap_hit": 7000000,
+      "total_value": 49000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/matt-boldy-signs-seven-year-contract-with-minnesota-wild-340005824",
+          "title": "Boldy signs 7-year, $49 million contract with Wild",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/2548428",
+          "title": "Wild sign Boldy to 7-year, $49M deal",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482122,
+      "player_name": "Brock Faber",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2024-07-29",
+      "start_season": 20252026,
+      "length_years": 8,
+      "cap_hit": 8500000,
+      "total_value": 68000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/brock-faber-signs-8-year-deal-with-minnesota",
+          "title": "Faber signs 8-year, $68 million contract with Wild",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/40674136/wild-sign-defenseman-brock-faber-eight-year-extension",
+          "title": "Wild sign defenseman Brock Faber to 8-year, $68 million extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478493,
+      "player_name": "Joel Eriksson Ek",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2021-07-02",
+      "start_season": 20212022,
+      "length_years": 8,
+      "cap_hit": 5250000,
+      "total_value": 42000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/wild/news/eriksson-ek-signs-eight-year-contract-070221-325552630",
+          "title": "Wild signs Eriksson Ek to eight-year contract",
+          "publisher": "Minnesota Wild (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/2185866/wild-sign-eriksson-ek-to-8-year-42-m-deal",
+          "title": "Wild sign Eriksson Ek to 8-year, $42M deal",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476463,
+      "player_name": "Jonas Brodin",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2020-09-15",
+      "start_season": 20212022,
+      "length_years": 7,
+      "cap_hit": 6000000,
+      "total_value": 42000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/29892657/wild-sign-defenseman-jonas-brodin-seven-year-42-million-extension",
+          "title": "Wild sign defenseman Jonas Brodin to seven-year, $42 million extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.washingtonpost.com/sports/nhl/wild-sign-defenseman-brodin-to-7-year-42-million-extension/2020/09/15/2a6d14dc-f789-11ea-85f7-5941188a98cd_story.html",
+          "title": "Wild sign defenseman Brodin to 7-year, $42 million extension",
+          "publisher": "The Washington Post (AP)",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8474716,
+      "player_name": "Jared Spurgeon",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2019-09-14",
+      "start_season": 20202021,
+      "length_years": 7,
+      "cap_hit": 7575000,
+      "total_value": 53025000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": true,
+      "has_ntc": true,
+      "clause_notes": "No-move clause for the first four years, then a modified no-trade clause (10-team list) for the last three. Signing date approximate (mid-September 2019).",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.cbc.ca/sports/hockey/nhl/jared-spurgeon-contract-extension-wild-1.5284113",
+          "title": "Wild's Jared Spurgeon signs 7-year extension after career season",
+          "publisher": "CBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://nhlrumors.com/a-look-at-jared-spurgeon-seven-year-contract-extension-minnesota-wild/2019/09/15/",
+          "title": "A Look at Jared Spurgeon's New Seven Year Extension with Minnesota Wild",
+          "publisher": "NHL Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date approximate"
+    },
+    {
+      "player_id": 8479406,
+      "player_name": "Filip Gustavsson",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2025-10-04",
+      "start_season": 20262027,
+      "length_years": 5,
+      "cap_hit": 6800000,
+      "total_value": 34000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/wild/news/minnesota-wild-signs-filip-gustavsson-to-a-five-year-contract-extension-100425",
+          "title": "Minnesota Wild Signs Filip Gustavsson to a Five-year Contract Extension",
+          "publisher": "Minnesota Wild (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.mprnews.org/story/2025/10/04/minnesota-wild-sign-filip-gustavsson-to-fiveyear-34-million-extension",
+          "title": "Minnesota Wild sign Filip Gustavsson to five-year, $34 million extension",
+          "publisher": "MPR News",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482661,
+      "player_name": "Jesper Wallstedt",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2024-10-07",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 2200000,
+      "total_value": 4400000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2024/10/wild-sign-jesper-wallstedt-to-two-year-extension.html",
+          "title": "Wild Sign Jesper Wallstedt To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.hockeyfeed.com/nhl-news/wild-sign-goaltender-jesper-wallstedt-to-a-4-4-million-contract-extension",
+          "title": "Wild sign goaltender Jesper Wallstedt to a $4.4 million contract extension",
+          "publisher": "HockeyFeed",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475220,
+      "player_name": "Marcus Foligno",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2023-09-29",
+      "start_season": 20242025,
+      "length_years": 4,
+      "cap_hit": 4000000,
+      "total_value": 16000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": true,
+      "has_ntc": true,
+      "clause_notes": "Full no-move clause in 2024-25 and 2025-26, partial no-trade clause in 2026-27 and 2027-28 (per Pro Hockey Rumors citing The Athletic).",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/marcus-foligno-signs-4-year-contract-with-minnesota-wild",
+          "title": "Foligno signs 4-year, $16 million contract with Wild",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2023/09/wild-sign-marcus-foligno-to-four-year-extension.html",
+          "title": "Wild Sign Marcus Foligno To Four-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8473422,
+      "player_name": "Nick Foligno",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 900000,
+      "total_value": 900000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/nick-foligno-signs-one-year-contract-with-minnesota-wild",
+          "title": "Nick Foligno signs 1-year, $900,000 contract with Wild",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/wild-re-sign-nick-foligno-to-one-year-900000-contract/",
+          "title": "Minnesota Wild re-sign Nick Foligno to one-year, $900,000 contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8474567,
+      "player_name": "Zach Bogosian",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 1250000,
+      "total_value": 1250000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Team release gives $1.25M; Daily Faceoff adds a $100K bonus at 60 games, whose cap treatment is not confirmed.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/minnesota-wild-nick-foligno-zach-bogosian-one-year-contract-nhl-free-agency",
+          "title": "Wild sign Nick Foligno, Zach Bogosian to one-year contracts",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/wild/news/minnesota-wild-re-signs-defenseman-zach-bogosian-to-one-year-contract-070126",
+          "title": "Minnesota Wild Re-Signs Defenseman Zach Bogosian to One-Year Contract",
+          "publisher": "Minnesota Wild (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8476399,
+      "player_name": "Blake Coleman",
+      "signing_team_abbrev": "CGY",
+      "signing_date": "2021-07-28",
+      "start_season": 20212022,
+      "length_years": 6,
+      "cap_hit": 4900000,
+      "total_value": 29400000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Calgary; traded to Minnesota 2026-07-02 with Calgary retaining 50% (MIN cap hit $2.45M). Signing date approximate (July 2021).",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/minnesota-wild-acquire-blake-coleman-olli-maatta-trade-calgary-flames-jake-middleton-nhl-draft-picks-details",
+          "title": "Wild acquire Coleman, Maatta from Flames for Middleton, picks",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.mprnews.org/story/2026/07/02/wild-acquire-blake-coleman-olli-maatta-in-trade-with-flames",
+          "title": "Wild acquire Blake Coleman, Olli Maatta in trade with Flames",
+          "publisher": "MPR News",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date approximate"
+    },
+    {
+      "player_id": 8476874,
+      "player_name": "Olli Maatta",
+      "signing_team_abbrev": "UTA",
+      "signing_date": "2025-03-15",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 3500000,
+      "total_value": 10500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed with Utah in March 2025 (exact date not verified); traded Calgary -> Minnesota 2026-07-02.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/minnesota-wild-acquire-blake-coleman-olli-maatta-trade-calgary-flames-jake-middleton-nhl-draft-picks-details",
+          "title": "Wild acquire Coleman, Maatta from Flames for Middleton, picks",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "one source; signing date approximate"
+    },
+    {
+      "player_id": 8481553,
+      "player_name": "Bobby Brink",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2026-06-30",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 2750000,
+      "total_value": 2750000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/bobby-brink-signs-one-year-contract-with-minnesota-wild",
+          "title": "Brink signs 1-year, $2.75 million contract with Wild",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.startribune.com/minnesota-wild-bobby-brink-qualifying-offer-nhl-free-agency-david-jiricek-daemon-hunt/601862508",
+          "title": "Minnesota Wild sign Bobby Brink to one-year, $2.75 million contract",
+          "publisher": "Star Tribune",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477451,
+      "player_name": "Ryan Hartman",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2023-10-07",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 4000000,
+      "total_value": 12000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/ryan-hartman-signs-three-contract-with-minnesota-wild",
+          "title": "Hartman signs 3-year, $12 million contract with Wild",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/minnesota-wild-sign-ryan-hartman-to-three-year-12-million-contract-extension-1.2017836",
+          "title": "Minnesota Wild sign Ryan Hartman to three-year, $12 million contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477446,
+      "player_name": "Michael McCarron",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2026-06-09",
+      "start_season": 20262027,
+      "length_years": 6,
+      "cap_hit": 3333333,
+      "total_value": 20000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.cbsnews.com/minnesota/news/wild-sign-center-michael-mccarron-to-6-year-20m-contract/",
+          "title": "Wild sign center Michael McCarron to a 6-year, $20M contract",
+          "publisher": "CBS Minnesota",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49010878/wild-sign-michael-mccarron-6-year-20m-contract",
+          "title": "Wild sign Michael McCarron to 6-year, $20M contract",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475752,
+      "player_name": "Tyler Pitlick",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 775000,
+      "total_value": 1550000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-way contract: NHL $775K, AHL $300K (2025-26) / $350K (2026-27).",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://thehockeynews.com/nhl/minnesota-wild/latest-news/minnesota-wild-sign-forward-tyler-pitlick-to-a-two-year-two-way-contract",
+          "title": "Minnesota Wild Sign Forward Tyler Pitlick To A Two-Year, Two-Way Contract",
+          "publisher": "The Hockey News",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/wild/news/minnesota-wild-signs-five-players-to-contracts-070225",
+          "title": "Minnesota Wild Signs Five Players to Contracts",
+          "publisher": "Minnesota Wild (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8485702,
+      "player_name": "Maxim Shabanov",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2026-07-02",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 1600000,
+      "total_value": 1600000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/minnesota-wild-sign-maxim-shabanov-one-year-contract",
+          "title": "Wild sign Maxim Shabanov to one-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thehockeynews.com/nhl/minnesota-wild/latest-news/sources-wild-land-former-khl-standout-maxim-shabanov",
+          "title": "Sources: Wild Sign Former KHL Standout Maxim Shabanov On One-Year Deal",
+          "publisher": "The Hockey News",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481477,
+      "player_name": "Nico Sturm",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 2000000,
+      "total_value": 4000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/wild/news/minnesota-wild-signs-forward-nico-sturm-to-a-two-year-contract-070125",
+          "title": "Minnesota Wild Signs Forward Nico Sturm to a Two-year Contract",
+          "publisher": "Minnesota Wild (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/nico-sturm-returns-minnesota-wild-two-year-deal",
+          "title": "Nico Sturm returns to Wild on two-year deal",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478508,
+      "player_name": "Yakov Trenin",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 4,
+      "cap_hit": 3500000,
+      "total_value": 14000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/minnesota-wild-sign-yakov-trenin-to-four-year-14-million-contract-1.2143034",
+          "title": "Minnesota Wild sign Yakov Trenin to four-year, $14 million contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/wild-sign-yakov-trenin-to-four-year-3-5m-aav-contract",
+          "title": "Wild sign Yakov Trenin to four-year, $3.5M AAV contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483525,
+      "player_name": "Danila Yurov",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2025-05-16",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 950000,
+      "total_value": 2850000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Entry-level contract; performance bonuses reported as $250K-$1M.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/minnesota-wild-sign-danila-yurov-entry-level-contract-khl-metallurg",
+          "title": "Wild sign Danila Yurov to entry-level contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3286766",
+          "title": "Wild sign Yurov to 3-year ELC",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit from one source (Daily Faceoff citing The Athletic)"
+    },
+    {
+      "player_id": 8482641,
+      "player_name": "Matt Kiersted",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2025-07-02",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 775000,
+      "total_value": 1550000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-way contract: NHL $775K, AHL $450K.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2025/07/wild-sign-nicolas-aube-kubel-matt-kiersted-cal-petersen.html",
+          "title": "Wild Sign Nicolas Aube-Kubel, Matt Kiersted, Cal Petersen",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/wild/news/minnesota-wild-signs-five-players-to-contracts-070225",
+          "title": "Minnesota Wild Signs Five Players to Contracts",
+          "publisher": "Minnesota Wild (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8483766,
+      "player_name": "David Spacek",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2026-07-09",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-way contract: NHL $850K, AHL $110K.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/wild-to-re-sign-david-spacek.html",
+          "title": "Wild To Re-Sign David Spacek",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thehockeynews.com/nhl/minnesota-wild/latest-news/wild-re-sign-david-spacek-caedan-banker-to-one-year-deals",
+          "title": "Wild Re-Sign David Spacek, Caedan Bankier To One-Year Deals",
+          "publisher": "The Hockey News",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "salary from one source (Pro Hockey Rumors); second source confirms one-year term only"
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8479580,
+      "player_name": "Dylan Gambrell",
+      "reason": "Signed a multi-year two-way AHL/NHL deal on 2026-07-01; term and NHL salary not found in public reports.",
+      "sources": [
+        {
+          "url": "https://ca.sports.yahoo.com/news/wild-sign-jagger-joshua-dylan-211123291.html",
+          "title": "Wild Sign Jagger Joshua, Dylan Gambrell To Two-Way Contracts",
+          "publisher": "The Hockey News via Yahoo Sports",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ]
+}

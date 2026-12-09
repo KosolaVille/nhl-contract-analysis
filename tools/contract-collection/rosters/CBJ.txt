@@ -1,0 +1,24 @@
+8475745|Charlie Coyle|C
+8483432|Luca Del Bel Belluz|C
+8484166|Adam Fantilli|C
+8478856|Conor Garland|R
+8482660|Kent Johnson|C
+8482720|Matthew Knies|L
+8479066|Ryan Lomberg|L
+8480806|Isac Lundeström|C
+8477497|Sean Monahan|C
+8477501|Valeri Nichushkin|R
+8479671|Mathieu Olivier|R
+8482451|Mikael Pyyhtia|L
+8482705|Cole Sillinger|C
+8481716|Dmitri Voronkov|L
+8485469|Jack Williams|C
+8481161|Jake Christiansen|D
+8479371|Dante Fabbro|D
+8475790|Erik Gudbranson|D
+8483485|Denton Mateychuk|D
+8478500|Ivan Provorov|D
+8476923|Damon Severson|D
+8478460|Zach Werenski|D
+8482982|Jet Greaves|G
+8475660|Cam Talbot|G
