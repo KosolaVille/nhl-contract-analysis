@@ -213,6 +213,13 @@ button { font: inherit; color: inherit; }
   background: radial-gradient(circle at 35% 30%, #ffffff, #dbe6f3); box-shadow: 0 0 0 2px var(--team), 0 10px 24px rgb(0 0 0 / 0.5);
 }
 ::view-transition-group(team-hero) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+/* Only the card morphs: the old page vanishes at once and the new one fades in, so the
+   map and the old bubble never show through the team page. */
+::view-transition-old(root) { animation: none; opacity: 0; }
+::view-transition-new(root) { animation: vt-fade-in 0.3s ease-out both; }
+::view-transition-old(team-hero) { animation: vt-fade-out 0.2s ease-out both; }
+@keyframes vt-fade-in { from { opacity: 0; } }
+@keyframes vt-fade-out { to { opacity: 0; } }
 
 /* Search */
 .search { position: relative; max-width: 480px; }
