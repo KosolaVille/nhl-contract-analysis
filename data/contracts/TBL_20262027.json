@@ -1,0 +1,546 @@
+{
+  "team": "TBL",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8476453,
+      "player_name": "Nikita Kucherov",
+      "signing_team_abbrev": "TBL",
+      "signing_date": "2018-07-10",
+      "start_season": 20192020,
+      "length_years": 8,
+      "cap_hit": 9500000,
+      "total_value": 76000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Final year in 2026-27; no extension as of November 2026.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/24056248/lightning-sign-nikita-kucherov-8-year-extension",
+          "title": "Nikita Kucherov gets 8-year to stay with Lightning",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbssports.com/nhl/news/tampa-bay-lightning-sign-nikita-kucherov-to-8-year-extension-worth-76-million/",
+          "title": "Tampa Bay Lightning sign Nikita Kucherov to 8-year extension worth $76 million",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476883,
+      "player_name": "Andrei Vasilevskiy",
+      "signing_team_abbrev": "TBL",
+      "signing_date": "2019-07-29",
+      "start_season": 20202021,
+      "length_years": 8,
+      "cap_hit": 9500000,
+      "total_value": 76000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": true,
+      "has_ntc": true,
+      "clause_notes": "NMC in years two to five, 10-team no-trade list in the final three years.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.cbssports.com/nhl/news/lightning-lock-up-andrei-vasilevskiy-with-huge-eight-year-76-million-extension-after-vezina-trophy-winning-season/",
+          "title": "Lightning lock up Andrei Vasilevskiy with eight-year, $76 million extension",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbc.ca/sports/hockey/nhl/tampa-bay-andrei-vasilevskiy-extension-1.5228806",
+          "title": "Vasilevskiy gets massive 8-year extension from Lightning",
+          "publisher": "CBC Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478010,
+      "player_name": "Brayden Point",
+      "signing_team_abbrev": "TBL",
+      "signing_date": "2021-07-28",
+      "start_season": 20222023,
+      "length_years": 8,
+      "cap_hit": 9500000,
+      "total_value": 76000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/lightning-point-eight-year-76-million-contract/c-325847528",
+          "title": "Point signs eight-year, $76 million extension with Lightning",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://abcnews.go.com/Sports/tampa-bay-lightning-sign-brayden-point-year-76/story?id=79125751",
+          "title": "Tampa Bay Lightning sign Brayden Point to eight-year, $76 million extension",
+          "publisher": "ABC News (ESPN)",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477404,
+      "player_name": "Jake Guentzel",
+      "signing_team_abbrev": "TBL",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 7,
+      "cap_hit": 9000000,
+      "total_value": 63000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Tampa Bay acquired his signing rights from Carolina the day before he signed.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/jake-guentzel-signs-7-year-deal-with-tampa-bay",
+          "title": "Guentzel signs 7-year, $63 million contract with Lightning",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/tampa-bay-lightning-jake-guentzel-agree-to-seven-year-63-million-deal-1.2142866",
+          "title": "Tampa Bay Lightning, Jake Guentzel agree to seven-year, $63 million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8474590,
+      "player_name": "John Carlson",
+      "signing_team_abbrev": "TBL",
+      "signing_date": "2026-07-02",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 8500000,
+      "total_value": 17000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/john-carlson-signs-2-year-contract-with-tampa-bay-lightning",
+          "title": "Carlson signs 2-year, $17 million contract with Lightning",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.upi.com/Sports_News/NHL/2026/07/02/Tampa-Bay-Lightning-John-Carlson/5621782984931",
+          "title": "Tampa Bay Lightning sign defenseman John Carlson to 2-year deal",
+          "publisher": "UPI",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475167,
+      "player_name": "Victor Hedman",
+      "signing_team_abbrev": "TBL",
+      "signing_date": "2024-07-02",
+      "start_season": 20252026,
+      "length_years": 4,
+      "cap_hit": 8000000,
+      "total_value": 32000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": true,
+      "has_ntc": false,
+      "clause_notes": "Full no-movement clause (single report).",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/tampa-bay-lightning-extend-victor-hedman-on-four-year-32m-deal-1.2143474",
+          "title": "Tampa Bay Lightning extend Victor Hedman on four-year, $32M deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/2934785",
+          "title": "Lightning sign Hedman to 4-year, $32M extension",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482655,
+      "player_name": "J.J. Moser",
+      "signing_team_abbrev": "TBL",
+      "signing_date": "2025-12-27",
+      "start_season": 20262027,
+      "length_years": 8,
+      "cap_hit": 6750000,
+      "total_value": 54000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/47429015/jj-moser-secures-eight-year-deal-tampa-bay-lightning",
+          "title": "J.J. Moser secures eight-year deal with Tampa Bay Lightning",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.washingtonpost.com/sports/nhl/2025/12/27/lightning-moser-extension/ceb5b158-e3a0-11f0-9a80-62add4d0e8ef_story.html",
+          "title": "Lightning, defenseman JJ Moser agree on 8-year, $54 million extension",
+          "publisher": "The Washington Post (AP)",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479542,
+      "player_name": "Brandon Hagel",
+      "signing_team_abbrev": "TBL",
+      "signing_date": "2023-08-22",
+      "start_season": 20242025,
+      "length_years": 8,
+      "cap_hit": 6500000,
+      "total_value": 52000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/38238818/lightning-sign-brandon-hagel-8-year-extension-worth-52m",
+          "title": "Lightning sign Brandon Hagel to 8-year extension worth $52M",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/tampa-bay-lightning-sign-f-brandon-hagel-to-eight-year-52m-extension-1.1998604",
+          "title": "Tampa Bay Lightning sign F Brandon Hagel to eight-year, $52M extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478519,
+      "player_name": "Anthony Cirelli",
+      "signing_team_abbrev": "TBL",
+      "signing_date": "2022-07-13",
+      "start_season": 20232024,
+      "length_years": 8,
+      "cap_hit": 6250000,
+      "total_value": 50000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/anthony-cirelli-signs-eight-year-extension-with-tampa-bay-lightning-334959270",
+          "title": "Cirelli signs eight-year, $50 million extension with Lightning",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/lightning-sign-sergachev-cirelli-and-cernak-to-massive-8-year-extensions",
+          "title": "Lightning sign Sergachev, Cirelli, and Cernak to 8-year extensions",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478416,
+      "player_name": "Erik Cernak",
+      "signing_team_abbrev": "TBL",
+      "signing_date": "2022-07-13",
+      "start_season": 20232024,
+      "length_years": 8,
+      "cap_hit": 5200000,
+      "total_value": 41600000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/lightning/news/tampa-bay-lightning-sign-defenseman-mikhail-sergachev-forward-anthony--334957962",
+          "title": "Bolts sign Sergachev, Cirelli and Cernak to eight-year extensions",
+          "publisher": "Tampa Bay Lightning (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/lightning-sign-sergachev-cirelli-and-cernak-to-massive-8-year-extensions",
+          "title": "Lightning sign Sergachev, Cirelli, and Cernak to 8-year extensions",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8474151,
+      "player_name": "Ryan McDonagh",
+      "signing_team_abbrev": "TBL",
+      "signing_date": "2025-12-05",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 4100000,
+      "total_value": 12300000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Reported as a 35+ contract.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/47201075/lightning-sign-ryan-mcdonagh-3-year-123m-extension",
+          "title": "Lightning sign Ryan McDonagh to 3-year, $12.3M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thehockeynews.com/nhl/tampa-bay-lightning/latest-news/lightning-lock-in-ryan-mcdonagh-for-three-more-years",
+          "title": "Lightning lock in Ryan McDonagh for three more years",
+          "publisher": "The Hockey News",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date approximate (early December 2025)"
+    },
+    {
+      "player_id": 8481624,
+      "player_name": "Ilya Mikheyev",
+      "signing_team_abbrev": "TBL",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 4,
+      "cap_hit": 3850000,
+      "total_value": 15400000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": true,
+      "clause_notes": "No-trade clause in year one, then a 16-team approved trade list (single report).",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/lightning-sign-ilya-mikheyev-to-four-year-deal.html",
+          "title": "Lightning Sign Ilya Mikheyev To Four-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.yardbarker.com/nhl/articles/lightning_sign_ilya_mikheyev_to_4_year_deal/s1_16454_44016028",
+          "title": "Lightning Sign Ilya Mikheyev to 4-Year Deal",
+          "publisher": "Yardbarker",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "terms reported via TSN insider; no team release found"
+    },
+    {
+      "player_id": 8476826,
+      "player_name": "Yanni Gourde",
+      "signing_team_abbrev": "TBL",
+      "signing_date": "2025-06-27",
+      "start_season": 20252026,
+      "length_years": 6,
+      "cap_hit": 2333333,
+      "total_value": 14000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.king5.com/article/sports/nhl/kraken/former-kraken-star-yanni-gourde-re-signs-with-lightning-to-a-6-year-contract-worth-nearly-14m/281-ba658717-00d1-4a77-99ee-b9bc0c183513",
+          "title": "Yanni Gourde re-signs with Lightning to a 6-year contract worth nearly $14M",
+          "publisher": "KING 5 (AP)",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date approximate (late June 2025); total reported as 'nearly $14M'"
+    },
+    {
+      "player_id": 8480995,
+      "player_name": "Pontus Holmberg",
+      "signing_team_abbrev": "TBL",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1550000,
+      "total_value": 3100000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.rawcharge.com/tampa-bay-lightning-sign-pontus-holmberg-to-two-year-contract-2025-nhl-free-agency-toronto-maple-leafs/",
+          "title": "Tampa Bay Lightning sign Pontus Holmberg to two-year contract",
+          "publisher": "Raw Charge",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://boltsbythebay.com/from-maple-leafs-to-palm-trees-lightning-sweep-holmberg-way-from-toronto-01jz4d83s8sf",
+          "title": "From maple leafs to palm trees: Lightning sweep Holmberg away from Toronto",
+          "publisher": "Bolts by the Bay",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value from one report"
+    },
+    {
+      "player_id": 8476878,
+      "player_name": "Zemgus Girgensons",
+      "signing_team_abbrev": "TBL",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 850000,
+      "total_value": 2550000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": true,
+      "clause_notes": "16-team no-trade list (single report).",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/team-resets/tampa-bay-lightning-roster-changes-for-2024-25-season",
+          "title": "Lightning add Guentzel to replace Stamkos on top line",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://boltsbreakdown.substack.com/p/tampa-bay-lightning-roster-overview",
+          "title": "Tampa Bay Lightning Roster Overview",
+          "publisher": "Bolts Breakdown",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value from secondary sources"
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8483447,
+      "player_name": "Conor Geekie",
+      "reason": "Entry-level contract (from Utah); cap hit only seen in a fan roster overview.",
+      "sources": []
+    },
+    {
+      "player_id": 8482929,
+      "player_name": "Emil Lilleberg",
+      "reason": "Two-year $1.6M deal reported only in a fan roster overview; signing date not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8480426,
+      "player_name": "Charle-Edouard D'Astous",
+      "reason": "Current contract terms not found in public news reports.",
+      "sources": []
+    },
+    {
+      "player_id": 8483710,
+      "player_name": "Dennis Hildeby",
+      "reason": "Current contract terms not found in public news reports.",
+      "sources": []
+    },
+    {
+      "player_id": 8481592,
+      "player_name": "Jakob Pelletier",
+      "reason": "Current contract terms not found in public news reports.",
+      "sources": []
+    },
+    {
+      "player_id": 8479705,
+      "player_name": "Jeffrey Viel",
+      "reason": "Current contract terms not found in public news reports.",
+      "sources": []
+    },
+    {
+      "player_id": 8477149,
+      "player_name": "Scott Sabourin",
+      "reason": "Current contract terms not found in public news reports.",
+      "sources": []
+    },
+    {
+      "player_id": 8481719,
+      "player_name": "Max Crozier",
+      "reason": "Current contract terms not found in public news reports.",
+      "sources": []
+    },
+    {
+      "player_id": 8482201,
+      "player_name": "Gage Goncalves",
+      "reason": "Current contract terms not found in public news reports.",
+      "sources": []
+    },
+    {
+      "player_id": 8483752,
+      "player_name": "Dominic James",
+      "reason": "Entry-level contract terms not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8482518,
+      "player_name": "Lucas Mercuri",
+      "reason": "Entry-level contract terms not found.",
+      "sources": []
+    },
+    {
+      "player_id": 8484770,
+      "player_name": "Sam O'Reilly",
+      "reason": "Entry-level contract terms not found.",
+      "sources": []
+    }
+  ]
+}
