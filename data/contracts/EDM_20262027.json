@@ -1,0 +1,929 @@
+{
+  "team": "EDM",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8482703,
+      "player_name": "Colton Dach",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2026-07-12",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1200000,
+      "total_value": 2400000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Re-signed as an RFA. Acquired from Chicago at the 2026 trade deadline; original Blackhawks pick (2021, 62nd overall). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/oilers-signs-dach-to-two-year-extension-with-12m-aav/",
+          "title": "Oilers signs Colton Dach to two-year extension with $1.2M AAV",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://oilersnation.com/news/colton-dach-signs-edmonton-oilers-new-contract",
+          "title": "Oilers sign Colton Dach to two-year, $1.2 million AAV contract",
+          "publisher": "OilersNation",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/articles/oilers-sign-rfa-forward-two-215739711.html",
+          "title": "Oilers re-sign RFA forward to two-year contract extension",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477450,
+      "player_name": "Jason Dickinson",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2026-06-21",
+      "start_season": 20262027,
+      "length_years": 5,
+      "cap_hit": 4000000,
+      "total_value": 20000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Pending UFA re-signed before free agency, through 2030-31. Acquired from Chicago in early March 2026 ahead of the trade deadline. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49135635/oilers-re-sign-jason-dickinson-5-year-20m-contract",
+          "title": "Oilers re-sign Jason Dickinson to 5-year, $20M contract",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/articles/oilers-sign-center-jason-dickinson-163222956.html",
+          "title": "Oilers re-sign center Jason Dickinson to a 5-year, $20 million contract",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477934,
+      "player_name": "Leon Draisaitl",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2024-09-03",
+      "start_season": 20252026,
+      "length_years": 8,
+      "cap_hit": 14000000,
+      "total_value": 112000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed with one year left on his previous deal (pending UFA); runs 2025-26 through 2032-33. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/leon-draisaitl-signs-eight-year-contract-with-edmonton-oilers",
+          "title": "Draisaitl signs 8-year, $112 million contract with Oilers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/41107948/leon-draisaitl-lands-8-year-112m-extension-oilers",
+          "title": "Leon Draisaitl lands historic $112M extension with Oilers",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3066856",
+          "title": "Oilers sign Draisaitl to 8-year, $112M extension",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480029,
+      "player_name": "Alex Formenton",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2026-09-09",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a UFA after Ottawa removed him from its reserve list; had not played in the NHL since 2021-22. Signing date approximate (date of TSN report). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/oilers-sign-f-formenton-to-one-year-850k-deal/",
+          "title": "Edmonton Oilers sign F Alex Formenton to one-year, $850K deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/oilers/news/release-oilers-sign-alex-formenton-to-one-year-contract",
+          "title": "RELEASE: Oilers sign Alex Formenton to one-year contract",
+          "publisher": "Edmonton Oilers (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "value from one publisher (TSN); signing date taken from report date"
+    },
+    {
+      "player_id": 8479365,
+      "player_name": "Trent Frederic",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2025-06-27",
+      "start_season": 20252026,
+      "length_years": 8,
+      "cap_hit": 3850000,
+      "total_value": 30800000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Pending UFA acquired from Boston in March 2025; extension runs through 2032-33. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/45596933/oilers-sign-f-trent-frederic-8-year-308m-extension",
+          "title": "Oilers sign F Trent Frederic to 8-year, $30.8M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/article/oilers-trent-frederic-agree-30-145228746.html",
+          "title": "Oilers, Trent Frederic agree to $30.8 million contract extension",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.bostonglobe.com/2025/06/27/sports/nhl-trent-frederic-oilers/",
+          "title": "Trent Frederic, traded by Bruins in March, lands eight-year extension from Oilers",
+          "publisher": "The Boston Globe",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480842,
+      "player_name": "Filip Hallander",
+      "signing_team_abbrev": "PIT",
+      "signing_date": "2025-04-29",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 850000,
+      "total_value": 1700000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Pittsburgh (2025-26 to 2026-27) after a season in the SHL. Traded to Edmonton on 2026-10-07 for D Spencer Stastney; no retained salary reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/penguins/news/penguins-sign-forward-filip-hallander-to-a-two-year-contract",
+          "title": "Penguins Sign Forward Filip Hallander to a Two-Year Contract",
+          "publisher": "Pittsburgh Penguins (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/oilers-acquire-f-hallander-from-penguins-for-d-stastney/",
+          "title": "Oilers acquire F Filip Hallander from Penguins for D Spencer Stastney",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit from one publisher (TSN); another report crediting a cap site gives a different figure; signing status (Penguins held his rights via qualifying offer) from a secondary report"
+    },
+    {
+      "player_id": 8475786,
+      "player_name": "Zach Hyman",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2021-07-28",
+      "start_season": 20212022,
+      "length_years": 7,
+      "cap_hit": 5500000,
+      "total_value": 38500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a UFA from Toronto on the first day of 2021 free agency; runs through 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/31905181/edmonton-oilers-agree-7-year-deal-zach-hyman-re-sign-tyson-barrie-reports",
+          "title": "Edmonton Oilers agree to 7-year deal with Zach Hyman, re-sign Tyson Barrie",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/zach-hyman-signing-update-news-status-325806286",
+          "title": "Hyman signs seven-year contract with Oilers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value ($38.5M) from one publisher (ESPN); NHL.com said terms undisclosed; cap hit derived from total/term"
+    },
+    {
+      "player_id": 8477406,
+      "player_name": "Mattias Janmark",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2024-07-02",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 1450000,
+      "total_value": 4350000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Re-signed at the start of 2024 free agency; runs through 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/oilers/news/release-oilers-re-sign-janmark-to-three-year-contract",
+          "title": "RELEASE: Oilers re-sign Janmark to three-year contract",
+          "publisher": "Edmonton Oilers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/edmonton-oilers-re-sign-f-mattias-janmark-to-three-year-4-35m-deal-1.2143230",
+          "title": "Edmonton Oilers re-sign F Mattias Janmark to three-year, $4.35M deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date is the Oilers release date (may have been agreed 2024-07-01); signing status inferred"
+    },
+    {
+      "player_id": 8479368,
+      "player_name": "Max Jones",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Re-signed on the first day of 2026 free agency after 21 games with Edmonton in 2025-26. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/oilers/news/release-oilers-re-sign-max-jones-to-one-year-contract",
+          "title": "RELEASE: Oilers re-sign Max Jones to one-year contract",
+          "publisher": "Edmonton Oilers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/edmonton-oilers-sign-mathieu-joseph-one-year-contract-nhl-free-agency",
+          "title": "Oilers sign Mathieu Joseph, Max Jones to one-year contracts",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing status (UFA) inferred, not stated by a source"
+    },
+    {
+      "player_id": 8478472,
+      "player_name": "Mathieu Joseph",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 1000000,
+      "total_value": 1000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a UFA (2025-26 with St. Louis, then Los Angeles after his Blues contract was terminated). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/edmonton-oilers-sign-mathieu-joseph-one-year-contract-nhl-free-agency",
+          "title": "Oilers sign Mathieu Joseph, Max Jones to one-year contracts",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/oilers-sign-mathieu-joseph.html",
+          "title": "Oilers Sign Mathieu Joseph",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value from one publisher (Daily Faceoff)"
+    },
+    {
+      "player_id": 8477953,
+      "player_name": "Kasperi Kapanen",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 2600000,
+      "total_value": 2600000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Re-signed on the first day of 2026 free agency. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/oilers/news/release-oilers-re-sign-kasperi-kapanen-to-one-year-contract",
+          "title": "RELEASE: Oilers re-sign Kasperi Kapanen to one-year contract",
+          "publisher": "Edmonton Oilers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.yardbarker.com/nhl/articles/edmonton_oilers_bring_back_kasperi_kapanen_with_one_year_26m_contract/s1_17661_44019656",
+          "title": "Edmonton Oilers bring back Kasperi Kapanen with one-year, $2.6M contract",
+          "publisher": "Yardbarker",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/kasperi-kapanen-edmonton-oilers-one-year-nhl-contract-free-agency-2026",
+          "title": "Oilers re-sign Kasperi Kapanen to one-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478402,
+      "player_name": "Connor McDavid",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2025-10-06",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 12500000,
+      "total_value": 25000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed with one year left on his previous deal (pending UFA); runs 2026-27 and 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/connor-mcdavid-signs-2-year-deal-with-edmonton",
+          "title": "McDavid signs 2-year, $25 million contract with Oilers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhlpa.com/news/connor-mcdavid-signs-a-two-year-25-million-contract-extension-with-the-edmonton-oilers/",
+          "title": "Connor McDavid Signs Two-Year Contract Extension with Edmonton Oilers",
+          "publisher": "NHLPA",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.sfgate.com/sports/article/connor-mcdavid-signs-a-two-year-25-million-21086849.php",
+          "title": "Connor McDavid signs a two-year, $25 million contract extension with the Edmonton Oilers",
+          "publisher": "SFGate (AP)",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8486161,
+      "player_name": "Owen Michaels",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2026-07-06",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 900000,
+      "total_value": 1800000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Undrafted Western Michigan forward; his one-year ELC signed 2026-04-02 covered 2025-26, then he re-signed as an RFA. Expiry status (RFA or Group 6 UFA) depends on games played. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/owen-michaels-edmonton-oilers-two-year-nhl-contract-ncaa-western-michigan-hockey-signings",
+          "title": "Oilers re-sign Owen Michaels to two-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/oilers/news/release-oilers-sign-forward-owen-michaels",
+          "title": "RELEASE: Oilers sign forward Owen Michaels",
+          "publisher": "Edmonton Oilers (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "term and cap hit from one publisher (Daily Faceoff)"
+    },
+    {
+      "player_id": 8476454,
+      "player_name": "Ryan Nugent-Hopkins",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2021-06-29",
+      "start_season": 20212022,
+      "length_years": 8,
+      "cap_hit": 5125000,
+      "total_value": 41000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": true,
+      "has_ntc": false,
+      "clause_notes": "Pending UFA re-signed before free agency; runs through 2028-29. ESPN/ABC report a no-movement clause; NTC not reported.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://abcnews.com/Sports/edmonton-oilers-ryan-nugent-hopkins-reach-year-41m/story?id=78560513",
+          "title": "Edmonton Oilers, Ryan Nugent-Hopkins reach eight-year, $41M contract",
+          "publisher": "ABC News (ESPN)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/edmonton-oilers-ryan-nugent-hopkins-eight-year-41-million-contract-1.1661612",
+          "title": "Edmonton Oilers Ryan Nugent-Hopkins eight-year, $41 million contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/ryan-nugent-hopkins-oilers-agree-to-8-year-41m-extension",
+          "title": "Ryan Nugent-Hopkins, Oilers agree to 8-year, $41M extension",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "start season inferred from signing date (signed days before his prior deal expired)"
+    },
+    {
+      "player_id": 8481617,
+      "player_name": "Vasily Podkolzin",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2025-09-23",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 2950000,
+      "total_value": 8850000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed a year before his 2-year deal (signed with Vancouver, acquired by Edmonton in 2024) expired; runs 2026-27 to 2028-29. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/oilers/news/release-oilers-sign-podkolzin-to-three-year-extension",
+          "title": "RELEASE: Oilers sign Podkolzin to three-year extension",
+          "publisher": "Edmonton Oilers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/edmonton-oilers-sign-vasily-podkolzin-three-year-contract-extension-nhl",
+          "title": "Oilers sign Vasily Podkolzin to three-year contract extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing status (pending RFA) and expiry status inferred; total derived"
+    },
+    {
+      "player_id": 8480803,
+      "player_name": "Evan Bouchard",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2025-06-30",
+      "start_season": 20252026,
+      "length_years": 4,
+      "cap_hit": 10500000,
+      "total_value": 42000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed the day before he would have become an RFA; runs through 2028-29. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/evan-bouchard-signs-four-year-contract-to-remain-with-edmonton-oilers",
+          "title": "Bouchard signs 4-year, $42 million contract with Oilers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/edmonton-oilers-sign-defenceman-evan-bouchard-to-four-year-42m-contract-extension-1.2329397",
+          "title": "Edmonton Oilers sign defenceman Evan Bouchard to four-year, $42M contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475218,
+      "player_name": "Mattias Ekholm",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2025-10-08",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 4000000,
+      "total_value": 12000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed in the final year of his previous contract (originally signed with Nashville); runs 2026-27 to 2028-29. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/46530916/oilers-sign-mattias-ekholm-3-year-12m-extension",
+          "title": "Oilers sign Mattias Ekholm to 3-year, $12M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbc.ca/news/canada/edmonton/ekholm-three-year-extension-9.6931769",
+          "title": "Defenceman Mattias Ekholm signs 3-year, $12M US extension with Oilers",
+          "publisher": "CBC",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.washingtonpost.com/sports/nhl/2025/10/08/oilers-mattias-ekholm-contract/e27bb558-a45c-11f0-a79e-ccb5b1f59130_story.html",
+          "title": "Oilers sign defenseman Mattias Ekholm to a 3-year, $12M contract extension",
+          "publisher": "The Washington Post (AP)",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480834,
+      "player_name": "Ty Emberson",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2025-04-19",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1300000,
+      "total_value": 2600000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension through 2026-27; originally acquired from San Jose. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/edmonton-oilers-sign-ty-emberson-two-year-contract-extension",
+          "title": "Oilers sign Ty Emberson to two-year contract extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/oilers/news/release-oilers-sign-emberson-to-two-year-extension",
+          "title": "RELEASE: Oilers sign Emberson to two-year extension",
+          "publisher": "Edmonton Oilers (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "cap hit from one publisher (Daily Faceoff); signing and expiry status inferred"
+    },
+    {
+      "player_id": 8482166,
+      "player_name": "Shakir Mukhamadullin",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2026-07-05",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1750000,
+      "total_value": 3500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Acquired from San Jose in the Darnell Nurse trade (summer 2026) and signed two days later through 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/mukhamadullin-signs-two-year-contract-extension-with-oilers/",
+          "title": "Shakir Mukhamadullin signs two-year contract extension with the Edmonton Oilers",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/oilers-sign-shakir-mukhamadullin-to-two-year-contract.html",
+          "title": "Oilers Sign Shakir Mukhamadullin To Two-Year Contract",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit from one publisher (TSN); signing/expiry status inferred"
+    },
+    {
+      "player_id": 8476473,
+      "player_name": "Connor Murphy",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2026-06-22",
+      "start_season": 20262027,
+      "length_years": 5,
+      "cap_hit": 4100000,
+      "total_value": 20500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Pending UFA acquired from Chicago before the March 2026 deadline for a 2028 2nd-round pick; extended through 2030-31. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/oilers-retaining-murphy-on-five-year-deal/",
+          "title": "Edmonton Oilers retaining defenceman Connor Murphy on five-year, $20.5 million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbc.ca/news/canada/edmonton/connoy-murphy-contract-extension-oilers-9.7244534",
+          "title": "Edmonton Oilers sign veteran defenceman Connor Murphy to 5-year extension",
+          "publisher": "CBC",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "TSN headline says $20.5M but its text says $20.4M; $4.1M cap hit from TSN only"
+    },
+    {
+      "player_id": 8480831,
+      "player_name": "Alec Regula",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2025-05-02",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 775000,
+      "total_value": 1550000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-way extension; originally claimed off waivers from Boston. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/oilers/news/release-oilers-sign-regula-to-two-year-extension",
+          "title": "RELEASE: Oilers sign Regula to two-year extension",
+          "publisher": "Edmonton Oilers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/edmonton-oilers-sign-alec-regula-two-year-contract-extension",
+          "title": "Oilers sign Alec Regula to two-year contract extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value from one publisher (Oilers release); signing status inferred"
+    },
+    {
+      "player_id": 8478854,
+      "player_name": "Ryan Shea",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 5,
+      "cap_hit": 4000000,
+      "total_value": 20000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a UFA from Pittsburgh on the first day of 2026 free agency; runs through 2030-31. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/oilers/news/release-oilers-sign-ryan-shea-to-five-year-contract",
+          "title": "RELEASE: Oilers sign Ryan Shea to five-year contract",
+          "publisher": "Edmonton Oilers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3555731/report-oilers-ink-shea-to-5-year-20-m-pact",
+          "title": "Report: Oilers ink Shea to 5-year, $20M pact",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://dailyhive.com/edmonton/oilers-sign-ryan-shea-20-million-contract",
+          "title": "Edmonton Oilers sign defenceman Ryan Shea to $20-million contract",
+          "publisher": "Daily Hive",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478013,
+      "player_name": "Jake Walman",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2025-10-06",
+      "start_season": 20262027,
+      "length_years": 7,
+      "cap_hit": 7000000,
+      "total_value": 49000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed the same day as McDavid's, in the final year of his previous deal; acquired from San Jose before the 2025 trade deadline. Runs 2026-27 to 2032-33. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/connor-mcdavid-signs-2-year-deal-with-edmonton",
+          "title": "McDavid signs 2-year, $25 million contract with Oilers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thehockeywriters.com/oilers-sign-jake-walman-to-7-year-extension/",
+          "title": "Oilers Sign Jake Walman to 7-Year Extension",
+          "publisher": "The Hockey Writers",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.yardbarker.com/nhl/articles/reports_oilers_lock_up_d_jake_walman_with_7_year_49m_deal/s1_17050_42856558",
+          "title": "Reports: Oilers lock up D Jake Walman with 7-year, $49M deal",
+          "publisher": "Yardbarker",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475883,
+      "player_name": "Frederik Andersen",
+      "signing_team_abbrev": "EDM",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 2800000,
+      "total_value": 2800000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as a UFA from Carolina. Reported value may include performance bonuses; cap hit not independently verified. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/frederik-andersen-signs-one-year-contract-with-edmonton-oilers",
+          "title": "Andersen signs 1-year, $2.8 million contract with Oilers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/oilers/news/release-oilers-sign-frederik-andersen-to-one-year-contract",
+          "title": "RELEASE: Oilers sign Frederik Andersen to one-year contract",
+          "publisher": "Edmonton Oilers (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "$2.8M is the value NHL.com reports; the split between base salary and performance bonuses (and so the cap hit) is reported only by sources crediting a cap site, so not verified"
+    },
+    {
+      "player_id": 8477465,
+      "player_name": "Tristan Jarry",
+      "signing_team_abbrev": "PIT",
+      "signing_date": "2023-07-01",
+      "start_season": 20232024,
+      "length_years": 5,
+      "cap_hit": 5375000,
+      "total_value": 26875000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Pittsburgh; traded to Edmonton on 2025-12-12 with Samuel Poulin for Stuart Skinner, Brett Kulak and a 2029 2nd-round pick. No salary retained (per Pierre LeBrun, via Daily Faceoff). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/pittsburgh-penguins-re-sign-tristan-jarry-to-five-year-26-875-million-deal-1.1979807",
+          "title": "Pittsburgh Penguins re-sign Tristan Jarry to five-year, $26.875 million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://bleacherreport.com/articles/10150958-penguins-tristan-jarry-will-be-waived-goalie-signed-5-year-269m-contract-in-2023",
+          "title": "Penguins' Tristan Jarry Will Be Waived; Goalie Signed 5-Year, $26.9M Contract in 2023",
+          "publisher": "Bleacher Report",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://fullpresshockey.com/2023/07/01/penguins-re-sign-tristan-jarry-and-sign-ryan-graves/",
+          "title": "Penguins Re-Sign Tristan Jarry and Sign Ryan Graves",
+          "publisher": "Full Press Hockey",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/edmonton-oilers-pittsburgh-penguins-trade-tristan-jarry-stuart-skinner-brett-kulak-samuel-poulin-2029-second-round-pick",
+          "title": "Oilers acquire Tristan Jarry from Penguins for Stuart Skinner, Brett Kulak, 2029 second round pick",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482221,
+      "player_name": "Devon Levi",
+      "signing_team_abbrev": "BUF",
+      "signing_date": "2025-07-31",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 812500,
+      "total_value": 1625000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Buffalo as an RFA; traded to Edmonton on 2026-07-01 with a 2028 7th for Edmonton's 2028 3rd-round pick. No retained salary reported. Signing date approximate. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/buffalo-sabres-re-sign-restricted-free-agent-goaltender-devon-levi-to-two-year-1-625-million-deal-1.2341421",
+          "title": "Buffalo Sabres re-sign restricted free-agent goaltender Devon Levi to two-year, $1.625 million deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/45868212/sabres-sign-g-devon-levi-two-year-contract",
+          "title": "Sabres sign G Devon Levi to two-year contract",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/oilers/news/release-oilers-acquire-devon-levi-from-buffalo",
+          "title": "RELEASE: Oilers acquire Devon Levi from Buffalo",
+          "publisher": "Edmonton Oilers (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "value from one publisher (TSN headline); signing date approximate (from report dates)"
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8483455,
+      "player_name": "Isaac Howard",
+      "reason": "Three-year ELC (2025-26 to 2027-28) signed 2025-07-09 after his trade from Tampa Bay, but no permitted source states the cap hit.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/oilers/news/release-oilers-acquire-howard-from-lightning",
+          "title": "RELEASE: Oilers acquire Howard from Lightning",
+          "publisher": "Edmonton Oilers (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8482759,
+      "player_name": "Viljami Marjala",
+      "reason": "Two-year ELC signed 2025-06-07 (likely 2025-26 to 2026-27), but the cap hit is reported only by sources crediting a cap site.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/oilers/news/release-oilers-sign-marjala-to-entry-level-contract",
+          "title": "RELEASE: Oilers sign Marjala to entry-level contract",
+          "publisher": "Edmonton Oilers (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    }
+  ]
+}

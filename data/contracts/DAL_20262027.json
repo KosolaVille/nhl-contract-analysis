@@ -1,0 +1,903 @@
+{
+  "team": "DAL",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8473994,
+      "player_name": "Jamie Benn",
+      "signing_team_abbrev": "DAL",
+      "signing_date": "2026-07-03",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year deal for his 18th season, base $850K plus up to $1.15M in games-played and playoff performance bonuses (TSN/Canadian Press). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/stars-re-sign-captain-benn-to-one-year-850k-contract/",
+          "title": "Dallas Stars re-sign captain Jamie Benn to one-year deal worth up to $2M",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://prohockeynews.com/benn-signs-1-year-850000-contract-with-stars/",
+          "title": "Benn signs 1-year, $850,000 contract with Stars",
+          "publisher": "Pro Hockey News",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/dallas-stars-re-sign-jamie-benn-one-year-contract-nhl-playoffs-nill",
+          "title": "Stars re-sign Jamie Benn to one-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "pre-signing UFA status inferred; signing date is the announcement date"
+    },
+    {
+      "player_id": 8476278,
+      "player_name": "Colin Blackwell",
+      "signing_team_abbrev": "DAL",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 775000,
+      "total_value": 1550000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year re-signing after joining Dallas on a one-year deal in 2024; expires after 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.yardbarker.com/nhl/articles/dallas_stars_sign_blackwell_to_two_year_contract/s1_16958_42401048",
+          "title": "Dallas Stars sign Blackwell to two-year contract",
+          "publisher": "Daily Faceoff (via Yardbarker)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.wfaa.com/article/sports/nhl/stars/dallas-stars-re-sign-colin-blackwell-2-year-deal/287-fbbe0b35-a137-4245-9490-1b401814aad3",
+          "title": "Colin Blackwell re-signs with the Dallas Stars on 2-year deal",
+          "publisher": "WFAA",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value from one publisher (Daily Faceoff, syndicated by Yardbarker); status inferred"
+    },
+    {
+      "player_id": 8480840,
+      "player_name": "Oskar Bäck",
+      "signing_team_abbrev": "DAL",
+      "signing_date": "2025-01-02",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 825000,
+      "total_value": 1650000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year one-way extension ($1.65M total) signed while a pending Group VI UFA; runs through 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/stars-sign-forward-oskar-back-to-two-year-1-65-million-contract-extension",
+          "title": "Stars sign forward Oskar Back to two-year, $1.65 million contract extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/01/stars-sign-oskar-back-to-two-year-extension.html",
+          "title": "Stars Sign Oskar Back To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/dallas-stars-sign-forward-oskar-back-to-two-year-extension-1.2228561",
+          "title": "Dallas Stars sign forward Oskar Back to two-year extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475168,
+      "player_name": "Matt Duchene",
+      "signing_team_abbrev": "DAL",
+      "signing_date": "2025-06-19",
+      "start_season": 20252026,
+      "length_years": 4,
+      "cap_hit": 4500000,
+      "total_value": 18000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Re-signed as a pending UFA; runs through 2028-29. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/matt-duchene-signs-4-year-contract-with-dallas-stars",
+          "title": "Duchene signs 4-year, $18 million contract to remain with Stars",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/dallas-stars-re-sign-matt-duchene-on-four-year-18-million-contract-1.2324011",
+          "title": "Dallas Stars re-sign Matt Duchene on four-year, $18 million contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.co.uk/nhl/story/_/id/45544189/stars-re-sign-matt-duchene-4-year-18-million-contract",
+          "title": "Stars re-sign Matt Duchene to 4-year, $18 million contract",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476889,
+      "player_name": "Radek Faksa",
+      "signing_team_abbrev": "DAL",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 2000000,
+      "total_value": 6000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Returned to Dallas in free agency (from St. Louis); three-year deal through 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/stars/news/dallas-stars-sign-radek-faksa-to-three-year-6-million-contract-070125",
+          "title": "Dallas Stars sign forward Radek Faksa to three-year, $6 million contract",
+          "publisher": "Dallas Stars (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.wfaa.com/article/sports/nhl/stars/stars-bring-back-radek-faksa-on-three-year-6-million-contract/287-a3c2f274-6ab6-459c-96a1-945d276575c0",
+          "title": "Forward Radek Faksa returns to Dallas after signing three-year deal with Stars",
+          "publisher": "WFAA",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "pre-signing free-agent status inferred (not stated in sources)"
+    },
+    {
+      "player_id": 8478449,
+      "player_name": "Roope Hintz",
+      "signing_team_abbrev": "DAL",
+      "signing_date": "2022-11-29",
+      "start_season": 20232024,
+      "length_years": 8,
+      "cap_hit": 8450000,
+      "total_value": 67600000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension signed in the final season of a three-year deal; runs through 2030-31. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/roope-hintz-signs-deal-with-dallas-338169702",
+          "title": "Hintz signs eight-year, $67.6 million contract with Stars",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/35138652/roope-hintz-signs-8-year-676m-extension-dallas-stars",
+          "title": "Roope Hintz signs 8-Year, $67.6M extension with Dallas Stars",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/2498821",
+          "title": "Stars sign Hintz to 8-year extension worth $67.6M",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484829,
+      "player_name": "Justin Hryckowian",
+      "signing_team_abbrev": "DAL",
+      "signing_date": "2026-01-07",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 950000,
+      "total_value": 1900000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year one-way extension ($1.9M total) through 2027-28; originally signed as an undrafted college free agent in March 2024. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/stars/news/dallas-stars-sign-forward-justin-hryckowian-to-two-year-one-way-contract-extension-010726",
+          "title": "Dallas Stars sign forward Justin Hryckowian to two-year, one-way contract extension",
+          "publisher": "Dallas Stars (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dallasnews.com/sports/stars/2026/01/07/dallas-stars-justin-hryckowian-contract-extension/",
+          "title": "Dallas Stars sign forward Justin Hryckowian to two-year, one-way contract extension",
+          "publisher": "Dallas Morning News",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value from one publisher (team release); pre-signing RFA status inferred"
+    },
+    {
+      "player_id": 8484938,
+      "player_name": "Arttu Hyry",
+      "signing_team_abbrev": "DAL",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 900000,
+      "total_value": 1800000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year re-signing through 2027-28: two-way in 2026-27, one-way $900K in 2027-28. Followed a two-year entry-level deal signed April 2024. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/stars/news/dallas-stars-sign-forwards-arttu-hyry-and-artem-shlaine-and-goaltender-brandon-halverson-070126",
+          "title": "Dallas Stars sign forwards Arttu Hyry and Artem Shlaine and goaltender Brandon Halverson",
+          "publisher": "Dallas Stars (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/dallas-stars-sign-arttu-hyry-artem-shlaine-brandon-halverson-one-two-year-two-way-contracts-nhl-ahl-details-texas",
+          "title": "Stars sign Hyry, Shlaine, Halverson to contracts",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "AAV from one publisher (Daily Faceoff; team release gives only the year-two salary); pre-signing status inferred"
+    },
+    {
+      "player_id": 8482740,
+      "player_name": "Wyatt Johnston",
+      "signing_team_abbrev": "DAL",
+      "signing_date": "2025-03-07",
+      "start_season": 20252026,
+      "length_years": 5,
+      "cap_hit": 8400000,
+      "total_value": 42000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Five-year extension signed in the last season of his entry-level contract; runs through 2029-30. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/dallas-stars-sign-forward-wyatt-johnston-to-five-year-42-million-contract-extension-1.2266822",
+          "title": "Dallas Stars sign forward Wyatt Johnston to five-year, $42 million contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://spectrumlocalnews.com/tx/austin/sports/2025/03/08/stars-sign-wyatt-johnston-to-a--42m--5-year-extension-at-same-time-they-get-mikko-rantanen",
+          "title": "Stars sign Wyatt Johnston to a $42M, 5-year extension",
+          "publisher": "Associated Press (Spectrum News)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/dallas-stars-sign-wyatt-johnston-five-year-contract-extension",
+          "title": "Stars sign Wyatt Johnston to five-year contract extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481641,
+      "player_name": "Joel Kiviranta",
+      "signing_team_abbrev": "DAL",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 1000000,
+      "total_value": 1000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Returned to Dallas in free agency after playing 2025-26 with Colorado. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/stars/news/dallas-stars-sign-forward-joel-kiviranta-to-one-year-1-million-contract-070126",
+          "title": "Dallas Stars sign forward Joel Kiviranta to one-year, $1 million contract",
+          "publisher": "Dallas Stars (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/joel-kiviranta-signs-one-year-contract-with-dallas-stars",
+          "title": "Kiviranta signs 1-year, $1 million contract with Stars",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://prohockeynews.com/kiviranta-signs-1-year-1-million-contract-with-stars/",
+          "title": "Kiviranta signs 1-year, $1 million contract with Stars",
+          "publisher": "Pro Hockey News",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "pre-signing free-agent status inferred (not stated in sources)"
+    },
+    {
+      "player_id": 8474102,
+      "player_name": "David Perron",
+      "signing_team_abbrev": "DAL",
+      "signing_date": "2026-10-16",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed in-season as an unrestricted free agent (last with Detroit, acquired from Ottawa in March 2026); salary pro-rated. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/david-perron-signs-one-year-contract-with-dallas-stars",
+          "title": "Perron signs one-year contract with Stars, will play 20th NHL season",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/stars-sign-perron-to-one-year-contract/",
+          "title": "Dallas Stars sign David Perron to one-year contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thehockeynews.com/nhl/dallas-stars/latest-news/stars-sign-veteran-winger-david-perron-to-pro-rated-deal",
+          "title": "Stars Sign Veteran Winger David Perron to Pro-Rated Deal",
+          "publisher": "The Hockey News",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value stated by one major publisher (NHL.com); other headlines confirm term only"
+    },
+    {
+      "player_id": 8478420,
+      "player_name": "Mikko Rantanen",
+      "signing_team_abbrev": "DAL",
+      "signing_date": "2025-03-07",
+      "start_season": 20252026,
+      "length_years": 8,
+      "cap_hit": 12000000,
+      "total_value": 96000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": true,
+      "has_ntc": false,
+      "clause_notes": "Signed with Dallas after a trade from Carolina (Stankoven and picks) that was contingent on the extension; pending UFA at the time. Full no-move clause per ESPN sources; NTC not reported separately. Runs through 2032-33.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/44150663/source-stars-agree-rantanen-trade-contingent-new-deal",
+          "title": "Mikko Rantanen OK's Stars deal, secures eight-year contract",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://prohockeynews.com/rantanen-traded-to-stars-by-hurricanes-signs-8-year-96-million-contract/",
+          "title": "Rantanen traded to Stars by Hurricanes, signs 8-year, $96 million contract",
+          "publisher": "Pro Hockey News",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/mikko-rantanen-trade-to-dallas-stars-caps-crazy-stretch",
+          "title": "Rantanen's trade to Stars caps 'crazy' stretch for high-scoring forward",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480027,
+      "player_name": "Jason Robertson",
+      "signing_team_abbrev": "DAL",
+      "signing_date": "2026-07-21",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 12000000,
+      "total_value": 12000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year deal as a restricted free agent (avoided arbitration); sets up 2027 unrestricted free agency. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/stars/news/dallas-stars-sign-forward-jason-robertson-to-one-year-12-million-contract-072126",
+          "title": "Dallas Stars sign forward Jason Robertson to one-year, $12 million contract",
+          "publisher": "Dallas Stars (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3569091/stars-sign-robertson-to-1-year-12-m-contract",
+          "title": "Stars sign Robertson to 1-year, $12M contract",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://bleacherreport.com/articles/25211439-jason-robertson-stars-agree-12m-contract-restricted-free-agency-after-nhl-trade-rumors",
+          "title": "Jason Robertson, Stars Agree to $12M Contract in Restricted Free Agency After NHL Trade Rumors",
+          "publisher": "Bleacher Report",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date approximate (press release dated July 21, 2026; some reports July 22)"
+    },
+    {
+      "player_id": 8475794,
+      "player_name": "Tyler Seguin",
+      "signing_team_abbrev": "DAL",
+      "signing_date": "2018-09-13",
+      "start_season": 20192020,
+      "length_years": 8,
+      "cap_hit": 9850000,
+      "total_value": 78800000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed a year before he could have become a UFA (July 1, 2019); final season is 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/tyler-seguin-inks-contract-extension-with-dallas-300091816",
+          "title": "Seguin signs eight-year contract extension with Stars",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.si.com/nhl/2018/09/13/tyler-seguin-contract-extension-stars",
+          "title": "Tyler Seguin Inks Eight-Year, $78.8 Million Contract Extension With Stars",
+          "publisher": "Sports Illustrated",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.foxsports.com/stories/nhl/stars-all-star-center-seguin-signs-78-8m-8-year-extension",
+          "title": "Stars All-Star center Seguin signs $78.8M, 8-year extension",
+          "publisher": "Associated Press (Fox Sports)",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479351,
+      "player_name": "Sam Steel",
+      "signing_team_abbrev": "DAL",
+      "signing_date": "2025-02-14",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 2100000,
+      "total_value": 4200000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Current deal runs through 2026-27. On 2026-09-21 he signed a four-year, $14.8M ($3.7M AAV) extension starting 2027-28 (Pro Hockey Rumors; AP). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/stars/news/dallas-stars-sign-forward-sam-steel-to-a-two-year-4-2-million-contract-extension-021425",
+          "title": "Dallas Stars sign Sam Steel to a two-year, $4.2 million contract extension",
+          "publisher": "Dallas Stars (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/43844973/stars-sign-sam-steel-two-year-42m-extension",
+          "title": "Stars sign Sam Steel to two-year, $4.2M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/09/stars-sign-sam-steel-to-four-year-deal.html",
+          "title": "Stars Sign Sam Steel To Four-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "pre-signing free-agent status inferred (not stated in sources)"
+    },
+    {
+      "player_id": 8483425,
+      "player_name": "Lian Bichsel",
+      "signing_team_abbrev": "DAL",
+      "signing_date": "2023-05-06",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 918333,
+      "total_value": 2754999,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year entry-level contract signed as the 2022 first-round pick; 2026-27 is the final year. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/stars/news/dallas-stars-sign-defenseman-lian-bichsel-to-a-three-year-entry-level-contract/c-344195572",
+          "title": "Stars sign defenseman Lian Bichsel to a three-year entry-level contract",
+          "publisher": "Dallas Stars (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nhl.com/stars/news/2026-27-player-profile-lian-bichsel-082526",
+          "title": "2026-27 Player Profile: Lian Bichsel",
+          "publisher": "Dallas Stars (NHL.com)",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit from one source (Stars 2026-27 player profile); start season inferred from 'entering final year' (ELC slid); date from team's social post"
+    },
+    {
+      "player_id": 8478476,
+      "player_name": "Kyle Capobianco",
+      "signing_team_abbrev": "DAL",
+      "signing_date": "2026-06-24",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 875000,
+      "total_value": 1750000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year one-way extension through 2027-28 ($850K in 2026-27, $900K in 2027-28). Originally signed with Dallas on 2024-07-01. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.texasstars.com/news/detail/dallas-stars-sign-defensemen-kyle-capobianco-and-luke-krys-to-contract-extensions",
+          "title": "Dallas Stars Sign Defensemen Kyle Capobianco and Luke Krys to Contract Extensions",
+          "publisher": "Texas Stars",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "salaries from one source (team release); AAV computed from $850K/$900K; status inferred"
+    },
+    {
+      "player_id": 8481581,
+      "player_name": "Thomas Harley",
+      "signing_team_abbrev": "DAL",
+      "signing_date": "2025-10-28",
+      "start_season": 20262027,
+      "length_years": 8,
+      "cap_hit": 10587500,
+      "total_value": 84700000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension signed in the final season of a two-year bridge deal; runs through 2033-34. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/thomas-harley-signs-8-year-contract-with-dallas-stars",
+          "title": "Harley signs 8-year, $84.7 million contract with Stars",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3381060/stars-sign-harley-to-8-year-84-7-m-extension",
+          "title": "Stars sign Harley to 8-year, $84.7M extension",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/46762588/dallas-stars-d-thomas-harley-nets-8-year-extension",
+          "title": "Dallas Stars proud to give 'anchor' Thomas Harley extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480036,
+      "player_name": "Miro Heiskanen",
+      "signing_team_abbrev": "DAL",
+      "signing_date": "2021-07-17",
+      "start_season": 20212022,
+      "length_years": 8,
+      "cap_hit": 8450000,
+      "total_value": 67600000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed ahead of the expansion-draft roster freeze, as a pending RFA; runs through 2028-29. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/dallas-stars-miro-heiskanen-contract-325676894",
+          "title": "Heiskanen signs eight-year, $67.6 million contract with Stars",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/31832932/dallas-stars-sign-miro-heiskanen-eight-year-676m-contract",
+          "title": "Ahead of NHL roster freeze, Dallas Stars sign Miro Heiskanen to eight-year deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476902,
+      "player_name": "Esa Lindell",
+      "signing_team_abbrev": "DAL",
+      "signing_date": "2024-09-17",
+      "start_season": 20252026,
+      "length_years": 5,
+      "cap_hit": 5250000,
+      "total_value": 26250000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Five-year, $26.25M extension signed with one season left on his previous six-year deal; runs through 2029-30. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.co.uk/nhl/story/_/id/41302934/reports-stars-esa-lindell-agree-5-year-26m-extension",
+          "title": "Stars sign D Esa Lindell to 5-year, $26.25M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://clutchpoints.com/stars-news-dallas-signs-esa-lindell-26-2-million-extension-before-training-camp",
+          "title": "Stars sign Esa Lindell to $26.2 million extension ahead of training camp",
+          "publisher": "ClutchPoints",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://kvia.com/news/2024/09/17/stars-sign-defenseman-esa-lindell-to-5-year-extension-with-one-season-left-on-his-current-deal/",
+          "title": "Stars sign defenseman Esa Lindell to 5-year extension with one season left on his current deal",
+          "publisher": "Associated Press (KVIA)",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "pre-signing free-agent status inferred (not stated in sources)"
+    },
+    {
+      "player_id": 8480878,
+      "player_name": "Nils Lundkvist",
+      "signing_team_abbrev": "DAL",
+      "signing_date": "2026-04-17",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1750000,
+      "total_value": 3500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year, $3.5M extension signed in the final season of a one-year deal; runs through 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/stars-sign-d-lundkvist-to-two-year-35-million-extension/",
+          "title": "Dallas Stars sign Nils Lundkvist to two-year, $3.5 million extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.640wxsm.com/2026/04/17/stars-d-nils-lundkvist-signs-2-year-3-5m-extension/",
+          "title": "Stars D Nils Lundkvist signs 2-year, $3.5M extension",
+          "publisher": "640 WXSM",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/dallas-stars-sign-nils-lundkvist-two-year-contract-extension",
+          "title": "Stars sign Nils Lundkvist to two-year contract extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "pre-signing free-agent status inferred (not stated in sources)"
+    },
+    {
+      "player_id": 8474574,
+      "player_name": "Tyler Myers",
+      "signing_team_abbrev": "VAN",
+      "signing_date": "2024-06-27",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 3000000,
+      "total_value": 9000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": true,
+      "has_ntc": false,
+      "clause_notes": "Signed with Vancouver. Traded to Dallas on 2026-03-04 for a 2027 second-round and a 2029 fourth-round pick; Vancouver retained 50 percent of his salary. Had a no-move clause (NHL.com); NTC not reported separately. Final season is 2026-27.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/tyler-myers-agrees-to-3-year-contract-with-canucks",
+          "title": "Myers signs 3-year, $9 million contract with Canucks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/vancouver-canucks-d-tyler-myers-agree-on-three-year-9m-deal-1.2141298",
+          "title": "Vancouver Canucks, D Tyler Myers agree on three-year, $9M deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/tyler-myers-traded-to-dallas-stars-by-vancouver-canucks",
+          "title": "Myers traded to Stars by Canucks for draft picks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "pre-signing free-agent status inferred (not stated in sources)"
+    },
+    {
+      "player_id": 8479193,
+      "player_name": "Casey DeSmith",
+      "signing_team_abbrev": "DAL",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 1000000,
+      "total_value": 3000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Dallas in free agency (from Vancouver); final season is 2026-27. On 2026-09-30 he signed a two-year, $5M ($2.5M AAV) extension starting 2027-28 (NHL.com, TSN). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/stars/news/dallas-stars-sign-goaltender-casey-desmith-to-a-three-year-contract-070124",
+          "title": "Stars sign Casey DeSmith to a three-year contract",
+          "publisher": "Dallas Stars (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nhl.com/news/casey-desmith-signs-two-year-contract-will-dallas-stars",
+          "title": "DeSmith signs two-year, $5 million contract with Stars",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/stars-sign-g-desmith-to-two-year-5m-contract-extension/",
+          "title": "Dallas Stars sign goaltender Casey DeSmith to two-year, $5 million contract extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value ($3M total) from one publisher (NHL.com); status inferred"
+    },
+    {
+      "player_id": 8479979,
+      "player_name": "Jake Oettinger",
+      "signing_team_abbrev": "DAL",
+      "signing_date": "2024-10-17",
+      "start_season": 20252026,
+      "length_years": 8,
+      "cap_hit": 8250000,
+      "total_value": 66000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension signed in the final season of a three-year bridge deal (pending RFA); runs through 2032-33. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/jake-oettinger-signs-8-year-deal-with-dallas",
+          "title": "Oettinger signs 8-year, $66 million contract with Stars",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://abcnews.com/Sports/stars-sign-goalie-jake-oettinger-8-year-66m/story?id=114900500",
+          "title": "Stars sign goalie Jake Oettinger to 8-year, $66M extension",
+          "publisher": "Associated Press (ABC News)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/stars/news/dallas-stars-sign-goaltender-jake-oettinger-to-an-eight-year-66-million-contract-extension-101724",
+          "title": "Dallas Stars sign Jake Oettinger to an eight-year, $66 million contract extension",
+          "publisher": "Dallas Stars (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8477335,
+      "player_name": "Kyle Burroughs",
+      "reason": "One-year two-way contract for 2026-27 signed 2026-07-06 (from Los Angeles); the team did not disclose the salary and no public source confirmed the cap hit.",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/dallas-stars-sign-kyle-burroughs-one-year-contract-nhl-news",
+          "title": "Stars sign Kyle Burroughs to one-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dallasnews.com/sports/stars/article/dallas-stars-sign-kyle-burroughs-nhl-free-agency-22334680.php",
+          "title": "Dallas Stars sign defenseman Kyle Burroughs to one-year, two-way deal",
+          "publisher": "Dallas Morning News",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8485468,
+      "player_name": "Trey Taylor",
+      "reason": "Two-year entry-level contract signed 2025-03-24 covering 2025-26 and 2026-27; the team and Daily Faceoff did not disclose the cap hit, and the only cap-hit figure found was credited to a salary-cap database, so it was not used.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/stars/news/dallas-stars-sign-defenseman-trey-taylor-to-a-two-year-entry-level-contract-032425",
+          "title": "Dallas Stars sign defenseman Trey Taylor to a two-year entry-level contract",
+          "publisher": "Dallas Stars (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/dallas-stars-sign-trey-taylor-two-year-entry-level-contract",
+          "title": "Stars sign Trey Taylor to two-year, entry-level contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ]
+}
