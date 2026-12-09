@@ -160,3 +160,52 @@ class ReviewItem(BaseModel):
     decision_note: str | None
     contract_id: int | None
     created_at: datetime
+
+
+class SeasonRates(BaseModel):
+    season_id: int
+    team_abbrevs: str | None
+    games_played: int | None
+    goals: int | None
+    assists: int | None
+    points: int | None
+    ev_points: int | None
+    pp_points: int | None
+    ev_points_per_60: Decimal | None
+    pp_points_per_60: Decimal | None
+    ev_toi_per_game_sec: Decimal | None
+    pp_toi_per_game_sec: Decimal | None
+    sh_toi_per_game_sec: Decimal | None
+    corsi_pct_5v5: Decimal | None
+    fenwick_pct_5v5: Decimal | None
+    xgoals_pct_5v5: Decimal | None
+
+
+class CurrentContract(BaseModel):
+    contract_id: int
+    player_id: int
+    first_name: str
+    last_name: str
+    position: str | None
+    team_abbrev: str | None
+    signing_team_abbrev: str | None
+    start_season: int
+    length_years: int
+    end_season: int
+    cap_hit: Decimal
+    cap_hit_pct_at_signing: Decimal | None
+    cap_hit_pct_now: Decimal | None
+    signing_status: str
+    expiry_status: str | None
+    has_nmc: bool
+    has_ntc: bool
+    clause_notes: str | None
+
+
+class TeamCap(BaseModel):
+    team_abbrev: str
+    season_id: int
+    salary_cap_upper: Decimal | None
+    committed: Decimal
+    space: Decimal | None
+    contracts: list[CurrentContract]

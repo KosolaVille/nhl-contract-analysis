@@ -155,3 +155,29 @@ def test_api_standings_and_games(client):
 def test_api_ingest_runs(client):
     runs = client.get("/api/v1/ingest/runs").json()
     assert runs and runs[0]["status"] in {"success", "partial"}
+
+
+def test_api_team_cap_and_league_contracts(client, database_url):
+    with psycopg.connect(database_url) as conn:
+        conn.execute(
+            """INSERT INTO contracts.contract
+                   (player_id, start_season, length_years, cap_hit, signing_status, approved_by)
+               VALUES (8476927, 20252026, 2, 1800000, 'UFA', 'test')"""
+        )
+    cap = client.get("/api/v1/teams/TOR/cap").json()
+    assert cap["season_id"] == 20262027
+    assert [c["last_name"] for c in cap["contracts"]] == ["Blueger"]
+    blueger = cap["contracts"][0]
+    assert blueger["end_season"] == 20262027
+    assert float(cap["committed"]) == 1800000
+    assert float(cap["space"]) == 104000000 - 1800000
+    assert float(blueger["cap_hit_pct_now"]) == pytest.approx(1800000 / 104000000 * 100, abs=1e-3)
+
+    league = client.get("/api/v1/contracts", params={"position": "F"}).json()
+    assert [c["player_id"] for c in league] == [8476927]
+    assert client.get("/api/v1/contracts", params={"position": "D"}).json() == []
+    assert client.get("/api/v1/contracts", params={"position": "X"}).status_code == 422
+
+
+def test_api_season_rates_empty_without_reports(client):
+    assert client.get("/api/v1/players/8476927/season-rates").json() == []
