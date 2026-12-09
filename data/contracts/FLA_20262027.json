@@ -1,0 +1,794 @@
+{
+  "team": "FLA",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8477493,
+      "player_name": "Aleksander Barkov",
+      "signing_team_abbrev": "FLA",
+      "signing_date": "2021-10-08",
+      "start_season": 20222023,
+      "length_years": 8,
+      "cap_hit": 10000000,
+      "total_value": 80000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension signed with one season left on his previous deal; runs through 2029-30. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nbcsports.com/nhl/news/florida-panthers-re-sign-aleksander-barkov-to-8-year-80-million-contract-extension",
+          "title": "Panthers sign Aleksander Barkov to 8-year, $80 million extension",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.local10.com/sports/2021/10/08/panthers-captain-sasha-barkov-signs-8-year-extension-worth-80-million/",
+          "title": "Panthers captain Sasha Barkov signs 8-year extension worth $80 million",
+          "publisher": "Local 10 (WPLG)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/panthers/news/florida-panthers-re-sign-captain-aleksander-barkov-to-an-eight-year-contract-extension/c-326685412",
+          "title": "Panthers Re-Sign Captain Aleksander Barkov to 8-Year Contract Extension",
+          "publisher": "Florida Panthers (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8477935,
+      "player_name": "Sam Bennett",
+      "signing_team_abbrev": "FLA",
+      "signing_date": "2025-06-27",
+      "start_season": 20252026,
+      "length_years": 8,
+      "cap_hit": 8000000,
+      "total_value": 64000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": true,
+      "has_ntc": true,
+      "clause_notes": "Re-signed as a pending UFA. Per Pro Hockey Rumors: no-movement clause for the first five years, no-trade clause for the final three.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.wptv.com/sports/hockey/panthers/playoff-mvp-sam-bennett-agrees-on-8-year-64-million-contract-to-stay-with-florida-panthers",
+          "title": "Playoff MVP Sam Bennett agrees on 8-year, $64 million contract to stay with Florida Panthers",
+          "publisher": "WPTV",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/06/panthers-sign-sam-bennett-to-eight-year-extension.html",
+          "title": "Panthers Sign Sam Bennett To Eight-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/sam-bennett-signs-eight-year-contract-with-florida-panthers",
+          "title": "Bennett signs 8-year contract to stay with Panthers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8474189,
+      "player_name": "Lars Eller",
+      "signing_team_abbrev": "FLA",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed in free agency after playing 2025-26 with Ottawa. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/panthers/news/florida-panthers-agree-to-terms-with-forward-lars-eller-on-a-one-year-contract",
+          "title": "Florida Panthers Agree to Terms with Forward Lars Eller on a One-Year Contract",
+          "publisher": "Florida Panthers (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/lars-eller-news-gets-one-year-deal-from-florida-592739",
+          "title": "Lars Eller News: Gets one-year deal from Florida",
+          "publisher": "RotoWire",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value from one publisher (RotoWire); team release confirms term only, financial terms not disclosed"
+    },
+    {
+      "player_id": 8479981,
+      "player_name": "Jonah Gadjovich",
+      "signing_team_abbrev": "FLA",
+      "signing_date": "2025-10-12",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 900000,
+      "total_value": 1800000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension announced on his 27th birthday, running through 2027-28. One-way/two-way structure not verified. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/46572457/panthers-extend-jonah-gadjovich-2027-28-season",
+          "title": "Panthers extend Jonah Gadjovich through 2027-28 season",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbsnews.com/miami/news/panthers-extend-jonah-gadjovichs-contract-on-his-birthday-securing-him-through-2027-28/",
+          "title": "Florida Panthers extend Jonah Gadjovich's contract on his birthday, securing him through 2027-28",
+          "publisher": "CBS Miami",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/panthers/news/florida-panthers-agree-to-terms-with-forward-jonah-gadjovich-on-a-two-year-contract-extension-25",
+          "title": "Florida Panthers Agree to Terms with Forward Jonah Gadjovich on a Two-Year Contract Extension",
+          "publisher": "Florida Panthers (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "value from one publisher (ESPN); cap hit derived from $1.8M total; start season and pre-signing UFA status inferred from 'through 2027-28'"
+    },
+    {
+      "player_id": 8477903,
+      "player_name": "Garnet Hathaway",
+      "signing_team_abbrev": "PHI",
+      "signing_date": "2024-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 2400000,
+      "total_value": 4800000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension signed with Philadelphia. Traded to Florida on 2026-06-25 for a 2026 fifth- and 2027 fourth-round pick (Florida also received a 2026 sixth); Philadelphia retains 50% of the salary (NHL.com, TSN). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/garnet-hathaway-traded-to-florida-panthers-by-philadelphia-flyers",
+          "title": "Hathaway traded to Panthers by Flyers for draft picks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/panthers-acquire-f-hathaway-from-flyers-for-two-draft-picks/",
+          "title": "Florida Panthers acquire F Garnet Hathaway from Flyers for two draft picks",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value from one publisher (NHL.com); TSN confirms the $2.4M figure only; pre-signing status inferred"
+    },
+    {
+      "player_id": 8482113,
+      "player_name": "Anton Lundell",
+      "signing_team_abbrev": "FLA",
+      "signing_date": "2024-07-03",
+      "start_season": 20242025,
+      "length_years": 6,
+      "cap_hit": 5000000,
+      "total_value": 30000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Re-signed as an RFA after his entry-level contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.washingtontimes.com/news/2024/jul/3/florida-panthers-and-anton-lundell-have-agreed-on-/",
+          "title": "Florida Panthers and Anton Lundell have agreed on a 6-year, $30 million contract",
+          "publisher": "Washington Times (AP)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/anton-lundell-signs-6-contract-175051312.html",
+          "title": "Anton Lundell signs 6-year contract with Florida Panthers, reportedly worth $30 million",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/40488892/panthers-reach-kitty-sign-lundell-keep-core-intact",
+          "title": "Panthers reach into kitty to sign Lundell and keep core intact",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480185,
+      "player_name": "Eetu Luostarinen",
+      "signing_team_abbrev": "FLA",
+      "signing_date": "2023-07-25",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 3000000,
+      "total_value": 9000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year extension through 2026-27. Signed an eight-year extension on 2026-07-01 that begins in 2027-28 and runs through 2034-35; financial terms not disclosed by NHL.com. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/eetu-luostarinen-signs-8-year-deal-with-florida-panthers",
+          "title": "Luostarinen signs 8-year contract with Panthers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/38068304/panthers-eetu-luostarinen-gets-extension-breakout-year",
+          "title": "Panthers' Eetu Luostarinen gets extension after breakout year",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/florida-panthers-sign-eetu-luostarinen-to-three-year-contract-1.1988155",
+          "title": "Panthers sign F Luostarinen to three-year contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value together from one publisher (NHL.com); ESPN and TSN confirm term only; pre-signing RFA status inferred"
+    },
+    {
+      "player_id": 8473419,
+      "player_name": "Brad Marchand",
+      "signing_team_abbrev": "FLA",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 6,
+      "cap_hit": 5250000,
+      "total_value": 31500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Re-signed by Florida after being acquired from Boston at the March 2025 trade deadline. ESPN reported the agreement on 2025-06-30; NHL.com reports the signing on 2025-07-01. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/brad-marchand-signs-6-year-contract-with-florida-panthers",
+          "title": "Marchand signs 6-year, $31.5 million contract with Panthers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/nhl/article/brad-marchand-signs-6-year-315m-extension-with-florida-panthers-after-championship-run-223517893.html",
+          "title": "Brad Marchand signs 6-year, $31.5M extension with Florida Panthers after championship run",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/45621559/panthers-agree-deals-brad-marchand-aaron-ekblad-sources-say",
+          "title": "Panthers agree to deals with Brad Marchand, Aaron Ekblad, sources say",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477933,
+      "player_name": "Sam Reinhart",
+      "signing_team_abbrev": "FLA",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 8,
+      "cap_hit": 8625000,
+      "total_value": 69000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Re-signed as a pending UFA after the 2024 Stanley Cup win. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.cbssports.com/nhl/news/nhl-free-agency-2024-sam-reinhart-signs-eight-year-contract-extension-with-panthers-after-stanley-cup-win/",
+          "title": "NHL free agency 2024: Sam Reinhart signs eight-year contract extension with Panthers after Stanley Cup win",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/stanley-cup-game-7-hero-141901453.html",
+          "title": "Stanley Cup Game 7 hero Sam Reinhart signs $69M, 8-year contract extension with Florida Panthers",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com.au/nhl/story/_/id/40472865/",
+          "title": "Sources - Panthers, Sam Reinhart agree to 8-year, $69M deal",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480801,
+      "player_name": "Brady Tkachuk",
+      "signing_team_abbrev": "OTT",
+      "signing_date": "2021-10-14",
+      "start_season": 20212022,
+      "length_years": 7,
+      "cap_hit": 8214286,
+      "total_value": 57500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": true,
+      "has_ntc": false,
+      "clause_notes": "Signed with Ottawa as an RFA. Traded to Florida on 2026-06-21 for the 9th and 25th picks of the 2026 draft, a conditional 2029 first and a 2027 second; he waived a no-movement clause to approve the trade (NHL.com). No retained salary reported. Runs through 2027-28. NTC not verified.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/brady-tkachuk-signing-update-news-status-325807568",
+          "title": "Tkachuk signs seven-year, $57.5 million contract with Senators",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbc.ca/sports/hockey/nhl/ottawa-senators-brady-tkachuk-contract-1.6210881",
+          "title": "Senators sign Brady Tkachuk to 7-year, $57.5M contract",
+          "publisher": "CBC",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/florida-panthers-swing-big-with-brady-tkachuk-trade",
+          "title": "Panthers swing big in blockbuster trade with Senators for Brady Tkachuk",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date conflicts between NHL.com pages (2021-10-14 vs 2021-10-21); cap hit derived from $57.5M total"
+    },
+    {
+      "player_id": 8479314,
+      "player_name": "Matthew Tkachuk",
+      "signing_team_abbrev": "FLA",
+      "signing_date": "2022-07-22",
+      "start_season": 20222023,
+      "length_years": 8,
+      "cap_hit": 9500000,
+      "total_value": 76000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed by Florida after Calgary traded his rights (with a 2025 fourth-round pick) for Jonathan Huberdeau, MacKenzie Weegar and others in July 2022; runs through 2029-30. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.thescore.com/nhl/news/2379017/amp",
+          "title": "Panthers acquire Tkachuk from Flames in blockbuster trade",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://forbes.com/sites/carolschram/2022/07/23/matthew-tkachuk-traded-to-florida-signs-76-million-extension-in-nhl-blockbuster-deal/amp",
+          "title": "Matthew Tkachuk Traded To Florida, Signs $76 Million Extension In NHL Blockbuster Deal",
+          "publisher": "Forbes",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date inferred from the trade report ('Friday'); cap hit derived from $76M total; RFA status not stated by sources"
+    },
+    {
+      "player_id": 8477409,
+      "player_name": "Carter Verhaeghe",
+      "signing_team_abbrev": "FLA",
+      "signing_date": "2024-10-08",
+      "start_season": 20252026,
+      "length_years": 8,
+      "cap_hit": 7000000,
+      "total_value": 56000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension signed as a pending UFA, through 2032-33. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/panthers-sign-carter-verhaeghe-to-eight-year-56-million-extension",
+          "title": "Panthers sign Carter Verhaeghe to eight-year, $56 million extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://abcnews.com/Sports/carter-verhaeghe-panthers-agree-8-year-56m-deal/story?id=114628308",
+          "title": "Carter Verhaeghe, Panthers agree to 8-year, $56M deal",
+          "publisher": "ABC News",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/florida-panthers-lock-carter-verhaeghe-034412948.html",
+          "title": "Florida Panthers lock up Carter Verhaeghe with 8-year, $56 million contract extension",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484304,
+      "player_name": "Uvis Balinskis",
+      "signing_team_abbrev": "FLA",
+      "signing_date": null,
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 875000,
+      "total_value": 1750000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension announced around 2026-01-16 (exact signing date not confirmed). One-way/two-way structure not verified. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/01/panthers-sign-uvis-balinskis-to-two-year-extension-2.html",
+          "title": "Panthers Sign Uvis Balinskis To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/panthers/news/florida-panthers-agree-to-terms-with-defenseman-uvis-balinskis-on-a-two-year-contract-extension",
+          "title": "Florida Panthers Agree to Terms with Defenseman Uvis Balinskis on a Two-Year Contract Extension",
+          "publisher": "Florida Panthers (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "value from one publisher (Pro Hockey Rumors citing TSN's Chris Johnston); signing date approximate; start season and pre-signing UFA status inferred"
+    },
+    {
+      "player_id": 8477932,
+      "player_name": "Aaron Ekblad",
+      "signing_team_abbrev": "FLA",
+      "signing_date": "2025-06-30",
+      "start_season": 20252026,
+      "length_years": 8,
+      "cap_hit": 6100000,
+      "total_value": 48800000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Re-signed as a pending UFA. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/aaron-ekblad-signs-eight-year-contract-to-remain-with-panthers",
+          "title": "Ekblad signs 8-year, $48.8 million contract to remain with Panthers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://sports.yahoo.com/article/panthers-aaron-ekblad-staying-florida-193522415.html",
+          "title": "Panthers' Aaron Ekblad staying in Florida on $48.8 million contract",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/45621559/panthers-agree-deals-brad-marchand-aaron-ekblad-sources-say",
+          "title": "Panthers agree to deals with Brad Marchand, Aaron Ekblad, sources say",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478055,
+      "player_name": "Gustav Forsling",
+      "signing_team_abbrev": "FLA",
+      "signing_date": "2024-03-07",
+      "start_season": 20242025,
+      "length_years": 8,
+      "cap_hit": 5750000,
+      "total_value": 46000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension signed as a pending UFA. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/florida-panthers-extend-gustav-forsling-on-eight-year-46m-deal-1.2086191",
+          "title": "Florida Panthers extend Gustav Forsling on eight-year, $46M deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://clutchpoints.com/nhl/florida-panthers/panthers-news-florida-rewards-gustav-forsling-8-year-46-million-contract-extension-worth-46-million",
+          "title": "Panthers reward Gustav Forsling with 8-year, $46 million contract extension",
+          "publisher": "ClutchPoints",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/2862225",
+          "title": "Panthers sign Forsling to 8-year, $46M extension",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475462,
+      "player_name": "Radko Gudas",
+      "signing_team_abbrev": "FLA",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 6,
+      "cap_hit": 1500000,
+      "total_value": 9000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Florida acquired his rights from Anaheim on 2026-06-29 (A.J. Greer to Anaheim) and signed him before free agency opened. Six-year deal signed at age 36. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/radko-gudas-signs-6-year-contract-with-florida-panthers",
+          "title": "Gudas signs 6-year contract with Panthers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/panthers-sign-radko-gudas-to-six-year-deal.html",
+          "title": "Panthers Sign Radko Gudas To Six-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/topic/team-resets/florida-panthers-roster-changes-for-2026-27-season",
+          "title": "Panthers acquire B. Tkachuk to join brother, Markstrom to replace Bobrovsky",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value from one publisher (Pro Hockey Rumors); NHL.com says financial terms were not announced"
+    },
+    {
+      "player_id": 8477495,
+      "player_name": "Seth Jones",
+      "signing_team_abbrev": "CHI",
+      "signing_date": "2021-07-28",
+      "start_season": 20222023,
+      "length_years": 8,
+      "cap_hit": 9500000,
+      "total_value": 76000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed with Chicago after he was acquired from Columbus. Traded to Florida on 2025-03-02 (with a 2026 fourth) for Spencer Knight and a conditional 2026 first; Chicago retained 26% of his salary (Blackhawks release). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/seth-jones-signs-8-year-extension-with-chicago-325841672",
+          "title": "Jones signs eight-year, $76 million extension with Blackhawks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcchicago.com/news/sports/nbcsports/blackhawks-officially-sign-seth-jones-to-eight-year-76-million-extension/2569587/",
+          "title": "Blackhawks Officially Sign Seth Jones to Eight-Year, $76 Million Extension",
+          "publisher": "NBC Chicago",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/blackhawks/news/release-blackhawks-trade-seth-jones-to-panthers",
+          "title": "RELEASE: Blackhawks Trade Seth Jones to Panthers",
+          "publisher": "Chicago Blackhawks (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8475179,
+      "player_name": "Dmitry Kulikov",
+      "signing_team_abbrev": "FLA",
+      "signing_date": "2024-07-01",
+      "start_season": 20242025,
+      "length_years": 4,
+      "cap_hit": 1150000,
+      "total_value": 4600000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Four-year extension through 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2024/07/panthers-re-sign-dmitry-kulikov-to-four-year-extension.html",
+          "title": "Panthers Re-Sign Dmitry Kulikov To Four-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/panthers/news/florida-panthers-agree-to-terms-with-defenseman-dmitry-kulikov-on-four-year-contract-extension",
+          "title": "Florida Panthers Agree to Terms with Defenseman Dmitry Kulikov on Four-Year Contract Extension",
+          "publisher": "Florida Panthers (NHL.com)",
+          "kind": "press_release"
+        }
+      ],
+      "confidence_reason": "value from one publisher (Pro Hockey Rumors citing TSN's Bob McKenzie); other sources confirm term only"
+    },
+    {
+      "player_id": 8478859,
+      "player_name": "Niko Mikkola",
+      "signing_team_abbrev": "FLA",
+      "signing_date": null,
+      "start_season": 20262027,
+      "length_years": 8,
+      "cap_hit": 5000000,
+      "total_value": 40000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension reported around 2025-10-02 (exact signing date not confirmed), through 2033-34. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/46462568/panthers-finalizing-extension-niko-mikkola-sources-say",
+          "title": "Sources: Panthers' Niko Mikkola gets 8-year, $40M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbsnews.com/miami/news/niko-mikkola-8-year-40-million-contract-florida-panthers/",
+          "title": "Niko Mikkola gets 8-year, $40 million contract extension with Florida Panthers",
+          "publisher": "CBS Miami",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date only approximate (agreement reported 2025-10-02); start season inferred from 'begins next season' and 'through 2033-34'"
+    },
+    {
+      "player_id": 8474593,
+      "player_name": "Jacob Markstrom",
+      "signing_team_abbrev": "NJD",
+      "signing_date": "2025-10-31",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 6000000,
+      "total_value": 12000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension signed with New Jersey. Traded to Florida on 2026-06-30 for Evan Rodrigues, Jesper Boqvist and Ben Steeves; retained salary not reported in the sources reviewed. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/jacob-markstrom-signs-two-year-contract-with-new-jersey-devils",
+          "title": "Markstrom signs 2-year, $12 million contract with Devils",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/devils-sign-veteran-goalie-jacob-markstrom-to-12-million-2-year-contract",
+          "title": "Devils sign veteran goalie Jacob Markstrom to two-year, $12 million contract",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/new-jersey-devils-sign-jacob-markstrom-two-year-contract-six-million-dollars-flames-canucks-panthers",
+          "title": "Devils sign Jacob Markstrom to two-year, $6 million AAV extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/topic/team-resets/florida-panthers-roster-changes-for-2026-27-season",
+          "title": "Panthers acquire B. Tkachuk to join brother, Markstrom to replace Bobrovsky",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481033,
+      "player_name": "Akira Schmid",
+      "signing_team_abbrev": "FLA",
+      "signing_date": "2026-07-24",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 2000000,
+      "total_value": 4000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Acquired from Vegas on 2026-06-29 for a 2028 third-round pick; filed for arbitration and signed before a hearing. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/akira-schmid-signs-two-year-contract-with-florida-panthers",
+          "title": "Schmid signs 2-year contract with Panthers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://clutchpoints.com/nhl/florida-panthers/panthers-news-akira-schmid-signs-4-million-contract-after-sergei-bobrovsky-departure",
+          "title": "Panthers news: Akira Schmid signs $4 million contract with Florida after Sergei Bobrovsky departure",
+          "publisher": "ClutchPoints",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value from one publisher (ClutchPoints citing Elliotte Friedman); NHL.com did not disclose terms; RFA status inferred from his arbitration filing"
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8478147,
+      "player_name": "Bokondji Imama",
+      "reason": "One-year, two-way contract signed 2026-07-01 (Panthers release, CBS Sports); cap hit could not be found in a permitted source (available figures come only from pages crediting salary-cap databases).",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/panthers/news/florida-panthers-agree-to-terms-with-forward-bokondji-imama-on-a-one-year-two-way-contract",
+          "title": "Florida Panthers Agree to Terms with Forward Bokondji Imama on a One-Year, Two-Way Contract",
+          "publisher": "Florida Panthers (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8483771,
+      "player_name": "Sandis Vilmanis",
+      "reason": "Three-year entry-level contract beginning 2024-25 (Daily Faceoff), so it covers 2026-27; cap hit could not be found in a permitted source (available figures come only from pages crediting salary-cap databases). A two-year, $1.85M one-way extension signed 2026-07-01 begins in 2027-28 (Pro Hockey Rumors).",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/florida-panthers-sign-sandis-vilmanis-to-three-year-entry-level-contract",
+          "title": "Florida Panthers sign Sandis Vilmanis to three-year, entry-level contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/panthers-sign-sandis-vilmanis-to-two-year-extension.html",
+          "title": "Panthers Sign Sandis Vilmanis To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ]
+}

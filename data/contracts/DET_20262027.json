@@ -1,0 +1,741 @@
+{
+  "team": "DET",
+  "season_id": 20262027,
+  "compiled_at": "2026-12-09",
+  "method": "Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+  "contracts": [
+    {
+      "player_id": 8478891,
+      "player_name": "Mason Appleton",
+      "signing_team_abbrev": "DET",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 2900000,
+      "total_value": 5800000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed in free agency from Winnipeg. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/redwings/news/red-wings-sign-mason-appleton-to-two-year-contract",
+          "title": "Red Wings sign Mason Appleton to two-year contract",
+          "publisher": "Detroit Red Wings (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://thehockeywriters.com/detoit-red-wings-sign-mason-appleton-2-year-contract/",
+          "title": "Detroit Red Wings Sign Mason Appleton to 2-Year Contract with $2.9 Million AAV",
+          "publisher": "The Hockey Writers",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/detroit-red-wings-sign-forward-mason-appleton-to-two-year-deal-1.2330219",
+          "title": "Detroit Red Wings sign forward Mason Appleton to two-year deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "AAV from one publisher's headline (The Hockey Writers); TSN confirms term only"
+    },
+    {
+      "player_id": 8478042,
+      "player_name": "Viktor Arvidsson",
+      "signing_team_abbrev": "DET",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 5000000,
+      "total_value": 10000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed in free agency after playing 2025-26 with Boston. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/viktor-arvidsson-signs-two-year-contract-with-detroit-red-wings",
+          "title": "Arvidsson signs 2-year, $10 million contract with Red Wings",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49238178/red-wings-arvidsson-deal-25-goal-bruins-run",
+          "title": "Sources: Arvidsson agrees to two-year $5M deal with Red Wings",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/red-wings-to-sign-viktor-arvidsson-to-two-year-deal.html",
+          "title": "Red Wings To Sign Viktor Arvidsson To Two-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484794,
+      "player_name": "Michael Brandsegg-Nygård",
+      "signing_team_abbrev": "DET",
+      "signing_date": "2024-07-11",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 975000,
+      "total_value": 2925000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year entry-level contract signed after being drafted in the 2024 first round. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/redwings/news/red-wings-sign-michael-brandsegg-nygard-to-three-year-entry-level-contract",
+          "title": "Red Wings sign Michael Brandsegg-Nygård to three-year, entry-level contract",
+          "publisher": "Detroit Red Wings (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/red-wings-sign-michael-brandsegg-nygard-to-three-year-entry-level-contract",
+          "title": "Red Wings sign Michael Brandsegg-Nygård to three-year, entry-level contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "AAV from one publisher (Daily Faceoff); start season inferred (he stayed in Sweden for 2024-25)"
+    },
+    {
+      "player_id": 8477456,
+      "player_name": "J.T. Compher",
+      "signing_team_abbrev": "DET",
+      "signing_date": "2023-07-01",
+      "start_season": 20232024,
+      "length_years": 5,
+      "cap_hit": 5100000,
+      "total_value": 25500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed in free agency from Colorado. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/detroit-red-wings-sign-j-t-compher-to-five-year-25-5-million-contract-1.1979840",
+          "title": "Detroit Red Wings sign J.T. Compher to five-year, $25.5 million contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/detroit-red-wings-sign-j-t-compher-to-five-year-25-5-million-contract",
+          "title": "Detroit Red Wings sign J.T. Compher to five-year, $25.5 million contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477429,
+      "player_name": "Andrew Copp",
+      "signing_team_abbrev": "DET",
+      "signing_date": "2022-07-13",
+      "start_season": 20222023,
+      "length_years": 5,
+      "cap_hit": 5625000,
+      "total_value": 28125000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed in free agency from the NY Rangers. Final season is 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/andrew-copp-signs-five-year-contract-with-red-wings-334796426",
+          "title": "Copp signs five-year, $28.125 million contract with Red Wings",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbssports.com/fantasy/hockey/news/red-wings-andrew-copp-lands-five-year-deal//",
+          "title": "Red Wings' Andrew Copp: Gets five-year deal from Wings",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value in one publisher's headline (NHL.com); other sources confirm term only"
+    },
+    {
+      "player_id": 8481523,
+      "player_name": "Kirby Dach",
+      "signing_team_abbrev": "MTL",
+      "signing_date": "2026-07-16",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 3600000,
+      "total_value": 3600000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year deal with Montreal that avoided salary arbitration. Traded to Detroit on 2026-11-22 with Samuel Montembeault, Michael Hage and picks for Dylan Larkin and picks; no retained salary reported (TSN). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/topic/free-agency/kirby-dach-signs-1-year-contract-with-montreal-canadiens",
+          "title": "Dach signs 1-year, $3.6 million contract with Canadiens",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbc.ca/news/canada/montreal/canadiens-sign-kirby-dach-9.7273415",
+          "title": "Canadiens re-sign centre Kirby Dach to 1-year, $3.6M contract",
+          "publisher": "CBC",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/canadiens-sign-kirby-dach.html",
+          "title": "Canadiens Re-Sign Kirby Dach",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/habs-acquire-larkin-in-blockbuster-with-red-wings/",
+          "title": "Habs acquire Larkin in blockbuster with Red Wings",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479337,
+      "player_name": "Alex DeBrincat",
+      "signing_team_abbrev": "DET",
+      "signing_date": "2023-07-09",
+      "start_season": 20232024,
+      "length_years": 4,
+      "cap_hit": 7875000,
+      "total_value": 31500000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Detroit the day he was acquired from Ottawa. Signed a seven-year, $91M extension ($13M AAV) announced 2026-10-14 that begins in 2027-28; per The Athletic (via SI) it has a full NTC in years 1-4 and a limited NTC in years 5-7. Clauses on the current contract not verified. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/37987205/red-wings-land-debrincat-agree-4-year-315m-contract",
+          "title": "Red Wings land DeBrincat, agree to 4-year, $31.5M contract",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.si.com/nhl/red-wings/onsi/news/breaking-down-alex-debrincat-s-7-year-extension-with-red-wings",
+          "title": "Breaking Down Alex DeBrincat's 7-Year Extension With Red Wings",
+          "publisher": "Sports Illustrated",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478434,
+      "player_name": "Keegan Kolesar",
+      "signing_team_abbrev": "VGK",
+      "signing_date": null,
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 2500000,
+      "total_value": 7500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year extension with Vegas reported 2024-12-14 (exact date not confirmed), running through 2027-28. Traded to Detroit on 2026-07-01 for a 2029 third-round and a 2027 seventh-round pick; no retained salary reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/42966617/golden-knights-sign-keegan-kolesar-3-year-75m-extension",
+          "title": "Golden Knights sign Keegan Kolesar to 3-year, $7.5M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.sportskeeda.com/us/nhl/news-keegan-kolesar-contract-full-breakdown-golden-knights-forward-s-7-5-million-three-year-extension",
+          "title": "Keegan Kolesar contract: Full breakdown of Golden Knights forward's $7.5 million, three year extension",
+          "publisher": "Sportskeeda",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://octopusthrower.com/red-wings-add-some-toughness-to-the-lineup-in-trade-with-golden-knights-01kwfrjwde89",
+          "title": "Red Wings add some toughness to the lineup in trade with Golden Knights",
+          "publisher": "Octopus Thrower",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date only approximate (mid-December 2024); pre-signing UFA status inferred; AAV derived from $7.5M total"
+    },
+    {
+      "player_id": 8482802,
+      "player_name": "Carter Mazur",
+      "signing_team_abbrev": "DET",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 875000,
+      "total_value": 1750000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Re-signed after his entry-level contract. One-way/two-way structure not verified. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/redwings/news/red-wings-re-sign-carter-mazur-to-two-year-contract",
+          "title": "Red Wings re-sign Carter Mazur to two-year contract",
+          "publisher": "Detroit Red Wings (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://detroithockeynow.com/red-wings-carter-mazur-two-year-contract-worth-875000-per-season/",
+          "title": "Red Wings and Mazur Agree to Two-Year Deal",
+          "publisher": "Detroit Hockey Now",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "AAV confirmed by the team release; second publisher (Detroit Hockey Now) seen only via headline/URL"
+    },
+    {
+      "player_id": 8479992,
+      "player_name": "Michael Rasmussen",
+      "signing_team_abbrev": "DET",
+      "signing_date": "2024-02-20",
+      "start_season": 20242025,
+      "length_years": 4,
+      "cap_hit": 3200000,
+      "total_value": 12800000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed as a pending RFA; runs through 2027-28. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/michael-rasmussen-signs-four-year-contract-with-detroit-red-wings",
+          "title": "Rasmussen signs 4-year, $12.8 million contract with Red Wings",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.co.uk/nhl/story/_/id/39563760/red-wings-michael-rasmussen-signs-4-year-128m-extension",
+          "title": "Red Wings' Michael Rasmussen signs 4-year, $12.8M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/detroit-red-wings-sign-f-michael-rasmussen-to-four-year-12-8m-extension-1.2078619",
+          "title": "Detroit Red Wings sign F Michael Rasmussen to four-year, $12.8M extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482078,
+      "player_name": "Lucas Raymond",
+      "signing_team_abbrev": "DET",
+      "signing_date": "2024-09-16",
+      "start_season": 20242025,
+      "length_years": 8,
+      "cap_hit": 8075000,
+      "total_value": 64600000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as an RFA after his entry-level contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/lucas-raymond-signs-8-year-contract-with-detroit-worth-64-million",
+          "title": "Raymond signs 8-year, $64.6 million contract with Red Wings",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/detroit-red-wings-sign-lucas-raymond-to-an-8-year-64-6-million-contract",
+          "title": "Detroit Red Wings sign Lucas Raymond to an 8-year, $64.6 million contract",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbsnews.com/detroit/news/detroit-red-wings-sign-lucas-raymond-contract/",
+          "title": "Detroit Red Wings sign Lucas Raymond to $64.6 million contract",
+          "publisher": "CBS Detroit",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8475279,
+      "player_name": "Ben Chiarot",
+      "signing_team_abbrev": "DET",
+      "signing_date": "2026-01-28",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 3850000,
+      "total_value": 11550000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year extension signed as a pending UFA (AAV $3.85M per the team). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/47754743/red-wings-sign-ben-chiarot-3-year-1155m-extension",
+          "title": "Red Wings sign Ben Chiarot to 3-year, $11.55M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nbcsports.com/nhl/news/detroit-red-wings-sign-ben-chiarot-to-a-3-year-11-55-million-contract-extension",
+          "title": "Detroit Red Wings sign Ben Chiarot to a 3-year, $11.55 million contract extension",
+          "publisher": "NBC Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/redwings/news/i-really-enjoy-coming-to-the-rink-every-day-chiarot-re-signs-three-year-contract-happy-to-keep-calling-detroit-home",
+          "title": "Chiarot re-signs three-year contract, happy to keep calling Detroit home",
+          "publisher": "Detroit Red Wings (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8482762,
+      "player_name": "Simon Edvinsson",
+      "signing_team_abbrev": "DET",
+      "signing_date": "2026-12-04",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 9500000,
+      "total_value": 19000000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed a two-year, $19M offer sheet with Seattle around 2026-12-01; Detroit matched on 2026-12-04. Cannot be traded for 12 months after the match. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/detroit-red-wings-match-seattle-kraken-offer-sheet-contract-on-simon-edvinsson",
+          "title": "Red Wings match Edvinsson's two-year, $19 million offer sheet from Kraken",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/always-what-i-wanted-edvinsson-happy-to-be-back-with-red-wings-following-messy-contract-saga/",
+          "title": "'Always what I wanted': Simon Edvinsson happy to be back with Detroit Red Wings following messy contract saga",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit derived from the reported $19M total over two years; offer-sheet signing date not stated exactly"
+    },
+    {
+      "player_id": 8475753,
+      "player_name": "Justin Faulk",
+      "signing_team_abbrev": "STL",
+      "signing_date": "2019-09-24",
+      "start_season": 20202021,
+      "length_years": 7,
+      "cap_hit": 6500000,
+      "total_value": 45500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension signed with St. Louis on the day he was acquired from Carolina. Traded to Detroit on 2026-03-06 for a first- and third-round pick (plus Holl and Buchelnikov per Detroit News); no retained salary reported. Final season is 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.reviewjournal.com/sports/nhl/blues-acquire-defenseman-faulk-give-him-45-5m-extension-1855986/",
+          "title": "Blues acquire defenseman Faulk, give him $45.5M extension",
+          "publisher": "Las Vegas Review-Journal (AP)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbssports.com/nhl/news/blues-acquire-justin-faulk-from-hurricanes-sign-him-to-seven-year-extension/",
+          "title": "Blues acquire Justin Faulk from Hurricanes, sign him to seven-year extension",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/48124687/red-wings-acquire-d-justin-faulk-rebuilding-blues",
+          "title": "Red Wings acquire D Justin Faulk from rebuilding Blues",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "term and value not together in two headlines; signing date from article dates; pre-signing status inferred"
+    },
+    {
+      "player_id": 8481607,
+      "player_name": "Albert Johansson",
+      "signing_team_abbrev": "DET",
+      "signing_date": "2025-06-30",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1125000,
+      "total_value": 2250000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-year extension signed the day before he would have become an RFA. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/redwings/news/red-wings-sign-albert-johansson-to-two-year-contract-extension",
+          "title": "Red Wings sign Albert Johansson to two-year contract extension",
+          "publisher": "Detroit Red Wings (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://detroithockeynow.com/2025/06/30/red-wings-ink-rfa-johansson-to-two-year-pact/",
+          "title": "Red Wings Sign Johansson to 2 Year Deal",
+          "publisher": "Detroit Hockey Now",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "AAV from the team release only; second publisher seen via headline only"
+    },
+    {
+      "player_id": 8481542,
+      "player_name": "Moritz Seider",
+      "signing_team_abbrev": "DET",
+      "signing_date": "2024-09-19",
+      "start_season": 20242025,
+      "length_years": 7,
+      "cap_hit": 8550000,
+      "total_value": 59850000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed as an RFA after his entry-level contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/moritz-seider-signs-seven-year-contract-with-detroit-red-wings",
+          "title": "Seider signs 7-year, $59.85 million contract with Red Wings",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/detroit-red-wings-sign-moritz-seider-to-seven-year-59-85-million-contract-1.2176696",
+          "title": "Detroit Red Wings sign Moritz Seider to seven-year, $59.85 million contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476434,
+      "player_name": "John Gibson",
+      "signing_team_abbrev": "ANA",
+      "signing_date": "2018-08-04",
+      "start_season": 20192020,
+      "length_years": 8,
+      "cap_hit": 6400000,
+      "total_value": 51200000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Eight-year extension with Anaheim through 2026-27. Traded to Detroit at the 2025 draft (2025-06-28) for Petr Mrazek and picks; no retained salary reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.foxsports.com/stories/nhl/ducks-sign-g-john-gibson-to-8-year-51-2-million-extension",
+          "title": "Ducks sign G John Gibson to 8-year, $51.2 million extension",
+          "publisher": "Fox Sports (AP)",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com.au/nhl/story/_/id/24283838/anaheim-ducks-sign-g-john-gibson-8-year-512-million-extension",
+          "title": "Anaheim Ducks sign G John Gibson to 8-year, $51.2 million extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/45603859/ducks-send-g-gibson-red-wings-g-mrazek-draft-picks",
+          "title": "Ducks send G Gibson to Red Wings for G Mrazek, draft picks",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "signing date inferred from 'Saturday' in AP report; pre-signing status inferred"
+    },
+    {
+      "player_id": 8478470,
+      "player_name": "Samuel Montembeault",
+      "signing_team_abbrev": "MTL",
+      "signing_date": "2023-12-01",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 3150000,
+      "total_value": 9450000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Three-year extension with Montreal running through 2026-27. Traded to Detroit on 2026-11-22 in the Dylan Larkin deal; no retained salary reported. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/39020448/canadiens-sign-g-sam-montembeault-3-year-extension",
+          "title": "Canadiens sign goalie Sam Montembeault to 3-year extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/grading-dylan-larkin-trade-canadiens-red-wings-complete-atlantic-division-blockbuster-suzuki-demidov",
+          "title": "Grading the Dylan Larkin trade",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.eliteprospects.com/transfer/2023/12/01/samuel-montembeault-in-a-contract-extension-to-montreal-canadiens/546056",
+          "title": "Samuel Montembeault extends with Montreal Canadiens",
+          "publisher": "Elite Prospects",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "cap hit confirmed by one publisher fetched (Daily Faceoff); signing date from transfer-log date; pre-signing status inferred"
+    },
+    {
+      "player_id": 8480193,
+      "player_name": "Daniil Tarasov",
+      "signing_team_abbrev": "DET",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 2000000,
+      "total_value": 2000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": null,
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-year deal in free agency after a season with Florida. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/red-wings-sign-daniil-tarasov.html",
+          "title": "Red Wings Sign Daniil Tarasov",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.yardbarker.com/nhl/articles/red_wings_sign_daniil_tarasov_jacob_bryson_to_one_year_deals/s1_16958_44017286",
+          "title": "Red Wings sign Daniil Tarasov, Jacob Bryson to one-year deals",
+          "publisher": "Yardbarker",
+          "kind": "news_article"
+        }
+      ],
+      "confidence_reason": "value from one publisher (Pro Hockey Rumors citing the team); pre-signing status inferred"
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8484160,
+      "player_name": "Nate Danielson",
+      "reason": "Three-year entry-level contract signed July 2023 (Red Wings, TSN); cap hit could not be found in a permitted source (available figures come only from pages crediting salary-cap databases).",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/redwings/news/red-wings-sign-nate-danielson-to-entry-level-contract-345313764",
+          "title": "Red Wings sign Nate Danielson to entry-level contract",
+          "publisher": "Detroit Red Wings (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8484471,
+      "player_name": "Emmitt Finnie",
+      "reason": "Three-year entry-level contract signed 2024-03-26, beginning 2024-25 (Red Wings); cap hit could not be found in a permitted source (available figures come only from pages crediting salary-cap databases).",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/redwings/news/red-wings-sign-forward-emmitt-finnie-to-three-year-entry-level-contract",
+          "title": "Red Wings sign forward Emmitt Finnie to three-year entry-level contract",
+          "publisher": "Detroit Red Wings (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8483464,
+      "player_name": "Marco Kasper",
+      "reason": "Three-year entry-level contract signed 2022-07-13, described as in his contract year in 2026-27 (Detroit Sports Nation headline); cap hit could not be found in a permitted source (available figures come only from pages crediting salary-cap databases).",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/redwings/news/marco-kasper-signs-entry-level-contract/c-334953556",
+          "title": "Red Wings sign Marco Kasper to entry-level contract",
+          "publisher": "Detroit Red Wings (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8483679,
+      "player_name": "Anton Johansson",
+      "reason": "Three-year entry-level contract signed 2025-03-13, beginning 2025-26 (Red Wings); cap hit could not be found in a permitted source (available figures come only from pages crediting salary-cap databases).",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/redwings/news/red-wings-sign-defenseman-anton-johansson-to-three-year-entry-level-contract",
+          "title": "Red Wings sign defenseman Anton Johansson to three-year, entry-level contract",
+          "publisher": "Detroit Red Wings (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8482171,
+      "player_name": "William Wallinder",
+      "reason": "Two-year two-way extension signed 2026-06-25 (Red Wings); cap hit could not be found in a permitted source (available figures come only from pages crediting salary-cap databases).",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/redwings/news/red-wings-sign-william-wallinder-to-two-year-two-way-contract-extension",
+          "title": "Red Wings sign William Wallinder to two-year, two-way contract extension",
+          "publisher": "Detroit Red Wings (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    }
+  ]
+}
