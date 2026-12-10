@@ -96,14 +96,21 @@ class MoneyPuckClient:
         self._min_interval = min_interval
         self._last = 0.0
 
-    def get_text(self, path: str) -> str:
+    def _get(self, path: str) -> httpx.Response:
         wait = self._min_interval - (time.monotonic() - self._last)
         if wait > 0:
             time.sleep(wait)
         self._last = time.monotonic()
         resp = self._http.get(path)
         resp.raise_for_status()
-        return resp.text
+        return resp
+
+    def get_text(self, path: str) -> str:
+        return self._get(path).text
+
+    def get_bytes(self, url: str) -> bytes:
+        """A file by absolute URL (the shot zips live on MoneyPuck's download host)."""
+        return self._get(url).content
 
     def close(self) -> None:
         self._http.close()

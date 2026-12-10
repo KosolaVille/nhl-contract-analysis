@@ -60,3 +60,34 @@ The test fixtures `moneypuck_*_2024.csv` use the real column names with made-up 
 
 `core.v_skater_season_rates` joins both sources into the model's starting features:
 EV and PP points per 60, ice time per game by strength, and 5v5 Corsi / Fenwick / xGoals %.
+
+## Game feeds for RAPM (2026-12-10)
+
+Per game, for an isolated (RAPM) impact model, especially for defence. Loaded on Ville's
+machine; the cloud environment cannot reach these hosts.
+
+    uv run nhl-ingest games --from-season 20152016 --to-season 20262027
+    uv run nhl-ingest moneypuck-shots --from-season 20152016 --to-season 20262027
+    uv run nhl-ingest moneypuck-lines --from-season 20152016 --to-season 20262027
+
+| Source | Endpoint | Table |
+| --- | --- | --- |
+| NHL stats REST | `/stats/rest/en/game?cayenneExp=season=... and gameType=2` | game list |
+| NHL stats REST | `/stats/rest/en/shiftcharts?cayenneExp=gameId=...` | `core.nhl_shift` |
+| NHL web API | `/gamecenter/{gameId}/play-by-play` | `core.nhl_pbp_event` |
+| MoneyPuck | `shots_{year}.zip` (linked from moneypuck.com/data.htm) | `core.moneypuck_shot` |
+| MoneyPuck | `/moneypuck/playerData/seasonSummary/{year}/regular/lines.csv` | `core.moneypuck_line` |
+
+`games` is resumable: `core.nhl_game_feed` records each game ('ok', 'no_shifts',
+'no_plays', 'failed'). Failed games are retried on every run; games with missing or
+incomplete shift data (under 150 shifts for a team, or a regulation period missing) only
+with `--retry`. Only games dated before today are fetched. A stats REST answer whose
+`total` differs from the rows received fails the game rather than load part of it. `--limit N` loads N games per season for a test run.
+A full backfill is about 15,000 games and two requests each (0.3 s apart): a few hours.
+Shift-chart goal rows (typeCode 505) and broken shifts (end <= start, duplicates) are
+dropped; games without shift data are skipped (no fallback to the HTML reports).
+Raw payloads are not archived (about 2 per game would dwarf the database).
+
+MoneyPuck's `game_id` lacks the year: the full NHL id is `startYear * 1e6 + game_id`.
+`time` is read as seconds from the start of the game. Regular-season shootout attempts
+are dropped. Same terms as above: non-commercial, credit MoneyPuck.

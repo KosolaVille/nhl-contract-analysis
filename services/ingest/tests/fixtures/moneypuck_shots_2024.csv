@@ -1,0 +1,6 @@
+shotID,arenaAdjustedShotDistance,awaySkatersOnIce,awayTeamCode,awayTeamGoals,event,game_id,goal,homeSkatersOnIce,homeTeamCode,homeTeamGoals,isHomeTeam,isPlayoffGame,period,season,shooterName,shooterPlayerId,shotOnEmptyNet,teamCode,time,xGoal
+0,34.2,5,BOS,0,SHOT,20001,0,5,TOR,0,1,0,1,2024,Auston Matthews,8479318,0,TOR,45,0.04120
+1,12.0,5,BOS,0,GOAL,20001,1,5,TOR,0,0,0,2,2024,Brad Marchand,8473419,0,BOS,1375,0.21500
+2,40.1,4,BOS,1,MISS,20001,0,5,TOR,0,1,0,3,2024,Morgan Rielly,8476853,0,TOR,2600,0.01800
+3,20.0,3,BOS,1,GOAL,20001,0,3,TOR,0,0,0,5,2024,Brad Marchand,8473419,0,BOS,3900,0.30000
+4,25.0,5,BOS,2,SHOT,30111,0,5,TOR,1,1,1,1,2024,Auston Matthews,8479318,0,TOR,100,0.05000
