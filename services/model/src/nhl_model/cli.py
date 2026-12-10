@@ -142,15 +142,20 @@ def _git_sha() -> str | None:
 def _run_eval(conn, season: int, params: dict, save: bool = True) -> None:
     """Score the saved valuation against the eval and the latest baseline run (the
     model as shipped), so a candidate is never judged against another candidate."""
-    from nhl_model.evaluate import evaluate, report
+    from nhl_model.evaluate import EYE_GATE_VIEW, EYE_REPORT_VIEWS, evaluate, report
 
     rows = load_valued_rows(conn, season)
     if not rows:
         print(f"-- eval: no saved valuation for {season}")
         return
-    # Q5 (2026-12-10): the eye test is scored on the "This season" view when there is one.
-    season_rows = load_valued_rows(conn, season, view="season")
-    now = evaluate(rows, eye_rows=season_rows or None)
+    # The eye test gates on the site's default view when it is saved (Ville 2026-12-10);
+    # the other views' hits are reported beside it.
+    by_view = {v: load_valued_rows(conn, season, view=v) for v in EYE_REPORT_VIEWS}
+    gate = next((v for v in (EYE_GATE_VIEW, "season") if by_view.get(v)), None)
+    now = evaluate(rows, eye_rows=by_view[gate] if gate else None, eye_view=gate or "season")
+    now["eye_hits_by_view"] = {
+        v: evaluate(rows, eye_rows=r, eye_view=v)["eye_hits"] for v, r in by_view.items() if r
+    }
     print(report(now, last_eval(conn, season, baseline=True)))
     if save:
         save_eval(conn, season, now, params, _git_sha())
