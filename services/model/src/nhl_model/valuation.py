@@ -97,7 +97,9 @@ def project(
 
     D (Ville 2026-12-10): for an old player (`old`), this season counts OLD_NOW_MULT times
     as much and is taken as it is, without shrinking it toward the position mean: at his
-    age the current season says more about him than his past."""
+    age the current season says more about him than his past. Finishing and penalties
+    are the exception: they are shrunk like everyone's, so a hot or cold streak of goals
+    does not decide an old player's value."""
     by_season = {r.season_id: r for r in history}
     used = []
     for w, sid in zip(SEASON_WEIGHTS, previous_seasons(target), strict=True):
@@ -150,6 +152,9 @@ def project(
             # D: the past is shrunk as usual, this season is taken as it is.
             past = k * prior_rate(lambda r, c=c: r.components[c]) + (1 - k) * mean
             now = per60(current.components[c], current.toi_all_sec)
+            if c in SHRUNK_WHEN_EARNED:
+                # Lucky or unlucky goals are shrunk for old players too (Ville 2026-12-10).
+                now = k * now + (1 - k) * mean
             rates[c] = (1 - now_w) * past + now_w * now
         else:
             rates[c] = k * blend(lambda r, c=c: r.components[c]) + (1 - k) * mean

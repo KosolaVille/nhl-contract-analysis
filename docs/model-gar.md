@@ -56,7 +56,8 @@ column names for penalties, takeaways and giveaways are read from the stored CSV
    (bottom 10 % and at least 60 % likely below the cap hit), Dead money (at least 60 %
    likely at or below replacement, cap hit over twice the minimum), otherwise Fair.
    During a season the value is the full-season projection; GAR earned so far is kept
-   as `realized_gar`. From age 35 this season counts twice its share, unshrunk.
+   as `realized_gar`. From age 35 this season counts twice its share, unshrunk except for
+   finishing and penalties.
 4. Results go to `model.market_fit` and `model.contract_value` (top 4 components as factors).
 
 Skaters only; goalies are step 5. Contracts of players without NHL history are skipped.

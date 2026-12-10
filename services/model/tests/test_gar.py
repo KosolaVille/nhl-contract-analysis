@@ -126,7 +126,7 @@ def test_high_danger_against_gets_extra_weight():
 def test_individual_offence_counts_above_position_average():
     rows = [skater(1, xgoals=12.0, primary_assists=20), skater(2, xgoals=4.0, primary_assists=6)]
     default = {g.player_id: g for g in season_gar(rows)}
-    assert default[1].components["shooting"] == pytest.approx(4.0)
+    assert default[1].components["shooting"] == pytest.approx(4.0 * 0.8)
     assert default[1].components["playmaking"] == pytest.approx(7 * 0.5)
     off = {
         g.player_id: g

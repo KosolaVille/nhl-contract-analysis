@@ -206,9 +206,10 @@ def test_old_player_this_season_counts_double_and_unshrunk():
     young = project(history, 20262027, rel, 0.2, current=now, progress=0.3)
     old = project(history, 20262027, rel, 0.2, current=now, progress=0.3, old=True)
     assert old.gar < young.gar
-    # Old: this season weighs 2 x 0.3 = 0.6, finishing taken as it is (-0.5 per 60).
+    # Old: this season weighs 2 x 0.3 = 0.6; its finishing (-0.5 per 60) is still shrunk
+    # by the finishing reliability 0.2.
     hours = old.toi_sec / 3600
-    expected = (0.4 * 1.0 + 0.6 * 0.0) + 0.6 * (-3.0 / 6.0)
+    expected = (0.4 * 1.0 + 0.6 * 0.0) + 0.6 * (0.2 * -3.0 / 6.0)
     assert old.gar == pytest.approx(expected * hours, rel=1e-3)
     # Late in the season the weight can reach 1, but the unplayed part stays uncertain.
     late = project(

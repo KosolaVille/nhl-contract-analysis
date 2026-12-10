@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date
 
 from nhl_model.aging import OLD_AGE, TREND_WEIGHT, age_change, aging_curve, trend
@@ -71,6 +71,7 @@ def run(
     birth_dates: dict[int, date] | None = None,
     logics: frozenset[str] = frozenset(),
     price_by_position: bool = False,
+    d_price_mult: float = 1.0,
     stat_samples: list[StatSample] | None = None,
     relative_category: bool = True,
     progress: float | None = None,
@@ -152,11 +153,24 @@ def run(
                 youth(c["player_id"], s),
             )
         )
-    market = fit_market(samples)
+    if d_price_mult <= 0:
+        raise ValueError("d_price_mult must be positive")
+    # Candidate (2026-12-10): one price, but a defenceman's GAR counts d_price_mult times.
+    scaled = [
+        replace(s, projected_gar=s.projected_gar * d_price_mult) if s.position_group == "D" else s
+        for s in samples
+    ]
+    market = fit_market(scaled)
+    market_d = replace(market, price_pct=market.price_pct * d_price_mult)
     market_youth = fit_market(samples, with_youth=True)
     by_pos = {
         pos: fit_market([s for s in samples if s.position_group == pos]) for pos in ("F", "D")
     }
+
+    def _market_for(pos: str) -> Market:
+        if price_by_position:
+            return by_pos[pos]
+        return market_d if pos == "D" else market
 
     cap, minimum = caps[target]
     year = target // 10000
@@ -169,14 +183,14 @@ def run(
         if p is None:
             skipped += 1
             continue
-        m = by_pos[p.position_group] if price_by_position else market
+        m = _market_for(p.position_group)
         v = value_contract(p, float(c["cap_hit"]), c["signing_status"], cap, minimum, m)
         valued.append((c, p, v))
 
     if relative_category:
         items = []
         for c, p, v in valued:
-            m = by_pos[p.position_group] if price_by_position else market
+            m = _market_for(p.position_group)
             prob = prob_worth_cap_hit(p, float(c["cap_hit"]), cap, minimum, m)
             items.append((p.position_group, prob, float(c["cap_hit"]), v))
         new = relative_categories(items)
@@ -186,7 +200,7 @@ def run(
     comps = comparables(gar, birth_dates)
     be = {}
     for c, p, _ in valued:
-        m = by_pos[p.position_group] if price_by_position else market
+        m = _market_for(p.position_group)
         left = c["start_season"] // 10000 + c["length_years"] - year
         be[c["contract_id"]] = break_even(
             cap_hit=float(c["cap_hit"]),
