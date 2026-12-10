@@ -82,6 +82,7 @@ def client(make_database, reader_url_for):
             progress,
             r.season_view,
             r.to_date_view,
+            r.contract_view,
         )
         conn.commit()
 
@@ -176,3 +177,13 @@ def test_contract_so_far_view_covers_the_seasons_under_the_contract(client):
     assert [float(r["surplus"]) for r in rows] == sorted(
         (float(r["surplus"]) for r in rows), reverse=True
     )
+
+
+def test_whole_contract_view_covers_played_and_remaining_seasons(client):
+    # 3-year deals from 2025-26: one season played + 2026-27 and 2027-28 projected.
+    w = client.get("/api/v1/players/2/value").json()["views"]["contract"]
+    assert float(w["seasons"]) == 3
+    assert float(w["value_low"]) <= float(w["value"]) <= float(w["value_high"])
+    rows = client.get("/api/v1/values", params={"view": "contract"}).json()
+    assert [r["last_name"] for r in rows][0] == "Cheap"
+    assert len(rows) == 3

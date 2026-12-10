@@ -68,6 +68,21 @@ function ToDateView({ v }: { v: PlayerValue }) {
   );
 }
 
+/** The "Whole contract" view: played seasons + the projected rest, per season. */
+function ContractView({ v }: { v: PlayerValue }) {
+  const w = v.views.contract;
+  if (!w) return null;
+  return (
+    <p className="view-line">
+      <span className="so-far-label">Whole contract</span>{" "}
+      <CategoryBadge category={w.category} /> worth <strong>{money(w.value)}</strong> a season vs{" "}
+      {money(w.cap_hit)}
+      <span className={Number(w.surplus) >= 0 ? "pos" : "neg"}> ({signedMoney(w.surplus)} a season)</span>
+      <span className="muted"> · {num(w.seasons, 0)} seasons, 90% range {money(w.value_low)} to {money(w.value_high)}</span>
+    </p>
+  );
+}
+
 export function ValueCard({ v }: { v: PlayerValue }) {
   if (v.status !== "valued") {
     return (
@@ -98,6 +113,7 @@ export function ValueCard({ v }: { v: PlayerValue }) {
           )}
         </p>
       )}
+      <ContractView v={v} />
       <SeasonView v={v} />
       <ToDateView v={v} />
       <IntervalBar low={Number(v.value_low)} high={Number(v.value_high)} value={Number(v.value)} capHit={Number(v.cap_hit)} />

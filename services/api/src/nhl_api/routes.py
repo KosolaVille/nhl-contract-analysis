@@ -253,13 +253,14 @@ def contract_values(
     signing_status: str | None = Query(None, pattern="^(UFA|RFA|ELC)$"),
     include_elc: bool = False,
     limit: int = Query(25, ge=1, le=500),
-    view: str = Query("projection", pattern="^(projection|season|to_date)$"),
+    view: str = Query("projection", pattern="^(projection|season|to_date|contract)$"),
 ):
     """Model valuations of approved contracts, by surplus (value - cap hit).
 
     view: "projection" (the model's full-season projection), "season" (this season's
-    own play only; players who have played too little are left out) or "to_date" (the
-    seasons played under the contract, per season; contracts new this season left out)."""
+    own play only; players who have played too little are left out), "to_date" (the
+    seasons played under the contract, per season; contracts new this season left out)
+    or "contract" (the whole contract, played seasons + projected rest, per season)."""
     season_id = season_id or _model_season(conn)
     source = (
         "model.contract_value"

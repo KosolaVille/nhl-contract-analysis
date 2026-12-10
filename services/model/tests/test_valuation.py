@@ -372,3 +372,31 @@ def test_contract_so_far_is_the_seasons_played_under_it_per_season():
     # Paid well over the minimum for nothing: Dead money.
     idle = contract_to_date(hit, [(20242025, None), (20252026, None)], caps, m)
     assert to_date_valuation(idle, hit, MIN).category == "Dead money"
+
+
+def test_whole_contract_is_played_seasons_plus_the_projected_rest_per_season():
+    from nhl_model.valuation import FutureYear, ToDate, whole_contract
+
+    m = Market(0.004, 0.0, 10)  # $400K per GAR at a $100M cap
+    hit = 5_000_000.0
+    past = ToDate(gar=10.0, value=5_000_000.0, cap_paid=hit, seasons=1.0, components={})
+    future = [
+        FutureYear(20262027, CAP, MIN, 10.0, 2.0),  # 1M + 4M = 5M
+        FutureYear(20272028, CAP, MIN, 5.0, 3.0),  # 1M + 2M = 3M
+    ]
+    w = whole_contract(hit, past, future, m, [("ev_offense", 3.0)])
+    assert w.seasons == 3
+    assert w.valuation.value == round((5e6 + 5e6 + 3e6) / 3)
+    assert w.valuation.surplus == round((13e6 - 3 * hit) / 3)
+    assert w.gar_per_season == pytest.approx(25 / 3, abs=1e-3)
+    # Seasons of one player move together: their sds add, then per season.
+    assert w.gar_sd == pytest.approx(5 / 3, abs=1e-3)
+    sd = 0.004 * CAP * 5 / 3
+    assert w.valuation.value_high - w.valuation.value == pytest.approx(1.645 * sd, abs=2)
+    assert 0 < w.prob_worth < 0.5  # a little under the cap hit per season
+    # Nothing left to project: no view. A new contract has no past.
+    assert whole_contract(hit, past, [], m, []) is None
+    assert whole_contract(hit, None, future, m, []).seasons == 2
+    # Projected at replacement level for big money: Dead money.
+    idle = [FutureYear(20262027, CAP, MIN, -1.0, 0.5), FutureYear(20272028, CAP, MIN, -1.0, 0.5)]
+    assert whole_contract(hit, None, idle, m, []).valuation.category == "Dead money"
