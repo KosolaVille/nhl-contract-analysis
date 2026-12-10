@@ -465,11 +465,21 @@ def load_valued_rows(conn: psycopg.Connection, season_id: int) -> list[ValuedRow
     ]
 
 
-def last_eval(conn: psycopg.Connection, season_id: int) -> dict | None:
-    row = conn.execute(
-        "SELECT metrics FROM model.eval_run WHERE season_id = %s ORDER BY run_id DESC LIMIT 1",
-        (season_id,),
-    ).fetchone()
+# A run with the model as shipped: no candidate logics, one shared price, no D multiplier.
+BASELINE_PARAMS = {"logics": [], "price_by_position": False, "d_price_mult": 1.0}
+
+
+def last_eval(conn: psycopg.Connection, season_id: int, baseline: bool = False) -> dict | None:
+    """The newest saved eval for the season; with baseline=True, the newest run made
+    with BASELINE_PARAMS, so a candidate run is not compared to another candidate."""
+    sql = "SELECT metrics FROM model.eval_run WHERE season_id = %s"
+    args: list = [season_id]
+    if baseline:
+        # Exact per key: jsonb containment would let [] match any logics list.
+        for key, val in BASELINE_PARAMS.items():
+            sql += " AND params -> %s = %s"
+            args += [key, Jsonb(val)]
+    row = conn.execute(sql + " ORDER BY run_id DESC LIMIT 1", args).fetchone()
     return row["metrics"] if row else None
 
 
