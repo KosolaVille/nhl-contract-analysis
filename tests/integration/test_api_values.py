@@ -72,7 +72,16 @@ def client(make_database, reader_url_for):
         progress = season_progress(conn, 20262027)
         assert progress == pytest.approx(0.4)
         r = run(load_gar(conn), load_contracts(conn), load_caps(conn), 20262027, progress=progress)
-        save_values(conn, 20262027, r.market, r.sigma_per60, r.valued, r.breakeven, progress)
+        save_values(
+            conn,
+            20262027,
+            r.market,
+            r.sigma_per60,
+            r.valued,
+            r.breakeven,
+            progress,
+            r.season_view,
+        )
         conn.commit()
 
     mp = pytest.MonkeyPatch()
@@ -135,3 +144,19 @@ def test_grade_cuts():
     from nhl_api.routes import grade_for
 
     assert [grade_for(r, 32) for r in (1, 6, 7, 12, 13, 20, 21, 26, 27, 32)] == list("AABBCCDDFF")
+
+
+def test_season_view_is_this_seasons_play_and_left_out_while_too_early(client):
+    # Player 1 has 2 GAR in 0.4 of the season: 5 GAR at this pace, no history.
+    v = client.get("/api/v1/players/1/value").json()
+    season = v["views"]["season"]
+    assert float(season["gar"]) == pytest.approx(5.0)
+    assert float(season["seasons"]) == 1
+    assert season["category"] in {"Bargain", "Good value", "Fair", "Overpay", "Dead money"}
+    # The others have not played this season: no season view ("Too early").
+    assert client.get("/api/v1/players/2/value").json()["views"] == {}
+    rows = client.get("/api/v1/values", params={"view": "season"}).json()
+    assert [r["player_id"] for r in rows] == [1]
+    assert float(rows[0]["projected_gar"]) == pytest.approx(5.0)
+    assert client.get("/api/v1/values", params={"view": "nope"}).status_code == 422
+    assert len(client.get("/api/v1/values", params={"limit": 100}).json()) == 3

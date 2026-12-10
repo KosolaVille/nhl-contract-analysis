@@ -32,6 +32,26 @@ function IntervalBar({ low, high, value, capHit }: { low: number; high: number; 
   );
 }
 
+/** The "This season" view: this season's own play only, at its pace (Ville 2026-12-10). */
+function SeasonView({ v }: { v: PlayerValue }) {
+  if (v.realized_gar === null) return null;
+  const s = v.views.season;
+  return (
+    <p className="view-line">
+      <span className="so-far-label">This season only</span>{" "}
+      {s ? (
+        <>
+          <CategoryBadge category={s.category} /> value <strong>{money(s.value)}</strong> at this pace
+          <span className={Number(s.surplus) >= 0 ? "pos" : "neg"}> ({signedMoney(s.surplus)})</span>
+          <span className="muted"> · {num(s.gar, 1)} GAR pace, no history</span>
+        </>
+      ) : (
+        <span className="muted">Too early: under a quarter of his usual ice time played</span>
+      )}
+    </p>
+  );
+}
+
 export function ValueCard({ v }: { v: PlayerValue }) {
   if (v.status !== "valued") {
     return (
@@ -62,6 +82,7 @@ export function ValueCard({ v }: { v: PlayerValue }) {
           )}
         </p>
       )}
+      <SeasonView v={v} />
       <IntervalBar low={Number(v.value_low)} high={Number(v.value_high)} value={Number(v.value)} capHit={Number(v.cap_hit)} />
       <h3 className="sub">What drives it <span className="muted">(goals above replacement)</span></h3>
       <ul className="factors">

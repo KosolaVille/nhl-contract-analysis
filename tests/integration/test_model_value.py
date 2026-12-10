@@ -112,8 +112,21 @@ def test_eval_round_trip_uses_registry_then_season_report_position(make_database
                            1000000, 'Fair', %s, %s)""",
                 (cid, pid, Jsonb([]), Jsonb({})),
             )
+            if pid == 1:  # only the centre has played enough for a "This season" view
+                conn.execute(
+                    """INSERT INTO model.contract_value_view (contract_id, season_id, view,
+                           player_id, cap_hit, gar, gar_low, gar_high, value, value_low,
+                           value_high, surplus, category, factors, components)
+                       VALUES (%s, 20262027, 'season', 1, 3000000, -2, -6, 2, 775000,
+                               775000, 1500000, -2225000, 'Dead money', %s, %s)""",
+                    (cid, Jsonb([]), Jsonb({})),
+                )
         rows = {r.name: r.position_group for r in load_valued_rows(conn, 20262027)}
         assert rows == {"Reg Center": "F", "Report Defence": "D"}
+        season = load_valued_rows(conn, 20262027, view="season")
+        assert [(r.name, r.category) for r in season] == [("Reg Center", "Dead money")]
+        eye = evaluate(list(load_valued_rows(conn, 20262027)), {"Reg Center": "Dead money"}, season)
+        assert eye["eye_hits"] == 1 and eye["eye_view"] == "season"
 
         metrics = evaluate(list(load_valued_rows(conn, 20262027)))
         assert metrics["categories_D"] == {"Fair": 1}

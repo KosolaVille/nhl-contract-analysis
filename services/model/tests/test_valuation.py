@@ -306,3 +306,31 @@ def test_old_toi_pace_lets_an_old_players_shrinking_role_count_like_his_rates():
     young = project(history, 20262027, rel, 0.2, current=now, progress=0.3, old_toi_pace=True)
     young_base = project(history, 20262027, rel, 0.2, current=now, progress=0.3)
     assert young.toi_sec == young_base.toi_sec
+
+
+def test_season_view_is_this_seasons_play_at_its_pace_and_waits_for_enough_ice_time():
+    from nhl_model.valuation import MIN_SEASON_SHARE, season_projection
+
+    rel = Reliability(
+        weight={("F", "ev_offense"): 1.0},
+        mean={("F", c): 0.0 for c in COMPONENTS},
+        replacement={"F": 0.0},
+    )
+    history = [_row(s, 1.0) for s in (20232024, 20242025, 20252026)]  # 20 GAR a season
+    # A collapse: 40 % of the season played, 6 h at a quarter of the usual rate.
+    now = _row(20262027, 0.25, toi=6 * 3600)
+    p = project(history, 20262027, rel, sigma_per60=0.2, current=now, progress=0.4)
+    s = season_projection(p, 0.4, sigma_per60=0.2)
+    # No history: 1.5 GAR so far / 0.4 of the season = 3.75 GAR on a 15 h pace.
+    assert s.gar == pytest.approx(1.5 / 0.4)
+    assert s.toi_sec == pytest.approx(15 * 3600)
+    assert s.gar < p.gar  # the projection still leans on his 20-GAR past
+    assert s.components["ev_offense"] == pytest.approx(1.5 / 0.4)
+    assert s.gar_high - s.gar == pytest.approx(1.645 * 0.2 * 15 * 0.6, abs=1e-2)
+    # Too early: 2 h played, under a quarter of his expected 0.6 x 20 h + 0.4 x 5 h = 14 h.
+    few = _row(20262027, 1.0, toi=2 * 3600)
+    early = project(history, 20262027, rel, sigma_per60=0.2, current=few, progress=0.4)
+    assert few.toi_all_sec < MIN_SEASON_SHARE * early.toi_sec
+    assert season_projection(early, 0.4, 0.2) is None
+    # Before the season (no current row) there is no season view.
+    assert season_projection(project(history, 20262027, rel, 0.2), 0.4, 0.2) is None
