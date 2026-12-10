@@ -8,6 +8,7 @@ from nhl_model.gar import (
     components,
     replacement_pool,
     season_gar,
+    with_rapm,
 )
 
 S = 20242025
@@ -198,3 +199,13 @@ def test_d_offence_floor_only_lifts_defencemen():
     assert floor[1]["shooting"] == 0 and floor[1]["playmaking"] == 0
     assert floor[2]["shooting"] == base[2]["shooting"] > 0  # above average: unchanged
     assert floor[3] == base[3]  # forwards untouched
+
+
+def test_rapm_ev_replaces_on_off_with_rapm_times_5v5_hours():
+    rows = with_rapm([skater(1, toi5=7200.0), skater(2)], {1: (0.3, -0.2)})
+    assert rows[1].rapm_xgf60 is None
+    c = components(rows[0], {}, Params(rapm_ev=True))
+    assert c["ev_offense"] == pytest.approx(0.6)  # 0.3 per 60 x 2 h
+    assert c["ev_defense"] == pytest.approx(0.4)  # 0.2 fewer against per 60 x 2 h
+    off = components(rows[0], {}, Params())
+    assert off["ev_offense"] == 0.0  # the candidate is off by default

@@ -117,3 +117,26 @@ Refinements:
 - The market fit is also run with a youth term (years under 26 at signing). Teams pay
   young RFAs for growth the projection cannot see; without the term that premium leaks
   into the RFA coefficient and makes "RFA saving" negative. The run prints both fits.
+
+# 5v5 RAPM (Ville 2026-12-10)
+
+    uv run nhl-model rapm --from-season 20152016 --to-season 20262027
+    uv run nhl-model backtest-impact          # prints rapm_ev for all, F and D
+
+Built from the game feeds (`nhl-ingest games`, `nhl-ingest moneypuck-shots`, see
+data-sources.md). Method in `nhl_model/rapm.py`: 5v5 stints cut at every line change and
+faceoff, MoneyPuck xG per shot, two weighted rows per stint (each team attacking), ridge
+on players with lambda by five-fold cross-validation over games; home ice, zone start
+(O/D/N faceoff or on the fly) and score state (-2..+2) as unpenalized covariates.
+Results: `model.skater_rapm` (xgf60, xga60 per player and season) and `model.rapm_build`
+(lambda, covariates, data checks).
+
+The run prints two checks on the join of MoneyPuck shots to NHL shifts, and warns if
+either fails: MoneyPuck goals found in the play-by-play at the same second (expect over
+90 %) and MoneyPuck 5v5 shots that fall in a 5v5 stint (expect over 90 %).
+
+Candidate `rapm_ev` (off by default): ev_offense = xgf60 x 5v5 hours, ev_defense =
+-xga60 x 5v5 hours, in place of the on/off share; players without RAPM keep on/off.
+`backtest-impact` judges it against the next season's actual on-ice impact. To test it
+in the eval gate as well: `nhl-model gar --rapm-ev ...`, then `nhl-model value`.
+It goes public only if it passes and Ville approves.

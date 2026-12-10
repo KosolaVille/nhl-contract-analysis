@@ -15,6 +15,7 @@ from dataclasses import asdict
 from nhl_core.config import get_settings
 from nhl_core.db import connect
 
+from nhl_model import rapm
 from nhl_model.aging import candidates
 from nhl_model.backtest import (
     compare,
@@ -28,18 +29,28 @@ from nhl_model.backtest import (
     toi_prior_projector,
 )
 from nhl_model.evaluate import corr as _eval_corr
-from nhl_model.gar import DEPTH_RANKS, Params, role_levels, season_gar, with_role_replacement
+from nhl_model.gar import (
+    DEPTH_RANKS,
+    Params,
+    role_levels,
+    season_gar,
+    with_rapm,
+    with_role_replacement,
+)
 from nhl_model.pipeline import run as run_valuation
 from nhl_model.repository import (
     build_season,
     complete_seasons_only,
+    iter_rapm_games,
     last_eval,
     load_birth_dates,
     load_caps,
     load_contracts,
     load_gar,
     load_gar_params,
+    load_goalie_ids,
     load_names,
+    load_rapm,
     load_skater_seasons,
     load_stat_samples,
     load_valued_rows,
@@ -48,6 +59,7 @@ from nhl_model.repository import (
     save_features,
     save_gar,
     save_gar_build,
+    save_rapm,
     save_values,
     season_progress,
 )
@@ -167,6 +179,85 @@ def season_range(first: int, last: int) -> list[int]:
     return [y * 10000 + y + 1 for y in range(first // 10000, last // 10000 + 1)]
 
 
+def _run_rapm(conn, seasons: list[int], lam: float | None) -> None:
+    """Fit and save 5v5 RAPM per season; print the data checks."""
+    goalies = load_goalie_ids(conn)
+    for season_id in seasons:
+        stints: list[rapm.Stint] = []
+        diag = rapm.GameDiagnostics()
+        games = 0
+        for game in iter_rapm_games(conn, season_id):
+            s, d = rapm.build_stints(game, goalies)
+            stints += s
+            diag.add(d)
+            games += 1
+        if not stints:
+            print(f"rapm {season_id}: no games with shift data, skipped")
+            continue
+        fit = rapm.fit(rapm.design(stints), lam)
+        shots = diag.shots_5v5 + diag.shots_unmatched
+        unmatched = diag.shots_unmatched / shots if shots else 0.0
+        goal_match = diag.goals_matched / diag.goals if diag.goals else 0.0
+        hours = diag.seconds_5v5 / 3600 / games
+        print(
+            f"rapm {season_id}: {games} games, {hours:.1f} h of 5v5 per game, "
+            f"{diag.shots_5v5} shots ({unmatched:.1%} unmatched), "
+            f"goals matched to play-by-play {goal_match:.1%}, lambda {fit.lam:g}, "
+            f"{len(fit.xgf60)} players"
+        )
+        # checks on the data join: MoneyPuck time vs NHL times, and 5v5 per game
+        if goal_match < 0.9 or unmatched > 0.1 or not 0.6 < hours < 1.0:
+            print("  WARNING: the shot/shift join looks wrong; check before using this season")
+        print("  covariates: " + ", ".join(f"{k} {v:+.3f}" for k, v in fit.covariates.items()))
+        save_rapm(
+            conn,
+            season_id,
+            fit,
+            games,
+            {
+                **{k: v for k, v in vars(diag).items()},
+                "intercept": fit.intercept,
+                "covariates": fit.covariates,
+                "cv_error": {str(k): v for k, v in fit.cv_error.items()},
+            },
+        )
+
+
+def _impact_rapm(conn, gar, raw, impact, base) -> None:
+    """rapm_ev candidate (Ville 2026-12-10): the impact test for all skaters, F and D."""
+    season_rapm = load_rapm(conn)
+    if not season_rapm:
+        print("rapm_ev: no RAPM rows (run nhl-model rapm), skipped")
+        return
+    missing = [sid for sid in raw if sid not in season_rapm]
+    if missing:
+        print(f"rapm_ev: no RAPM for seasons {missing}; they keep on/off")
+    params = Params(rapm_ev=True)
+    alt = {
+        sid: season_gar(with_rapm(rows, season_rapm.get(sid, {})), params)
+        for sid, rows in raw.items()
+    }
+    cand = measured_with(alt, lambda g: shrunk_projector(reliability(g)))
+    avg = lambda v: sum(v) / len(v) if v else float("nan")  # noqa: E731
+    for label, pos in (("all", None), ("F", "F"), ("D", "D")):
+        sub = (
+            gar
+            if pos is None
+            else {s: [r for r in rows if r.position_group == pos] for s, rows in gar.items()}
+        )
+        res = compare_impact(base, cand, sub, impact)
+        cs = [c for _, c in res.seasons.values() if c is not None]
+        bs = [b for b, _ in res.seasons.values() if b is not None]
+        print(
+            f"{'rapm_ev ' + label:<34} corr {avg(cs):.3f} vs {avg(bs):.3f}  "
+            f"wins {res.wins}/{len(res.seasons)}  passed={res.passed}"
+        )
+        suffix = "" if pos is None else f",{pos}"
+        save_backtest(
+            conn, "rapm_ev", f"reliability_shrinkage(impact{suffix})", res, asdict(params)
+        )
+
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     parser = argparse.ArgumentParser(prog="nhl-model")
@@ -190,6 +281,17 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="candidate: a defenceman's shooting and playmaking only add",
     )
+    g.add_argument(
+        "--rapm-ev",
+        action="store_const",
+        const=True,
+        default=None,
+        help="candidate: ev_offense/ev_defense from 5v5 RAPM (run nhl-model rapm first)",
+    )
+    rp = sub.add_parser("rapm", help="5v5 RAPM per season from shift charts and MoneyPuck shots")
+    rp.add_argument("--from-season", type=int, default=20152016)
+    rp.add_argument("--to-season", type=int, required=True)
+    rp.add_argument("--lambda", dest="lam", type=float, help="fixed ridge penalty (default: CV)")
     sub.add_parser("backtest", help="Reliability-shrunk projection vs naive, 2018-19..2025-26")
     sub.add_parser(
         "backtest-impact",
@@ -267,14 +369,23 @@ def main(argv: list[str] | None = None) -> int:
                     "goals_per_block": args.goals_per_block,
                     "goals_per_dz_start": args.goals_per_dz_start,
                     "d_offence_floor": args.d_offence_floor,
+                    "rapm_ev": args.rapm_ev,
                 }
                 params = Params(**{k: v for k, v in chosen.items() if v is not None})
-                n = save_gar(conn, season_gar(load_skater_seasons(conn, season_id), params))
+                rows = load_skater_seasons(conn, season_id)
+                if params.rapm_ev:
+                    season_rapm = load_rapm(conn).get(season_id, {})
+                    if not season_rapm:
+                        logging.warning("gar %s: no RAPM rows, on/off used", season_id)
+                    rows = with_rapm(rows, season_rapm)
+                n = save_gar(conn, season_gar(rows, params))
                 default = asdict(Params())
                 save_gar_build(
                     conn, season_id, {k: v for k, v in asdict(params).items() if v != default[k]}
                 )
                 logging.info("gar %s: %d skaters", season_id, n)
+        elif args.cmd == "rapm":
+            _run_rapm(conn, season_range(args.from_season, args.to_season), args.lam)
         elif args.cmd == "backtest":
             gar = complete_seasons_only(conn, load_gar(conn))
             rel = reliability(gar)
@@ -401,6 +512,7 @@ def main(argv: list[str] | None = None) -> int:
             save_backtest(
                 conn, "d_offence_floor", "reliability_shrinkage(impact,D)", res, asdict(params)
             )
+            _impact_rapm(conn, gar, raw, impact, base)
         elif args.cmd == "eval":
             _run_eval(conn, args.season, {"source": "eval"}, save=args.save)
         elif args.cmd == "value":

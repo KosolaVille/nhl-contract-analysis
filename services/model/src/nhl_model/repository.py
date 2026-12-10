@@ -19,6 +19,7 @@ from nhl_model.features import (
     previous_seasons,
 )
 from nhl_model.gar import COMPONENTS, GarRow, SituationRow, SkaterSeason
+from nhl_model.rapm import EventIn, GameIn, ShiftIn, ShotIn
 from nhl_model.valuation import Z90, Market, Projection, ToDate, Valuation, WholeContract
 
 
@@ -632,3 +633,107 @@ def save_eval(
     ).fetchone()
     conn.commit()
     return row["run_id"]
+
+
+# ------------------------------------------------------------------ RAPM (2026-12-10)
+def rapm_seasons(conn: psycopg.Connection) -> list[int]:
+    """Seasons with loaded game feeds."""
+    rows = conn.execute(
+        "SELECT DISTINCT season_id FROM core.nhl_game_feed"
+        " WHERE status = 'ok' AND game_type = 2 ORDER BY 1"
+    ).fetchall()
+    return [r["season_id"] for r in rows]
+
+
+def load_goalie_ids(conn: psycopg.Connection) -> set[int]:
+    rows = conn.execute(
+        "SELECT player_id FROM core.moneypuck_goalie_season"
+        " UNION SELECT player_id FROM core.nhl_goalie_season"
+    ).fetchall()
+    return {r["player_id"] for r in rows}
+
+
+def iter_rapm_games(conn: psycopg.Connection, season_id: int, batch: int = 200):
+    """The season's loaded regular-season games, as rapm.GameIn, a batch at a time
+    (a season holds about a million shifts)."""
+    games = conn.execute(
+        """SELECT game_id, home_team_id, away_team_id FROM core.nhl_game_feed
+            WHERE season_id = %s AND game_type = 2 AND status = 'ok'
+              AND home_team_id IS NOT NULL AND away_team_id IS NOT NULL
+            ORDER BY game_id""",
+        (season_id,),
+    ).fetchall()
+    for i in range(0, len(games), batch):
+        chunk = games[i : i + batch]
+        ids = [g["game_id"] for g in chunk]
+        shifts: dict[int, list] = defaultdict(list)
+        for r in conn.execute(
+            "SELECT game_id, player_id, team_id, period, start_sec, end_sec"
+            " FROM core.nhl_shift WHERE game_id = ANY(%s)",
+            (ids,),
+        ):
+            shifts[r["game_id"]].append(
+                ShiftIn(r["player_id"], r["team_id"], r["period"], r["start_sec"], r["end_sec"])
+            )
+        events: dict[int, list] = defaultdict(list)
+        for r in conn.execute(
+            "SELECT game_id, game_sec, type_key, owner_team_id, zone_code FROM core.nhl_pbp_event"
+            " WHERE game_id = ANY(%s) AND type_key IN ('faceoff', 'goal')",
+            (ids,),
+        ):
+            events[r["game_id"]].append(
+                EventIn(r["game_sec"], r["type_key"], r["owner_team_id"], r["zone_code"])
+            )
+        shots: dict[int, list] = defaultdict(list)
+        for r in conn.execute(
+            "SELECT game_id, game_sec, is_home, x_goal, home_skaters, away_skaters, empty_net,"
+            " event FROM core.moneypuck_shot WHERE game_id = ANY(%s) AND game_type = 2",
+            (ids,),
+        ):
+            shots[r["game_id"]].append(
+                ShotIn(
+                    r["game_sec"], r["is_home"], float(r["x_goal"]), r["home_skaters"],
+                    r["away_skaters"], r["empty_net"], r["event"] == "GOAL",
+                )
+            )  # fmt: skip
+        for g in chunk:
+            gid = g["game_id"]
+            yield GameIn(
+                gid, g["home_team_id"], g["away_team_id"], shifts[gid], events[gid], shots[gid]
+            )
+
+
+def save_rapm(conn: psycopg.Connection, season_id: int, fit, games: int, diagnostics: dict) -> int:
+    conn.execute("DELETE FROM model.skater_rapm WHERE season_id = %s", (season_id,))
+    with conn.cursor() as cur:
+        cur.executemany(
+            "INSERT INTO model.skater_rapm (player_id, season_id, toi_sec, xgf60, xga60)"
+            " VALUES (%s, %s, %s, %s, %s)",
+            [
+                (
+                    p,
+                    season_id,
+                    fit.toi_sec.get(p, 0),
+                    round(fit.xgf60[p], 4),
+                    round(fit.xga60[p], 4),
+                )
+                for p in fit.xgf60
+            ],  # fmt: skip
+        )
+    conn.execute(
+        """INSERT INTO model.rapm_build (season_id, lambda, games, diagnostics)
+           VALUES (%s, %s, %s, %s)
+           ON CONFLICT (season_id) DO UPDATE SET lambda = EXCLUDED.lambda,
+               games = EXCLUDED.games, diagnostics = EXCLUDED.diagnostics, built_at = now()""",
+        (season_id, fit.lam, games, Jsonb(diagnostics)),
+    )
+    conn.commit()
+    return len(fit.xgf60)
+
+
+def load_rapm(conn: psycopg.Connection) -> dict[int, dict[int, tuple[float, float]]]:
+    """season -> player -> (xgf60, xga60)."""
+    out: dict[int, dict[int, tuple[float, float]]] = defaultdict(dict)
+    for r in conn.execute("SELECT player_id, season_id, xgf60, xga60 FROM model.skater_rapm"):
+        out[r["season_id"]][r["player_id"]] = (float(r["xgf60"]), float(r["xga60"]))
+    return dict(out)

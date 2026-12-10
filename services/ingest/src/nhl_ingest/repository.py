@@ -392,6 +392,10 @@ def replace_moneypuck_shots(
         "DELETE FROM core.moneypuck_shot WHERE season_id = %s AND game_type = ANY(%s)",
         (season_id, sorted(game_types)),
     )
+    return _copy_shots(conn, shots)
+
+
+def _copy_shots(conn: psycopg.Connection, shots: list) -> int:
     cols = (
         "season_id, game_id, shot_id, game_type, period, game_sec, event, team_code, is_home,"
         " home_skaters, away_skaters, x_goal, shooter_id, empty_net, home_goals, away_goals"
