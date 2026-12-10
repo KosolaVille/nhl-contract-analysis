@@ -97,21 +97,28 @@ def project(
     pos = (used[0][2] if used else current).position_group
     wsum = sum(w for w, _, _ in used)
 
-    def blend(value) -> float:
-        prior = sum(w * per60(value(r), r.toi_all_sec) for w, _, r in used) / wsum if used else 0.0
-        if a == 0.0:
-            return prior
-        now = per60(value(current), current.toi_all_sec)
-        return now if not used else (1 - a) * prior + a * now
-
     # Expected full-season ice time: plain season weights, so a short season pulls it down.
     toi = (
         sum(base * r.toi_all_sec for _, base, r in used) / sum(base for _, base, _ in used)
         if used
         else 0.0
     )
+    # This season's rates weigh as much as the share of it played, but only as far as the
+    # player has played it: a few minutes back from injury barely move them.
+    now_w = a
+    if a > 0.0 and used and toi > 0:
+        now_w = min(a, current.toi_all_sec / toi)
+
+    def blend(value) -> float:
+        prior = sum(w * per60(value(r), r.toi_all_sec) for w, _, r in used) / wsum if used else 0.0
+        if a == 0.0:
+            return prior
+        now = per60(value(current), current.toi_all_sec)
+        return now if not used else (1 - now_w) * prior + now_w * now
+
     if a > 0.0:
         pace = current.toi_all_sec / a
+        # Ice time is a role, not a noisy rate: it moves with the share of the season.
         toi = pace if not used else (1 - a) * toi + a * pace
     full_hours = toi / 3600
     rest_hours = full_hours * (1 - a)
