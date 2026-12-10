@@ -535,6 +535,11 @@ def contract_to_date(
     return ToDate(gar, value, paid, seasons, comps)
 
 
+# Q2 (Ville 2026-12-10): measured play has no interval, so a season just under replacement
+# (Larsson -0.08, Borgen -0.23 GAR) read as Dead money. Dead money needs a clear deficit.
+TO_DATE_DEAD_GAR = -1.0
+
+
 def to_date_valuation(t: ToDate, cap_hit: float, min_salary: float, n_factors: int = 4):
     """A Valuation per season (value and surplus divided by the seasons), so contracts of
     different ages compare on one scale; the category is set by relative_categories.
@@ -542,7 +547,7 @@ def to_date_valuation(t: ToDate, cap_hit: float, min_salary: float, n_factors: i
     per = t.value / t.seasons
     surplus = t.surplus / t.seasons
     factors = sorted(t.components.items(), key=lambda kv: abs(kv[1]), reverse=True)
-    dead = t.gar_per_season <= 0 and cap_hit > 2 * min_salary
+    dead = t.gar_per_season <= TO_DATE_DEAD_GAR and cap_hit > 2 * min_salary
     return Valuation(
         value=round(per),
         value_low=round(per),

@@ -38,6 +38,7 @@ from nhl_model.repository import (
     load_caps,
     load_contracts,
     load_gar,
+    load_gar_params,
     load_names,
     load_skater_seasons,
     load_stat_samples,
@@ -46,6 +47,7 @@ from nhl_model.repository import (
     save_eval,
     save_features,
     save_gar,
+    save_gar_build,
     save_values,
     season_progress,
 )
@@ -181,6 +183,13 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--hd-extra", type=float, default=None, help="defence: high-danger xGA")
     g.add_argument("--goals-per-block", type=float, default=None, help="defence: blocks")
     g.add_argument("--goals-per-dz-start", type=float, default=None, help="defence: DZ starts")
+    g.add_argument(
+        "--d-offence-floor",
+        action="store_const",
+        const=True,
+        default=None,
+        help="candidate: a defenceman's shooting and playmaking only add",
+    )
     sub.add_parser("backtest", help="Reliability-shrunk projection vs naive, 2018-19..2025-26")
     sub.add_parser(
         "backtest-impact",
@@ -234,9 +243,14 @@ def main(argv: list[str] | None = None) -> int:
                     "hd_extra": args.hd_extra,
                     "goals_per_block": args.goals_per_block,
                     "goals_per_dz_start": args.goals_per_dz_start,
+                    "d_offence_floor": args.d_offence_floor,
                 }
                 params = Params(**{k: v for k, v in chosen.items() if v is not None})
                 n = save_gar(conn, season_gar(load_skater_seasons(conn, season_id), params))
+                default = asdict(Params())
+                save_gar_build(
+                    conn, season_id, {k: v for k, v in asdict(params).items() if v != default[k]}
+                )
                 logging.info("gar %s: %d skaters", season_id, n)
         elif args.cmd == "backtest":
             gar = complete_seasons_only(conn, load_gar(conn))
@@ -351,6 +365,19 @@ def main(argv: list[str] | None = None) -> int:
                     f"wins {res.wins}/{len(res.seasons)}  passed={res.passed}"
                 )
                 save_backtest(conn, name, "reliability_shrinkage(impact,D)", res, asdict(params))
+            # Q1 (Ville 2026-12-10): a defenceman's shooting and playmaking only add.
+            params = Params(d_offence_floor=True)
+            alt = {sid: season_gar(rows, params) for sid, rows in raw.items()}
+            cand = measured_with(alt, lambda g: shrunk_projector(reliability(g)))
+            res = compare_impact(base, cand, d_gar, impact)
+            cs = [c for _, c in res.seasons.values() if c is not None]
+            print(
+                f"{'d_offence_floor':<34} D corr {avg(cs):.3f} vs {avg(bs):.3f}  "
+                f"wins {res.wins}/{len(res.seasons)}  passed={res.passed}"
+            )
+            save_backtest(
+                conn, "d_offence_floor", "reliability_shrinkage(impact,D)", res, asdict(params)
+            )
         elif args.cmd == "eval":
             _run_eval(conn, args.season, {"source": "eval"}, save=args.save)
         elif args.cmd == "value":
@@ -430,6 +457,7 @@ def main(argv: list[str] | None = None) -> int:
                     "d_price_mult": args.d_price_mult,
                     "logics": sorted(logics),
                     "price_by_position": args.price_by_position,
+                    "gar_params": load_gar_params(conn),
                 },
             )
             mults = [float(x) for x in args.compare_d_price.split(",") if x.strip()]

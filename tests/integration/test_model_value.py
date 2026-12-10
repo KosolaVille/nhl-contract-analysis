@@ -149,3 +149,19 @@ def test_eval_round_trip_uses_registry_then_season_report_position(make_database
         save_eval(conn, 20262027, {**metrics, "eye_hits": 5}, cand, "c1")
         assert last_eval(conn, 20262027)["eye_hits"] == 5
         assert last_eval(conn, 20262027, baseline=True)["eye_hits"] == 6
+        # The run above has no gar_params (saved before it existed) and counts as the
+        # baseline; a run that records the default GAR ({}) does too.
+        save_eval(conn, 20262027, {**metrics, "eye_hits": 7}, {**base, "gar_params": {}}, "b2")
+        assert last_eval(conn, 20262027, baseline=True)["eye_hits"] == 7
+        # A candidate GAR build is not the baseline either.
+        gar_cand = {**base, "gar_params": {"d_offence_floor": True}}
+        save_eval(conn, 20262027, {**metrics, "eye_hits": 9}, gar_cand, "g1")
+        assert last_eval(conn, 20262027, baseline=True)["eye_hits"] == 7
+
+        # The GAR build record: re-running with defaults resets a season to {}.
+        from nhl_model.repository import load_gar_params, save_gar_build
+
+        save_gar_build(conn, 20252026, {"d_offence_floor": True})
+        assert load_gar_params(conn) == {"d_offence_floor": True}
+        save_gar_build(conn, 20252026, {})
+        assert load_gar_params(conn) == {}

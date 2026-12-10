@@ -76,6 +76,12 @@ class Params:
     # 0.8: the only weight that passed backtest-impact (7/8 seasons, 2026-12-10).
     credit_per_ixg: float = 0.8
     goals_per_primary_assist: float = 0.5
+    # Candidate Q1 (Ville 2026-12-10): a defenceman's shooting and playmaking only add.
+    # Defensive defencemen lost 3-9 GAR for shooting and passing below the D average with
+    # nothing to offset it, since the defensive side barely registers. The replacement pool
+    # is floored too, so the D replacement level rises and part of the lift goes. Off until
+    # backtest-impact (D) and eval accept it.
+    d_offence_floor: bool = False
 
     @property
     def defence_merits(self) -> bool:
@@ -223,6 +229,9 @@ def components(
     def above_average(name: str, value: float) -> float:
         return value - avg.get(name, {}).get(r.position_group, 0.0) * hours
 
+    def floor(goals: float) -> float:
+        return max(goals, 0.0) if params.d_offence_floor and r.position_group == "D" else goals
+
     pp_f, _ = effect("5on4")
     _, pk_a = effect("4on5")
     return {
@@ -241,8 +250,10 @@ def components(
         "hd_defense": hd,
         "blocks": above_average("blocks", r.blocks) * params.goals_per_block,
         "usage": above_average("net_dz", _net_dz(r)) * params.goals_per_dz_start,
-        "shooting": above_average("ixg", r.xgoals) * params.credit_per_ixg,
-        "playmaking": above_average("a1", r.primary_assists) * params.goals_per_primary_assist,
+        "shooting": floor(above_average("ixg", r.xgoals) * params.credit_per_ixg),
+        "playmaking": floor(
+            above_average("a1", r.primary_assists) * params.goals_per_primary_assist
+        ),
     }
 
 

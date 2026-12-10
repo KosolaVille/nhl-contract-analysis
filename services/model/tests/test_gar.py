@@ -182,3 +182,19 @@ def test_role_replacement_never_lowers_the_bar():
     lv = {"F": RoleLevel(fringe=-0.5, depth=-0.9, depth_hours=10)}
     (r,) = with_role_replacement([_grow(1, "AAA", 20, 0.0)], lv)
     assert r.gar == pytest.approx(10.0)
+
+
+def test_d_offence_floor_only_lifts_defencemen():
+    # Two D and two F; the low shooter of each position sits below his position average.
+    rows = [
+        skater(1, pos="D", xgoals=1.0, primary_assists=1.0),
+        skater(2, pos="D", xgoals=5.0, primary_assists=5.0),
+        skater(3, pos="F", xgoals=1.0, primary_assists=1.0),
+        skater(4, pos="F", xgoals=5.0, primary_assists=5.0),
+    ]
+    base = {r.player_id: r.components for r in season_gar(rows)}
+    floor = {r.player_id: r.components for r in season_gar(rows, Params(d_offence_floor=True))}
+    assert base[1]["shooting"] < 0 and base[1]["playmaking"] < 0
+    assert floor[1]["shooting"] == 0 and floor[1]["playmaking"] == 0
+    assert floor[2]["shooting"] == base[2]["shooting"] > 0  # above average: unchanged
+    assert floor[3] == base[3]  # forwards untouched
