@@ -81,7 +81,8 @@ export function NhlMap() {
 
   return (
     <section className="map-section" aria-label="NHL teams on a map">
-      <div className="division-filter" role="group" aria-label="Filter by division">
+      <div className="division-filter" role="group" aria-label="Highlight a division on the map">
+        <span className="division-label">Map division</span>
         <button className={division === null ? "chip active" : "chip"} onClick={() => setDivision(null)}>
           All teams
         </button>

@@ -17,3 +17,9 @@ export function SurplusCell({ surplus, category }: { surplus: string | number; c
     </td>
   );
 }
+
+/** Surplus as a short signed figure, for compact lists. */
+export function SurplusBadge({ surplus }: { surplus: string | number }) {
+  const n = Number(surplus);
+  return <strong className={`surplus-badge ${n >= 0 ? "pos" : "neg"}`}>{signedMoneyShort(n)}</strong>;
+}

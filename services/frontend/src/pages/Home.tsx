@@ -1,14 +1,15 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import { getCached, getJson, useApi, type ContractValueRow, type CurrentContract, type Team } from "../api";
+import { Link, useSearchParams } from "react-router-dom";
+import { getCached, getJson, useApi, type ContractValueRow, type CurrentContract, type ModelInfo, type Team } from "../api";
 import { ContractTable } from "../components/ContractTable";
 import { NhlMap } from "../components/NhlMap";
 import { PlayerSearch } from "../components/PlayerSearch";
 import { Status } from "../components/Status";
 import { ValueTable } from "../components/ValueTable";
+import { Avatar } from "../components/RowCells";
+import { SurplusBadge } from "../components/SurplusCell";
 
 type Tab = "best" | "worst" | "cap";
-type View = "contract" | "projection" | "season" | "to_date";
+export type View = "contract" | "projection" | "season" | "to_date";
 const VIEWS: { id: View; label: string; title: string }[] = [
   { id: "contract", label: "Whole contract", title: "The whole contract: seasons played as they happened, the rest projected with the aging curve, per season" },
   { id: "projection", label: "Projection", title: "Full-season projection: this season blended with the last three" },
@@ -23,14 +24,52 @@ const TABS: { id: Tab; label: string }[] = [
 ];
 
 export function Home() {
-  const [tab, setTab] = useState<Tab>("best");
-  const [position, setPosition] = useState("");
-  const [team, setTeam] = useState("");
-  const [category, setCategory] = useState("");
-  const [status, setStatus] = useState("");
-  const [includeElc, setIncludeElc] = useState(false);
-  const [view, setView] = useState<View>("contract");
-  const [size, setSize] = useState(25);
+  // Every list setting lives in the URL, so "back" from a player page and shared links keep them.
+  const [params, setParams] = useSearchParams();
+  const pick = <T extends string>(key: string, allowed: readonly T[], fallback: T): T => {
+    const v = params.get(key) as T | null;
+    return v && allowed.includes(v) ? v : fallback;
+  };
+  const tab = pick<Tab>("tab", ["best", "worst", "cap"], "best");
+  const view = pick<View>("view", VIEWS.map((v) => v.id), "contract");
+  const size = SIZES.includes(Number(params.get("top"))) ? Number(params.get("top")) : 25;
+  const position = pick("pos", ["", "F", "D"], "");
+  const team = params.get("team") ?? "";
+  const category = pick("rating", ["", "Bargain", "Good value", "Fair", "Overpay", "Dead money"], "");
+  const status = pick("signed", ["", "UFA", "RFA"], "");
+  const includeElc = params.get("elc") === "1";
+  const set = (key: string, value: string | number | boolean) => {
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        const v = typeof value === "boolean" ? (value ? "1" : "") : String(value);
+        const isDefault = v === "" || (key === "tab" && v === "best") || (key === "view" && v === "contract") || (key === "top" && v === "25");
+        if (isDefault) next.delete(key);
+        else next.set(key, v);
+        return next;
+      },
+      { replace: true, preventScrollReset: true },
+    );
+  };
+  const setTab = (v: Tab) => set("tab", v);
+  const setView = (v: View) => set("view", v);
+  const setSize = (v: number) => set("top", v);
+  const setPosition = (v: string) => set("pos", v);
+  const setTeam = (v: string) => set("team", v);
+  const setCategory = (v: string) => set("rating", v);
+  const setStatus = (v: string) => set("signed", v);
+  const setIncludeElc = (v: boolean) => set("elc", v);
+  const filtered = Boolean(position || team || category || status || includeElc);
+  const clearFilters = () =>
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        for (const k of ["pos", "team", "rating", "signed", "elc"]) next.delete(k);
+        return next;
+      },
+      { replace: true, preventScrollReset: true },
+    );
+  const model = useApi("model", () => getCached<ModelInfo>("/model"));
   const teams = useApi("teams", () => getCached<Team[]>("/teams"));
 
   const valueKey = tab === "cap" ? null : `values:${view}:${size}:${tab}:${position}:${team}:${category}:${status}:${includeElc}`;
@@ -54,15 +93,18 @@ export function Home() {
   return (
     <>
       <section className="hero">
+        <div className="hero-top">
         <div className="hero-text">
           <h1>Is that contract worth it?</h1>
-          <p className="muted">Stats, cap hits and a contract value estimate for every NHL player. Pick a team on the map or search a player.</p>
+          <p className="muted">Stats and cap hits for every NHL player, and a value estimate for every skater contract. Pick a team on the map or search a player.</p>
           <PlayerSearch />
+        </div>
+        <Spotlight />
         </div>
         <NhlMap />
       </section>
 
-      <section className="card">
+      <section className="card" id="rankings">
         <div className="card-head">
           <div className="tabs" role="tablist">
             {TABS.map((t) => (
@@ -121,13 +163,28 @@ export function Home() {
         </div>
         {tab === "cap" ? (
           <>
+            <ListSummary count={contracts.data?.length} parts={["Current cap hits", position === "F" ? "Forwards" : position === "D" ? "Defense" : "", includeElc ? "Incl. ELC" : ""]} filtered={Boolean(position || includeElc)} onClear={clearFilters} />
             <Status loading={contracts.loading} error={contracts.error} />
             {contracts.data && <ContractTable rows={contracts.data} />}
           </>
         ) : (
           <>
+            <ListSummary
+              count={values.data?.length}
+              parts={[
+                VIEWS.find((v) => v.id === view)!.label,
+                team && (teams.data?.find((t) => t.team_abbrev === team)?.name ?? team),
+                position === "F" ? "Forwards" : position === "D" ? "Defense" : "",
+                category,
+                status,
+                includeElc ? "Incl. ELC" : "",
+              ]}
+              filtered={filtered}
+              onClear={clearFilters}
+              model={model.data}
+            />
             <Status loading={values.loading} error={values.error} />
-            {values.data && <ValueTable rows={values.data} />}
+            {values.data && <ValueTable rows={values.data} view={view} />}
             <p className="source">
               {view === "season"
                 ? "Ranked by this season's own play at its pace, minus this season's cap hit. Players who have played under a quarter of their usual ice time are left out (too early). "
@@ -143,5 +200,63 @@ export function Home() {
         )}
       </section>
     </>
+  );
+}
+
+/** "25 contracts · Whole contract · Edmonton · Defense", a Clear button and the model's build facts. */
+function ListSummary({ count, parts, filtered, onClear, model }: {
+  count?: number;
+  parts: (string | false)[];
+  filtered: boolean;
+  onClear: () => void;
+  model?: ModelInfo;
+}) {
+  return (
+    <div className="list-summary">
+      <p aria-live="polite">
+        {count !== undefined && <strong>{count} {count === 1 ? "contract" : "contracts"}</strong>}
+        {parts.filter(Boolean).map((p) => <span key={String(p)}> · {p}</span>)}
+        {filtered && <button type="button" className="btn-link" onClick={onClear}>Clear filters</button>}
+      </p>
+      {model && (
+        <p className="muted small">
+          Model updated {new Date(model.built_at).toLocaleDateString("en-US", { month: "short", day: "numeric" })} · {model.n_valued} skater contracts valued · goalies not yet
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** The five best whole-contract values, in the hero, so the ranking shows on the first screen. */
+function Spotlight() {
+  const top = useApi("values:spotlight", () =>
+    getJson<ContractValueRow[]>("/values", { order: "best", view: "contract", include_elc: false, limit: 5 }),
+  );
+  return (
+    <aside className="spotlight" aria-label="Best value contracts">
+      <div className="spotlight-head">
+        <h2>Best value right now</h2>
+        <span className="muted small">Whole contract, per season</span>
+      </div>
+      {top.loading && <Status loading lines={5} />}
+      {top.data && (
+        <ol>
+          {top.data.map((r, i) => (
+            <li key={r.contract_id}>
+              <span className={`rank-chip rank-${i + 1}`}>{i + 1}</span>
+              <Link to={`/players/${r.player_id}?view=contract`} className="row-player">
+                <Avatar url={r.headshot_url} first={r.first_name} last={r.last_name} />
+                <span>{r.first_name} {r.last_name}</span>
+              </Link>
+              <span className="muted small">{r.team_abbrev}</span>
+              <SurplusBadge surplus={r.surplus} />
+            </li>
+          ))}
+        </ol>
+      )}
+      <a className="spotlight-more" href="#rankings" onClick={(e) => { e.preventDefault(); document.getElementById("rankings")?.scrollIntoView({ behavior: "smooth" }); }}>
+        Full ranking ↓
+      </a>
+    </aside>
   );
 }

@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { getCached, getJson, useApi, type Contract, type Player, type PlayerValue, type SeasonRates, type Team } from "../api";
 import { TeamLogo } from "../components/TeamLogo";
 import { CategoryBadge } from "../components/ValueTable";
@@ -8,8 +8,15 @@ import { Empty, PageSkeleton, Status } from "../components/Status";
 import { BreakEvenTable, ValueCard } from "../components/ValueCard";
 import { age, money, num, pct, positionName, season, toi } from "../format";
 
+const HERO_LABEL: Record<string, string> = {
+  contract: "Value / season, whole deal",
+  to_date: "Value / season so far",
+  season: "Value at this season's pace",
+};
+
 export function PlayerPage() {
   const { id } = useParams();
+  const [params] = useSearchParams();
   const player = useApi(`p:${id}`, () => getJson<Player>(`/players/${id}`));
   const contracts = useApi(`c:${id}`, () => getJson<Contract[]>(`/players/${id}/contracts`));
   const rates = useApi(`r:${id}`, () => getJson<SeasonRates[]>(`/players/${id}/season-rates`));
@@ -22,6 +29,14 @@ export function PlayerPage() {
   const v = value.data;
   const team = teams.data?.find((t) => t.team_abbrev === p.current_team_abbrev);
   const teamColor = p.current_team_abbrev ? accentColor(p.current_team_abbrev) : "#7fd3ff";
+  // The hero shows the same period the visitor picked on the list (default: whole contract).
+  const viewId = (["contract", "projection", "season", "to_date"] as const).find((x) => x === params.get("view")) ?? "contract";
+  const picked = viewId === "projection" ? null : v?.views?.[viewId];
+  const heroValue = picked?.value ?? v?.value ?? null;
+  const heroCategory = picked?.category ?? v?.category ?? null;
+  const heroLabel = picked
+    ? HERO_LABEL[viewId]
+    : `Value ${v?.season_id ? season(v.season_id) : "this season"}`;
   const initials = `${p.first_name?.[0] ?? ""}${p.last_name?.[0] ?? ""}`;
 
   return (
@@ -47,10 +62,10 @@ export function PlayerPage() {
         </div>
         <dl className="hero-stats">
           <div><dt>Cap hit</dt><dd>{current ? money(current.cap_hit) : "–"}</dd></div>
-          <div><dt>Model value</dt><dd>{v?.value ? money(v.value) : "–"}</dd></div>
+          <div><dt>{heroLabel}</dt><dd>{heroValue ? money(heroValue) : "–"}</dd></div>
           <div>
             <dt>Rating</dt>
-            <dd>{v?.category ? <CategoryBadge category={v.category} /> : <span className="muted">{v?.status === "goalie" ? "Goalie model soon" : "–"}</span>}</dd>
+            <dd>{heroCategory ? <CategoryBadge category={heroCategory} /> : <span className="muted">{v?.status === "goalie" ? "Goalie model soon" : "–"}</span>}</dd>
           </div>
           <div><dt>Signed through</dt><dd>{current ? season(current.start_season + (current.length_years - 1) * 10001) : "–"}</dd></div>
         </dl>
@@ -72,7 +87,7 @@ export function PlayerPage() {
             <p className="muted">No approved contract yet.</p>
           )}
         </section>
-        {value.data ? <ValueCard v={value.data} /> : (
+        {value.data ? <ValueCard v={value.data} view={viewId} /> : (
           <section className="card"><h2>Contract value</h2><Status loading={value.loading} error={value.error} /></section>
         )}
       </div>
