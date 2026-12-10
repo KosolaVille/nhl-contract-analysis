@@ -282,6 +282,10 @@ SEASON_REPORT_TABLES = {
         "core.moneypuck_goalie_season",
         {"player_id", "season_id", "game_type", "situation"},
     ),
+    "MoneyPuckLine": (
+        "core.moneypuck_line",
+        {"season_id", "game_type", "team", "line_id", "situation"},
+    ),
 }
 
 
@@ -298,3 +302,100 @@ def upsert_report_rows(conn: psycopg.Connection, rows: list) -> int:
         dicts.append(d)
     _upsert(conn, table, list(dicts[0].keys()), keys, dicts)
     return len(rows)
+
+
+# ---------------------------------------------------------- game feeds (RAPM)
+def loaded_game_ids(conn: psycopg.Connection, season_id: int, game_type: int) -> set[int]:
+    rows = conn.execute(
+        "SELECT game_id FROM core.nhl_game_feed"
+        " WHERE season_id = %s AND game_type = %s AND status = 'ok'",
+        (season_id, game_type),
+    ).fetchall()
+    return {r["game_id"] for r in rows}
+
+
+def replace_game_feed(
+    conn: psycopg.Connection,
+    game_id: int,
+    season_id: int,
+    game_type: int,
+    home_team_id: int | None,
+    away_team_id: int | None,
+    shifts: list,
+    events: list,
+    status: str,
+    note: str | None = None,
+) -> None:
+    """Replace one game's shifts and events and record the load. Caller commits."""
+    conn.execute("DELETE FROM core.nhl_shift WHERE game_id = %s", (game_id,))
+    conn.execute("DELETE FROM core.nhl_pbp_event WHERE game_id = %s", (game_id,))
+    with conn.cursor() as cur:
+        with cur.copy(
+            "COPY core.nhl_shift (game_id, player_id, team_id, period, start_sec, end_sec)"
+            " FROM STDIN"
+        ) as cp:
+            for s in shifts:
+                cp.write_row((s.game_id, s.player_id, s.team_id, s.period, s.start_sec, s.end_sec))
+        with cur.copy(
+            "COPY core.nhl_pbp_event (game_id, event_id, sort_order, period, game_sec, type_key,"
+            " owner_team_id, zone_code, situation_code, home_score, away_score) FROM STDIN"
+        ) as cp:
+            for e in events:
+                cp.write_row(
+                    (e.game_id, e.event_id, e.sort_order, e.period, e.game_sec, e.type_key,
+                     e.owner_team_id, e.zone_code, e.situation_code, e.home_score, e.away_score)
+                )  # fmt: skip
+    mark_game_feed(
+        conn, game_id, season_id, game_type, home_team_id, away_team_id, status,
+        len(shifts), len(events), note,
+    )  # fmt: skip
+
+
+def mark_game_feed(
+    conn: psycopg.Connection,
+    game_id: int,
+    season_id: int,
+    game_type: int,
+    home_team_id: int | None,
+    away_team_id: int | None,
+    status: str,
+    shift_rows: int = 0,
+    event_rows: int = 0,
+    note: str | None = None,
+) -> None:
+    conn.execute(
+        """
+        INSERT INTO core.nhl_game_feed (game_id, season_id, game_type, home_team_id,
+                                        away_team_id, status, shift_rows, event_rows, note)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+        ON CONFLICT (game_id) DO UPDATE SET
+            season_id = EXCLUDED.season_id, game_type = EXCLUDED.game_type,
+            home_team_id = EXCLUDED.home_team_id, away_team_id = EXCLUDED.away_team_id,
+            status = EXCLUDED.status, shift_rows = EXCLUDED.shift_rows,
+            event_rows = EXCLUDED.event_rows, note = EXCLUDED.note, updated_at = now()
+        """,
+        (game_id, season_id, game_type, home_team_id, away_team_id, status,
+         shift_rows, event_rows, note),
+    )  # fmt: skip
+
+
+def replace_moneypuck_shots(
+    conn: psycopg.Connection, season_id: int, game_types: set[int], shots: list
+) -> int:
+    """Replace a season's MoneyPuck shots of the given game types. Caller commits."""
+    conn.execute(
+        "DELETE FROM core.moneypuck_shot WHERE season_id = %s AND game_type = ANY(%s)",
+        (season_id, sorted(game_types)),
+    )
+    cols = (
+        "season_id, game_id, shot_id, game_type, period, game_sec, event, team_code, is_home,"
+        " home_skaters, away_skaters, x_goal, shooter_id, empty_net, home_goals, away_goals"
+    )
+    with conn.cursor() as cur, cur.copy(f"COPY core.moneypuck_shot ({cols}) FROM STDIN") as cp:
+        for s in shots:
+            cp.write_row(
+                (s.season_id, s.game_id, s.shot_id, s.game_type, s.period, s.game_sec, s.event,
+                 s.team_code, s.is_home, s.home_skaters, s.away_skaters, s.x_goal, s.shooter_id,
+                 s.empty_net, s.home_goals, s.away_goals)
+            )  # fmt: skip
+    return len(shots)

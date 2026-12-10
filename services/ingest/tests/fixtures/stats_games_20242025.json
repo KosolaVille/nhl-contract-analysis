@@ -1,0 +1,4 @@
+{"data": [
+  {"id": 2024020002, "easternStartTime": "2024-10-08T19:00:00", "gameDate": "2024-10-08", "gameNumber": 2, "gameScheduleStateId": 1, "gameStateId": 7, "gameType": 2, "homeScore": 3, "homeTeamId": 4, "period": 3, "season": 20242025, "visitingScore": 2, "visitingTeamId": 7},
+  {"id": 2024020001, "easternStartTime": "2024-10-08T17:00:00", "gameDate": "2024-10-08", "gameNumber": 1, "gameScheduleStateId": 1, "gameStateId": 7, "gameType": 2, "homeScore": 0, "homeTeamId": 10, "period": 4, "season": 20242025, "visitingScore": 1, "visitingTeamId": 6}
+], "total": 2}

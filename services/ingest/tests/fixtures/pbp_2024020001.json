@@ -1,0 +1,14 @@
+{
+  "id": 2024020001,
+  "season": 20242025,
+  "gameType": 2,
+  "homeTeam": {"id": 10, "abbrev": "TOR"},
+  "awayTeam": {"id": 6, "abbrev": "BOS"},
+  "plays": [
+    {"eventId": 51, "periodDescriptor": {"number": 1, "periodType": "REG", "maxRegulationPeriods": 3}, "timeInPeriod": "00:00", "timeRemaining": "20:00", "situationCode": "1551", "homeTeamDefendingSide": "left", "typeCode": 520, "typeDescKey": "period-start", "sortOrder": 8},
+    {"eventId": 102, "periodDescriptor": {"number": 1, "periodType": "REG", "maxRegulationPeriods": 3}, "timeInPeriod": "00:00", "timeRemaining": "20:00", "situationCode": "1551", "homeTeamDefendingSide": "left", "typeCode": 502, "typeDescKey": "faceoff", "sortOrder": 11, "details": {"eventOwnerTeamId": 6, "losingPlayerId": 8479318, "winningPlayerId": 8477956, "xCoord": 0, "yCoord": 0, "zoneCode": "N"}},
+    {"eventId": 209, "periodDescriptor": {"number": 2, "periodType": "REG", "maxRegulationPeriods": 3}, "timeInPeriod": "02:20", "timeRemaining": "17:40", "situationCode": "1551", "homeTeamDefendingSide": "right", "typeCode": 502, "typeDescKey": "faceoff", "sortOrder": 210, "details": {"eventOwnerTeamId": 10, "losingPlayerId": 8477956, "winningPlayerId": 8479318, "xCoord": -69, "yCoord": 22, "zoneCode": "D"}},
+    {"eventId": 260, "periodDescriptor": {"number": 2, "periodType": "REG", "maxRegulationPeriods": 3}, "timeInPeriod": "02:55", "timeRemaining": "17:05", "situationCode": "1551", "homeTeamDefendingSide": "right", "typeCode": 505, "typeDescKey": "goal", "sortOrder": 260, "details": {"eventOwnerTeamId": 6, "scoringPlayerId": 8473419, "xCoord": 80, "yCoord": -3, "zoneCode": "O", "awayScore": 1, "homeScore": 0}},
+    {"eventId": 900, "periodDescriptor": {"number": 5, "periodType": "SO", "maxRegulationPeriods": 3}, "timeInPeriod": "00:00", "timeRemaining": "00:00", "situationCode": "0101", "typeCode": 505, "typeDescKey": "goal", "sortOrder": 900, "details": {"eventOwnerTeamId": 10, "zoneCode": "O"}}
+  ]
+}

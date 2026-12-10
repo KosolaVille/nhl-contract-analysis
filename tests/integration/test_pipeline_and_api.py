@@ -46,6 +46,7 @@ def test_migrations_are_recorded(database_url):
         "0017_model_eval",
         "0018_contract_value_view",
         "0019_gar_build",
+        "0020_game_feeds",
     ]
 
 
