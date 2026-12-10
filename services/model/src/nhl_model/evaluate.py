@@ -13,7 +13,8 @@ from __future__ import annotations
 import unicodedata
 from dataclasses import dataclass
 
-# Ville's eye-test list (2026-12-10). Full name -> expected category this season.
+# Ville's eye-test list (2026-12-10). Full name -> expected category in the "This season"
+# view (Q5, 2026-12-10); scored on the projection while no season view is saved.
 EYE_TEST: dict[str, str] = {
     "Evan Bouchard": "Bargain",
     "Adam Wilsby": "Good value",
@@ -24,7 +25,7 @@ EYE_TEST: dict[str, str] = {
     "Victor Olofsson": "Fair",
     "Vasily Podkolzin": "Fair",
     "Trent Frederic": "Overpay",
-    "Alex Ovechkin": "Fair",  # Ville 2026-12-10: was Dead money
+    "Alex Ovechkin": "Dead money",
     "Tom Wilson": "Good value",
     "Zach Whitecloud": "Fair",
     "Drew Doughty": "Overpay",
@@ -66,11 +67,18 @@ def corr(pairs: list[tuple[float, float]]) -> float | None:
     return sxy / (sxx * syy) ** 0.5 if sxx and syy else None
 
 
-def evaluate(rows: list[ValuedRow], eye_test: dict[str, str] | None = None) -> dict:
-    """Metrics for one valuation run (a JSON-ready dict)."""
+def evaluate(
+    rows: list[ValuedRow],
+    eye_test: dict[str, str] | None = None,
+    eye_rows: list[ValuedRow] | None = None,
+) -> dict:
+    """Metrics for one valuation run (a JSON-ready dict).
+
+    eye_rows: the rows the eye test is scored on, if not `rows`. Ville's expectations are
+    for the "This season" view (2026-12-10); the correlations stay on the projection."""
     eye_test = EYE_TEST if eye_test is None else eye_test
     by_name: dict[str, list[ValuedRow]] = {}
-    for r in rows:
+    for r in rows if eye_rows is None else eye_rows:
         by_name.setdefault(_key(r.name), []).append(r)
     eye = []
     for name, expected in eye_test.items():
@@ -88,6 +96,7 @@ def evaluate(rows: list[ValuedRow], eye_test: dict[str, str] | None = None) -> d
             }
         )
     metrics: dict = {
+        "eye_view": "projection" if eye_rows is None else "season",
         "eye_hits": sum(e["hit"] for e in eye),
         "eye_total": len(eye),
         "eye": eye,
@@ -112,7 +121,10 @@ def worse_than(previous: dict | None, now: dict) -> list[str]:
     if not previous:
         return []
     out = []
-    same_list = previous.get("eye_total") == now.get("eye_total")
+    # Comparable only on the same list and the same view (projection or "This season").
+    same_list = previous.get("eye_total") == now.get("eye_total") and previous.get(
+        "eye_view", "projection"
+    ) == now.get("eye_view", "projection")
     if same_list and now["eye_hits"] < previous.get("eye_hits", 0):
         out.append(f"eye test {previous['eye_hits']} -> {now['eye_hits']}")
     for pos in ("F", "D"):
@@ -125,7 +137,8 @@ def worse_than(previous: dict | None, now: dict) -> list[str]:
 
 def report(now: dict, previous: dict | None) -> str:
     """Plain-text report for the run log."""
-    lines = [f"-- eval: eye test {now['eye_hits']}/{now['eye_total']}"]
+    view = now.get("eye_view", "projection")
+    lines = [f"-- eval: eye test {now['eye_hits']}/{now['eye_total']} ({view} view)"]
     for e in now["eye"]:
         mark = "ok " if e["hit"] else "MISS"
         value = f"{e['value'] / 1e6:5.2f}M" if e["value"] is not None else "   -  "
@@ -147,6 +160,8 @@ def report(now: dict, previous: dict | None) -> str:
         p_eye = f"{previous.get('eye_hits')}/{previous.get('eye_total')}"
         if previous.get("eye_total") != now["eye_total"]:
             p_eye += ", the eye-test list has changed since"
+        elif previous.get("eye_view", "projection") != now.get("eye_view", "projection"):
+            p_eye += f" on the {previous.get('eye_view', 'projection')} view"
         lines.append(
             "   vs baseline eval: "
             + (("WORSE: " + "; ".join(bad)) if bad else f"not worse (eye test was {p_eye})")

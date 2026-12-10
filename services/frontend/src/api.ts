@@ -130,6 +130,21 @@ export interface BreakEvenYear {
   required: Record<string, number>;
   expected: Record<string, number>;
 }
+/** One value view of a contract: "season" = this season's own play at its pace. */
+export interface ViewValue {
+  view: "season" | "contract" | "to_date";
+  gar: string;
+  gar_low: string;
+  gar_high: string;
+  value: string;
+  value_low: string;
+  value_high: string;
+  surplus: string;
+  category: Category;
+  seasons: string;
+  toi_sec: string | null;
+  factors: [string, number][];
+}
 export interface PlayerValue {
   player_id: number;
   season_id: number | null;
@@ -157,6 +172,8 @@ export interface PlayerValue {
   realized_toi_sec: string | null;
   season_progress: string | null;
   games_played: number | null;
+  /** Missing "season" = the player has played too little this season ("Too early"). */
+  views: Partial<Record<ViewValue["view"], ViewValue>>;
 }
 export interface TeamGrade {
   team_abbrev: string;

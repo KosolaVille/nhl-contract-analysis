@@ -235,6 +235,24 @@ class ContractValueRow(BaseModel):
     projected_gar: Decimal
 
 
+class ViewValue(BaseModel):
+    """One value view of a contract (Ville 2026-12-10): "season" = this season's own play
+    at its pace. Absent while the player has played too little ("Too early")."""
+
+    view: str
+    gar: Decimal
+    gar_low: Decimal
+    gar_high: Decimal
+    value: Decimal
+    value_low: Decimal
+    value_high: Decimal
+    surplus: Decimal
+    category: str
+    seasons: Decimal
+    toi_sec: Decimal | None = None
+    factors: list[tuple[str, float]] = []
+
+
 class BreakEvenYear(BaseModel):
     season_id: int
     cap: Decimal
@@ -274,6 +292,8 @@ class PlayerValue(BaseModel):
     realized_toi_sec: Decimal | None = None
     season_progress: Decimal | None = None
     games_played: int | None = None
+    # Value views by name ("season"); a view missing here is too early or not built yet.
+    views: dict[str, ViewValue] = {}
 
 
 class ModelInfo(BaseModel):

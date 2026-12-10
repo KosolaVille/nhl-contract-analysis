@@ -148,7 +148,9 @@ def _run_eval(conn, season: int, params: dict, save: bool = True) -> None:
     if not rows:
         print(f"-- eval: no saved valuation for {season}")
         return
-    now = evaluate(rows)
+    # Q5 (2026-12-10): the eye test is scored on the "This season" view when there is one.
+    season_rows = load_valued_rows(conn, season, view="season")
+    now = evaluate(rows, eye_rows=season_rows or None)
     print(report(now, last_eval(conn, season, baseline=True)))
     if save:
         save_eval(conn, season, now, params, _git_sha())
@@ -349,9 +351,17 @@ def main(argv: list[str] | None = None) -> int:
             )
             n_now = sum(1 for _, p, _ in r.valued if p.realized_gar is not None)
             print(f"valued with this season so far: {n_now} contracts")
+            print(f"'This season' view: {len(r.season_view)} contracts (rest too early)")
             print(f"logics: {', '.join(sorted(logics)) or 'none'}")
             n = save_values(
-                conn, args.season, r.market, r.sigma_per60, r.valued, r.breakeven, progress
+                conn,
+                args.season,
+                r.market,
+                r.sigma_per60,
+                r.valued,
+                r.breakeven,
+                progress,
+                r.season_view,
             )
             cap = caps[args.season][0]
             print(f"market fit on {r.market.n} UFA/RFA contracts")

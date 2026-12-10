@@ -34,6 +34,7 @@ from nhl_model.valuation import (
     prob_worth_cap_hit,
     project,
     relative_categories,
+    season_projection,
     signing_season,
     value_contract,
 )
@@ -53,6 +54,9 @@ class Run:
     sigma_by_position: dict[str, float] = field(default_factory=dict)
     market_with_youth: Market | None = None
     breakeven: dict[int, BreakEven] = field(default_factory=dict)  # contract_id ->
+    # "This season" view (Ville 2026-12-10): this season's own play only; contracts whose
+    # player has not yet played enough are left out ("Too early").
+    season_view: list[tuple[dict, Projection, Valuation]] = field(default_factory=list)
 
 
 def _history(gar: GarBySeason, target: int) -> dict[int, list[GarRow]]:
@@ -196,14 +200,27 @@ def run(
         v = value_contract(p, float(c["cap_hit"]), c["signing_status"], cap, minimum, m)
         valued.append((c, p, v))
 
-    if relative_category:
+    season_view = []
+    if progress and 0 < progress < 1:
+        for c, p, _ in valued:
+            sp = season_projection(p, progress, sigma_pos.get(p.position_group) or sigma)
+            if sp is not None:
+                m = _market_for(sp.position_group)
+                v = value_contract(sp, float(c["cap_hit"]), c["signing_status"], cap, minimum, m)
+                season_view.append((c, sp, v))
+
+    def _relative(rows: list[tuple[dict, Projection, Valuation]]):
         items = []
-        for c, p, v in valued:
+        for c, p, v in rows:
             m = _market_for(p.position_group)
             prob = prob_worth_cap_hit(p, float(c["cap_hit"]), cap, minimum, m)
             items.append((p.position_group, prob, float(c["cap_hit"]), v))
         new = relative_categories(items)
-        valued = [(c, p, nv) for (c, p, _), nv in zip(valued, new, strict=True)]
+        return [(c, p, nv) for (c, p, _), nv in zip(rows, new, strict=True)]
+
+    if relative_category:
+        valued = _relative(valued)
+        season_view = _relative(season_view)
 
     stat_map = fit_stat_map(stat_samples or [])
     comps = comparables(gar, birth_dates)
@@ -224,4 +241,4 @@ def run(
             stat_map=stat_map,
             comps=comps,
         )
-    return Run(market, by_pos, sigma, valued, skipped, sigma_pos, market_youth, be)
+    return Run(market, by_pos, sigma, valued, skipped, sigma_pos, market_youth, be, season_view)

@@ -103,3 +103,10 @@
   .contract-table { font-size: 0.84rem; }
   .card:has(> .scroll > .contract-table), .card:has(.contract-table) { padding-left: 0.8rem; padding-right: 0.8rem; }
 }
+
+/* Value view switch (This season / Projection), 2026-12-10 */
+.segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.segmented button { background: var(--panel-2); color: var(--muted); border: 0; padding: 0.4rem 0.75rem; font: inherit; cursor: pointer; }
+.segmented button + button { border-left: 1px solid var(--border); }
+.segmented button.active { background: var(--ice); color: var(--bg, #0b1220); font-weight: 600; }
+.view-line { margin: 0.35rem 0 0.6rem; display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }

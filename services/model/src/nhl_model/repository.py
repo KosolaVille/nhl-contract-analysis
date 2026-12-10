@@ -347,6 +347,7 @@ def save_values(
     rows: list[tuple[dict, Projection, Valuation]],
     breakeven: dict[int, BreakEven] | None = None,
     progress: float | None = None,
+    season_view: list[tuple[dict, Projection, Valuation]] | None = None,
 ) -> int:
     conn.execute(
         """INSERT INTO model.market_fit (season_id, price_pct, rfa_discount_pct, n_contracts,
@@ -425,6 +426,38 @@ def save_values(
                 for y in b.years
             ],
         )
+        cur.execute(
+            "DELETE FROM model.contract_value_view WHERE season_id = %s AND view = 'season'",
+            (season_id,),
+        )
+        cur.executemany(
+            """INSERT INTO model.contract_value_view
+                   (contract_id, season_id, view, player_id, cap_hit, gar, gar_low, gar_high,
+                    value, value_low, value_high, surplus, category, seasons, toi_sec,
+                    factors, components)
+               VALUES (%s, %s, 'season', %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 1, %s,
+                       %s, %s)""",
+            [
+                (
+                    c["contract_id"],
+                    season_id,
+                    c["player_id"],
+                    c["cap_hit"],
+                    p.gar,
+                    p.gar_low,
+                    p.gar_high,
+                    v.value,
+                    v.value_low,
+                    v.value_high,
+                    v.surplus,
+                    v.category,
+                    p.toi_sec,
+                    Jsonb(v.factors),
+                    Jsonb(p.components | {"replacement": -p.replacement}),
+                )
+                for c, p, v in season_view or []
+            ],
+        )
     conn.commit()
     return len(rows)
 
@@ -432,23 +465,31 @@ def save_values(
 # ---------------------------------------------------------------- eval (2026-12-10)
 
 
-def load_valued_rows(conn: psycopg.Connection, season_id: int) -> list[ValuedRow]:
+def load_valued_rows(
+    conn: psycopg.Connection, season_id: int, view: str | None = None
+) -> list[ValuedRow]:
     """The saved valuation of a season, with names, positions and signing status.
+    view: None = the projection (model.contract_value), else a saved value view.
 
     Position as in load_players (registry first, else the latest NHL season report);
     a row with no known skater position is left out rather than guessed."""
+    source = (
+        "model.contract_value cv"
+        if view is None
+        else "(SELECT * FROM model.contract_value_view WHERE view = %s) cv"
+    )
     rows = conn.execute(
-        """SELECT coalesce(p.first_name || ' ' || p.last_name, '') AS name,
+        f"""SELECT coalesce(p.first_name || ' ' || p.last_name, '') AS name,
                   COALESCE(p.position, latest.position) AS position,
                   c.signing_status, cv.cap_hit, cv.value, cv.surplus, cv.category
-             FROM model.contract_value cv
+             FROM {source}
              JOIN contracts.contract c USING (contract_id)
              LEFT JOIN core.player p ON p.player_id = cv.player_id
              LEFT JOIN LATERAL (
                    SELECT position FROM core.nhl_skater_season n
                     WHERE n.player_id = cv.player_id ORDER BY season_id DESC LIMIT 1) latest ON true
             WHERE cv.season_id = %s""",
-        (season_id,),
+        (season_id,) if view is None else (view, season_id),
     ).fetchall()
     return [
         ValuedRow(

@@ -8,6 +8,12 @@ import { Status } from "../components/Status";
 import { ValueTable } from "../components/ValueTable";
 
 type Tab = "best" | "worst" | "cap";
+type View = "projection" | "season";
+const VIEWS: { id: View; label: string; title: string }[] = [
+  { id: "projection", label: "Projection", title: "Full-season projection: this season blended with the last three" },
+  { id: "season", label: "This season", title: "Only this season's own play, at its pace, against this season's cap hit" },
+];
+const SIZES = [25, 50, 100];
 const TABS: { id: Tab; label: string }[] = [
   { id: "best", label: "Best value" },
   { id: "worst", label: "Worst value" },
@@ -21,9 +27,11 @@ export function Home() {
   const [category, setCategory] = useState("");
   const [status, setStatus] = useState("");
   const [includeElc, setIncludeElc] = useState(false);
+  const [view, setView] = useState<View>("projection");
+  const [size, setSize] = useState(25);
   const teams = useApi("teams", () => getCached<Team[]>("/teams"));
 
-  const valueKey = tab === "cap" ? null : `values:${tab}:${position}:${team}:${category}:${status}:${includeElc}`;
+  const valueKey = tab === "cap" ? null : `values:${view}:${size}:${tab}:${position}:${team}:${category}:${status}:${includeElc}`;
   const values = useApi(valueKey, () =>
     getJson<ContractValueRow[]>("/values", {
       order: tab,
@@ -32,12 +40,13 @@ export function Home() {
       category: category || undefined,
       signing_status: status || undefined,
       include_elc: includeElc,
-      limit: 25,
+      limit: size,
+      view,
     }),
   );
-  const capKey = tab === "cap" ? `contracts:${position}:${includeElc}` : null;
+  const capKey = tab === "cap" ? `contracts:${size}:${position}:${includeElc}` : null;
   const contracts = useApi(capKey, () =>
-    getJson<CurrentContract[]>("/contracts", { position: position || undefined, include_elc: includeElc, limit: 25 }),
+    getJson<CurrentContract[]>("/contracts", { position: position || undefined, include_elc: includeElc, limit: size }),
   );
 
   return (
@@ -61,6 +70,20 @@ export function Home() {
             ))}
           </div>
           <div className="filters">
+            {tab !== "cap" && (
+              <div className="segmented" role="radiogroup" aria-label="Value view">
+                {VIEWS.map((v) => (
+                  <button key={v.id} role="radio" aria-checked={view === v.id} title={v.title} className={view === v.id ? "active" : ""} onClick={() => setView(v.id)}>
+                    {v.label}
+                  </button>
+                ))}
+              </div>
+            )}
+            <select value={size} onChange={(e) => setSize(Number(e.target.value))} aria-label="List size">
+              {SIZES.map((n) => (
+                <option key={n} value={n}>Top {n}</option>
+              ))}
+            </select>
             <select value={position} onChange={(e) => setPosition(e.target.value)} aria-label="Position">
               <option value="">All skaters</option>
               <option value="F">Forwards</option>
@@ -104,7 +127,10 @@ export function Home() {
             <Status loading={values.loading} error={values.error} />
             {values.data && <ValueTable rows={values.data} />}
             <p className="source">
-              Ranked by this season's surplus: model value minus cap hit. Ratings compare each player with his own position.{" "}
+              {view === "season"
+                ? "Ranked by this season's own play at its pace, minus this season's cap hit. Players who have played under a quarter of their usual ice time are left out (too early). "
+                : "Ranked by this season's surplus: projected value minus cap hit. "}
+              Ratings compare each player with his own position.{" "}
               <Link to="/methodology">How the model works</Link>
             </p>
           </>
