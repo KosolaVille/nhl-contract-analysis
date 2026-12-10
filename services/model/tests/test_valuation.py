@@ -170,3 +170,18 @@ def test_in_season_value_is_earned_gar_plus_the_rest():
     # Without history (a rookie) this season alone is used.
     rookie = project([], 20262027, rel, 0.2, current=now, progress=0.4)
     assert rookie is not None and rookie.gar_full == pytest.approx(0.25 * 54_000 / 3600)
+
+
+def test_lucky_goals_this_season_count_only_as_much_as_finishing_is_reliable():
+    rel = Reliability(
+        weight={("F", "ev_offense"): 1.0, ("F", "finishing"): 0.2},
+        mean={**{("F", c): 0.0 for c in COMPONENTS}, ("F", "finishing"): 0.1},
+        replacement={"F": 0.0},
+    )
+    history = [_row(s, 1.0) for s in (20232024, 20242025, 20252026)]
+    now = _row(20262027, 1.0, toi=0.4 * 72_000)  # 8 h, 8 GAR from play
+    now.components["finishing"] = 5.0  # five goals above expected
+    p = project(history, 20262027, rel, sigma_per60=0.2, current=now, progress=0.4)
+    # 20 % of the five lucky goals, plus the league's 0.1 per 60 for the other 80 %.
+    assert p.realized_gar == pytest.approx(8.0 + 0.2 * 5.0 + 0.8 * 0.1 * 8)
+    assert p.components["finishing"] < 5.0  # earned share plus the shrunk rest of the season
