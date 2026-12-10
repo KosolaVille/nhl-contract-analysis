@@ -30,7 +30,7 @@ they are checked, and a change to them is a model change to approve like any oth
 from __future__ import annotations
 
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 COMPONENTS = (
     "ev_offense",
@@ -273,4 +273,31 @@ def season_gar(rows: list[SkaterSeason], params: Params | None = None) -> list[G
                 gar=round(total - repl, 4),
             )
         )
+    return out
+
+
+def replacement_rates(rows: list[GarRow]) -> dict[str, float]:
+    """Replacement level per 60 by position group, ice-time weighted over the given rows."""
+    out = {}
+    for pos in ("F", "D"):
+        group = [r for r in rows if r.position_group == pos]
+        toi = sum(r.toi_all_sec for r in group)
+        out[pos] = sum(r.replacement for r in group) / toi * 3600 if toi else 0.0
+    return out
+
+
+def with_replacement_rates(rows: list[GarRow], rates: dict[str, float]) -> list[GarRow]:
+    """The same rows with replacement (and GAR) set from fixed per-60 rates.
+
+    A season under way is a poor sample for the replacement level: its pool (players
+    outside the top 12 F / 6 D by ice time) is thin and mixes in injured regulars, and in
+    2026-27 it put the defence level at a third of the usual. The value then uses the
+    level of the complete seasons before it."""
+    out = []
+    for r in rows:
+        if r.position_group not in rates:
+            out.append(r)
+            continue
+        repl = rates[r.position_group] * r.toi_all_sec / 3600
+        out.append(replace(r, replacement=round(repl, 4), gar=round(r.total - repl, 4)))
     return out
