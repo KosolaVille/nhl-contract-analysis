@@ -82,3 +82,50 @@ def test_measured_with_reads_the_alternative_history():
     project = measured_with(alt, lambda g: naive_projector)
     history = [r for sid in (20172018, 20182019, 20192020) for r in base[sid] if r.player_id == 1]
     assert project(history, 20202021) == pytest.approx(2.0)
+
+
+def test_impact_is_on_ice_goal_difference_against_the_team_without_him():
+    from nhl_model.backtest import season_impact
+    from nhl_model.gar import SkaterSeason
+
+    def sk(pid, gf, ga):
+        return SkaterSeason(pid, 20242025, "AAA", "F", 3600.0, {}, on_gf=gf, on_ga=ga)
+
+    # Ten skaters, one hour each -> the team played 2 h; player 1 was +3, the rest even.
+    rows = [sk(1, 4, 1)] + [sk(i, 2, 2) for i in range(2, 11)]
+    imp = season_impact(rows)
+    team_gf, team_ga = (4 + 18) / 5, (1 + 18) / 5
+    off = ((team_gf - 4) - (team_ga - 1)) / 1.0  # 1 h without him
+    assert imp[1][0] == pytest.approx(3 - off)
+
+
+def test_impact_comparison_prefers_the_projection_that_foresees_real_goals():
+    from nhl_model.backtest import compare_impact
+
+    gar = {}
+    impact = {}
+    for t in range(2015, 2027):
+        sid = t * 10000 + t + 1
+        gar[sid] = [row(pid, sid, rate=pid / 10) for pid in range(1, 11)]
+        impact[sid] = {pid: (pid / 10, 36_000.0) for pid in range(1, 11)}
+    good = lambda h, t: h[-1].gar_per_60  # noqa: E731
+    bad = lambda h, t: -h[-1].gar_per_60  # noqa: E731
+    res = compare_impact(bad, good, gar, impact)
+    assert res.passed and res.wins == 8
+
+
+def test_blended_reliability_trusts_a_steady_three_season_rate_more():
+    import random
+
+    from nhl_model.backtest import reliability_blended
+
+    rng = random.Random(7)
+    true = {pid: rng.gauss(0, 0.1) for pid in range(1, 81)}
+    gar = {
+        sid: [row(pid, sid, true[pid] + rng.gauss(0, 0.1)) for pid in true]
+        for sid in [y * 10000 + y + 1 for y in range(2012, 2026)]
+    }
+    one = reliability(gar).weight[("F", "ev_offense")]
+    three = reliability_blended(gar).weight[("F", "ev_offense")]
+    assert 0.3 < one < 0.7  # half the season-to-season spread is noise
+    assert three > one  # the three-season blend carries over better

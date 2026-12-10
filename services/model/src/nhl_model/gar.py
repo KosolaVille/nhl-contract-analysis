@@ -45,6 +45,10 @@ COMPONENTS = (
     "hd_defense",
     "blocks",
     "usage",
+    # Individual offence (2026-12-10, Ville's eye-test list): zero unless switched on in
+    # Params, candidates until the impact backtest and Ville accept them.
+    "shooting",
+    "playmaking",
 )
 
 SKATERS_ON_ICE = {"5on5": 5, "5on4": 5, "4on5": 4}
@@ -65,10 +69,19 @@ class Params:
     # goals per net defensive-zone start (d-zone minus o-zone starts) above the position
     # average: credit for hard minutes
     goals_per_dz_start: float = 0.0
+    # Individual offence: credit per expected goal of his own shots, and per primary
+    # assist, above the position average for his ice time. On-ice xG already holds a fifth
+    # of these, so the credit is for the part the even split leaves out.
+    credit_per_ixg: float = 0.0
+    goals_per_primary_assist: float = 0.0
 
     @property
     def defence_merits(self) -> bool:
         return bool(self.hd_extra or self.goals_per_block or self.goals_per_dz_start)
+
+    @property
+    def individual_offence(self) -> bool:
+        return bool(self.credit_per_ixg or self.goals_per_primary_assist)
 
 
 @dataclass(frozen=True)
@@ -96,6 +109,10 @@ class SkaterSeason:
     blocks: float = 0.0
     dz_starts: float = 0.0
     oz_starts: float = 0.0
+    primary_assists: float = 0.0
+    # Actual goals for and against while he was on the ice, all situations (impact target).
+    on_gf: float = 0.0
+    on_ga: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -222,6 +239,8 @@ def components(
         "hd_defense": hd,
         "blocks": above_average("blocks", r.blocks) * params.goals_per_block,
         "usage": above_average("net_dz", _net_dz(r)) * params.goals_per_dz_start,
+        "shooting": above_average("ixg", r.xgoals) * params.credit_per_ixg,
+        "playmaking": above_average("a1", r.primary_assists) * params.goals_per_primary_assist,
     }
 
 
@@ -246,6 +265,8 @@ def season_gar(rows: list[SkaterSeason], params: Params | None = None) -> list[G
     averages = {
         "blocks": position_rates(rows, lambda r: r.blocks),
         "net_dz": position_rates(rows, _net_dz),
+        "ixg": position_rates(rows, lambda r: r.xgoals),
+        "a1": position_rates(rows, lambda r: r.primary_assists),
     }
     comps = {r.player_id: components(r, teams, params, puck_avg, averages) for r in rows}
     pool = replacement_pool(rows)

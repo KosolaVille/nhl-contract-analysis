@@ -22,7 +22,7 @@ from dataclasses import dataclass
 from statistics import correlation, fmean
 
 from nhl_model.features import SEASON_WEIGHTS, previous_seasons
-from nhl_model.gar import COMPONENTS, GarRow
+from nhl_model.gar import COMPONENTS, GarRow, SkaterSeason
 
 MIN_TOI_SEC = 30_000  # 500 minutes
 PASS_MIN_WINS = 5
@@ -94,6 +94,42 @@ def reliability(gar: GarBySeason) -> Reliability:
         mean={k: fmean(v) for k, v in values.items()},
         replacement={k: fmean(v) for k, v in repl.items()},
     )
+
+
+def reliability_blended(gar: GarBySeason) -> Reliability:
+    """Shrinkage weights measured the way the projection uses them (candidate, 2026-12-10).
+
+    reliability() correlates one season with the next, but a projection shrinks the
+    weighted three-season rate, which repeats better. Here each weight is the regression
+    slope of next season's rate on the blended prior rate (clamped to 0..1): the share of
+    the blend that carries over. Means and replacement are as in reliability()."""
+    base = reliability(gar)
+    pairs: dict[tuple[str, str], list[tuple[float, float]]] = defaultdict(list)
+    for target, rows in gar.items():
+        history: dict[int, list[GarRow]] = defaultdict(list)
+        for sid in reversed(previous_seasons(target)):
+            for r in gar.get(sid, []):
+                history[r.player_id].append(r)
+        for r in rows:
+            h = history.get(r.player_id)
+            if r.toi_all_sec < MIN_TOI_SEC or not h:
+                continue
+            if h[-1].position_group != r.position_group:
+                continue
+            for c in COMPONENTS:
+                x = _blend(h, target, lambda g, c=c: g.components[c])
+                pairs[(r.position_group, c)].append((x, per60(r.components[c], r.toi_all_sec)))
+    weight = {}
+    for key, xy in pairs.items():
+        if len(xy) < 3:
+            weight[key] = 0.0
+            continue
+        mx = fmean(x for x, _ in xy)
+        my = fmean(y for _, y in xy)
+        vx = sum((x - mx) ** 2 for x, _ in xy)
+        cov = sum((x - mx) * (y - my) for x, y in xy)
+        weight[key] = max(0.0, min(1.0, cov / vx)) if vx > 0 else 0.0
+    return Reliability(weight=weight, mean=base.mean, replacement=base.replacement)
 
 
 def shrunk_projector(rel: Reliability) -> Projector:
@@ -231,3 +267,86 @@ def measured_with(alt: GarBySeason, base_projector_for: Callable[[GarBySeason], 
         return inner(h, target) if h else 0.0
 
     return project
+
+
+# ------------------------------------------------------------ impact backtest (2026-12-10)
+# A change to what GAR measures cannot be judged by how well it predicts the old GAR: that
+# target already decides the answer. This test asks instead how well a projection foresees
+# what actually happened next season: the player's on-ice goal difference per 60 (real
+# goals, all situations) against his team's without him. Scale-free: an ice-time-weighted
+# correlation, so GAR definitions of different size compare fairly.
+
+
+def season_impact(rows: list[SkaterSeason]) -> dict[int, tuple[float, float]]:
+    """player -> (on-ice minus off-ice goal difference per 60, ice time in seconds)."""
+    team: dict[str, list[float]] = defaultdict(lambda: [0.0, 0.0, 0.0])
+    for r in rows:
+        t = team[r.team]
+        # every on-ice goal is counted once per skater on the ice (about five)
+        t[0] += r.on_gf / 5
+        t[1] += r.on_ga / 5
+        t[2] += r.toi_all_sec / 5
+    out = {}
+    for r in rows:
+        gf, ga, toi = team[r.team]
+        off_toi = toi - r.toi_all_sec
+        if r.toi_all_sec <= 0 or off_toi <= 0:
+            continue
+        on = per60(r.on_gf - r.on_ga, r.toi_all_sec)
+        off = per60((gf - r.on_gf) - (ga - r.on_ga), off_toi)
+        out[r.player_id] = (on - off, r.toi_all_sec)
+    return out
+
+
+def _weighted_corr(xs: list[float], ys: list[float], ws: list[float]) -> float | None:
+    sw = sum(ws)
+    if sw <= 0 or len(xs) < 3:
+        return None
+    mx = sum(w * x for x, w in zip(xs, ws, strict=True)) / sw
+    my = sum(w * y for y, w in zip(ys, ws, strict=True)) / sw
+    cov = sum(w * (x - mx) * (y - my) for x, y, w in zip(xs, ys, ws, strict=True))
+    vx = sum(w * (x - mx) ** 2 for x, w in zip(xs, ws, strict=True))
+    vy = sum(w * (y - my) ** 2 for y, w in zip(ys, ws, strict=True))
+    return cov / (vx * vy) ** 0.5 if vx > 0 and vy > 0 else None
+
+
+def impact_correlation(
+    projector: Projector,
+    gar: GarBySeason,
+    impact: dict[int, dict[int, tuple[float, float]]],
+    target: int,
+) -> float | None:
+    """Correlation of projected GAR per 60 with next season's actual on-ice impact."""
+    history: dict[int, list[GarRow]] = defaultdict(list)
+    for sid in reversed(previous_seasons(target)):
+        for r in gar.get(sid, []):
+            history[r.player_id].append(r)
+    xs, ys, ws = [], [], []
+    for pid, (y, toi) in impact.get(target, {}).items():
+        h = history.get(pid)
+        if toi < MIN_TOI_SEC or not h:
+            continue
+        xs.append(projector(h, target))
+        ys.append(y)
+        ws.append(toi)
+    return _weighted_corr(xs, ys, ws)
+
+
+def compare_impact(
+    baseline: Projector,
+    candidate: Projector,
+    gar: GarBySeason,
+    impact: dict[int, dict[int, tuple[float, float]]],
+    targets: list[int] | None = None,
+) -> Comparison:
+    """Seasons hold correlations (higher is better); a win = the candidate's is higher."""
+    targets = targets or TARGET_SEASONS
+    seasons = {
+        t: (
+            impact_correlation(baseline, gar, impact, t),
+            impact_correlation(candidate, gar, impact, t),
+        )
+        for t in targets
+    }
+    wins = sum(1 for b, c in seasons.values() if b is not None and c is not None and c > b)
+    return Comparison(seasons=seasons, wins=wins, passed=wins >= PASS_MIN_WINS)
