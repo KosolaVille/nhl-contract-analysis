@@ -217,13 +217,21 @@ def project(
 MIN_SEASON_SHARE = 0.25
 
 
-def season_projection(p: Projection, progress: float, sigma_per60: float) -> Projection | None:
+def season_projection(
+    p: Projection, progress: float, sigma_per60: float, noise_k: float | None = None
+) -> Projection | None:
     """This season's GAR so far scaled to the full season, with no history.
 
     The interval covers the unplayed share of the season (1 - progress), and the rate
     behind it is read from the played share alone, so it widens by 1/sqrt(progress):
     a third of a season says less than a projection built on three seasons. Without
-    that, a defenceman's small, noisy part-season GAR read as confident Dead money."""
+    that, a defenceman's small, noisy part-season GAR read as confident Dead money.
+
+    noise_k (candidate "season_noise", Q3 2026-12-10): the sd of a one-hour GAR rate,
+    fitted from consecutive seasons (backtest.rate_noise). The rate read from the played
+    hours h = p*H has sd k/sqrt(h); carried over the unplayed H(1-p), plus that part's own
+    noise, the season total's sd is k * sqrt(H * (1 - p) / p). It covers sampling noise
+    only (a real change of form within the season is not in it), so it is a floor."""
     if (
         p.realized_gar is None
         or p.realized_toi_sec is None
@@ -237,7 +245,10 @@ def season_projection(p: Projection, progress: float, sigma_per60: float) -> Pro
     gar = p.realized_gar * scale
     comps = {c: v * scale for c, v in p.realized_components.items() if c != "replacement"}
     repl = -p.realized_components.get("replacement", 0.0) * scale
-    spread = sigma_per60 * hours * (1 - progress) / progress**0.5
+    if noise_k:
+        spread = noise_k * (hours * (1 - progress) / progress) ** 0.5
+    else:
+        spread = sigma_per60 * hours * (1 - progress) / progress**0.5
     half = Z90 * spread
     half50 = Z50 * spread
     return Projection(

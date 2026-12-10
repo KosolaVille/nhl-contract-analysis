@@ -129,3 +129,43 @@ def test_blended_reliability_trusts_a_steady_three_season_rate_more():
     three = reliability_blended(gar).weight[("F", "ev_offense")]
     assert 0.3 < one < 0.7  # half the season-to-season spread is noise
     assert three > one  # the three-season blend carries over better
+
+
+def test_rate_noise_recovers_the_sample_noise():
+    import random
+
+    from nhl_model.backtest import rate_noise
+    from nhl_model.gar import GarRow
+
+    # True rate 0.5 per 60 for everyone; each season's rate has noise k/sqrt(hours), k=2.
+    rnd = random.Random(7)
+    gar = {}
+    for y in range(2015, 2025):
+        sid = y * 10000 + y + 1
+        rows = []
+        for pid in range(400):
+            hours = rnd.choice([5.0, 10.0, 20.0])
+            rate = 0.5 + rnd.gauss(0, 2.0 / hours**0.5)
+            g = rate * hours
+            rows.append(GarRow(pid, sid, "AAA", "D", hours * 3600, {}, g, 0.0, g))
+        gar[sid] = rows
+    assert rate_noise(gar)["D"] == pytest.approx(2.0, rel=0.1)
+
+
+def test_rate_noise_leaves_out_thin_or_flat_positions():
+    from nhl_model.backtest import rate_noise
+    from nhl_model.gar import GarRow
+
+    def row(pid, sid, hours, rate, pos):
+        return GarRow(pid, sid, "AAA", pos, hours * 3600, {}, rate * hours, 0.0, rate * hours)
+
+    a, b, c = 20232024, 20242025, 20252026
+    # F: 20 steady players (no noise -> slope 0); D: 3 players (too few pairs).
+    gar = {
+        a: [row(i, a, 5 + i, 1.0, "F") for i in range(20)] + [row(99, a, 10, 1.0, "D")],
+        b: [row(i, b, 10 + i, 1.0, "F") for i in range(20)] + [row(99, b, 10, 3.0, "D")],
+        # A gap (no 2024-25 row) pairs nothing for player 50.
+        c: [row(50, c, 10, 9.0, "F")],
+    }
+    gar[a].append(row(50, a, 10, 0.0, "F"))
+    assert rate_noise(gar) == {}
