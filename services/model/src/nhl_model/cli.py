@@ -34,6 +34,7 @@ from nhl_model.repository import (
     load_caps,
     load_contracts,
     load_gar,
+    load_names,
     load_skater_seasons,
     load_stat_samples,
     save_backtest,
@@ -54,6 +55,77 @@ def _corr(pairs: list[tuple[float, float]]) -> float:
     sxx = sum((x - mx) ** 2 for x, _ in pairs)
     syy = sum((y - my) ** 2 for _, y in pairs)
     return sxy / (sxx * syy) ** 0.5 if sxx and syy else float("nan")
+
+
+# Defencemen Ville watches when the D price is compared (2026-12-10).
+WATCH_D = (
+    "E. Bouchard",
+    "C. Makar",
+    "Q. Hughes",
+    "S. Gostisbehere",
+    "A. Wilsby",
+    "J. Chatfield",
+    "D. Doughty",
+)
+
+
+def _compare_d_price(conn, args, caps, logics, progress, mults: list[float]) -> None:
+    """Value the season with each D price multiplier and print, without saving."""
+    gar, contracts = load_gar(conn), load_contracts(conn)
+    births, stats = load_birth_dates(conn), load_stat_samples(conn)
+    names = load_names(conn, sorted({c["player_id"] for c in contracts}))
+    cap = caps[args.season][0]
+    print("-- D price comparison (not saved)")
+    for m in mults:
+        r = run_valuation(
+            gar,
+            contracts,
+            caps,
+            args.season,
+            births,
+            logics,
+            d_price_mult=m,
+            relative_category=not args.interval_category,
+            stat_samples=stats,
+            progress=progress,
+        )
+        corr = {
+            pos: _corr(
+                [
+                    (float(v.value), float(c["cap_hit"]))
+                    for c, p, v in r.valued
+                    if p.position_group == pos and c["signing_status"] == "UFA"
+                ]
+            )
+            for pos in ("F", "D")
+        }
+        # Correlation ignores the price level; the mean UFA surplus shows whether the
+        # market pays a position more or less than the model's value.
+        bias = {}
+        for pos in ("F", "D"):
+            su = [
+                float(v.surplus)
+                for c, p, v in r.valued
+                if p.position_group == pos and c["signing_status"] == "UFA"
+            ]
+            bias[pos] = sum(su) / len(su) / 1e6 if su else float("nan")
+        counts: dict[str, int] = {}
+        for _, p, v in r.valued:
+            if p.position_group == "D":
+                counts[v.category] = counts.get(v.category, 0) + 1
+        print(
+            f"x{m}: D price {r.market.price_pct * m * cap:,.0f} $, F price "
+            f"{r.market.price_pct * cap:,.0f} $; value vs UFA cap corr F {corr['F']:.3f} "
+            f"D {corr['D']:.3f}; mean UFA surplus F {bias['F']:+.2f}M D {bias['D']:+.2f}M; "
+            "D categories " + ", ".join(f"{k} {n}" for k, n in sorted(counts.items()))
+        )
+        for c, p, v in r.valued:
+            name = names.get(c["player_id"], "")
+            if p.position_group == "D" and name in WATCH_D:
+                print(
+                    f"    {name:<18} cap {float(c['cap_hit']) / 1e6:5.2f}M value "
+                    f"{v.value / 1e6:5.2f}M surplus {v.surplus / 1e6:+6.2f}M {v.category}"
+                )
 
 
 def season_range(first: int, last: int) -> list[int]:
@@ -95,6 +167,11 @@ def main(argv: list[str] | None = None) -> int:
         type=float,
         default=1.0,
         help="candidate: one price, a defenceman's GAR counts this many times",
+    )
+    v.add_argument(
+        "--compare-d-price",
+        default="1.0,1.4,1.9",
+        help="also print (not save) results for these D price multipliers; '' to skip",
     )
     v.add_argument(
         "--interval-category",
@@ -275,6 +352,9 @@ def main(argv: list[str] | None = None) -> int:
                 ]
                 print(f"  {pos}: value vs UFA cap hit corr {_corr(ufa):.3f} (n={len(ufa)})")
             print(f"valued {n} contracts, skipped {r.skipped} without NHL history")
+            mults = [float(x) for x in args.compare_d_price.split(",") if x.strip()]
+            if mults:
+                _compare_d_price(conn, args, caps, logics, progress, mults)
             ranked = sorted(r.valued, key=lambda x: x[2].surplus)
             for label, part in (("best", reversed(ranked[-5:])), ("worst", ranked[:5])):
                 for c, p, val in part:
