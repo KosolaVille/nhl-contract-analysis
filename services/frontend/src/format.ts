@@ -89,7 +89,7 @@ export function surplusBarWidth(surplus: number, full = 10_000_000): number {
 
 /** CSS modifier for a category badge. */
 export function categoryClass(category: string | null): string {
-  return { Bargain: "cat-bargain", Fair: "cat-fair", Overpay: "cat-overpay", "Dead money": "cat-dead" }[category ?? ""] ?? "cat-fair";
+  return { Bargain: "cat-bargain", "Good value": "cat-good", Fair: "cat-fair", Overpay: "cat-overpay", "Dead money": "cat-dead" }[category ?? ""] ?? "cat-fair";
 }
 
 /** CSS modifier for a team grade badge (A-F). */

@@ -2,20 +2,22 @@
    Loaded after styles.css and polish.css, so these rules win. */
 
 /* ---------- Rating palette ----------
-   Severity ramp: green (Bargain) -> neutral ice (Fair) -> amber (Overpay) -> red (Dead money).
+   Severity ramp: green (Bargain) -> soft green (Good value) -> neutral ice (Fair) -> amber (Overpay) -> red (Dead money).
    Before, Overpay was red and Dead money grey, which read Dead money as the milder of the two. */
 :root {
   --cat-bargain: #4ade80;
+  --cat-good: #86c9a0;
   --cat-fair: #9fb8d4;
   --cat-overpay: #fbbf24;
   --cat-dead: #f87171;
 }
 .badge.cat { font-weight: 700; padding: 0.12rem 0.6rem; }
 .cat-bargain { --c: var(--cat-bargain); }
+.cat-good { --c: var(--cat-good); }
 .cat-fair { --c: var(--cat-fair); }
 .cat-overpay { --c: var(--cat-overpay); }
 .cat-dead { --c: var(--cat-dead); }
-.badge.cat-bargain, .badge.cat-fair, .badge.cat-overpay, .badge.cat-dead {
+.badge.cat-bargain, .badge.cat-good, .badge.cat-fair, .badge.cat-overpay, .badge.cat-dead {
   color: var(--c);
   border-color: color-mix(in srgb, var(--c) 45%, transparent);
   background: color-mix(in srgb, var(--c) 10%, transparent);

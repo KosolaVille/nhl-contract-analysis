@@ -100,7 +100,7 @@ export interface TeamCap {
   contracts: CurrentContract[];
 }
 
-export type Category = "Bargain" | "Fair" | "Overpay" | "Dead money";
+export type Category = "Bargain" | "Good value" | "Fair" | "Overpay" | "Dead money";
 export interface ContractValueRow {
   contract_id: number;
   player_id: number;
@@ -167,6 +167,7 @@ export interface TeamGrade {
   n_valued: number;
   n_unvalued: number;
   bargains: number;
+  good_value: number;
   fair: number;
   overpays: number;
   dead_money: number;

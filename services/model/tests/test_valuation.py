@@ -153,7 +153,7 @@ def test_prob_worth_cap_hit_is_half_at_break_even():
     assert prob_worth_cap_hit(p, hit - 0.004 * CAP, CAP, MIN, m) == pytest.approx(0.8413, abs=1e-3)
 
 
-def test_in_season_value_is_earned_gar_plus_the_rest():
+def test_in_season_value_is_the_full_season_projection():
     rel = Reliability(
         weight={("F", "ev_offense"): 1.0},
         mean={("F", c): 0.0 for c in COMPONENTS},
@@ -169,13 +169,58 @@ def test_in_season_value_is_earned_gar_plus_the_rest():
     rate = (1 - w) * 1.0 + w * 0.25
     full_hours = (0.6 * 72_000 + 0.4 * 54_000) / 3600
     assert p.gar_full == pytest.approx(rate * full_hours)
-    assert p.gar == pytest.approx(1.5 + rate * full_hours * 0.6)
+    # C (2026-12-10): the value is the full-season projection; earned GAR is shown beside it.
+    assert p.gar == pytest.approx(p.gar_full)
     assert p.gar < 20 * 0.8  # well below what history alone says
-    # Only the rest of the season is uncertain.
-    assert p.gar_high - p.gar == pytest.approx(1.645 * 0.2 * full_hours * 0.6, abs=1e-2)
+    # What this season shows narrows the interval as far as its rates are used.
+    assert p.gar_high - p.gar == pytest.approx(1.645 * 0.2 * full_hours * (1 - w), abs=1e-2)
     # Without history (a rookie) this season alone is used.
     rookie = project([], 20262027, rel, 0.2, current=now, progress=0.4)
     assert rookie is not None and rookie.gar_full == pytest.approx(0.25 * 54_000 / 3600)
+
+
+def test_injured_player_is_judged_on_the_full_season_not_the_games_missed():
+    rel = Reliability(
+        weight={("F", "ev_offense"): 1.0},
+        mean={("F", c): 0.0 for c in COMPONENTS},
+        replacement={"F": 0.0},
+    )
+    history = [_row(s, 1.0) for s in (20232024, 20242025, 20252026)]
+    # Back from injury: 2 h at his usual rate when 40 % of the season is played.
+    now = _row(20262027, 1.0, toi=2 * 3600)
+    p = project(history, 20262027, rel, sigma_per60=0.2, current=now, progress=0.4)
+    assert p.realized_gar == pytest.approx(2.0)
+    assert p.gar == pytest.approx(p.gar_full)
+    assert p.gar > 10  # not the 2 goals earned so far plus the rest
+
+
+def test_old_player_this_season_counts_double_and_unshrunk():
+    rel = Reliability(
+        weight={("F", "ev_offense"): 1.0, ("F", "finishing"): 0.2},
+        mean={("F", c): 0.0 for c in COMPONENTS},
+        replacement={"F": 0.0},
+    )
+    history = [_row(s, 1.0) for s in (20232024, 20242025, 20252026)]  # 1 GAR/60
+    now = _row(20262027, 0.0, toi=0.3 * 72_000)  # 6 h, nothing from play
+    now.components["finishing"] = -3.0  # three goals below expected
+    young = project(history, 20262027, rel, 0.2, current=now, progress=0.3)
+    old = project(history, 20262027, rel, 0.2, current=now, progress=0.3, old=True)
+    assert old.gar < young.gar
+    # Old: this season weighs 2 x 0.3 = 0.6, finishing taken as it is (-0.5 per 60).
+    hours = old.toi_sec / 3600
+    expected = (0.4 * 1.0 + 0.6 * 0.0) + 0.6 * (-3.0 / 6.0)
+    assert old.gar == pytest.approx(expected * hours, rel=1e-3)
+    # Late in the season the weight can reach 1, but the unplayed part stays uncertain.
+    late = project(
+        history,
+        20262027,
+        rel,
+        0.2,
+        current=_row(20262027, 0.0, toi=0.6 * 72_000),
+        progress=0.6,
+        old=True,
+    )
+    assert late.gar_high > late.gar
 
 
 def test_lucky_goals_this_season_count_only_as_much_as_finishing_is_reliable():
