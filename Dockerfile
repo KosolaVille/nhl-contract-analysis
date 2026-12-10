@@ -20,6 +20,10 @@ COPY db ./db
 RUN uv sync --frozen --no-dev --package "${PACKAGE}" \
     && useradd --create-home --uid 10001 app
 
+# The commit the image was built from (model eval records it); empty when not given.
+ARG GIT_SHA=""
+ENV GIT_SHA=${GIT_SHA}
+
 ENV PATH="/app/.venv/bin:${PATH}" \
     MIGRATIONS_DIR=/app/db/migrations
 
