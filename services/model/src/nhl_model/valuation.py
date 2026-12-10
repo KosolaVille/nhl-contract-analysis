@@ -9,7 +9,7 @@ Decisions (Ville, 2026-12-09):
 - The interval comes from the projection error measured in the backtest.
 - Categories (Ville, 2026-12-09, replaces Q21): position-relative, see relative_categories.
   The old rule, still available with --interval-category, used the 50 % interval:
-  Bargain if all of it is above the cap hit, Overpay if all of it is below, Dead money if the projection is at or below replacement while the
+  Bargain if all of it is above the cap hit, Overpay if all of it is below, Dead money if the projection is at least 60 % likely at or below replacement while the
   cap hit is over twice the minimum, otherwise Fair.
 
 The market fit, per contract signed at season s:
@@ -97,21 +97,28 @@ def project(
     pos = (used[0][2] if used else current).position_group
     wsum = sum(w for w, _, _ in used)
 
-    def blend(value) -> float:
-        prior = sum(w * per60(value(r), r.toi_all_sec) for w, _, r in used) / wsum if used else 0.0
-        if a == 0.0:
-            return prior
-        now = per60(value(current), current.toi_all_sec)
-        return now if not used else (1 - a) * prior + a * now
-
     # Expected full-season ice time: plain season weights, so a short season pulls it down.
     toi = (
         sum(base * r.toi_all_sec for _, base, r in used) / sum(base for _, base, _ in used)
         if used
         else 0.0
     )
+    # This season's rates weigh as much as the share of it played, but only as far as the
+    # player has played it: a few minutes back from injury barely move them.
+    now_w = a
+    if a > 0.0 and used and toi > 0:
+        now_w = min(a, current.toi_all_sec / toi)
+
+    def blend(value) -> float:
+        prior = sum(w * per60(value(r), r.toi_all_sec) for w, _, r in used) / wsum if used else 0.0
+        if a == 0.0:
+            return prior
+        now = per60(value(current), current.toi_all_sec)
+        return now if not used else (1 - now_w) * prior + now_w * now
+
     if a > 0.0:
         pace = current.toi_all_sec / a
+        # Ice time is a role, not a noisy rate: it moves with the share of the season.
         toi = pace if not used else (1 - a) * toi + a * pace
     full_hours = toi / 3600
     rest_hours = full_hours * (1 - a)
@@ -239,8 +246,31 @@ class Valuation:
     factors: list[tuple[str, float]]  # top components by size, goals
 
 
-def category(cap_hit: float, gar: float, low: float, high: float, min_salary: float) -> str:
-    if gar <= 0 and cap_hit > 2 * min_salary:
+# Dead money needs the value to be at least this likely at or below replacement level
+# (Ville 2026-12-10). A defenceman's season GAR is a small number, so early-season noise
+# alone pushed many below zero; the probability asks for more than a point estimate.
+DEAD_MONEY_MIN_PROB = 0.60
+
+
+def prob_below_replacement(p: Projection) -> float:
+    """P(GAR <= 0): normal error with the projection's own spread."""
+    sd = (p.gar_high50 - p.gar) / Z50
+    if sd <= 0:
+        return 1.0 if p.gar <= 0 else 0.0
+    return NormalDist(p.gar, sd).cdf(0.0)
+
+
+def category(
+    cap_hit: float,
+    gar: float,
+    low: float,
+    high: float,
+    min_salary: float,
+    prob_dead: float | None = None,
+) -> str:
+    """prob_dead: P(GAR <= 0). Without it the point estimate decides (gar <= 0)."""
+    dead = gar <= 0 if prob_dead is None else prob_dead >= DEAD_MONEY_MIN_PROB
+    if dead and cap_hit > 2 * min_salary:
         return "Dead money"
     if low > cap_hit:
         return "Bargain"
@@ -273,7 +303,7 @@ def value_contract(
         value_low50=round(lo50),
         value_high50=round(hi50),
         surplus=round(v - cap_hit),
-        category=category(cap_hit, p.gar, lo50, hi50, min_salary),
+        category=category(cap_hit, p.gar, lo50, hi50, min_salary, prob_below_replacement(p)),
         rfa_saving=round(-market.rfa_discount_pct * cap) if signing_status == "RFA" else None,
         factors=[(k, round(g, 2)) for k, g in factors],
     )

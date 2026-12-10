@@ -10,6 +10,7 @@ from nhl_model.valuation import (
     category,
     dollars,
     fit_market,
+    prob_below_replacement,
     project,
     signing_season,
     value_contract,
@@ -160,7 +161,9 @@ def test_in_season_value_is_earned_gar_plus_the_rest():
     now = _row(20262027, 0.25, toi=0.4 * 54_000)
     p = project(history, 20262027, rel, sigma_per60=0.2, current=now, progress=0.4)
     assert p.realized_gar == pytest.approx(0.25 * 6.0)  # 0.25/60 x 6 h
-    rate = 0.6 * 1.0 + 0.4 * 0.25  # per 60, this season weighs 40 %
+    # Rates: this season weighs 40 % of the season, scaled by his 6 h of an expected 20 h.
+    w = 6.0 / 20.0
+    rate = (1 - w) * 1.0 + w * 0.25
     full_hours = (0.6 * 72_000 + 0.4 * 54_000) / 3600
     assert p.gar_full == pytest.approx(rate * full_hours)
     assert p.gar == pytest.approx(1.5 + rate * full_hours * 0.6)
@@ -185,3 +188,35 @@ def test_lucky_goals_this_season_count_only_as_much_as_finishing_is_reliable():
     # 20 % of the five lucky goals, plus the league's 0.1 per 60 for the other 80 %.
     assert p.realized_gar == pytest.approx(8.0 + 0.2 * 5.0 + 0.8 * 0.1 * 8)
     assert p.components["finishing"] < 5.0  # earned share plus the shrunk rest of the season
+
+
+def test_dead_money_needs_the_value_to_be_likely_below_replacement():
+    rel = Reliability(
+        weight={("F", "ev_offense"): 1.0},
+        mean={("F", c): 0.0 for c in COMPONENTS},
+        replacement={"F": 0.0},
+    )
+    history = [_row(s, -0.01) for s in (20232024, 20242025, 20252026)]  # -0.2 GAR a season
+    noisy = project(history, 20262027, rel, sigma_per60=0.2)
+    sure = project(history, 20262027, rel, sigma_per60=0.001)
+    assert noisy.gar < 0 and sure.gar < 0
+    assert 0.5 < prob_below_replacement(noisy) < 0.6  # barely below zero, wide spread
+    assert prob_below_replacement(sure) > 0.99
+    assert category(5e6, noisy.gar, 0, 2e6, MIN, prob_below_replacement(noisy)) == "Overpay"
+    assert category(5e6, sure.gar, 0, 2e6, MIN, prob_below_replacement(sure)) == "Dead money"
+
+
+def test_a_few_minutes_this_season_barely_move_the_rates():
+    rel = Reliability(
+        weight={("F", "ev_offense"): 1.0},
+        mean={("F", c): 0.0 for c in COMPONENTS},
+        replacement={"F": 0.0},
+    )
+    history = [_row(s, 1.0) for s in (20232024, 20242025, 20252026)]  # 20 h a season
+    back_from_injury = _row(20262027, -2.0, toi=0.5 * 3600)  # half an hour, awful
+    p = project(history, 20262027, rel, sigma_per60=0.2, current=back_from_injury, progress=0.4)
+    # Rate weight = 0.5 h of an expected 20 h, not the league's 40 %; ice time keeps 40 %.
+    w = 0.5 / 20
+    rate = (1 - w) * 1.0 + w * -2.0
+    assert p.gar_full == pytest.approx(rate * (0.6 * 20 + 0.4 * 0.5 / 0.4), abs=1e-2)
+    assert p.gar > 5  # with the league's 40 % his rate would be -0.2 per 60 and the season negative
