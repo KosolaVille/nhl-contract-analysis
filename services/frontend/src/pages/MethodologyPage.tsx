@@ -35,7 +35,7 @@ export function MethodologyPage() {
 
       <h2>3. Price per goal</h2>
       <p>
-        One price for forwards and defensemen is fitted on UFA and RFA contracts (entry-level deals excluded): the share of the salary cap above the minimum paid per projected goal, at the moment of signing.
+        A price is fitted separately for forwards and for defensemen on UFA and RFA contracts (entry-level deals excluded): the share of the salary cap above the minimum paid per projected goal, at the moment of signing. Teams pay about twice as much per goal for a defenseman, partly because the model measures defensive play only in part; with one shared price nearly every defenseman read as overpaid.
         An RFA term captures how much cheaper restricted free agents sign for; it is shown as the RFA saving.
       </p>
 

@@ -208,7 +208,22 @@ def main(argv: list[str] | None = None) -> int:
         default="",
         help="accepted optional logics, comma-separated: aging_curve,aging_33plus,trend,old_toi_pace,role_replacement,season_noise",
     )
-    v.add_argument("--price-by-position", action="store_true", help="price per goal F / D")
+    # Ville 2026-12-10: forwards and defencemen get their own market price per goal (D
+    # about 1.9x F). --shared-price brings back the one price of before (with
+    # --d-price-mult, which only applies to the shared price).
+    v.add_argument(
+        "--price-by-position",
+        dest="price_by_position",
+        action="store_true",
+        help="price per goal fitted for F and D apart (the default)",
+    )
+    v.add_argument(
+        "--shared-price",
+        dest="price_by_position",
+        action="store_false",
+        help="one price per goal for F and D (before 2026-12-10)",
+    )
+    v.set_defaults(price_by_position=True)
     v.add_argument(
         "--d-price-mult",
         type=float,
@@ -217,9 +232,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     v.add_argument(
         "--compare-d-price",
-        default="1.4,1.9",
-        help="also print (not save) results for these D price multipliers (x the shared "
-        "price; the saved run's own numbers are in the eval); '' to skip",
+        default="",
+        help="with --shared-price: also print (not save) results for these D price "
+        "multipliers, e.g. 1.4,1.9 (x the shared price)",
     )
     v.add_argument(
         "--interval-category",
@@ -229,6 +244,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if getattr(args, "d_price_mult", 1.0) <= 0:
         parser.error("--d-price-mult must be positive")
+    if getattr(args, "d_price_mult", 1.0) != 1.0 and getattr(args, "price_by_position", False):
+        parser.error("--d-price-mult applies to the shared price: add --shared-price")
+    if getattr(args, "compare_d_price", "") and getattr(args, "price_by_position", False):
+        parser.error("--compare-d-price applies to the shared price: add --shared-price")
 
     with connect(get_settings().database_url) as conn:
         if args.cmd == "features":
@@ -422,7 +441,10 @@ def main(argv: list[str] | None = None) -> int:
             )
             cap = caps[args.season][0]
             print(f"market fit on {r.market.n} UFA/RFA contracts")
-            print(f"price per goal (UFA): {r.market.price_pct * cap:,.0f} $")
+            # model.market_fit keeps the shared fit (for reference); with the default
+            # per-position prices the F and D lines below are the ones in use.
+            label = "shared, reference only" if args.price_by_position else "UFA"
+            print(f"price per goal ({label}): {r.market.price_pct * cap:,.0f} $")
             if args.d_price_mult != 1.0:
                 d_price = r.market.price_pct * args.d_price_mult * cap
                 print(f"  D price per goal (x{args.d_price_mult}): {d_price:,.0f} $")

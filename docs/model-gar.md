@@ -92,8 +92,10 @@ F and D separately:
   block above the position average) and `usage` (0.01 goals per net defensive-zone start
   above average). The test asks whether measuring these helps predict future GAR.
 
-`nhl-model value --price-by-position` fits the price per goal for forwards and defence
-separately. The run prints both prices and the category counts by position either way.
+Since 2026-12-10 (Ville's choice) `nhl-model value` fits the price per goal for forwards
+and defence separately (D about 1.9x F); `--shared-price` brings back the one price of
+before, and `--d-price-mult` only applies with it. The run prints both prices and the
+category counts by position either way.
 
 # Break-even (Q27, Q28) and two refinements
 

@@ -21,8 +21,8 @@ run anything: reply "Not run: open reviewer findings" and list them.
   `git reset`, `git stash`, `git checkout <file>` or delete branches.
 - Never approve, reject or import contracts (`nhl-contracts approve|reject|import`).
 - Never read or print `.env`, passwords or tokens.
-- Never use `--price-by-position` unless the orchestrator's brief says so
-  (Ville, 2026-12-10: one price for all positions).
+- Never use `--shared-price` or `--d-price-mult` unless the orchestrator's brief says so
+  (Ville, 2026-12-10: forwards and defencemen have their own price per goal, the default).
 - Stop at the first failing step. Report the failing command and the last 20 lines of
   its output. Do not try to fix code.
 

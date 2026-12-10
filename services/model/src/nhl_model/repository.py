@@ -576,10 +576,10 @@ def load_valued_rows(
     ]
 
 
-# A run with the model as shipped: no candidate logics, one shared price, no D multiplier.
+# A run with the model as shipped: no candidate logics, a price per position, no D multiplier.
 BASELINE_PARAMS = {
     "logics": [],
-    "price_by_position": False,
+    "price_by_position": True,  # Ville 2026-12-10
     "d_price_mult": 1.0,
     "gar_params": {},
 }
