@@ -282,3 +282,27 @@ def test_a_bad_penalty_run_this_season_is_shrunk_too():
     now.components["penalties"] = -2.4  # -0.3 per 60, six times the usual
     p = project(history, 20262027, rel, sigma_per60=0.2, current=now, progress=0.4)
     assert p.realized_gar == pytest.approx(1.6 + 0.3 * -2.4 + 0.7 * -0.05 * 8)
+
+
+def test_old_toi_pace_lets_an_old_players_shrinking_role_count_like_his_rates():
+    rel = Reliability(
+        weight={("F", "ev_offense"): 1.0},
+        mean={("F", c): 0.0 for c in COMPONENTS},
+        replacement={"F": 0.0},
+    )
+    history = [_row(s, 1.0) for s in (20232024, 20242025, 20252026)]  # 20 h a season
+    # 30 % of the season played on a 14 h pace (4.2 h so far).
+    now = _row(20262027, 1.0, toi=0.3 * 14 * 3600)
+    base = project(history, 20262027, rel, 0.2, current=now, progress=0.3, old=True)
+    pace = project(
+        history, 20262027, rel, 0.2, current=now, progress=0.3, old=True, old_toi_pace=True
+    )
+    # Ice time: the plain share of the season (0.3) vs the old player's weight. His
+    # weight is min(0.3, 4.2 h / 20 h) = 0.21, doubled to 0.42.
+    assert base.toi_sec == pytest.approx((0.7 * 20 + 0.3 * 14) * 3600)
+    assert pace.toi_sec == pytest.approx((0.58 * 20 + 0.42 * 14) * 3600)
+    assert pace.gar < base.gar
+    # Younger players are untouched.
+    young = project(history, 20262027, rel, 0.2, current=now, progress=0.3, old_toi_pace=True)
+    young_base = project(history, 20262027, rel, 0.2, current=now, progress=0.3)
+    assert young.toi_sec == young_base.toi_sec

@@ -190,7 +190,7 @@ def main(argv: list[str] | None = None) -> int:
         "--with",
         dest="with_logic",
         default="",
-        help="accepted optional logics, comma-separated: aging_curve,aging_33plus,trend",
+        help="accepted optional logics, comma-separated: aging_curve,aging_33plus,trend,old_toi_pace",
     )
     v.add_argument("--price-by-position", action="store_true", help="price per goal F / D")
     v.add_argument(

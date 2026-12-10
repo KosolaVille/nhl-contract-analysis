@@ -81,6 +81,7 @@ def project(
     current: GarRow | None = None,
     progress: float = 0.0,
     old: bool = False,
+    old_toi_pace: bool = False,
 ) -> Projection | None:
     """Shrunk per-60 rates from the three seasons before target, times expected ice time.
 
@@ -141,7 +142,11 @@ def project(
     if a > 0.0:
         pace = current.toi_all_sec / a
         # Ice time is a role, not a noisy rate: it moves with the share of the season.
-        toi = pace if not used else (1 - a) * toi + a * pace
+        # old_toi_pace (candidate): an old player's role follows this season as much as
+        # his rates do, so a shrinking role is not hidden by his past ice time. For one
+        # back from injury now_w can be below a: games missed then cut his role less.
+        pace_w = now_w if old and old_toi_pace else a
+        toi = pace if not used else (1 - pace_w) * toi + pace_w * pace
     full_hours = toi / 3600
 
     rates = {}
