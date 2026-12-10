@@ -29,13 +29,16 @@ from nhl_model.valuation import (
     Market,
     MarketSample,
     Projection,
+    ToDate,
     Valuation,
+    contract_to_date,
     fit_market,
     prob_worth_cap_hit,
     project,
     relative_categories,
     season_projection,
     signing_season,
+    to_date_valuation,
     value_contract,
 )
 
@@ -57,6 +60,9 @@ class Run:
     # "This season" view (Ville 2026-12-10): this season's own play only; contracts whose
     # player has not yet played enough are left out ("Too early").
     season_view: list[tuple[dict, Projection, Valuation]] = field(default_factory=list)
+    # "Contract so far" view: seasons played under the contract, per season; contracts
+    # with no completed season under them are left out.
+    to_date_view: list[tuple[dict, ToDate, Valuation]] = field(default_factory=list)
 
 
 def _history(gar: GarBySeason, target: int) -> dict[int, list[GarRow]]:
@@ -218,9 +224,35 @@ def run(
         new = relative_categories(items)
         return [(c, p, nv) for (c, p, _), nv in zip(rows, new, strict=True)]
 
+    rows_by_key = {(r.player_id, r.season_id): r for rows in gar.values() for r in rows}
+    to_date_view = []
+    # A finished target season (its rows still in gar) counts as a completed season; one
+    # under way counts by its share through the projection; one not begun not at all.
+    last = year + 1 if target in gar else year
+    for c, p, _ in valued:
+        first = c["start_season"] // 10000
+        past = [
+            (sid, rows_by_key.get((c["player_id"], sid)))
+            for sid in (y * 10000 + y + 1 for y in range(first, last))
+        ]
+        t = contract_to_date(
+            float(c["cap_hit"]), past, caps, _market_for(p.position_group), p, progress or 0.0
+        )
+        if t is not None:
+            to_date_view.append((c, t, to_date_valuation(t, float(c["cap_hit"]), minimum)))
+
     if relative_category:
         valued = _relative(valued)
         season_view = _relative(season_view)
+        # Measured, not projected: "likely" is simply whether the surplus is positive.
+        pos_of = {p.player_id: p.position_group for _, p, _ in valued}
+        cats = relative_categories(
+            [
+                (pos_of[c["player_id"]], 1.0 if v.surplus > 0 else 0.0, float(c["cap_hit"]), v)
+                for c, _, v in to_date_view
+            ]
+        )
+        to_date_view = [(c, t, nv) for (c, t, _), nv in zip(to_date_view, cats, strict=True)]
 
     stat_map = fit_stat_map(stat_samples or [])
     comps = comparables(gar, birth_dates)
@@ -241,4 +273,15 @@ def run(
             stat_map=stat_map,
             comps=comps,
         )
-    return Run(market, by_pos, sigma, valued, skipped, sigma_pos, market_youth, be, season_view)
+    return Run(
+        market,
+        by_pos,
+        sigma,
+        valued,
+        skipped,
+        sigma_pos,
+        market_youth,
+        be,
+        season_view,
+        to_date_view,
+    )

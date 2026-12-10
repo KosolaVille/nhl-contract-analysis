@@ -81,6 +81,7 @@ def client(make_database, reader_url_for):
             r.breakeven,
             progress,
             r.season_view,
+            r.to_date_view,
         )
         conn.commit()
 
@@ -154,9 +155,24 @@ def test_season_view_is_this_seasons_play_and_left_out_while_too_early(client):
     assert float(season["seasons"]) == 1
     assert season["category"] in {"Bargain", "Good value", "Fair", "Overpay", "Dead money"}
     # The others have not played this season: no season view ("Too early").
-    assert client.get("/api/v1/players/2/value").json()["views"] == {}
+    assert "season" not in client.get("/api/v1/players/2/value").json()["views"]
     rows = client.get("/api/v1/values", params={"view": "season"}).json()
     assert [r["player_id"] for r in rows] == [1]
     assert float(rows[0]["projected_gar"]) == pytest.approx(5.0)
     assert client.get("/api/v1/values", params={"view": "nope"}).status_code == 422
     assert len(client.get("/api/v1/values", params={"limit": 100}).json()) == 3
+
+
+def test_contract_so_far_view_covers_the_seasons_under_the_contract(client):
+    # Contracts began in 2025-26: one completed season, plus 0.4 of this one for player 1.
+    t = client.get("/api/v1/players/1/value").json()["views"]["to_date"]
+    assert float(t["seasons"]) == pytest.approx(1.4)
+    assert float(t["gar"]) == pytest.approx((PLAYERS[0][4] + 2.0) / 1.4, abs=1e-3)
+    assert float(t["value_low"]) == float(t["value"]) == float(t["value_high"])
+    other = client.get("/api/v1/players/2/value").json()["views"]["to_date"]
+    assert float(other["seasons"]) == pytest.approx(1.0)
+    rows = client.get("/api/v1/values", params={"view": "to_date"}).json()
+    assert len(rows) == 3
+    assert [float(r["surplus"]) for r in rows] == sorted(
+        (float(r["surplus"]) for r in rows), reverse=True
+    )

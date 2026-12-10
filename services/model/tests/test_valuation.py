@@ -326,7 +326,8 @@ def test_season_view_is_this_seasons_play_at_its_pace_and_waits_for_enough_ice_t
     assert s.toi_sec == pytest.approx(15 * 3600)
     assert s.gar < p.gar  # the projection still leans on his 20-GAR past
     assert s.components["ev_offense"] == pytest.approx(1.5 / 0.4)
-    assert s.gar_high - s.gar == pytest.approx(1.645 * 0.2 * 15 * 0.6, abs=1e-2)
+    # The unplayed 60 %, with a rate read from 40 % of a season: wider by 1/sqrt(0.4).
+    assert s.gar_high - s.gar == pytest.approx(1.645 * 0.2 * 15 * 0.6 / 0.4**0.5, abs=1e-2)
     # Too early: 2 h played, under a quarter of his expected 0.6 x 20 h + 0.4 x 5 h = 14 h.
     few = _row(20262027, 1.0, toi=2 * 3600)
     early = project(history, 20262027, rel, sigma_per60=0.2, current=few, progress=0.4)
@@ -334,3 +335,40 @@ def test_season_view_is_this_seasons_play_at_its_pace_and_waits_for_enough_ice_t
     assert season_projection(early, 0.4, 0.2) is None
     # Before the season (no current row) there is no season view.
     assert season_projection(project(history, 20262027, rel, 0.2), 0.4, 0.2) is None
+
+
+def test_contract_so_far_is_the_seasons_played_under_it_per_season():
+    from nhl_model.valuation import contract_to_date, to_date_valuation
+
+    m = Market(0.004, 0.0, 10)  # $400K per GAR at a $100M cap
+    caps = {20242025: (CAP, MIN), 20252026: (CAP, MIN), 20262027: (CAP, MIN)}
+    hit = 5_000_000.0
+    past = [(20242025, _row(20242025, 0.6)), (20252026, None)]  # 12 GAR, then no NHL games
+    rel = Reliability(
+        weight={("F", "ev_offense"): 1.0},
+        mean={("F", c): 0.0 for c in COMPONENTS},
+        replacement={"F": 0.0},
+    )
+    now = project(
+        [_row(20252026, 0.6)],
+        20262027,
+        rel,
+        0.2,
+        current=_row(20262027, 0.6, toi=8 * 3600),  # 4.8 GAR in 40 % of the season
+        progress=0.4,
+    )
+    t = contract_to_date(hit, past, caps, m, now, 0.4)
+    assert t.seasons == pytest.approx(2.4)
+    assert t.gar == pytest.approx(12 + 0 + 4.8)
+    # Value: 1M + 0.4M x 12, the minimum for the empty season, 0.4 x (1M + 0.4M x 12).
+    value = (MIN + 4_800_000) + MIN + 0.4 * (MIN + 0.004 * CAP * 12)
+    assert t.value == pytest.approx(value)
+    assert t.cap_paid == pytest.approx(2.4 * hit)
+    v = to_date_valuation(t, hit, MIN)
+    assert v.value == round(value / 2.4) and v.surplus == round((value - 2.4 * hit) / 2.4)
+    assert v.category == "Fair" and v.value_low == v.value_high == v.value
+    # A contract that began this season has no completed season: no view.
+    assert contract_to_date(hit, [], caps, m, now, 0.4) is None
+    # Paid well over the minimum for nothing: Dead money.
+    idle = contract_to_date(hit, [(20242025, None), (20252026, None)], caps, m)
+    assert to_date_valuation(idle, hit, MIN).category == "Dead money"

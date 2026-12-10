@@ -49,5 +49,6 @@ describe("signedMoneyShort", () => {
     expect(signedMoneyShort(-950_000)).toBe("−$950K");
     expect(signedMoneyShort(0)).toBe("$0");
     expect(signedMoneyShort(null)).toBe("–");
+    expect(signedMoneyShort(999_600)).toBe("+$1M"); // not "+$1000K"
   });
 });

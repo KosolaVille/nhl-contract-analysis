@@ -77,7 +77,8 @@ export function signedMoneyShort(value: string | number | null | undefined): str
   const n = Number(value);
   if (n === 0) return "$0";
   const a = Math.abs(n);
-  const body = a >= 1_000_000 ? `$${(a / 1_000_000).toFixed(1).replace(/\.0$/, "")}M` : `$${Math.round(a / 1_000)}K`;
+  // Round first, so $999.6K shows as $1M, not $1000K.
+  const body = Math.round(a / 1_000) >= 1_000 ? `$${(a / 1_000_000).toFixed(1).replace(/\.0$/, "")}M` : `$${Math.round(a / 1_000)}K`;
   return `${n > 0 ? "+" : "−"}${body}`;
 }
 

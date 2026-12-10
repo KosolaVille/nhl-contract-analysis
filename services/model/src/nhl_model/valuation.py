@@ -220,8 +220,10 @@ MIN_SEASON_SHARE = 0.25
 def season_projection(p: Projection, progress: float, sigma_per60: float) -> Projection | None:
     """This season's GAR so far scaled to the full season, with no history.
 
-    The interval is the projection's rule with what is known = the share of the season
-    played: the rest of the season is as uncertain as a full-season rate."""
+    The interval covers the unplayed share of the season (1 - progress), and the rate
+    behind it is read from the played share alone, so it widens by 1/sqrt(progress):
+    a third of a season says less than a projection built on three seasons. Without
+    that, a defenceman's small, noisy part-season GAR read as confident Dead money."""
     if (
         p.realized_gar is None
         or p.realized_toi_sec is None
@@ -235,8 +237,9 @@ def season_projection(p: Projection, progress: float, sigma_per60: float) -> Pro
     gar = p.realized_gar * scale
     comps = {c: v * scale for c, v in p.realized_components.items() if c != "replacement"}
     repl = -p.realized_components.get("replacement", 0.0) * scale
-    half = Z90 * sigma_per60 * hours * (1 - progress)
-    half50 = Z50 * sigma_per60 * hours * (1 - progress)
+    spread = sigma_per60 * hours * (1 - progress) / progress**0.5
+    half = Z90 * spread
+    half50 = Z50 * spread
     return Projection(
         player_id=p.player_id,
         target=p.target,
@@ -460,3 +463,91 @@ def relative_categories(
             cat = "Overpay"
         out.append(replace(v, category=cat))
     return out
+
+
+# "Contract so far" view (Ville 2026-12-10): only the seasons played under this
+# contract, as they happened, with no projection. Each season is priced at its own cap
+# and minimum with today's price per goal; the season under way counts by its share.
+@dataclass(frozen=True)
+class ToDate:
+    gar: float  # GAR earned under the contract
+    value: float  # what the league would have paid for it, $
+    cap_paid: float  # cap hit charged over the same seasons, $
+    seasons: float  # completed seasons + the share of this one
+    components: dict[str, float]
+
+    @property
+    def surplus(self) -> float:
+        return self.value - self.cap_paid
+
+    @property
+    def gar_per_season(self) -> float:
+        return self.gar / self.seasons if self.seasons else 0.0
+
+
+def contract_to_date(
+    cap_hit: float,
+    past: list[tuple[int, GarRow | None]],
+    caps: dict[int, tuple[float, float]],
+    market: Market,
+    now: Projection | None = None,
+    progress: float = 0.0,
+) -> ToDate | None:
+    """past: (season, GAR row or None) for each completed season under the contract; a
+    season with no NHL row counts as replacement level (paid, but no NHL value).
+    now: the target season's projection, whose realized GAR is the season so far.
+
+    None when no completed season is under the contract yet: then the view would only
+    repeat "This season"."""
+    past = [(sid, r) for sid, r in past if sid in caps]
+    if not past:
+        return None
+    gar = value = paid = seasons = 0.0
+    comps: dict[str, float] = {}
+    for sid, r in past:
+        cap, minimum = caps[sid]
+        g = r.gar if r else 0.0
+        gar += g
+        value += dollars(g, cap, minimum, market)
+        paid += cap_hit
+        seasons += 1
+        if r:
+            for c, x in r.components.items():
+                comps[c] = comps.get(c, 0.0) + x
+            comps["replacement"] = comps.get("replacement", 0.0) - r.replacement
+    if (
+        now is not None
+        and now.realized_gar is not None
+        and now.realized_components is not None
+        and 0.0 < progress < 1.0
+        and now.target in caps
+    ):
+        cap, minimum = caps[now.target]
+        gar += now.realized_gar
+        value += progress * dollars(now.realized_gar / progress, cap, minimum, market)
+        paid += progress * cap_hit
+        seasons += progress
+        for c, x in now.realized_components.items():
+            comps[c] = comps.get(c, 0.0) + x
+    return ToDate(gar, value, paid, seasons, comps)
+
+
+def to_date_valuation(t: ToDate, cap_hit: float, min_salary: float, n_factors: int = 4):
+    """A Valuation per season (value and surplus divided by the seasons), so contracts of
+    different ages compare on one scale; the category is set by relative_categories.
+    It is measured, not projected, so its range is the value itself."""
+    per = t.value / t.seasons
+    surplus = t.surplus / t.seasons
+    factors = sorted(t.components.items(), key=lambda kv: abs(kv[1]), reverse=True)
+    dead = t.gar_per_season <= 0 and cap_hit > 2 * min_salary
+    return Valuation(
+        value=round(per),
+        value_low=round(per),
+        value_high=round(per),
+        value_low50=round(per),
+        value_high50=round(per),
+        surplus=round(surplus),
+        category="Dead money" if dead else "Fair",
+        rfa_saving=None,
+        factors=[(k, round(g, 2)) for k, g in factors[:n_factors]],
+    )

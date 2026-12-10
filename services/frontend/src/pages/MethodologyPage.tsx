@@ -55,7 +55,10 @@ export function MethodologyPage() {
         <strong>Views.</strong> <em>Projection</em> asks what the player is worth this season, blending this season with
         the last three. <em>This season</em> asks whether the team is getting its money's worth right now: only this
         season's own play, scaled to a full season at its pace, with no history. It appears once a player has played a
-        quarter of his usual ice time. Ratings are computed separately in each view with the same rules.
+        quarter of his usual ice time. <em>Contract so far</em> asks whether the deal has paid off: the seasons played
+        under it, as they happened, each priced at its own cap with today's price per goal, shown per season. A season
+        spent outside the NHL counts as replacement level. Ratings are computed separately in each view with the same
+        rules.
       </p>
 
       <h2>5. Break-even</h2>

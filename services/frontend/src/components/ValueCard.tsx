@@ -52,6 +52,22 @@ function SeasonView({ v }: { v: PlayerValue }) {
   );
 }
 
+/** The "Contract so far" view: the seasons played under this contract, per season. */
+function ToDateView({ v }: { v: PlayerValue }) {
+  const t = v.views.to_date;
+  if (!t) return null;
+  const n = Number(t.seasons);
+  return (
+    <p className="view-line">
+      <span className="so-far-label">Contract so far</span>{" "}
+      <CategoryBadge category={t.category} /> worth <strong>{money(t.value)}</strong> a season vs{" "}
+      {money(t.cap_hit)}
+      <span className={Number(t.surplus) >= 0 ? "pos" : "neg"}> ({signedMoney(t.surplus)} a season)</span>
+      <span className="muted"> · {num(t.gar, 1)} GAR a season over {num(n, n % 1 ? 1 : 0)} seasons</span>
+    </p>
+  );
+}
+
 export function ValueCard({ v }: { v: PlayerValue }) {
   if (v.status !== "valued") {
     return (
@@ -83,6 +99,7 @@ export function ValueCard({ v }: { v: PlayerValue }) {
         </p>
       )}
       <SeasonView v={v} />
+      <ToDateView v={v} />
       <IntervalBar low={Number(v.value_low)} high={Number(v.value_high)} value={Number(v.value)} capHit={Number(v.cap_hit)} />
       <h3 className="sub">What drives it <span className="muted">(goals above replacement)</span></h3>
       <ul className="factors">

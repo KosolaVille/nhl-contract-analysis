@@ -352,6 +352,7 @@ def main(argv: list[str] | None = None) -> int:
             n_now = sum(1 for _, p, _ in r.valued if p.realized_gar is not None)
             print(f"valued with this season so far: {n_now} contracts")
             print(f"'This season' view: {len(r.season_view)} contracts (rest too early)")
+            print(f"'Contract so far' view: {len(r.to_date_view)} contracts (rest new this season)")
             print(f"logics: {', '.join(sorted(logics)) or 'none'}")
             n = save_values(
                 conn,
@@ -362,6 +363,7 @@ def main(argv: list[str] | None = None) -> int:
                 r.breakeven,
                 progress,
                 r.season_view,
+                r.to_date_view,
             )
             cap = caps[args.season][0]
             print(f"market fit on {r.market.n} UFA/RFA contracts")
