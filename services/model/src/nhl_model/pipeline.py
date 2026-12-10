@@ -76,7 +76,8 @@ def run(
     relative_category: bool = True,
     progress: float | None = None,
 ) -> Run:
-    """logics: accepted optional logics, from {"aging_curve", "aging_33plus", "trend"}.
+    """logics: accepted optional logics, from {"aging_curve", "aging_33plus", "trend",
+    "old_toi_pace"}.
 
     progress: share of the target season's games played. When the season is under way
     (0 < progress < 1) its GAR rows are the season so far: they are kept out of every fit
@@ -132,7 +133,15 @@ def run(
         born = birth_dates.get(player_id)
         old = born is not None and age_on(born, season) >= OLD_NOW_AGE
         return project(
-            h or [], season, rel, sig, shift(h, season) if h else 0.0, now, progress or 0.0, old
+            h or [],
+            season,
+            rel,
+            sig,
+            shift(h, season) if h else 0.0,
+            now,
+            progress or 0.0,
+            old,
+            "old_toi_pace" in logics,
         )
 
     samples = []
