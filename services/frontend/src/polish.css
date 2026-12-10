@@ -1,0 +1,135 @@
+/* Page-level polish: loading/empty/error states, player hero, standings.
+   Kept separate from styles.css so global theme work can change that file freely. */
+
+/* ---------- Loading, empty and error states ---------- */
+.skeleton { display: grid; gap: 0.65rem; padding: 0.25rem 0; }
+.sk-line {
+  display: block; height: 0.8rem; border-radius: 6px;
+  background: linear-gradient(90deg, rgb(127 211 255 / 0.06) 0%, rgb(127 211 255 / 0.16) 45%, rgb(127 211 255 / 0.06) 90%);
+  background-size: 220% 100%; animation: sk-shimmer 1.4s ease-in-out infinite;
+}
+.sk-title { height: 2rem; width: 60%; margin-bottom: 0.6rem; }
+.page-skeleton .sk-hero {
+  display: flex; gap: 1.25rem; align-items: center; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  border-radius: 20px; border: 1px solid var(--border); background: linear-gradient(180deg, #13294a, #0b1a2e);
+}
+.page-skeleton .sk-hero > div { flex: 1; display: grid; gap: 0.5rem; }
+.sk-avatar { width: 88px; height: 88px; flex: none; border-radius: 50%; background: rgb(127 211 255 / 0.08); animation: sk-pulse 1.4s ease-in-out infinite; }
+@keyframes sk-shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+@keyframes sk-pulse { 50% { opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) { .sk-line, .sk-avatar { animation: none; } }
+
+.state-error {
+  display: flex; gap: 0.9rem; align-items: center; padding: 0.9rem 1.1rem; border-radius: 12px;
+  background: rgb(248 113 113 / 0.08); border: 1px solid rgb(248 113 113 / 0.35);
+}
+.state-error > div { flex: 1; }
+.state-error p { margin: 0.15rem 0 0; font-size: 0.85rem; }
+.state-icon {
+  width: 2rem; height: 2rem; flex: none; display: grid; place-items: center; border-radius: 50%;
+  background: var(--bad); color: #1b0b0b; font-weight: 800;
+}
+.btn-ghost {
+  font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--text); cursor: pointer;
+  padding: 0.45rem 0.9rem; border-radius: 999px; background: transparent; border: 1px solid var(--border-strong);
+}
+.btn-ghost:hover { background: rgb(127 211 255 / 0.1); }
+
+.state-empty { display: grid; justify-items: center; gap: 0.35rem; padding: 2rem 1rem; text-align: center; }
+.state-empty p { margin: 0; max-width: 34ch; }
+.state-puck {
+  width: 46px; height: 14px; margin-bottom: 0.6rem; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 35%, #3a4b63, #0d1626 70%);
+  box-shadow: 0 6px 0 -1px #050b14, 0 10px 18px -4px rgb(127 211 255 / 0.25);
+}
+
+/* ---------- Player hero ---------- */
+.player-hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; grid-template-columns: auto 1fr auto; gap: 1.5rem; align-items: center;
+  padding: 1.6rem 1.9rem; margin-bottom: 1.5rem; border-radius: 20px;
+  background:
+    linear-gradient(115deg, color-mix(in srgb, var(--team) 32%, transparent), transparent 55%),
+    linear-gradient(180deg, #13294a, #0b1a2e);
+  border: 1px solid color-mix(in srgb, var(--team) 50%, transparent);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.8), 0 0 60px -24px color-mix(in srgb, var(--team) 60%, transparent);
+}
+.player-hero-mark {
+  position: absolute; right: -40px; top: 50%; width: 320px; height: 320px; transform: translateY(-50%) rotate(-8deg);
+  object-fit: contain; opacity: 0.07; filter: grayscale(1) brightness(2); z-index: -1; pointer-events: none;
+}
+.player-hero-photo { position: relative; }
+.player-hero .headshot {
+  width: 116px; height: 116px; display: grid; place-items: center;
+  border: 3px solid color-mix(in srgb, var(--team) 70%, white 10%);
+  box-shadow: 0 0 0 6px rgb(7 17 31 / 0.6), 0 0 36px -6px var(--team);
+}
+.headshot-empty { font-family: var(--display); font-size: 2.4rem; font-weight: 700; color: var(--muted); }
+.player-hero-badge {
+  position: absolute; right: -6px; bottom: -4px; width: 40px; height: 40px; padding: 4px; border-radius: 50%;
+  object-fit: contain; background: radial-gradient(circle at 35% 30%, #ffffff, #dbe6f3);
+  box-shadow: 0 0 0 2px var(--team), 0 6px 14px rgb(0 0 0 / 0.5); font-size: 0.7rem; display: grid; place-items: center;
+}
+.player-hero .eyebrow {
+  margin: 0; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--team) 55%, white 45%);
+}
+.player-hero .eyebrow a { color: inherit; }
+.player-hero h1 { margin: 0.15rem 0 0.25rem; font-size: clamp(2rem, 4.6vw, 3.2rem); line-height: 1; text-transform: uppercase; }
+.player-hero h1 .first { font-weight: 600; opacity: 0.75; }
+.player-hero p.muted { margin: 0; }
+.hero-stats {
+  display: grid; grid-template-columns: repeat(2, minmax(7.5rem, auto)); gap: 0.6rem; margin: 0;
+}
+.hero-stats > div {
+  padding: 0.6rem 0.85rem; border-radius: 12px; background: rgb(7 17 31 / 0.45); border: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+}
+.hero-stats dt { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.hero-stats dd { margin: 0.2rem 0 0; font-family: var(--display); font-size: 1.45rem; font-weight: 700; line-height: 1.1; }
+.hero-stats dd .badge { font-family: inherit; font-size: 0.8rem; vertical-align: middle; }
+.hero-stats dd .muted { font-family: system-ui, sans-serif; font-size: 0.8rem; font-weight: 500; }
+
+@media (max-width: 860px) {
+  .player-hero { grid-template-columns: auto 1fr; }
+  .hero-stats { grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 560px) {
+  .player-hero { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 1.4rem 1.1rem; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); width: 100%; }
+  .player-hero-mark { right: 50%; transform: translate(50%, -50%) rotate(-8deg); }
+}
+
+/* ---------- Standings ---------- */
+.page-head { margin-bottom: 1.2rem; }
+.page-head h1 { margin-bottom: 0.25rem; }
+.page-head p { margin: 0; }
+.standings-card h2 { display: flex; align-items: center; gap: 0.5rem; }
+.standings-card h2::before { content: ""; width: 4px; height: 1.1em; border-radius: 2px; background: var(--ice); }
+.table.standings td, .table.standings th { white-space: nowrap; }
+.table.standings tbody tr { box-shadow: inset 3px 0 0 -0px transparent; transition: background 0.15s; }
+.table.standings tbody tr:hover { background: color-mix(in srgb, var(--team) 10%, transparent); box-shadow: inset 3px 0 0 var(--team); }
+.table.standings .rank { color: var(--muted); width: 2rem; }
+.table.standings tr.cutline td { border-bottom: 1px dashed var(--border-strong); }
+.team-cell .tc-name { flex: 1; }
+.team-cell { display: flex; align-items: center; gap: 0.6rem; color: var(--text); font-weight: 500; }
+.team-cell:hover .tc-name { color: var(--ice); }
+.row-logo { width: 28px; height: 28px; flex: none; object-fit: contain; font-size: 0.6rem; }
+.pts-col { width: 6.5rem; min-width: 5.5rem; text-align: right; }
+.pts-bar { width: 100%; position: relative; display: flex; justify-content: flex-end; align-items: center; height: 1.6rem; padding-right: 0.4rem; }
+.pts-fill {
+  position: absolute; left: 0; top: 50%; height: 6px; width: calc((100% - 2.4rem) * var(--p)); transform: translateY(-50%);
+  border-radius: 3px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--team) 80%, white 10%));
+  opacity: 0.75;
+}
+.pts-bar strong { position: relative; font-variant-numeric: tabular-nums; }
+
+/* ---------- Key/value list (player contract card) ---------- */
+.kv { display: grid; grid-template-columns: minmax(9rem, auto) 1fr; margin: 0.4rem 0 0; }
+.kv dt, .kv dd { padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+.kv dt { color: var(--muted); font-size: 0.85rem; letter-spacing: 0.02em; }
+.kv dd { margin: 0; text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
+.kv dd.big { font-family: var(--display); font-size: 1.6rem; font-weight: 700; line-height: 1; }
+.kv dt:last-of-type, .kv dd:last-of-type { border-bottom: 0; }
+.table.standings th, .table.standings td { padding-left: 0.45rem; padding-right: 0.45rem; }
+@media (max-width: 1180px) { .standings-grid { grid-template-columns: 1fr; } }

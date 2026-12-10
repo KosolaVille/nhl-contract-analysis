@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import type { ContractValueRow } from "../api";
 import { categoryClass, money, season, signedMoney } from "../format";
+import { Empty } from "./Status";
 
 export function CategoryBadge({ category }: { category: string | null }) {
   if (!category) return null;
@@ -8,7 +9,7 @@ export function CategoryBadge({ category }: { category: string | null }) {
 }
 
 export function ValueTable({ rows, start = 1 }: { rows: ContractValueRow[]; start?: number }) {
-  if (rows.length === 0) return <p className="muted">No valued contracts match these filters.</p>;
+  if (rows.length === 0) return <Empty title="No contracts match these filters">Try another position, team or rating.</Empty>;
   return (
     <div className="scroll">
       <table className="table">
