@@ -123,9 +123,15 @@ def test_high_danger_against_gets_extra_weight():
     assert c["hd_defense"] == pytest.approx(0.1)
 
 
-def test_individual_offence_is_off_by_default_and_above_position_average():
+def test_individual_offence_counts_above_position_average():
     rows = [skater(1, xgoals=12.0, primary_assists=20), skater(2, xgoals=4.0, primary_assists=6)]
-    off = {g.player_id: g for g in season_gar(rows)}
+    default = {g.player_id: g for g in season_gar(rows)}
+    assert default[1].components["shooting"] == pytest.approx(4.0)
+    assert default[1].components["playmaking"] == pytest.approx(7 * 0.5)
+    off = {
+        g.player_id: g
+        for g in season_gar(rows, Params(credit_per_ixg=0, goals_per_primary_assist=0))
+    }
     assert off[1].components["shooting"] == 0.0 and off[1].components["playmaking"] == 0.0
     p = Params(credit_per_ixg=0.5, goals_per_primary_assist=0.25)
     on = {g.player_id: g for g in season_gar(rows, p)}
