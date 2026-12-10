@@ -51,6 +51,12 @@ export function MethodologyPage() {
         <li><strong>Dead money</strong>: at least 60 % likely to be at or below replacement level while paid more than twice the minimum.</li>
         <li><strong>Fair</strong>: everything else.</li>
       </ul>
+      <p>
+        <strong>Views.</strong> <em>Projection</em> asks what the player is worth this season, blending this season with
+        the last three. <em>This season</em> asks whether the team is getting its money's worth right now: only this
+        season's own play, scaled to a full season at its pace, with no history. It appears once a player has played a
+        quarter of his usual ice time. Ratings are computed separately in each view with the same rules.
+      </p>
 
       <h2>5. Break-even</h2>
       <p>

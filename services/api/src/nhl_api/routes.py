@@ -253,10 +253,21 @@ def contract_values(
     signing_status: str | None = Query(None, pattern="^(UFA|RFA|ELC)$"),
     include_elc: bool = False,
     limit: int = Query(25, ge=1, le=500),
+    view: str = Query("projection", pattern="^(projection|season)$"),
 ):
-    """Model valuations of approved contracts, by this season's surplus (value - cap hit)."""
+    """Model valuations of approved contracts, by surplus (value - cap hit).
+
+    view: "projection" (the model's full-season projection) or "season" (this season's
+    own play only; players who have played too little are left out)."""
     season_id = season_id or _model_season(conn)
-    sql = """
+    source = (
+        "model.contract_value"
+        if view == "projection"
+        else """(SELECT contract_id, season_id, player_id, cap_hit, value, value_low,
+                        value_high, surplus, category, gar AS projected_gar
+                   FROM model.contract_value_view WHERE view = 'season')"""
+    )
+    sql = f"""
         SELECT v.contract_id, v.player_id, p.first_name, p.last_name, p.position,
                CASE WHEN p.position = 'D' THEN 'D' ELSE 'F' END AS position_group,
                trim(p.current_team_abbrev) AS team_abbrev, p.headshot_url,
@@ -265,7 +276,7 @@ def contract_values(
                  + (c.start_season / 10000 + c.length_years) AS end_season,
                v.cap_hit, v.value, v.value_low, v.value_high, v.surplus, v.category,
                v.projected_gar
-          FROM model.contract_value v
+          FROM {source} v
           JOIN contracts.contract c USING (contract_id)
           JOIN core.player p ON p.player_id = v.player_id
          WHERE v.season_id = %(season_id)s AND c.status = 'active'
@@ -336,8 +347,19 @@ def player_value(conn: Conn, player_id: int, season_id: int | None = None):
             WHERE player_id = %s AND season_id = %s AND game_type = 2""",
         (player_id, season_id),
     ).fetchone()
+    views = {
+        v["view"]: {**v, "factors": [tuple(f) for f in v["factors"]]}
+        for v in conn.execute(
+            """SELECT view, gar, gar_low, gar_high, value, value_low, value_high, surplus,
+                      category, seasons, toi_sec, factors
+                 FROM model.contract_value_view
+                WHERE contract_id = %s AND season_id = %s""",
+            (row["contract_id"], season_id),
+        ).fetchall()
+    }
     saving = row["rfa_saving"]
     return {
+        "views": views,
         "games_played": gp["games_played"] if gp and row["realized_gar"] is not None else None,
         **{k: row[k] for k in schemas.PlayerValue.model_fields if k in row},
         "status": "valued",
@@ -439,6 +461,7 @@ def team_values(conn: Conn, abbrev: str, season_id: int | None = None):
         signing_status=None,
         include_elc=True,
         limit=500,
+        view="projection",
     )
 
 

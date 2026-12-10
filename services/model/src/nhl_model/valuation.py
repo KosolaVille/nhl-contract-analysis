@@ -60,6 +60,9 @@ class Projection:
     realized_gar: float | None = None
     realized_toi_sec: float | None = None
     gar_full: float | None = None
+    # This season's own components so far (finishing and penalties shrunk), for the
+    # "This season" view.
+    realized_components: dict[str, float] | None = None
 
 
 # Components of the season so far that count only as much as they are reliable, like in
@@ -200,6 +203,54 @@ def project(
         realized_gar=round(realized, 3) if realized is not None else None,
         realized_toi_sec=round(realized_toi, 1) if realized_toi is not None else None,
         gar_full=round(gar_full, 3),
+        realized_components=(
+            {c: round(earned[c], 3) for c in COMPONENTS} | {"replacement": -current.replacement}
+            if a > 0.0
+            else None
+        ),
+    )
+
+
+# "This season" view (Ville 2026-12-10): only this season's own play, at its pace for the
+# full season, against this season's cap hit. Shown once the player has played at least
+# this share of his expected full-season ice time; before that it is "Too early".
+MIN_SEASON_SHARE = 0.25
+
+
+def season_projection(p: Projection, progress: float, sigma_per60: float) -> Projection | None:
+    """This season's GAR so far scaled to the full season, with no history.
+
+    The interval is the projection's rule with what is known = the share of the season
+    played: the rest of the season is as uncertain as a full-season rate."""
+    if (
+        p.realized_gar is None
+        or p.realized_toi_sec is None
+        or p.realized_components is None
+        or not 0.0 < progress <= 1.0
+        or p.realized_toi_sec < MIN_SEASON_SHARE * p.toi_sec
+    ):
+        return None
+    scale = 1.0 / progress
+    hours = p.realized_toi_sec * scale / 3600
+    gar = p.realized_gar * scale
+    comps = {c: v * scale for c, v in p.realized_components.items() if c != "replacement"}
+    repl = -p.realized_components.get("replacement", 0.0) * scale
+    half = Z90 * sigma_per60 * hours * (1 - progress)
+    half50 = Z50 * sigma_per60 * hours * (1 - progress)
+    return Projection(
+        player_id=p.player_id,
+        target=p.target,
+        position_group=p.position_group,
+        toi_sec=round(hours * 3600, 1),
+        components={c: round(v, 3) for c, v in comps.items()},
+        replacement=round(repl, 3),
+        gar=round(gar, 3),
+        gar_low=round(gar - half, 3),
+        gar_high=round(gar + half, 3),
+        gar_low50=round(gar - half50, 3),
+        gar_high50=round(gar + half50, 3),
+        realized_gar=p.realized_gar,
+        realized_toi_sec=p.realized_toi_sec,
     )
 
 
