@@ -25,11 +25,33 @@ def _json(name: str) -> dict:
     return json.loads((FIXTURES / name).read_text("utf-8"))
 
 
+def _full_shift_chart() -> dict:
+    """A shift chart that passes the completeness check: 180 shifts per team."""
+    base = _json("shiftcharts_2024020001.json")["data"][0]
+    rows = []
+    for team in (10, 6):
+        for period in (1, 2, 3):
+            for i in range(60):
+                m, s = divmod(i * 20, 60)
+                m2, s2 = divmod(i * 20 + 20, 60)
+                rows.append(
+                    base
+                    | {
+                        "teamId": team,
+                        "playerId": team * 1000 + i % 18,
+                        "period": period,
+                        "startTime": f"{m:02d}:{s:02d}",
+                        "endTime": f"{m2:02d}:{s2:02d}",
+                    }
+                )
+    return {"data": rows, "total": len(rows)}
+
+
 def _sources(fail_second_game: bool = True) -> tuple[FixtureSource, FixtureSource]:
     stats = FixtureSource(
         {
             gf.games_endpoint(SEASON): _json("stats_games_20242025.json"),
-            gf.shifts_endpoint(GAME): _json("shiftcharts_2024020001.json"),
+            gf.shifts_endpoint(GAME): _full_shift_chart(),
         }
     )
     web = FixtureSource({gf.pbp_endpoint(GAME): _json("pbp_2024020001.json")})
@@ -65,7 +87,7 @@ def test_game_feeds_load_and_resume(fresh_db):
         feeds = {
             r["game_id"]: r for r in conn.execute("SELECT * FROM core.nhl_game_feed").fetchall()
         }
-        assert feeds[GAME]["status"] == "ok" and feeds[GAME]["shift_rows"] == 3
+        assert feeds[GAME]["status"] == "ok" and feeds[GAME]["shift_rows"] == 360
         assert (feeds[GAME]["home_team_id"], feeds[GAME]["away_team_id"]) == (10, 6)
         assert feeds[2024020002]["status"] == "failed"
         n = conn.execute("SELECT count(*) AS n FROM core.nhl_pbp_event").fetchone()["n"]
@@ -77,7 +99,25 @@ def test_game_feeds_load_and_resume(fresh_db):
         assert gf.shifts_endpoint(GAME) not in stats.calls
         assert result.stats["games_no_shifts"] == 1
         n = conn.execute("SELECT count(*) AS n FROM core.nhl_shift").fetchone()["n"]
-        assert n == 3
+        assert n == 360
+
+        # games without data are not fetched again unless asked
+        stats, web = _sources(fail_second_game=False)
+        run_game_feeds(conn, stats, web, [SEASON], today=TODAY)
+        assert stats.calls == [gf.games_endpoint(SEASON)]
+        run_game_feeds(conn, stats, web, [SEASON], today=TODAY, retry=True)
+        assert gf.shifts_endpoint(2024020002) in stats.calls
+
+
+def test_game_feeds_all_failed_is_failed(fresh_db):
+    with psycopg.connect(fresh_db, row_factory=dict_row) as conn:
+        stats = FixtureSource({gf.games_endpoint(SEASON): _json("stats_games_20242025.json")})
+        result = run_game_feeds(conn, stats, FixtureSource(), [SEASON], today=TODAY)
+        assert result.status == "failed" and result.stats["games_failed"] == 2
+        run = conn.execute(
+            "SELECT status FROM ops.ingest_run WHERE run_id = %s", (result.run_id,)
+        ).fetchone()
+        assert run["status"] == "failed"
 
 
 def test_game_feeds_skip_future_games(fresh_db):
@@ -107,3 +147,24 @@ def test_moneypuck_shots_and_lines(fresh_db):
             "SELECT * FROM core.moneypuck_line WHERE position = 'pairing'"
         ).fetchone()
         assert line["name"] == "Rielly-McCabe" and line["data"]["xGoalsFor"] == "44.0"
+
+
+def test_empty_shot_file_leaves_the_season_alone(fresh_db):
+    def zipped(body: str) -> bytes:
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as zf:
+            zf.writestr("shots_2024.csv", body)
+        return buf.getvalue()
+
+    full = (FIXTURES / "moneypuck_shots_2024.csv").read_text("utf-8")
+    with psycopg.connect(fresh_db, row_factory=dict_row) as conn:
+        run_moneypuck_shots(
+            conn, FakeMoneyPuck({}, {gf.moneypuck_shots_url(2024): zipped(full)}), [2024]
+        )
+        header_only = zipped(full.splitlines()[0] + "\n")
+        result = run_moneypuck_shots(
+            conn, FakeMoneyPuck({}, {gf.moneypuck_shots_url(2024): header_only}), [2024]
+        )
+        assert result.status == "failed"
+        n = conn.execute("SELECT count(*) AS n FROM core.moneypuck_shot").fetchone()["n"]
+        assert n == 3

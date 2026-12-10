@@ -305,11 +305,16 @@ def upsert_report_rows(conn: psycopg.Connection, rows: list) -> int:
 
 
 # ---------------------------------------------------------- game feeds (RAPM)
-def loaded_game_ids(conn: psycopg.Connection, season_id: int, game_type: int) -> set[int]:
+def loaded_game_ids(
+    conn: psycopg.Connection, season_id: int, game_type: int, include_missing: bool = True
+) -> set[int]:
+    """Games not to fetch again: 'ok', and with include_missing also games whose feed was
+    missing or incomplete (they are fetched again only on request)."""
+    statuses = ["ok", "no_shifts", "no_plays"] if include_missing else ["ok"]
     rows = conn.execute(
         "SELECT game_id FROM core.nhl_game_feed"
-        " WHERE season_id = %s AND game_type = %s AND status = 'ok'",
-        (season_id, game_type),
+        " WHERE season_id = %s AND game_type = %s AND status = ANY(%s)",
+        (season_id, game_type, statuses),
     ).fetchall()
     return {r["game_id"] for r in rows}
 

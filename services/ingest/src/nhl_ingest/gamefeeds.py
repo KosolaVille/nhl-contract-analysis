@@ -49,7 +49,7 @@ def game_type_of(game_id: int) -> int:
 # ---------------------------------------------------------------- game list
 def games_endpoint(season_id: int, game_type: int = 2) -> str:
     exp = quote(f"season={season_id} and gameType={game_type}", safe="=")
-    return f"/stats/rest/en/game?cayenneExp={exp}"
+    return f"/stats/rest/en/game?limit=-1&cayenneExp={exp}"
 
 
 @dataclass(frozen=True)
@@ -64,7 +64,7 @@ class GameRef:
 
 def parse_games(payload: dict[str, Any]) -> list[GameRef]:
     out = []
-    for g in payload.get("data", []):
+    for g in stats_rows(payload, "game list"):
         gid = int(g["id"])
         out.append(
             GameRef(
@@ -81,7 +81,7 @@ def parse_games(payload: dict[str, Any]) -> list[GameRef]:
 
 # ------------------------------------------------------------- shift charts
 def shifts_endpoint(game_id: int) -> str:
-    return f"/stats/rest/en/shiftcharts?cayenneExp=gameId={game_id}"
+    return f"/stats/rest/en/shiftcharts?limit=-1&cayenneExp=gameId={game_id}"
 
 
 @dataclass(frozen=True)
@@ -96,10 +96,11 @@ class Shift:
 
 def parse_shifts(payload: dict[str, Any], game_id: int) -> list[Shift]:
     """Shifts only. Rows without a usable start/end or with end <= start are dropped,
-    as are duplicates (the feed sometimes repeats a shift)."""
+    as are duplicates (the feed sometimes repeats a shift) and regular-season shootouts."""
+    regular = game_type_of(game_id) == 2
     seen: set[tuple[int, int, int]] = set()
     out = []
-    for r in payload.get("data", []):
+    for r in stats_rows(payload, f"shifts {game_id}"):
         type_code = r.get("typeCode")
         if type_code is not None and int(type_code) != SHIFT_TYPE_CODE:
             continue
@@ -109,6 +110,8 @@ def parse_shifts(payload: dict[str, Any], game_id: int) -> list[Shift]:
         if r.get("playerId") is None or r.get("teamId") is None or not period:
             continue
         period = int(period)
+        if regular and period > 4:
+            continue
         start = game_sec(period, r.get("startTime"))
         end = game_sec(period, r.get("endTime"))
         if start is None or end is None or end <= start:
@@ -119,6 +122,37 @@ def parse_shifts(payload: dict[str, Any], game_id: int) -> list[Shift]:
         seen.add(key)
         out.append(Shift(game_id, int(r["playerId"]), int(r["teamId"]), period, start, end))
     return out
+
+
+MIN_SHIFTS_PER_TEAM = 150  # a full game has ~350 per team; far fewer means a broken feed
+
+
+def shift_problem(shifts: list[Shift], team_ids: tuple[int | None, int | None]) -> str | None:
+    """Why a game's shifts look incomplete, or None if they look whole: both teams present
+    with enough shifts, and all three regulation periods covered."""
+    if not shifts:
+        return "no shifts"
+    per_team: dict[int, int] = {}
+    for s in shifts:
+        per_team[s.team_id] = per_team.get(s.team_id, 0) + 1
+    for tid in team_ids:
+        if tid is not None and per_team.get(tid, 0) < MIN_SHIFTS_PER_TEAM:
+            return f"team {tid}: {per_team.get(tid, 0)} shifts"
+    if len(per_team) < 2:
+        return f"shifts for {len(per_team)} team(s)"
+    periods = {s.period for s in shifts}
+    if not {1, 2, 3} <= periods:
+        return f"periods covered {sorted(periods)}"
+    return None
+
+
+def stats_rows(payload: dict[str, Any], endpoint: str) -> list[dict[str, Any]]:
+    """The rows of a stats REST answer, refusing a silently truncated one."""
+    data = payload.get("data", [])
+    total = payload.get("total")
+    if total is not None and int(total) != len(data):
+        raise ValueError(f"{endpoint}: got {len(data)} rows of {total}")
+    return data
 
 
 # -------------------------------------------------------------- play-by-play
@@ -152,12 +186,13 @@ class PbpGame:
 
 
 def parse_pbp(payload: dict[str, Any], game_id: int) -> PbpGame:
+    regular = game_type_of(game_id) == 2
     events = []
     for p in payload.get("plays", []):
         pd = p.get("periodDescriptor") or {}
-        if (pd.get("periodType") or "").upper() == "SO":
-            continue
         period = pd.get("number")
+        if (pd.get("periodType") or "").upper() == "SO" or (regular and (period or 0) > 4):
+            continue
         sec = game_sec(int(period), p.get("timeInPeriod")) if period else None
         if sec is None or p.get("eventId") is None:
             continue
@@ -258,14 +293,18 @@ def parse_moneypuck_shots(text: str, regular_only: bool = True) -> list[MoneyPuc
             continue
         period = _i(r["period"])
         sec = _i(r["time"])
-        if year is None or period is None or sec is None or period > 4 and not playoff:
+        if year is None or period is None or sec is None:
+            raise ValueError(f"MoneyPuck shot without season/period/time: {dict(r)}")
+        if period > 4 and not playoff:
             continue  # regular-season shootout attempts
-        mp_game = _i(r["game_id"]) or 0
+        mp_game, shot_id = _i(r["game_id"]), _i(r["shotID"])
+        if not mp_game or shot_id is None:
+            raise ValueError(f"MoneyPuck shot without game_id/shotID: {dict(r)}")
         out.append(
             MoneyPuckShot(
                 season_id=year * 10000 + year + 1,
                 game_id=year * 1_000_000 + mp_game,
-                shot_id=_i(r["shotID"]) or 0,
+                shot_id=shot_id,
                 game_type=3 if playoff else 2,
                 period=period,
                 game_sec=sec,
@@ -300,9 +339,16 @@ class MoneyPuckLine:
     data: dict[str, Any]
 
 
+LINE_REQUIRED = ("lineId", "season", "team", "situation", "icetime")
+
+
 def parse_moneypuck_lines(text: str, game_type: int = 2) -> list[MoneyPuckLine]:
+    reader = csv.DictReader(io.StringIO(text))
+    missing = [c for c in LINE_REQUIRED if c not in (reader.fieldnames or [])]
+    if missing:
+        raise ValueError(f"MoneyPuck lines CSV lacks columns {missing}")
     out = []
-    for r in csv.DictReader(io.StringIO(text)):
+    for r in reader:
         year = _i(r.get("season"))
         if year is None or not r.get("lineId") or not r.get("team"):
             continue

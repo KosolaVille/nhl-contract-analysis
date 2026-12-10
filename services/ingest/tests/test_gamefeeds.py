@@ -35,11 +35,11 @@ def test_game_id_decodes_season_and_type():
 
 def test_endpoints():
     assert gf.shifts_endpoint(2024020001) == (
-        "/stats/rest/en/shiftcharts?cayenneExp=gameId=2024020001"
+        "/stats/rest/en/shiftcharts?limit=-1&cayenneExp=gameId=2024020001"
     )
     assert gf.pbp_endpoint(2024020001) == "/gamecenter/2024020001/play-by-play"
     assert gf.games_endpoint(20242025) == (
-        "/stats/rest/en/game?cayenneExp=season=20242025%20and%20gameType=2"
+        "/stats/rest/en/game?limit=-1&cayenneExp=season=20242025%20and%20gameType=2"
     )
     assert gf.moneypuck_shots_url(2024).endswith("/moneypuck/downloads/shots_2024.zip")
     assert gf.moneypuck_lines_path(2024) == (
@@ -120,3 +120,49 @@ def test_moneypuck_lines():
     )  # fmt: skip
     assert pair.icetime_sec == 61200 and pair.xgoals_pct == pytest.approx(0.512)
     assert pair.data["name"] == "Rielly-McCabe"
+
+
+def test_a_truncated_stats_answer_fails_loudly():
+    payload = load("shiftcharts_2024020001.json")
+    payload["total"] = 700
+    with pytest.raises(ValueError, match="6 rows of 700"):
+        gf.parse_shifts(payload, 2024020001)
+
+
+def _shift(team, period, start, player=1):
+    return gf.Shift(2024020001, player, team, period, start, start + 30)
+
+
+def test_shift_problem_flags_incomplete_games():
+    whole = [_shift(t, p, i * 30) for t in (10, 6) for p in (1, 2, 3) for i in range(60)]
+    assert gf.shift_problem(whole, (10, 6)) is None
+    assert gf.shift_problem([], (10, 6)) == "no shifts"
+    one_team = [s for s in whole if s.team_id == 10]
+    assert gf.shift_problem(one_team, (10, 6)) == "team 6: 0 shifts"
+    no_third = [s for s in whole if s.period != 3] * 2
+    assert "periods covered [1, 2]" in gf.shift_problem(no_third, (10, 6))
+
+
+def test_regular_season_shootout_rows_are_dropped_even_without_period_type():
+    payload = {
+        "plays": [
+            {"eventId": 1, "periodDescriptor": {"number": 5}, "timeInPeriod": "00:00",
+             "typeDescKey": "goal"},
+            {"eventId": 2, "periodDescriptor": {"number": 4}, "timeInPeriod": "01:00",
+             "typeDescKey": "goal"},
+        ]
+    }  # fmt: skip
+    assert [e.event_id for e in gf.parse_pbp(payload, 2024020001).events] == [2]
+    assert [e.event_id for e in gf.parse_pbp(payload, 2024030111).events] == [1, 2]
+
+
+def test_moneypuck_shot_without_ids_fails_loudly():
+    header = text("moneypuck_shots_2024.csv").splitlines()[0]
+    row = "0,34.2,5,BOS,0,SHOT,,0,5,TOR,0,1,0,1,2024,X,1,0,TOR,45,0.04"
+    with pytest.raises(ValueError, match="game_id"):
+        gf.parse_moneypuck_shots(header + "\n" + row + "\n")
+
+
+def test_moneypuck_lines_fail_loudly_on_a_changed_format():
+    with pytest.raises(ValueError, match="lineId"):
+        gf.parse_moneypuck_lines("line_id,season,team,situation,icetime\n")

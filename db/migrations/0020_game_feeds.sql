@@ -11,6 +11,7 @@ CREATE TABLE core.nhl_game_feed (
     home_team_id integer,
     away_team_id integer,
     status       text     NOT NULL CHECK (status IN ('ok', 'no_shifts', 'no_plays', 'failed')),
+    -- no_shifts also covers incomplete shift charts (see note); retried only with --retry
     shift_rows   integer  NOT NULL DEFAULT 0,
     event_rows   integer  NOT NULL DEFAULT 0,
     note         text,
@@ -67,9 +68,9 @@ CREATE TABLE core.moneypuck_shot (
     empty_net       boolean  NOT NULL DEFAULT false,
     home_goals      smallint,                     -- score before the shot
     away_goals      smallint,
-    PRIMARY KEY (season_id, shot_id)
+    PRIMARY KEY (game_id, shot_id)
 );
-CREATE INDEX moneypuck_shot_game_idx ON core.moneypuck_shot (game_id);
+CREATE INDEX moneypuck_shot_season_idx ON core.moneypuck_shot (season_id, game_type);
 
 -- MoneyPuck lines/pairings season summary (lines.csv). Not used by the model yet (Q8).
 CREATE TABLE core.moneypuck_line (

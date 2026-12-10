@@ -38,9 +38,11 @@ def run_game_feeds(
     game_type: int = 2,
     today: date | None = None,
     limit: int | None = None,
+    retry: bool = False,
 ) -> IngestResult:
     """stats answers api.nhle.com paths (game list, shift charts); web answers
-    api-web.nhle.com paths (play-by-play). limit caps the games per season (for a test run)."""
+    api-web.nhle.com paths (play-by-play). limit caps the games per season (for a test run).
+    Failed games are retried on every run; games without (whole) data only with retry."""
     today = today or date.today()
     run_id = repo.start_run(
         conn, "game_feeds", {"seasons": seasons, "game_type": game_type, "limit": limit}
@@ -53,7 +55,7 @@ def run_game_feeds(
             result.errors.append(f"game list {season_id}: {exc}")
             log.exception("game list %s failed", season_id)
             continue
-        done = repo.loaded_game_ids(conn, season_id, game_type)
+        done = repo.loaded_game_ids(conn, season_id, game_type, include_missing=not retry)
         todo = [
             g
             for g in games
@@ -73,6 +75,18 @@ def run_game_feeds(
                 break
             if i % 100 == 0:
                 log.info("%s: %d/%d games", season_id, i, len(todo))
+    return _finish_games(conn, result)
+
+
+def _finish_games(conn: psycopg.Connection, result: IngestResult) -> IngestResult:
+    """Like _finish, but failed games do not count as loaded data."""
+    loaded = sum(v for k, v in result.stats.items() if k != "games_failed")
+    if result.errors and loaded == 0:
+        result.status = "failed"
+        repo.finish_run(
+            conn, result.run_id, "failed", dict(result.stats), "\n".join(result.errors[:20])
+        )
+        return result
     return _finish(conn, result)
 
 
@@ -82,18 +96,14 @@ def _load_game(
     try:
         shifts = gf.parse_shifts(stats.get(gf.shifts_endpoint(g.game_id)).data, g.game_id)
         pbp = gf.parse_pbp(web.get(gf.pbp_endpoint(g.game_id)).data, g.game_id)
-        status = "ok" if shifts and pbp.events else ("no_shifts" if not shifts else "no_plays")
+        home = pbp.home_team_id or g.home_team_id
+        away = pbp.away_team_id or g.away_team_id
+        problem = gf.shift_problem(shifts, (home, away))
+        status = "no_shifts" if problem else ("ok" if pbp.events else "no_plays")
         repo.replace_game_feed(
-            conn,
-            g.game_id,
-            g.season_id,
-            g.game_type,
-            pbp.home_team_id or g.home_team_id,
-            pbp.away_team_id or g.away_team_id,
-            shifts,
-            pbp.events,
-            status,
-        )
+            conn, g.game_id, g.season_id, g.game_type, home, away, shifts, pbp.events,
+            status, problem,
+        )  # fmt: skip
         conn.commit()
         result.stats[f"games_{status}"] += 1
         result.stats["shift_rows"] += len(shifts)
@@ -101,11 +111,15 @@ def _load_game(
         return status
     except Exception as exc:  # noqa: BLE001
         conn.rollback()
-        repo.mark_game_feed(
-            conn, g.game_id, g.season_id, g.game_type, g.home_team_id, g.away_team_id,
-            "failed", note=str(exc)[:500],
-        )  # fmt: skip
-        conn.commit()
+        try:
+            repo.mark_game_feed(
+                conn, g.game_id, g.season_id, g.game_type, g.home_team_id, g.away_team_id,
+                "failed", note=str(exc)[:500],
+            )  # fmt: skip
+            conn.commit()
+        except Exception:  # noqa: BLE001 - e.g. a dropped connection; the loop decides
+            log.exception("could not record the failure of game %s", g.game_id)
+            conn.rollback()
         result.stats["games_failed"] += 1
         result.errors.append(f"game {g.game_id}: {exc}")
         log.warning("game %s failed: %s", g.game_id, exc)
@@ -126,6 +140,8 @@ def run_moneypuck_shots(
             shots = gf.parse_moneypuck_shots(
                 gf.csv_from_zip(source.get_bytes(url)), regular_only=not playoffs
             )
+            if not shots:
+                raise ValueError("no shots parsed; the season was left as it was")
             season_id = year * 10000 + year + 1
             n = repo.replace_moneypuck_shots(conn, season_id, {2, 3} if playoffs else {2}, shots)
             conn.commit()
@@ -151,6 +167,8 @@ def run_moneypuck_lines(
         path = gf.moneypuck_lines_path(year, playoffs)
         try:
             rows = gf.parse_moneypuck_lines(source.get_text(path), game_type)
+            if not rows:
+                raise ValueError("no lines parsed")
             result.stats["lines"] += repo.upsert_report_rows(conn, rows)
             conn.commit()
             result.stats["files"] += 1

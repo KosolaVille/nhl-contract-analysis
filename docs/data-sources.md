@@ -79,8 +79,10 @@ machine; the cloud environment cannot reach these hosts.
 | MoneyPuck | `/moneypuck/playerData/seasonSummary/{year}/regular/lines.csv` | `core.moneypuck_line` |
 
 `games` is resumable: `core.nhl_game_feed` records each game ('ok', 'no_shifts',
-'no_plays', 'failed'); games already 'ok' are skipped, others are retried. Only games
-dated before today are fetched. `--limit N` loads N games per season for a test run.
+'no_plays', 'failed'). Failed games are retried on every run; games with missing or
+incomplete shift data (under 150 shifts for a team, or a regulation period missing) only
+with `--retry`. Only games dated before today are fetched. A stats REST answer whose
+`total` differs from the rows received fails the game rather than load part of it. `--limit N` loads N games per season for a test run.
 A full backfill is about 15,000 games and two requests each (0.3 s apart): a few hours.
 Shift-chart goal rows (typeCode 505) and broken shifts (end <= start, duplicates) are
 dropped; games without shift data are skipped (no fallback to the HTML reports).

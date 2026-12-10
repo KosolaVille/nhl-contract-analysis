@@ -44,6 +44,7 @@ def main(argv: list[str] | None = None) -> int:
     gm.add_argument("--to-season", type=int, required=True)
     gm.add_argument("--playoffs", action="store_true")
     gm.add_argument("--limit", type=int, help="At most this many games per season (test run)")
+    gm.add_argument("--retry", action="store_true", help="Fetch again games with missing data")
 
     shots = sub.add_parser(
         "moneypuck-shots", help="Import MoneyPuck shot data, shots_YYYY.zip (credit MoneyPuck)."
@@ -92,7 +93,13 @@ def main(argv: list[str] | None = None) -> int:
             connect(settings.database_url) as conn,
         ):
             result = games.run_game_feeds(
-                conn, stats, web, seasons, 3 if args.playoffs else 2, limit=args.limit
+                conn,
+                stats,
+                web,
+                seasons,
+                3 if args.playoffs else 2,
+                limit=args.limit,
+                retry=args.retry,
             )
         return 0 if result.status in ("success", "partial") else 1
 
