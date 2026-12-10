@@ -493,28 +493,28 @@ def contract_to_date(
     now: Projection | None = None,
     progress: float = 0.0,
 ) -> ToDate | None:
-    """past: (season, GAR row or None) for each completed season under the contract; a
-    season with no NHL row counts as replacement level (paid, but no NHL value).
+    """past: (season, GAR row or None) for each completed season under the contract. A
+    season with no NHL row (out injured all year, usually on LTIR, whose cap relief the
+    team gets) is left out, value and cap hit alike, like decision C: a player is not
+    judged on the games he missed (Barkov 2025-26, eye test 2026-12-10).
     now: the target season's projection, whose realized GAR is the season so far.
 
     None when no completed season is under the contract yet: then the view would only
     repeat "This season"."""
-    past = [(sid, r) for sid, r in past if sid in caps]
+    past = [(sid, r) for sid, r in past if sid in caps and r is not None]
     if not past:
         return None
     gar = value = paid = seasons = 0.0
     comps: dict[str, float] = {}
     for sid, r in past:
         cap, minimum = caps[sid]
-        g = r.gar if r else 0.0
-        gar += g
-        value += dollars(g, cap, minimum, market)
+        gar += r.gar
+        value += dollars(r.gar, cap, minimum, market)
         paid += cap_hit
         seasons += 1
-        if r:
-            for c, x in r.components.items():
-                comps[c] = comps.get(c, 0.0) + x
-            comps["replacement"] = comps.get("replacement", 0.0) - r.replacement
+        for c, x in r.components.items():
+            comps[c] = comps.get(c, 0.0) + x
+        comps["replacement"] = comps.get("replacement", 0.0) - r.replacement
     if (
         now is not None
         and now.realized_gar is not None
