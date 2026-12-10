@@ -17,7 +17,7 @@ from nhl_model.features import (
     position_group,
     previous_seasons,
 )
-from nhl_model.gar import GarRow, SituationRow, SkaterSeason
+from nhl_model.gar import COMPONENTS, GarRow, SituationRow, SkaterSeason
 from nhl_model.valuation import Market, Projection, Valuation
 
 
@@ -166,6 +166,9 @@ def load_skater_seasons(conn: psycopg.Connection, season_id: int) -> list[Skater
                 blocks=_f(d.get("shotsBlockedByPlayer")),
                 dz_starts=_f(d.get("I_F_dZoneShiftStarts")),
                 oz_starts=_f(d.get("I_F_oZoneShiftStarts")),
+                primary_assists=_f(d.get("I_F_primaryAssists")),
+                on_gf=_f(d.get("OnIce_F_goals")),
+                on_ga=_f(d.get("OnIce_A_goals")),
             )
         )
     return out
@@ -245,7 +248,9 @@ def load_gar(conn: psycopg.Connection) -> dict[int, list[GarRow]]:
                 team=r["team"],
                 position_group=r["position_group"],
                 toi_all_sec=float(r["toi_sec"]),
-                components={k: float(v) for k, v in r["components"].items()},
+                # Rows saved before a component existed read it as zero.
+                components={c: 0.0 for c in COMPONENTS}
+                | {k: float(v) for k, v in r["components"].items()},
                 total=float(r["total"]),
                 replacement=float(r["replacement"]),
                 gar=float(r["gar"]),
