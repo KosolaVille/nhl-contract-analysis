@@ -9,7 +9,7 @@ Decisions (Ville, 2026-12-09):
 - The interval comes from the projection error measured in the backtest.
 - Categories (Ville, 2026-12-09, replaces Q21): position-relative, see relative_categories.
   The old rule, still available with --interval-category, used the 50 % interval:
-  Bargain if all of it is above the cap hit, Overpay if all of it is below, Dead money if the projection is at or below replacement while the
+  Bargain if all of it is above the cap hit, Overpay if all of it is below, Dead money if the projection is at least 60 % likely at or below replacement while the
   cap hit is over twice the minimum, otherwise Fair.
 
 The market fit, per contract signed at season s:
@@ -239,8 +239,31 @@ class Valuation:
     factors: list[tuple[str, float]]  # top components by size, goals
 
 
-def category(cap_hit: float, gar: float, low: float, high: float, min_salary: float) -> str:
-    if gar <= 0 and cap_hit > 2 * min_salary:
+# Dead money needs the value to be at least this likely at or below replacement level
+# (Ville 2026-12-10). A defenceman's season GAR is a small number, so early-season noise
+# alone pushed many below zero; the probability asks for more than a point estimate.
+DEAD_MONEY_MIN_PROB = 0.60
+
+
+def prob_below_replacement(p: Projection) -> float:
+    """P(GAR <= 0): normal error with the projection's own spread."""
+    sd = (p.gar_high50 - p.gar) / Z50
+    if sd <= 0:
+        return 1.0 if p.gar <= 0 else 0.0
+    return NormalDist(p.gar, sd).cdf(0.0)
+
+
+def category(
+    cap_hit: float,
+    gar: float,
+    low: float,
+    high: float,
+    min_salary: float,
+    prob_dead: float | None = None,
+) -> str:
+    """prob_dead: P(GAR <= 0). Without it the point estimate decides (gar <= 0)."""
+    dead = gar <= 0 if prob_dead is None else prob_dead >= DEAD_MONEY_MIN_PROB
+    if dead and cap_hit > 2 * min_salary:
         return "Dead money"
     if low > cap_hit:
         return "Bargain"
@@ -273,7 +296,7 @@ def value_contract(
         value_low50=round(lo50),
         value_high50=round(hi50),
         surplus=round(v - cap_hit),
-        category=category(cap_hit, p.gar, lo50, hi50, min_salary),
+        category=category(cap_hit, p.gar, lo50, hi50, min_salary, prob_below_replacement(p)),
         rfa_saving=round(-market.rfa_discount_pct * cap) if signing_status == "RFA" else None,
         factors=[(k, round(g, 2)) for k, g in factors],
     )
