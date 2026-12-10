@@ -10,7 +10,16 @@ export function CategoryBadge({ category }: { category: string | null }) {
   return <span className={`badge cat ${categoryClass(category)}`}>{category}</span>;
 }
 
-export function ValueTable({ rows, start = 1 }: { rows: ContractValueRow[]; start?: number }) {
+/** Column labels say which period the numbers cover, so the list and the player page never disagree silently. */
+const VALUE_LABEL: Record<string, [string, string]> = {
+  contract: ["Value / season", "Surplus / season"],
+  to_date: ["Value / season", "Surplus / season"],
+  projection: ["Value this season", "Surplus this season"],
+  season: ["Value at pace", "Surplus at pace"],
+};
+
+export function ValueTable({ rows, start = 1, view = "projection" }: { rows: ContractValueRow[]; start?: number; view?: string }) {
+  const [valueLabel, surplusLabel] = VALUE_LABEL[view] ?? VALUE_LABEL.projection;
   if (rows.length === 0) return <Empty title="No contracts match these filters">Try another position, team or rating.</Empty>;
   return (
     <div className="scroll">
@@ -22,8 +31,8 @@ export function ValueTable({ rows, start = 1 }: { rows: ContractValueRow[]; star
             <th className="hide-sm">Pos</th>
             <th>Team</th>
             <th className="num">Cap hit</th>
-            <th className="num hide-sm">Model value</th>
-            <th className="num">Surplus</th>
+            <th className="num hide-sm">{valueLabel}</th>
+            <th className="num"><span className="label-full">{surplusLabel}</span><span className="label-short" aria-hidden="true">Surplus</span></th>
             <th className="hide-sm">Rating</th>
             <th className="hide-sm">Term</th>
           </tr>
@@ -33,7 +42,7 @@ export function ValueTable({ rows, start = 1 }: { rows: ContractValueRow[]; star
             <tr key={r.contract_id}>
               <RankCell rank={start + i} />
               <td className="player-col">
-                <Link to={`/players/${r.player_id}`} className="row-player">
+                <Link to={`/players/${r.player_id}?view=${view}`} className="row-player">
                   <Avatar url={r.headshot_url} first={r.first_name} last={r.last_name} />
                   <span>{r.first_name} {r.last_name}</span>
                 </Link>

@@ -11,12 +11,15 @@ export function PlayerSearch({ compact = false }: { compact?: boolean }) {
   const [hits, setHits] = useState<PlayerSummary[]>([]);
   const [active, setActive] = useState(-1);
   const [open, setOpen] = useState(false);
+  // The query the current hits belong to; differs from q while a search is in flight.
+  const [searched, setSearched] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
     if (q.trim().length < 2) {
       setHits([]);
+      setSearched("");
       return;
     }
     let alive = true;
@@ -26,8 +29,13 @@ export function PlayerSearch({ compact = false }: { compact?: boolean }) {
           if (!alive) return;
           setHits(h);
           setActive(-1);
+          setSearched(q.trim());
         },
-        () => alive && setHits([]),
+        () => {
+          if (!alive) return;
+          setHits([]);
+          setSearched(q.trim());
+        },
       );
     }, 200);
     return () => {
@@ -51,6 +59,7 @@ export function PlayerSearch({ compact = false }: { compact?: boolean }) {
   }, []);
 
   const close = () => {
+    setSearched("");
     setQ("");
     setHits([]);
     setActive(-1);
@@ -58,6 +67,7 @@ export function PlayerSearch({ compact = false }: { compact?: boolean }) {
 
   const listId = compact ? "search-results-top" : "search-results";
   const showList = open && hits.length > 0;
+  const noHits = open && q.trim().length >= 2 && searched === q.trim() && hits.length === 0;
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "ArrowDown" && showList) {
@@ -101,6 +111,11 @@ export function PlayerSearch({ compact = false }: { compact?: boolean }) {
         autoComplete="off"
       />
       {compact && !q && <kbd className="search-kbd" aria-hidden="true">/</kbd>}
+      {noHits && (
+        <div className="search-results search-empty" role="status">
+          No players found for “{q.trim()}”
+        </div>
+      )}
       {showList && (
         // mousedown would blur the input and close the list before the click lands
         <ul className="search-results" id={listId} role="listbox" onMouseDown={(e) => e.preventDefault()}>

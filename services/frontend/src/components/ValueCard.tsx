@@ -33,11 +33,11 @@ function IntervalBar({ low, high, value, capHit }: { low: number; high: number; 
 }
 
 /** The "This season" view: this season's own play only, at its pace (Ville 2026-12-10). */
-function SeasonView({ v }: { v: PlayerValue }) {
+function SeasonView({ v, active }: { v: PlayerValue; active?: boolean }) {
   if (v.realized_gar === null) return null;
   const s = v.views.season;
   return (
-    <p className="view-line">
+    <p className={`view-line${active ? " active" : ""}`}>
       <span className="so-far-label">This season only</span>{" "}
       {s ? (
         <>
@@ -53,12 +53,12 @@ function SeasonView({ v }: { v: PlayerValue }) {
 }
 
 /** The "Contract so far" view: the seasons played under this contract, per season. */
-function ToDateView({ v }: { v: PlayerValue }) {
+function ToDateView({ v, active }: { v: PlayerValue; active?: boolean }) {
   const t = v.views.to_date;
   if (!t) return null;
   const n = Number(t.seasons);
   return (
-    <p className="view-line">
+    <p className={`view-line${active ? " active" : ""}`}>
       <span className="so-far-label">Contract so far</span>{" "}
       <CategoryBadge category={t.category} /> worth <strong>{money(t.value)}</strong> a season vs{" "}
       {money(t.cap_hit)}
@@ -69,11 +69,11 @@ function ToDateView({ v }: { v: PlayerValue }) {
 }
 
 /** The "Whole contract" view: played seasons + the projected rest, per season. */
-function ContractView({ v }: { v: PlayerValue }) {
+function ContractView({ v, active }: { v: PlayerValue; active?: boolean }) {
   const w = v.views.contract;
   if (!w) return null;
   return (
-    <p className="view-line">
+    <p className={`view-line${active ? " active" : ""}`}>
       <span className="so-far-label">Whole contract</span>{" "}
       <CategoryBadge category={w.category} /> worth <strong>{money(w.value)}</strong> a season vs{" "}
       {money(w.cap_hit)}
@@ -83,7 +83,7 @@ function ContractView({ v }: { v: PlayerValue }) {
   );
 }
 
-export function ValueCard({ v }: { v: PlayerValue }) {
+export function ValueCard({ v, view }: { v: PlayerValue; view?: string }) {
   if (v.status !== "valued") {
     return (
       <section className="card">
@@ -100,6 +100,7 @@ export function ValueCard({ v }: { v: PlayerValue }) {
         <span className="cat-big"><CategoryBadge category={v.category} /></span>
       </div>
       <p className="value-line">
+        <span className="so-far-label">{v.season_id ? season(v.season_id) : "This season"} projection</span>{" "}
         Value <strong>{money(v.value)}</strong> vs cap hit <strong>{money(v.cap_hit)}</strong>
         <span className={Number(v.surplus) >= 0 ? "pos" : "neg"}> ({signedMoney(v.surplus)})</span>
       </p>
@@ -113,9 +114,9 @@ export function ValueCard({ v }: { v: PlayerValue }) {
           )}
         </p>
       )}
-      <ContractView v={v} />
-      <SeasonView v={v} />
-      <ToDateView v={v} />
+      <ContractView v={v} active={view === "contract"} />
+      <SeasonView v={v} active={view === "season"} />
+      <ToDateView v={v} active={view === "to_date"} />
       <IntervalBar low={Number(v.value_low)} high={Number(v.value_high)} value={Number(v.value)} capHit={Number(v.cap_hit)} />
       <h3 className="sub">What drives it <span className="muted">(goals above replacement)</span></h3>
       <ul className="factors">
