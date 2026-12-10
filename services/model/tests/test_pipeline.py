@@ -1,3 +1,4 @@
+from dataclasses import replace
 from datetime import date
 
 import pytest
@@ -108,3 +109,30 @@ def test_season_under_way_counts_what_was_earned():
     steady = next(p for c, p, _ in live.valued if c["player_id"] == 10)
     assert steady.gar == pytest.approx(10.0, rel=1e-3)  # on pace: same as before
     assert live.market.price_pct == pytest.approx(base.market.price_pct, rel=1e-3)
+
+
+def test_season_under_way_uses_the_replacement_level_of_complete_seasons():
+    # Complete seasons: replacement at -0.1 GAR per 60 (20 h -> -2 goals).
+    gar = {
+        sid: [replace(r, replacement=-2.0, gar=r.total + 2.0) for r in rows]
+        for sid, rows in league([y * 10000 + y + 1 for y in range(2014, 2026)]).items()
+    }
+    # The season so far: 8 h each, but its own thin pool puts replacement at -0.03 per 60.
+    hours = 8
+    gar[20262027] = [
+        replace(
+            r,
+            season_id=20262027,
+            toi_all_sec=hours * 3600.0,
+            components={c: v * 0.4 for c, v in r.components.items()},
+            total=r.total * 0.4,
+            replacement=-0.03 * hours,
+            gar=r.total * 0.4 + 0.03 * hours,
+        )
+        for r in league([20262027])[20262027]
+    ]
+    contracts = [contract(pid, "UFA", 1e6 + 0.002 * 100e6 * pid) for pid in range(1, 21)]
+    live = run(gar, contracts, CAPS, 20262027, relative_category=False, progress=0.4)
+    p = next(p for c, p, _ in live.valued if c["player_id"] == 10)
+    # Earned: total 4.0 minus the settled level (-0.1 * 8 h), not the season's own (-0.24).
+    assert p.realized_gar == pytest.approx(4.0 + 0.8, abs=1e-3)

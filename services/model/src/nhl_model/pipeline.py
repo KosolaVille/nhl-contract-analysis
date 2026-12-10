@@ -22,7 +22,7 @@ from nhl_model.breakeven import (
     fit_stat_map,
 )
 from nhl_model.features import age_on, previous_seasons
-from nhl_model.gar import GarRow
+from nhl_model.gar import GarRow, replacement_rates, with_replacement_rates
 from nhl_model.valuation import (
     YOUTH_AGE,
     Market,
@@ -38,6 +38,8 @@ from nhl_model.valuation import (
 )
 
 MIN_FIT_TOI_SEC = 18_000  # 300 minutes of projected ice time to enter the market fit
+# A season under way takes its replacement level from this many complete seasons before it.
+REPLACEMENT_SEASONS = 3
 
 
 @dataclass(frozen=True)
@@ -80,8 +82,11 @@ def run(
     birth_dates = birth_dates or {}
     current: dict[int, GarRow] = {}
     if progress is not None and 0 < progress < 1 and target in gar:
-        current = {r.player_id: r for r in gar[target]}
+        gar_now = gar[target]
         gar = {sid: rows for sid, rows in gar.items() if sid < target}
+        recent = [r for sid in sorted(gar)[-REPLACEMENT_SEASONS:] for r in gar[sid]]
+        rows = with_replacement_rates(gar_now, replacement_rates(recent)) if recent else gar_now
+        current = {r.player_id: r for r in rows}
     rel = reliability(gar)
     shrunk = shrunk_projector(rel)
     sigma = projection_rmse(shrunk, gar)
