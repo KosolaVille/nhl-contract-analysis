@@ -73,7 +73,8 @@ class Params:
     # assist, above the position average for his ice time. On-ice xG already holds a fifth
     # of these, so the credit is for the part the even split leaves out. On by default
     # since 2026-12-10 (Ville: "tehdään ehdotetut korjaukset"); backtest-impact grids them.
-    credit_per_ixg: float = 1.0
+    # 0.8: the only weight that passed backtest-impact (7/8 seasons, 2026-12-10).
+    credit_per_ixg: float = 0.8
     goals_per_primary_assist: float = 0.5
 
     @property

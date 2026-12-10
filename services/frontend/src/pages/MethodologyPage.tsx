@@ -30,7 +30,7 @@ export function MethodologyPage() {
         During a season the rating comes from a full-season projection in which this season counts as much as the
         share of it the player has played, so a player back from injury is judged on what he is expected to do. The
         goals earned so far are shown beside it. For players aged 35 and over, this season counts twice as much and
-        is not shrunk toward the average.
+        is not shrunk toward the average, except for finishing luck and the penalty balance.
       </p>
 
       <h2>3. Price per goal</h2>

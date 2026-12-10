@@ -44,6 +44,18 @@ from nhl_model.repository import (
 )
 
 
+def _corr(pairs: list[tuple[float, float]]) -> float:
+    n = len(pairs)
+    if n < 3:
+        return float("nan")
+    mx = sum(x for x, _ in pairs) / n
+    my = sum(y for _, y in pairs) / n
+    sxy = sum((x - mx) * (y - my) for x, y in pairs)
+    sxx = sum((x - mx) ** 2 for x, _ in pairs)
+    syy = sum((y - my) ** 2 for _, y in pairs)
+    return sxy / (sxx * syy) ** 0.5 if sxx and syy else float("nan")
+
+
 def season_range(first: int, last: int) -> list[int]:
     return [y * 10000 + y + 1 for y in range(first // 10000, last // 10000 + 1)]
 
@@ -79,11 +91,19 @@ def main(argv: list[str] | None = None) -> int:
     )
     v.add_argument("--price-by-position", action="store_true", help="price per goal F / D")
     v.add_argument(
+        "--d-price-mult",
+        type=float,
+        default=1.0,
+        help="candidate: one price, a defenceman's GAR counts this many times",
+    )
+    v.add_argument(
         "--interval-category",
         action="store_true",
         help="old rule: category from the 50 %% interval (default is position-relative)",
     )
     args = parser.parse_args(argv)
+    if getattr(args, "d_price_mult", 1.0) <= 0:
+        parser.error("--d-price-mult must be positive")
 
     with connect(get_settings().database_url) as conn:
         if args.cmd == "features":
@@ -211,6 +231,7 @@ def main(argv: list[str] | None = None) -> int:
                 load_birth_dates(conn),
                 logics,
                 price_by_position=args.price_by_position,
+                d_price_mult=args.d_price_mult,
                 relative_category=not args.interval_category,
                 stat_samples=load_stat_samples(conn),
                 progress=progress,
@@ -224,6 +245,9 @@ def main(argv: list[str] | None = None) -> int:
             cap = caps[args.season][0]
             print(f"market fit on {r.market.n} UFA/RFA contracts")
             print(f"price per goal (UFA): {r.market.price_pct * cap:,.0f} $")
+            if args.d_price_mult != 1.0:
+                d_price = r.market.price_pct * args.d_price_mult * cap
+                print(f"  D price per goal (x{args.d_price_mult}): {d_price:,.0f} $")
             print(f"RFA saving: {-r.market.rfa_discount_pct * cap:,.0f} $")
             if r.market_with_youth:
                 y = r.market_with_youth
@@ -243,6 +267,13 @@ def main(argv: list[str] | None = None) -> int:
             for (pos, cat), k in sorted(counts.items()):
                 print(f"  {pos} {cat:<10} {k}")
             print(f"projection sigma: {r.sigma_per60:.3f} GAR/60")
+            for pos in ("F", "D"):
+                ufa = [
+                    (float(val.value), float(c["cap_hit"]))
+                    for c, p, val in r.valued
+                    if p.position_group == pos and c["signing_status"] == "UFA"
+                ]
+                print(f"  {pos}: value vs UFA cap hit corr {_corr(ufa):.3f} (n={len(ufa)})")
             print(f"valued {n} contracts, skipped {r.skipped} without NHL history")
             ranked = sorted(r.valued, key=lambda x: x[2].surplus)
             for label, part in (("best", reversed(ranked[-5:])), ("worst", ranked[:5])):

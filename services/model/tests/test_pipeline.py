@@ -4,6 +4,7 @@ from datetime import date
 import pytest
 from nhl_model.gar import COMPONENTS, GarRow
 from nhl_model.pipeline import run
+from nhl_model.valuation import dollars
 
 CAPS = {y * 10000 + y + 1: (100e6, 1e6) for y in range(2014, 2027)}
 
@@ -137,3 +138,25 @@ def test_season_under_way_uses_the_replacement_level_of_complete_seasons():
     p = next(p for c, p, _ in live.valued if c["player_id"] == 10)
     # Earned: total 4.0 minus the settled level (-0.1 * 8 h), not the season's own (-0.24).
     assert p.realized_gar == pytest.approx(4.0 + 0.8, abs=1e-3)
+
+
+def test_defence_price_multiplier_raises_defencemen_only():
+    gar = league([y * 10000 + y + 1 for y in range(2014, 2027)])
+    for sid, rows in gar.items():  # half the league are defencemen
+        gar[sid] = [replace(r, position_group="D") if r.player_id % 2 else r for r in rows]
+    contracts = [contract(pid, "UFA", 1e6 + 0.002 * 100e6 * pid) for pid in range(1, 21)]
+    base = run(gar, contracts, CAPS, 20262027, relative_category=False)
+    same = run(gar, contracts, CAPS, 20262027, relative_category=False, d_price_mult=1.0)
+    assert [v.value for _, _, v in base.valued] == [v.value for _, _, v in same.valued]
+    up = run(gar, contracts, CAPS, 20262027, relative_category=False, d_price_mult=1.5)
+    cap, minimum = CAPS[20262027]
+    for _, p, v in up.valued:
+        price = up.market.price_pct * (1.5 if p.position_group == "D" else 1.0)
+        assert v.value == pytest.approx(
+            dollars(p.gar, cap, minimum, replace(up.market, price_pct=price)), abs=1
+        )
+    d_up = [v.value for _, p, v in up.valued if p.position_group == "D" and p.gar > 0]
+    d_base = [v.value for _, p, v in base.valued if p.position_group == "D" and p.gar > 0]
+    assert d_up and sum(d_up) > sum(d_base)
+    with pytest.raises(ValueError):
+        run(gar, contracts, CAPS, 20262027, d_price_mult=0.0)
