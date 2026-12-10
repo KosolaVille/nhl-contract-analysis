@@ -34,9 +34,10 @@ export function PlayerPage() {
   const picked = viewId === "projection" ? null : v?.views?.[viewId];
   const heroValue = picked?.value ?? v?.value ?? null;
   const heroCategory = picked?.category ?? v?.category ?? null;
+  // A view without data for this player falls back to the projection, labelled as such.
   const heroLabel = picked
     ? HERO_LABEL[viewId]
-    : `Value ${v?.season_id ? season(v.season_id) : "this season"}`;
+    : `Value ${v?.season_id ? season(v.season_id) : "this season"} (projection)`;
   const initials = `${p.first_name?.[0] ?? ""}${p.last_name?.[0] ?? ""}`;
 
   return (

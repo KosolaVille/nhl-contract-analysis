@@ -18,14 +18,17 @@ export function ScrollToTop() {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   }, []);
 
-  // Save on the click or key press that leaves the page, not on scroll events: when the next
+  // Save on the click, key press or back/forward that leaves the page, not on scroll events: when the next
   // page renders shorter, the browser clamps the scroll and fires a scroll event with a wrong value.
   useEffect(() => {
     const save = () => sessionStorage.setItem(KEY + activeKey.current, String(window.scrollY));
     window.addEventListener("click", save, true);
     window.addEventListener("keydown", save, true);
     window.addEventListener("pagehide", save);
+    // Browser back/forward: the router re-renders after this, so the old key is still active here.
+    window.addEventListener("popstate", save);
     return () => {
+      window.removeEventListener("popstate", save);
       window.removeEventListener("click", save, true);
       window.removeEventListener("keydown", save, true);
       window.removeEventListener("pagehide", save);

@@ -104,7 +104,7 @@ export function Home() {
         <NhlMap />
       </section>
 
-      <section className="card" id="rankings">
+      <section className="card" id="rankings" tabIndex={-1}>
         <div className="card-head">
           <div className="tabs" role="tablist">
             {TABS.map((t) => (
@@ -163,14 +163,15 @@ export function Home() {
         </div>
         {tab === "cap" ? (
           <>
-            <ListSummary count={contracts.data?.length} parts={["Current cap hits", position === "F" ? "Forwards" : position === "D" ? "Defense" : "", includeElc ? "Incl. ELC" : ""]} filtered={Boolean(position || includeElc)} onClear={clearFilters} />
+            <ListSummary count={contracts.loading ? undefined : contracts.data?.length} size={size} parts={["Current cap hits", position === "F" ? "Forwards" : position === "D" ? "Defense" : "", includeElc ? "Incl. ELC" : ""]} filtered={Boolean(position || includeElc)} onClear={clearFilters} />
             <Status loading={contracts.loading} error={contracts.error} />
             {contracts.data && <ContractTable rows={contracts.data} />}
           </>
         ) : (
           <>
             <ListSummary
-              count={values.data?.length}
+              count={values.loading ? undefined : values.data?.length}
+              size={size}
               parts={[
                 VIEWS.find((v) => v.id === view)!.label,
                 team && (teams.data?.find((t) => t.team_abbrev === team)?.name ?? team),
@@ -204,8 +205,9 @@ export function Home() {
 }
 
 /** "25 contracts · Whole contract · Edmonton · Defense", a Clear button and the model's build facts. */
-function ListSummary({ count, parts, filtered, onClear, model }: {
+function ListSummary({ count, size, parts, filtered, onClear, model }: {
   count?: number;
+  size: number;
   parts: (string | false)[];
   filtered: boolean;
   onClear: () => void;
@@ -214,8 +216,8 @@ function ListSummary({ count, parts, filtered, onClear, model }: {
   return (
     <div className="list-summary">
       <p aria-live="polite">
-        {count !== undefined && <strong>{count} {count === 1 ? "contract" : "contracts"}</strong>}
-        {parts.filter(Boolean).map((p) => <span key={String(p)}> · {p}</span>)}
+        {count !== undefined && <strong>{count >= size ? `Top ${size}` : `${count} ${count === 1 ? "contract" : "contracts"}`}</strong>}
+        {parts.filter(Boolean).map((p, i) => <span key={i}> · {p}</span>)}
         {filtered && <button type="button" className="btn-link" onClick={onClear}>Clear filters</button>}
       </p>
       {model && (
@@ -238,7 +240,7 @@ function Spotlight() {
         <h2>Best value right now</h2>
         <span className="muted small">Whole contract, per season</span>
       </div>
-      {top.loading && <Status loading lines={5} />}
+      <Status loading={top.loading} error={top.error} lines={5} />
       {top.data && (
         <ol>
           {top.data.map((r, i) => (
@@ -254,7 +256,13 @@ function Spotlight() {
           ))}
         </ol>
       )}
-      <a className="spotlight-more" href="#rankings" onClick={(e) => { e.preventDefault(); document.getElementById("rankings")?.scrollIntoView({ behavior: "smooth" }); }}>
+      <a className="spotlight-more" href="#rankings" onClick={(e) => {
+        e.preventDefault();
+        const el = document.getElementById("rankings");
+        const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        el?.scrollIntoView({ behavior: smooth ? "smooth" : "auto" });
+        el?.focus({ preventScroll: true });
+      }}>
         Full ranking ↓
       </a>
     </aside>
