@@ -62,6 +62,11 @@ class Projection:
     gar_full: float | None = None
 
 
+# Components of the season so far that count only as much as they are reliable, like in
+# the projection: goals above expected are mostly luck in a part-season (Ville 2026-12-10).
+SHRUNK_WHEN_EARNED = ("finishing",)
+
+
 def project(
     history: list[GarRow],
     target: int,
@@ -124,10 +129,15 @@ def project(
     repl = repl_rate * rest_hours
     realized = realized_toi = None
     if a > 0.0:
+        earned = dict(current.components)
+        now_hours = current.toi_all_sec / 3600
+        for c in SHRUNK_WHEN_EARNED:
+            k = rel.weight.get((pos, c), 0.0)
+            earned[c] = k * earned[c] + (1 - k) * rel.mean.get((pos, c), 0.0) * now_hours
         for c in COMPONENTS:
-            comps[c] += current.components[c]
+            comps[c] += earned[c]
         repl += current.replacement
-        realized = sum(current.components[c] for c in COMPONENTS) - current.replacement
+        realized = sum(earned[c] for c in COMPONENTS) - current.replacement
         realized_toi = current.toi_all_sec
     gar = sum(comps.values()) - repl
     half = Z90 * sigma_per60 * rest_hours
