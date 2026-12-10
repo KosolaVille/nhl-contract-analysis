@@ -43,6 +43,7 @@ def test_migrations_are_recorded(database_url):
         "0014_defunct_teams",
         "0015_contract_value_season_so_far",
         "0016_good_value_category",
+        "0017_model_eval",
     ]
 
 

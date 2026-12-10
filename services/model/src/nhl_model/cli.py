@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
 import sys
 from dataclasses import asdict
 
@@ -30,6 +31,7 @@ from nhl_model.pipeline import run as run_valuation
 from nhl_model.repository import (
     build_season,
     complete_seasons_only,
+    last_eval,
     load_birth_dates,
     load_caps,
     load_contracts,
@@ -37,7 +39,9 @@ from nhl_model.repository import (
     load_names,
     load_skater_seasons,
     load_stat_samples,
+    load_valued_rows,
     save_backtest,
+    save_eval,
     save_features,
     save_gar,
     save_values,
@@ -75,7 +79,7 @@ def _compare_d_price(conn, args, caps, logics, progress, mults: list[float]) -> 
     births, stats = load_birth_dates(conn), load_stat_samples(conn)
     names = load_names(conn, sorted({c["player_id"] for c in contracts}))
     cap = caps[args.season][0]
-    print("-- D price comparison (not saved)")
+    print("-- D price comparison (not saved; D price = shared price x multiplier)")
     for m in mults:
         r = run_valuation(
             gar,
@@ -128,6 +132,20 @@ def _compare_d_price(conn, args, caps, logics, progress, mults: list[float]) -> 
                 )
 
 
+def _run_eval(conn, season: int, params: dict, save: bool = True) -> None:
+    """Score the saved valuation against the eval and the previous eval run."""
+    from nhl_model.evaluate import evaluate, report
+
+    rows = load_valued_rows(conn, season)
+    if not rows:
+        print(f"-- eval: no saved valuation for {season}")
+        return
+    now = evaluate(rows)
+    print(report(now, last_eval(conn, season)))
+    if save:
+        save_eval(conn, season, now, params, os.environ.get("GIT_SHA"))
+
+
 def season_range(first: int, last: int) -> list[int]:
     return [y * 10000 + y + 1 for y in range(first // 10000, last // 10000 + 1)]
 
@@ -153,6 +171,11 @@ def main(argv: list[str] | None = None) -> int:
         "backtest-impact",
         help="GAR definitions (individual offence grid) vs next season's actual on-ice impact",
     )
+    ev = sub.add_parser("eval", help="Score the saved valuation: eye test, correlations")
+    ev.add_argument("--season", type=int, default=20262027)
+    ev.add_argument(
+        "--save", action="store_true", help="also save (value runs save their own eval)"
+    )
     v = sub.add_parser("value", help="Price per goal and every contract's value for a season")
     v.add_argument("--season", type=int, default=20262027)
     v.add_argument(
@@ -170,8 +193,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     v.add_argument(
         "--compare-d-price",
-        default="1.0,1.4,1.9",
-        help="also print (not save) results for these D price multipliers; '' to skip",
+        default="1.4,1.9",
+        help="also print (not save) results for these D price multipliers (x the shared "
+        "price; the saved run's own numbers are in the eval); '' to skip",
     )
     v.add_argument(
         "--interval-category",
@@ -294,6 +318,8 @@ def main(argv: list[str] | None = None) -> int:
                     f"wins {res.wins}/{len(res.seasons)}  passed={res.passed}"
                 )
                 save_backtest(conn, name, "reliability_shrinkage(impact,D)", res, asdict(params))
+        elif args.cmd == "eval":
+            _run_eval(conn, args.season, {"source": "eval"}, save=args.save)
         elif args.cmd == "value":
             caps = load_caps(conn)
             logics = frozenset(x for x in args.with_logic.split(",") if x)
@@ -352,6 +378,15 @@ def main(argv: list[str] | None = None) -> int:
                 ]
                 print(f"  {pos}: value vs UFA cap hit corr {_corr(ufa):.3f} (n={len(ufa)})")
             print(f"valued {n} contracts, skipped {r.skipped} without NHL history")
+            _run_eval(
+                conn,
+                args.season,
+                {
+                    "d_price_mult": args.d_price_mult,
+                    "logics": sorted(logics),
+                    "price_by_position": args.price_by_position,
+                },
+            )
             mults = [float(x) for x in args.compare_d_price.split(",") if x.strip()]
             if mults:
                 _compare_d_price(conn, args, caps, logics, progress, mults)

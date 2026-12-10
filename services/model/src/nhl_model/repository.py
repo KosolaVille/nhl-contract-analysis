@@ -9,6 +9,7 @@ from psycopg.types.json import Jsonb
 
 from nhl_model.backtest import Comparison
 from nhl_model.breakeven import BreakEven, StatSample
+from nhl_model.evaluate import ValuedRow
 from nhl_model.features import (
     RATE_FEATURES,
     FeatureRow,
@@ -426,3 +427,52 @@ def save_values(
         )
     conn.commit()
     return len(rows)
+
+
+# ---------------------------------------------------------------- eval (2026-12-10)
+
+
+def load_valued_rows(conn: psycopg.Connection, season_id: int) -> list[ValuedRow]:
+    """The saved valuation of a season, with names, positions and signing status."""
+    rows = conn.execute(
+        """SELECT p.first_name || ' ' || p.last_name AS name,
+                  CASE WHEN p.position = 'D' THEN 'D' ELSE 'F' END AS position_group,
+                  c.signing_status, cv.cap_hit, cv.value, cv.surplus, cv.category
+             FROM model.contract_value cv
+             JOIN contracts.contract c USING (contract_id)
+             JOIN core.player p ON p.player_id = cv.player_id
+            WHERE cv.season_id = %s""",
+        (season_id,),
+    ).fetchall()
+    return [
+        ValuedRow(
+            r["name"],
+            r["position_group"],
+            r["signing_status"],
+            float(r["cap_hit"]),
+            float(r["value"]),
+            float(r["surplus"]),
+            r["category"],
+        )
+        for r in rows
+    ]
+
+
+def last_eval(conn: psycopg.Connection, season_id: int) -> dict | None:
+    row = conn.execute(
+        "SELECT metrics FROM model.eval_run WHERE season_id = %s ORDER BY run_id DESC LIMIT 1",
+        (season_id,),
+    ).fetchone()
+    return row["metrics"] if row else None
+
+
+def save_eval(
+    conn: psycopg.Connection, season_id: int, metrics: dict, params: dict, git_sha: str | None
+) -> int:
+    row = conn.execute(
+        """INSERT INTO model.eval_run (season_id, git_sha, params, metrics)
+           VALUES (%s, %s, %s, %s) RETURNING run_id""",
+        (season_id, git_sha, Jsonb(params), Jsonb(metrics)),
+    ).fetchone()
+    conn.commit()
+    return row["run_id"]
