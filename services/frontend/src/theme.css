@@ -1,0 +1,107 @@
+/* Site-wide finish: rink-line backdrop, shared surfaces, form controls, mobile menu, 404.
+   Loaded after styles.css and polish.css; page-specific styles stay in their own files. */
+
+:root {
+  --shadow-1: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 20px 40px -30px rgb(0 0 0 / 0.8);
+  --shadow-2: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 30px 60px -30px rgb(0 0 0 / 0.85);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: rgb(127 211 255 / 0.35); color: #fff; }
+html { scrollbar-color: #24405f transparent; }
+body { font-feature-settings: "cv11", "ss01"; }
+
+/* Faint rink markings behind everything: boards, red and blue lines, faceoff circles. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke-width='3'%3E%3Crect x='40' y='60' width='1520' height='780' rx='250' stroke='%237fd3ff' stroke-opacity='.07'/%3E%3Cpath d='M800 60v780' stroke='%23ff4d5e' stroke-opacity='.07'/%3E%3Cpath d='M560 60v780M1040 60v780' stroke='%237fd3ff' stroke-opacity='.045' stroke-width='8'/%3E%3Ccircle cx='800' cy='450' r='150' stroke='%237fd3ff' stroke-opacity='.06'/%3E%3Ccircle cx='800' cy='450' r='6' fill='%237fd3ff' fill-opacity='.1' stroke='none'/%3E%3Cpath d='M170 60v780M1430 60v780' stroke='%23ff4d5e' stroke-opacity='.05'/%3E%3Ccircle cx='330' cy='250' r='130' stroke='%23ff4d5e' stroke-opacity='.04'/%3E%3Ccircle cx='330' cy='650' r='130' stroke='%23ff4d5e' stroke-opacity='.04'/%3E%3Ccircle cx='1270' cy='250' r='130' stroke='%23ff4d5e' stroke-opacity='.04'/%3E%3Ccircle cx='1270' cy='650' r='130' stroke='%23ff4d5e' stroke-opacity='.04'/%3E%3C/g%3E%3C/svg%3E")
+    center / cover no-repeat;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 85%);
+}
+
+/* Headings: tighter, crisper display type. */
+h1 { letter-spacing: 0.005em; }
+h2 { letter-spacing: 0.02em; }
+
+/* Shared surfaces get a hairline top highlight so they read as lit from above. */
+.card { box-shadow: var(--shadow-1); transition: border-color 0.2s; }
+.card:hover { border-color: rgb(127 211 255 / 0.2); }
+.team-hero, .player-hero, .bubble-card { box-shadow: var(--shadow-2), 0 0 60px -24px color-mix(in srgb, var(--team, #7fd3ff) 60%, transparent); }
+
+/* Tables: names in ice-white, accent only on hover, so the eye goes to the numbers. */
+.table a { color: var(--text); }
+.table a:hover { color: var(--ice); text-decoration: none; }
+.table tbody tr:last-child td { border-bottom: 0; }
+
+/* Form controls: one look for selects, checkboxes and buttons. */
+select {
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%238fa6c2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important; background-position: right 0.65rem center !important; background-size: 10px !important;
+}
+.filters select {
+  padding: 0.45rem 2rem 0.45rem 0.75rem; border-radius: 999px; font-size: 0.88rem; cursor: pointer;
+  background-color: rgb(255 255 255 / 0.04); transition: border-color 0.15s, background-color 0.15s;
+}
+.filters select:hover { border-color: var(--border-strong); background-color: rgb(127 211 255 / 0.06); }
+.filters select:focus-visible { outline: none; border-color: var(--ice); box-shadow: 0 0 0 3px rgb(127 211 255 / 0.18); }
+.filters option { background: var(--panel-solid); }
+input[type="checkbox"] { accent-color: var(--ice); width: 1rem; height: 1rem; }
+.check { font-size: 0.88rem; cursor: pointer; }
+.tab { transition: color 0.15s, border-color 0.15s; }
+.tab:hover:not(:disabled) { color: var(--text); }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.65rem 1.2rem; border-radius: 999px;
+  background: linear-gradient(180deg, #a6e1ff, #5aa9f0); color: #07111f; font-weight: 600;
+  box-shadow: 0 8px 24px -8px rgb(127 211 255 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.5);
+  transition: transform 0.15s var(--ease-out), box-shadow 0.15s;
+}
+.btn-primary:hover { text-decoration: none; transform: translateY(-1px); box-shadow: 0 12px 28px -8px rgb(127 211 255 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.5); }
+
+/* Cards fade up gently when a page arrives. The home hero (3D map, fixed bottom sheet) and the
+   team hero (view-transition morph) are left out: a transform there would break them. */
+.content > section:not(.hero), .content > .page-head { animation: page-in 0.35s var(--ease-out) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* 404 */
+.not-found { display: grid; justify-items: center; gap: 0.6rem; padding: 5rem 1rem; text-align: center; }
+.not-found .eyebrow { margin: 0; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ice); }
+.not-found h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); text-transform: uppercase; }
+.not-found p { margin: 0 0 1rem; }
+
+/* Tablets: the top bar keeps the search but drops the brand subtitle. */
+@media (max-width: 1020px) {
+  .brand-sub { display: none; }
+  .topbar-inner { gap: 1.25rem; }
+  .search-compact { width: 11rem; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+
+/* Phones: menu button opens a panel with the links and the search. */
+@media (max-width: 760px) {
+  .topbar-inner { flex-wrap: wrap; gap: 0.6rem; padding: 0.6rem 1rem; }
+  .topbar nav, .topbar .search-compact { display: none; }
+  .menu-toggle {
+    display: grid; align-content: center; gap: 4px; margin-left: auto; width: 40px; height: 40px; padding: 0 10px;
+    border: 1px solid var(--border); border-radius: 10px; background: rgb(255 255 255 / 0.04); cursor: pointer;
+  }
+  .menu-toggle span { display: block; height: 2px; border-radius: 1px; background: var(--text); transition: transform 0.2s, opacity 0.2s; }
+  .menu-open .menu-toggle span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
+  .menu-open .menu-toggle span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  .menu-open nav { display: grid; order: 3; width: 100%; gap: 0.2rem; padding: 0.4rem 0 0.2rem; }
+  .menu-open nav a { padding: 0.65rem 0.8rem; border-radius: 10px; font-size: 1rem; }
+  .menu-open .search-compact { display: block; order: 4; width: 100%; max-width: none; margin: 0 0 0.4rem; }
+  .menu-open .search-compact input { font-size: 1rem; padding-top: 0.65rem; padding-bottom: 0.65rem; }
+  .search-kbd { display: none; }
+  .footer-inner { grid-template-columns: 1fr; gap: 1.5rem; padding: 2rem 1rem 1rem; }
+  .footer-legal { padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .content > section:not(.hero), .content > .page-head { animation: none; } }
+
+.search-icon { z-index: 1; }
+.footer .brand, .footer .brand:hover { color: var(--text); }
+.hero-text { max-width: 640px; }

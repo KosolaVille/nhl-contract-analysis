@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { Home } from "./pages/Home";
 import { MethodologyPage } from "./pages/MethodologyPage";
+import { NotFound } from "./pages/NotFound";
 import { PlayerPage } from "./pages/PlayerPage";
 import { StandingsPage } from "./pages/StandingsPage";
 import { TeamPage } from "./pages/TeamPage";
@@ -16,6 +17,7 @@ import "@fontsource/barlow-condensed/600.css";
 import "@fontsource/barlow-condensed/700.css";
 import "./styles.css";
 import "./polish.css";
+import "./theme.css";
 import "./values.css";
 
 createRoot(document.getElementById("root")!).render(
@@ -29,7 +31,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="teams/:abbrev" element={<TeamPage />} />
           <Route path="standings" element={<StandingsPage />} />
           <Route path="methodology" element={<MethodologyPage />} />
-          <Route path="*" element={<p className="muted">Page not found.</p>} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </BrowserRouter>

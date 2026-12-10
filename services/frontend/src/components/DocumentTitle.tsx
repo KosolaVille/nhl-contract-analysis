@@ -1,0 +1,37 @@
+import { useEffect } from "react";
+import { matchPath, useLocation } from "react-router-dom";
+import { getCached, getJson, type Player, type Team } from "../api";
+
+const SITE = "NHL Contract Analysis";
+const STATIC: Record<string, string> = {
+  "/teams": "Teams",
+  "/standings": "Standings",
+  "/methodology": "How the model works",
+};
+
+/** Keeps the browser tab title in step with the page, e.g. "Boston Bruins · NHL Contract Analysis". */
+export function DocumentTitle() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    let alive = true;
+    const set = (page?: string) => {
+      if (alive) document.title = page ? `${page} · ${SITE}` : SITE;
+    };
+    const team = matchPath("/teams/:abbrev", pathname);
+    const player = matchPath("/players/:id", pathname);
+    if (team) {
+      const abbrev = team.params.abbrev!.toUpperCase();
+      set(abbrev);
+      getCached<Team[]>("/teams").then((ts) => set(ts.find((t) => t.team_abbrev === abbrev)?.name ?? abbrev), () => {});
+    } else if (player) {
+      set("Player");
+      getJson<Player>(`/players/${player.params.id}`).then((p) => set(`${p.first_name} ${p.last_name}`), () => {});
+    } else {
+      set(STATIC[pathname]);
+    }
+    return () => {
+      alive = false;
+    };
+  }, [pathname]);
+  return null;
+}
