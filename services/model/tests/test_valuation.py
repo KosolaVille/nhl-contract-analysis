@@ -443,3 +443,34 @@ def test_season_projection_with_rate_noise():
     for k in (None, 0.0):
         old = season_projection(p, 0.5, 1.0, noise_k=k)
         assert old.gar_high - old.gar == pytest.approx(Z90 * 20 * 0.5 / 0.5**0.5, abs=1e-3)
+
+
+def test_fit_market_with_base_recovers_the_intercept():
+    from nhl_model.valuation import Market, dollars, fit_market
+
+    # Market pays 2 % of the cap for the role plus 0.2 % per goal; RFAs 1 % less.
+    samples = [
+        MarketSample(g, rfa, 0.02 + 0.002 * g - (0.01 if rfa else 0.0), "D")
+        for g in (0.0, 2.0, 5.0, 10.0, 15.0)
+        for rfa in (False, True)
+    ]
+    m = fit_market(samples, with_base=True)
+    assert m.base_pct == pytest.approx(0.02)
+    assert m.price_pct == pytest.approx(0.002)
+    # Without the intercept the line through the minimum is steeper.
+    assert fit_market(samples).price_pct > 0.002
+    # The base is paid whatever the GAR.
+    v = dollars(10.0, CAP, MIN, Market(0.002, 0.0, 1, 0.0, 0.02))
+    assert v == pytest.approx(MIN + 0.02 * CAP + 0.002 * CAP * 10)
+
+
+def test_breakeven_and_probability_net_out_the_base():
+    from nhl_model.breakeven import breakeven_gar
+    from nhl_model.valuation import Z50, Market, Projection, prob_worth_cap_hit
+
+    hit = MIN + 0.02 * CAP + 0.002 * CAP * 5
+    assert breakeven_gar(hit, CAP, MIN, 0.002, 0.02) == pytest.approx(5.0)
+    p = Projection(1, 20262027, "D", 72_000.0, {}, 0.0, 5.0, 0, 0, 5.0 - Z50, 5.0 + Z50)
+    assert prob_worth_cap_hit(p, hit, CAP, MIN, Market(0.002, 0.0, 1, 0.0, 0.02)) == (
+        pytest.approx(0.5)
+    )

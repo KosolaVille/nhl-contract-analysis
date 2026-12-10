@@ -225,3 +225,27 @@ def test_role_replacement_in_season_uses_fringe_levels_of_complete_seasons():
     (p,) = [p for c, p, _ in role.valued]
     # 10 h earned 2.0; depth hours halved to 5: 5 h at -0.5 and 5 h at -0.1 -> repl -3.
     assert p.realized_gar == pytest.approx(2.0 + 3.0, abs=1e-3)
+
+
+def test_position_base_fits_an_intercept_per_position():
+    gar = league([y * 10000 + y + 1 for y in range(2014, 2026)])
+    # Contracts pay 5 % of the cap for the role plus 0.1 % per goal.
+    contracts = [contract(pid, "UFA", 1e6 + 5e6 + 0.001 * 100e6 * pid) for pid in range(1, 21)]
+    r = run(
+        gar,
+        contracts,
+        CAPS,
+        20262027,
+        relative_category=False,
+        price_by_position=True,
+        logics=frozenset({"position_base"}),
+    )
+    m = r.market_by_position["F"]
+    assert m.base_pct == pytest.approx(0.05, abs=1e-6)
+    assert m.price_pct == pytest.approx(0.001, abs=1e-6)
+    _, p, v = next(x for x in r.valued if x[0]["player_id"] == 10)
+    assert v.value == pytest.approx(1e6 + 5e6 + 0.001 * 100e6 * 10, rel=1e-6)
+    assert (
+        run(gar, contracts, CAPS, 20262027, price_by_position=True).market_by_position["F"].base_pct
+        == 0.0
+    )  # off by default
