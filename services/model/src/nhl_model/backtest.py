@@ -350,3 +350,40 @@ def compare_impact(
     }
     wins = sum(1 for b, c in seasons.values() if b is not None and c is not None and c > b)
     return Comparison(seasons=seasons, wins=wins, passed=wins >= PASS_MIN_WINS)
+
+
+# ------------------------------------------------ sample noise of GAR per 60 (Q3, 2026-12-10)
+# How much of a GAR rate is luck of the sample: a player's per-60 GAR in two seasons in a
+# row differs by sample noise in each (variance k^2 / hours) plus a real change. Fitting
+# d^2 = k^2 * (1/h1 + 1/h2) + c over consecutive seasons gives k per position, the noise of
+# one hour's rate. It calibrates the This season view, whose rate rests on part of a season.
+
+
+def rate_noise(gar: GarBySeason, min_toi_sec: float = MIN_TOI_SEC / 4) -> dict[str, float]:
+    """Per position: k, the sd of GAR per 60 measured over one hour (sd over h hours is
+    k / sqrt(h)). Pairs of consecutive seasons with at least min_toi_sec each."""
+    by_player: dict[int, dict[int, GarRow]] = defaultdict(dict)
+    for sid, rows in gar.items():
+        for r in rows:
+            if r.toi_all_sec >= min_toi_sec:
+                by_player[r.player_id][sid] = r
+    pts: dict[str, list[tuple[float, float]]] = defaultdict(list)
+    for seasons in by_player.values():
+        for sid, a in seasons.items():
+            b = seasons.get(sid + 10001)  # the next season id
+            if b is None:
+                continue
+            x = 3600 / a.toi_all_sec + 3600 / b.toi_all_sec  # 1/h1 + 1/h2, in hours
+            d = a.gar_per_60 - b.gar_per_60
+            pts[a.position_group].append((x, d * d))
+    out = {}
+    for pos, xy in pts.items():
+        if len(xy) < 10:
+            continue
+        mx = fmean(x for x, _ in xy)
+        my = fmean(y for _, y in xy)
+        sxx = sum((x - mx) ** 2 for x, _ in xy)
+        slope = sum((x - mx) * (y - my) for x, y in xy) / sxx if sxx else 0.0
+        if slope > 0:  # no positive fit: leave the position out (old interval applies)
+            out[pos] = slope**0.5
+    return out

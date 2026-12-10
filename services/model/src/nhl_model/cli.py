@@ -197,7 +197,7 @@ def main(argv: list[str] | None = None) -> int:
         "--with",
         dest="with_logic",
         default="",
-        help="accepted optional logics, comma-separated: aging_curve,aging_33plus,trend,old_toi_pace,role_replacement",
+        help="accepted optional logics, comma-separated: aging_curve,aging_33plus,trend,old_toi_pace,role_replacement,season_noise",
     )
     v.add_argument("--price-by-position", action="store_true", help="price per goal F / D")
     v.add_argument(
@@ -375,6 +375,9 @@ def main(argv: list[str] | None = None) -> int:
             n_now = sum(1 for _, p, _ in r.valued if p.realized_gar is not None)
             print(f"valued with this season so far: {n_now} contracts")
             print(f"'This season' view: {len(r.season_view)} contracts (rest too early)")
+            if r.rate_noise:
+                noise = {k: round(v, 3) for k, v in r.rate_noise.items()}
+                print(f"season_noise: sd of a one-hour GAR rate by position {noise}")
             print(f"'Contract so far' view: {len(r.to_date_view)} contracts (rest new this season)")
             print(f"'Whole contract' view: {len(r.contract_view)} contracts")
             print(f"logics: {', '.join(sorted(logics)) or 'none'}")

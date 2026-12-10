@@ -10,6 +10,7 @@ from nhl_model.aging import OLD_AGE, TREND_WEIGHT, age_change, aging_curve, tren
 from nhl_model.backtest import (
     GarBySeason,
     projection_rmse,
+    rate_noise,
     reliability,
     shrunk_projector,
 )
@@ -75,6 +76,8 @@ class Run:
     to_date_view: list[tuple[dict, ToDate, Valuation]] = field(default_factory=list)
     # "Whole contract" view (the default): played seasons + the projected rest, per season.
     contract_view: list[tuple[dict, WholeContract, Valuation]] = field(default_factory=list)
+    # season_noise candidate: the sd of a one-hour GAR rate by position, when in use.
+    rate_noise: dict[str, float] = field(default_factory=dict)
 
 
 def _history(gar: GarBySeason, target: int) -> dict[int, list[GarRow]]:
@@ -99,7 +102,7 @@ def run(
     progress: float | None = None,
 ) -> Run:
     """logics: accepted optional logics, from {"aging_curve", "aging_33plus", "trend",
-    "old_toi_pace", "role_replacement"}.
+    "old_toi_pace", "role_replacement", "season_noise"}.
 
     progress: share of the target season's games played. When the season is under way
     (0 < progress < 1) its GAR rows are the season so far: they are kept out of every fit
@@ -229,9 +232,15 @@ def run(
         valued.append((c, p, v))
 
     season_view = []
+    noise = rate_noise(gar) if "season_noise" in logics else {}
     if progress and 0 < progress < 1:
         for c, p, _ in valued:
-            sp = season_projection(p, progress, sigma_pos.get(p.position_group) or sigma)
+            sp = season_projection(
+                p,
+                progress,
+                sigma_pos.get(p.position_group) or sigma,
+                noise.get(p.position_group) if "season_noise" in logics else None,
+            )
             if sp is not None:
                 m = _market_for(sp.position_group)
                 v = value_contract(sp, float(c["cap_hit"]), c["signing_status"], cap, minimum, m)
@@ -350,4 +359,5 @@ def run(
         season_view,
         to_date_view,
         contract_view,
+        noise,
     )

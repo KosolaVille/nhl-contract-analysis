@@ -425,3 +425,18 @@ def test_whole_contract_is_played_seasons_plus_the_projected_rest_per_season():
     # Projected at replacement level for big money: Dead money.
     idle = [FutureYear(20262027, CAP, MIN, -1.0, 0.5), FutureYear(20272028, CAP, MIN, -1.0, 0.5)]
     assert whole_contract(hit, None, idle, m, []).valuation.category == "Dead money"
+
+
+def test_season_projection_with_rate_noise():
+    from nhl_model.valuation import Z90, Projection, season_projection
+
+    p = Projection(1, 20262027, "D", 72_000.0, {}, 0.0, 2.0, 0, 0, 0, 0)
+    p = replace(p, realized_gar=-1.0, realized_toi_sec=36_000.0, realized_components={})
+    sp = season_projection(p, 0.5, 1.0, noise_k=2.0)
+    # 20 h full season, half played: sd = 2 * sqrt(20 * 0.5 / 0.5) = 2 * sqrt(20).
+    assert sp.gar == pytest.approx(-2.0)
+    assert sp.gar_high - sp.gar == pytest.approx(Z90 * 2.0 * 20**0.5, abs=1e-3)
+    # Without a fitted noise (None or 0) the old interval: sigma * H * (1 - p) / sqrt(p).
+    for k in (None, 0.0):
+        old = season_projection(p, 0.5, 1.0, noise_k=k)
+        assert old.gar_high - old.gar == pytest.approx(Z90 * 20 * 0.5 / 0.5**0.5, abs=1e-3)
