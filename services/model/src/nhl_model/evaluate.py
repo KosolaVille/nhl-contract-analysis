@@ -13,8 +13,8 @@ from __future__ import annotations
 import unicodedata
 from dataclasses import dataclass
 
-# Ville's eye-test list (2026-12-10). Full name -> expected category in the "This season"
-# view (Q5, 2026-12-10); scored on the projection while no season view is saved.
+# Ville's eye-test list (2026-12-10). Full name -> expected category. The gate scores it
+# on EYE_GATE_VIEW (the site's default); the other views are reported beside it.
 EYE_TEST: dict[str, str] = {
     "Evan Bouchard": "Bargain",
     "Adam Wilsby": "Good value",
@@ -33,6 +33,10 @@ EYE_TEST: dict[str, str] = {
     "Kirill Marchenko": "Good value",
     "Kasperi Kapanen": "Fair",
 }
+
+# The view whose eye-test hits gate a change: the site's default view.
+EYE_GATE_VIEW = "contract"
+EYE_REPORT_VIEWS = ("contract", "season", "to_date")
 
 # Correlations may move by this much from run to run without counting as worse.
 CORR_TOLERANCE = 0.01
@@ -71,11 +75,12 @@ def evaluate(
     rows: list[ValuedRow],
     eye_test: dict[str, str] | None = None,
     eye_rows: list[ValuedRow] | None = None,
+    eye_view: str = "season",
 ) -> dict:
     """Metrics for one valuation run (a JSON-ready dict).
 
-    eye_rows: the rows the eye test is scored on, if not `rows`. Ville's expectations are
-    for the "This season" view (2026-12-10); the correlations stay on the projection."""
+    eye_rows: the rows the eye test is scored on (view `eye_view`), if not `rows`. The
+    correlations stay on the projection."""
     eye_test = EYE_TEST if eye_test is None else eye_test
     by_name: dict[str, list[ValuedRow]] = {}
     for r in rows if eye_rows is None else eye_rows:
@@ -96,7 +101,7 @@ def evaluate(
             }
         )
     metrics: dict = {
-        "eye_view": "projection" if eye_rows is None else "season",
+        "eye_view": "projection" if eye_rows is None else eye_view,
         "eye_hits": sum(e["hit"] for e in eye),
         "eye_total": len(eye),
         "eye": eye,
@@ -156,6 +161,13 @@ def report(now: dict, previous: dict | None) -> str:
     """Plain-text report for the run log."""
     view = now.get("eye_view", "projection")
     lines = [f"-- eval: eye test {now['eye_hits']}/{now['eye_total']} ({view} view)"]
+    others = [
+        f"{v} {h}/{now['eye_total']}"
+        for v, h in (now.get("eye_hits_by_view") or {}).items()
+        if v != view
+    ]
+    if others:
+        lines.append("   other views: " + ", ".join(others))
     for e in now["eye"]:
         mark = "ok " if e["hit"] else "MISS"
         value = f"{e['value'] / 1e6:5.2f}M" if e["value"] is not None else "   -  "

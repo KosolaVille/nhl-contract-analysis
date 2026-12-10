@@ -85,3 +85,11 @@ def test_lost_correlation_and_changed_expectations_are_not_hidden():
     assert "expectations have changed" in rep
     # Same expectations: a lost hit is flagged.
     assert worse_than(prev, {**prev, "eye_hits": 1}) == ["eye test 2 -> 1"]
+
+
+def test_report_lists_the_other_views_eye_hits():
+    m = evaluate([row("A One", "Bargain")], EYE, [row("A One", "Bargain")], eye_view="contract")
+    assert m["eye_view"] == "contract" and m["eye_hits"] == 1
+    m["eye_hits_by_view"] = {"contract": 1, "season": 0}
+    text = report(m, None)
+    assert "(contract view)" in text and "other views: season 0/3" in text
