@@ -62,6 +62,15 @@ def load_players(conn: psycopg.Connection, player_ids: list[int]) -> dict[int, d
     return {r["player_id"]: r for r in rows}
 
 
+def load_names(conn: psycopg.Connection, player_ids: list[int]) -> dict[int, str]:
+    """player -> "F. Lastname", for printed reports."""
+    rows = conn.execute(
+        "SELECT player_id, first_name, last_name FROM core.player WHERE player_id = ANY(%s)",
+        (player_ids,),
+    ).fetchall()
+    return {r["player_id"]: f"{r['first_name'][:1]}. {r['last_name']}" for r in rows}
+
+
 def build_season(conn: psycopg.Connection, season_id: int) -> list[FeatureRow]:
     history = load_history(conn, season_id)
     players = load_players(conn, list(history))
