@@ -253,19 +253,20 @@ def contract_values(
     signing_status: str | None = Query(None, pattern="^(UFA|RFA|ELC)$"),
     include_elc: bool = False,
     limit: int = Query(25, ge=1, le=500),
-    view: str = Query("projection", pattern="^(projection|season)$"),
+    view: str = Query("projection", pattern="^(projection|season|to_date)$"),
 ):
     """Model valuations of approved contracts, by surplus (value - cap hit).
 
-    view: "projection" (the model's full-season projection) or "season" (this season's
-    own play only; players who have played too little are left out)."""
+    view: "projection" (the model's full-season projection), "season" (this season's
+    own play only; players who have played too little are left out) or "to_date" (the
+    seasons played under the contract, per season; contracts new this season left out)."""
     season_id = season_id or _model_season(conn)
     source = (
         "model.contract_value"
         if view == "projection"
         else """(SELECT contract_id, season_id, player_id, cap_hit, value, value_low,
                         value_high, surplus, category, gar AS projected_gar
-                   FROM model.contract_value_view WHERE view = 'season')"""
+                   FROM model.contract_value_view WHERE view = %(view)s)"""
     )
     sql = f"""
         SELECT v.contract_id, v.player_id, p.first_name, p.last_name, p.position,
@@ -281,7 +282,7 @@ def contract_values(
           JOIN core.player p ON p.player_id = v.player_id
          WHERE v.season_id = %(season_id)s AND c.status = 'active'
     """
-    params: dict = {"season_id": season_id, "limit": limit}
+    params: dict = {"season_id": season_id, "limit": limit, "view": view}
     if not include_elc and signing_status != "ELC":
         sql += " AND c.signing_status <> 'ELC'"
     if position == "D":
@@ -350,7 +351,7 @@ def player_value(conn: Conn, player_id: int, season_id: int | None = None):
     views = {
         v["view"]: {**v, "factors": [tuple(f) for f in v["factors"]]}
         for v in conn.execute(
-            """SELECT view, gar, gar_low, gar_high, value, value_low, value_high, surplus,
+            """SELECT view, cap_hit, gar, gar_low, gar_high, value, value_low, value_high, surplus,
                       category, seasons, toi_sec, factors
                  FROM model.contract_value_view
                 WHERE contract_id = %s AND season_id = %s""",

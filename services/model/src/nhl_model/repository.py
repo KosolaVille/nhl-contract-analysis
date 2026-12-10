@@ -19,7 +19,7 @@ from nhl_model.features import (
     previous_seasons,
 )
 from nhl_model.gar import COMPONENTS, GarRow, SituationRow, SkaterSeason
-from nhl_model.valuation import Market, Projection, Valuation
+from nhl_model.valuation import Market, Projection, ToDate, Valuation
 
 
 def load_history(conn: psycopg.Connection, season_id: int) -> dict[int, list[SeasonRow]]:
@@ -348,6 +348,7 @@ def save_values(
     breakeven: dict[int, BreakEven] | None = None,
     progress: float | None = None,
     season_view: list[tuple[dict, Projection, Valuation]] | None = None,
+    to_date_view: list[tuple[dict, ToDate, Valuation]] | None = None,
 ) -> int:
     conn.execute(
         """INSERT INTO model.market_fit (season_id, price_pct, rfa_discount_pct, n_contracts,
@@ -456,6 +457,40 @@ def save_values(
                     Jsonb(p.components | {"replacement": -p.replacement}),
                 )
                 for c, p, v in season_view or []
+            ],
+        )
+        # "Contract so far": value, cap hit and surplus per season over `seasons` seasons;
+        # gar is the GAR per season. Measured, so the range is the value itself.
+        cur.execute(
+            "DELETE FROM model.contract_value_view WHERE season_id = %s AND view = 'to_date'",
+            (season_id,),
+        )
+        cur.executemany(
+            """INSERT INTO model.contract_value_view
+                   (contract_id, season_id, view, player_id, cap_hit, gar, gar_low, gar_high,
+                    value, value_low, value_high, surplus, category, seasons, toi_sec,
+                    factors, components)
+               VALUES (%s, %s, 'to_date', %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, NULL,
+                       %s, %s)""",
+            [
+                (
+                    c["contract_id"],
+                    season_id,
+                    c["player_id"],
+                    c["cap_hit"],
+                    round(t.gar_per_season, 3),
+                    round(t.gar_per_season, 3),
+                    round(t.gar_per_season, 3),
+                    v.value,
+                    v.value_low,
+                    v.value_high,
+                    v.surplus,
+                    v.category,
+                    round(t.seasons, 2),
+                    Jsonb(v.factors),
+                    Jsonb({k: round(x, 3) for k, x in t.components.items()}),
+                )
+                for c, t, v in to_date_view or []
             ],
         )
     conn.commit()

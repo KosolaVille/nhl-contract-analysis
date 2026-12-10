@@ -130,9 +130,11 @@ export interface BreakEvenYear {
   required: Record<string, number>;
   expected: Record<string, number>;
 }
-/** One value view of a contract: "season" = this season's own play at its pace. */
+/** One value view of a contract, per season over `seasons`: "season" = this season's own
+ * play at its pace; "to_date" = the seasons played under the contract, as they happened. */
 export interface ViewValue {
   view: "season" | "contract" | "to_date";
+  cap_hit: string;
   gar: string;
   gar_low: string;
   gar_high: string;
