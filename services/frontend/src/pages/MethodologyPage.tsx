@@ -45,7 +45,7 @@ export function MethodologyPage() {
         backtest. Ratings compare each player with his own position:
       </p>
       <ul>
-        <li><strong>Bargain</strong>: surplus in the top 10% of the position and at least 60% likely to be worth the cap hit.</li>
+        <li><strong>Bargain</strong>: surplus in the top 10% of the position, at least $2M, and at least 60% likely to be worth the cap hit.</li>
         <li><strong>Good value</strong>: not in the top 10%, but a surplus of at least $2M that is at least 60% likely.</li>
         <li><strong>Overpay</strong>: surplus in the bottom 10% and at least 60% likely to be worth less than the cap hit.</li>
         <li><strong>Dead money</strong>: at least 60 % likely to be at or below replacement level while paid more than twice the minimum.</li>

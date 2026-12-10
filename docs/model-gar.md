@@ -51,7 +51,7 @@ column names for penalties, takeaways and giveaways are read from the stored CSV
    worth the minimum.
 3. Each contract in force in the season is valued: `minimum + price x cap x projected GAR`,
    with a 90 % interval from the projection error. Category, per position: Bargain
-   (surplus in the top 10 % and at least 60 % likely to beat the cap hit), Good value
+   (surplus in the top 10 %, at least 2 M$, and at least 60 % likely to beat the cap hit), Good value
    (surplus of at least 2 M$, at least 60 % likely, outside the top 10 %), Overpay
    (bottom 10 % and at least 60 % likely below the cap hit), Dead money (at least 60 %
    likely at or below replacement, cap hit over twice the minimum), otherwise Fair.

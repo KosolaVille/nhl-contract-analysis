@@ -411,11 +411,12 @@ def value_contract(
 # A defenceman's goal costs far more than a forward's, so the same GAR uncertainty gives
 # a much wider dollar interval and the 50 % rule almost never calls a D a bargain.
 # Here each position is ranked against itself: Bargain if the surplus is in the
-# position's top RELATIVE_SHARE and the contract is at least RELATIVE_MIN_PROB likely to
-# be worth more than the cap hit; Overpay mirrors it at the bottom. Dead money is kept.
+# position's top RELATIVE_SHARE, at least GOOD_VALUE_MIN_SURPLUS, and the contract is at
+# least RELATIVE_MIN_PROB likely to be worth more than the cap hit; Overpay mirrors it at the bottom. Dead money is kept.
 RELATIVE_SHARE = 0.10
 RELATIVE_MIN_PROB = 0.60
 # E (Ville 2026-12-10): a clear surplus outside the position's top 10 % is "Good value".
+# The same floor also applies to Bargain (Ville 2026-12-10).
 GOOD_VALUE_MIN_SURPLUS = 2_000_000
 
 
@@ -455,7 +456,9 @@ def relative_categories(
         top = _quantile(by_pos[pos], 1 - RELATIVE_SHARE)
         bottom = _quantile(by_pos[pos], RELATIVE_SHARE)
         cat = "Fair"
-        if v.surplus > 0 and v.surplus >= top and prob >= RELATIVE_MIN_PROB:
+        # Ville 2026-12-10: a Bargain also clears the Good value floor, so a cheap
+        # defenceman at the top of a low distribution (+0.9 M$) is not called a Bargain.
+        if v.surplus >= GOOD_VALUE_MIN_SURPLUS and v.surplus >= top and prob >= RELATIVE_MIN_PROB:
             cat = "Bargain"
         elif v.surplus >= GOOD_VALUE_MIN_SURPLUS and prob >= RELATIVE_MIN_PROB:
             cat = "Good value"

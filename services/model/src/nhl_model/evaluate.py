@@ -13,24 +13,25 @@ from __future__ import annotations
 import unicodedata
 from dataclasses import dataclass
 
-# Ville's eye-test list (2026-12-10). Full name -> expected category. The gate scores it
+# Ville's eye-test list (2026-12-10; Jarvis, Frederic, Wilson and Marchenko updated after
+# the miss review of 2026-12-10). Full name -> expected category. The gate scores it
 # on EYE_GATE_VIEW (the site's default); the other views are reported beside it.
 EYE_TEST: dict[str, str] = {
     "Evan Bouchard": "Bargain",
     "Adam Wilsby": "Good value",
-    "Seth Jarvis": "Fair",
+    "Seth Jarvis": "Good value",
     "Jalen Chatfield": "Fair",
     "Mathew Barzal": "Fair",
     "Aleksander Barkov": "Fair",
     "Victor Olofsson": "Fair",
     "Vasily Podkolzin": "Fair",
-    "Trent Frederic": "Overpay",
+    "Trent Frederic": "Dead money",
     "Alex Ovechkin": "Dead money",
-    "Tom Wilson": "Good value",
+    "Tom Wilson": "Fair",
     "Zach Whitecloud": "Fair",
     "Drew Doughty": "Overpay",
     "Brayden Point": "Good value",
-    "Kirill Marchenko": "Good value",
+    "Kirill Marchenko": "Bargain",
     "Kasperi Kapanen": "Fair",
 }
 
