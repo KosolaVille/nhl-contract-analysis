@@ -1,31 +1,108 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { ApiError, getCached, useApi, type ModelInfo } from "../api";
+import { season } from "../format";
+import { BrandMark } from "./BrandMark";
+import { DocumentTitle } from "./DocumentTitle";
+import { PlayerSearch } from "./PlayerSearch";
 import { ScrollToTop } from "./ScrollToTop";
 
+const NAV = [
+  { to: "/", label: "Players", end: true },
+  { to: "/teams", label: "Teams" },
+  { to: "/standings", label: "Standings" },
+  { to: "/methodology", label: "Methodology" },
+];
+
 export function Layout() {
+  const { pathname } = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const model = useApi("model", () => getCached<ModelInfo>("/model"));
+  useEffect(() => setMenuOpen(false), [pathname]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
   return (
     <div className="app">
       <ScrollToTop />
-      <header className="topbar">
-        <NavLink to="/" className="brand">
-          <span className="brand-mark">◆</span> NHL Contract Analysis
-        </NavLink>
-        <nav>
-          <NavLink to="/" end>Players</NavLink>
-          <NavLink to="/teams">Teams</NavLink>
-          <NavLink to="/standings">Standings</NavLink>
-          <NavLink to="/methodology">Methodology</NavLink>
-        </nav>
+      <DocumentTitle />
+      <a className="skip-link" href="#main">Skip to content</a>
+      <header className={`topbar ${menuOpen ? "menu-open" : ""}`}>
+        <div className="topbar-inner">
+          <NavLink to="/" className="brand" aria-label="NHL Contract Analysis, front page">
+            <BrandMark />
+            <span className="brand-text">
+              <span className="brand-name">NHL Contract Analysis</span>
+              <span className="brand-sub">Cap hits · value model</span>
+            </span>
+          </NavLink>
+          <nav id="site-nav" aria-label="Main">
+            {NAV.map((n) => (
+              <NavLink key={n.to} to={n.to} end={n.end}>{n.label}</NavLink>
+            ))}
+          </nav>
+          {pathname !== "/" && <PlayerSearch compact />}
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="site-nav"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen((o) => !o)}
+          >
+            <span /><span /><span />
+          </button>
+        </div>
       </header>
-      <main className="content">
+      <main id="main" className="content" tabIndex={-1}>
         <Outlet />
       </main>
       <footer className="footer">
-        <p>
-          Stats: NHL (unofficial public API). Advanced stats courtesy of{" "}
-          <a href="https://moneypuck.com" target="_blank" rel="noreferrer">MoneyPuck.com</a>.
-          Contracts from team announcements and news reports, reviewed before publishing.
-          Personal, non-commercial project; not affiliated with the NHL.
-        </p>
+        <div className="footer-inner">
+          <div className="footer-brand">
+            <Link to="/" className="brand"><BrandMark size={26} /><span className="brand-name">NHL Contract Analysis</span></Link>
+            <p className="muted">
+              A personal, non-commercial project that estimates what every NHL contract is worth on the ice.
+              Not affiliated with the NHL or its teams.
+            </p>
+          </div>
+          <div>
+            <h2>Explore</h2>
+            <ul>
+              {NAV.map((n) => <li key={n.to}><Link to={n.to}>{n.label}</Link></li>)}
+            </ul>
+          </div>
+          <div>
+            <h2>Data</h2>
+            <ul>
+              <li>Stats: NHL (unofficial public API)</li>
+              <li>Advanced stats: <a href="https://moneypuck.com" target="_blank" rel="noreferrer">MoneyPuck.com</a></li>
+              <li>Contracts: team announcements and news reports, reviewed before publishing</li>
+            </ul>
+          </div>
+          <div>
+            <h2>Model</h2>
+            <ul>
+              {model.data ? (
+                <>
+                  <li>Season {season(model.data.season_id)}</li>
+                  <li>{model.data.n_valued} contracts valued</li>
+                  <li>Updated {new Date(model.data.built_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</li>
+                </>
+              ) : (
+                <li className="muted">
+                  {model.loading ? "Loading…" : model.error instanceof ApiError && model.error.status === 404 ? "Not built yet" : "Unavailable right now"}
+                </li>
+              )}
+              <li><Link to="/methodology">How it works</Link></li>
+            </ul>
+          </div>
+        </div>
+        <p className="footer-legal">Team names and logos are trademarks of the NHL and its teams.</p>
       </footer>
     </div>
   );
