@@ -24,7 +24,7 @@ EYE_TEST: dict[str, str] = {
     "Victor Olofsson": "Fair",
     "Vasily Podkolzin": "Fair",
     "Trent Frederic": "Overpay",
-    "Alex Ovechkin": "Dead money",
+    "Alex Ovechkin": "Fair",  # Ville 2026-12-10: was Dead money
     "Tom Wilson": "Good value",
     "Zach Whitecloud": "Fair",
     "Drew Doughty": "Overpay",
