@@ -577,7 +577,31 @@ def load_valued_rows(
 
 
 # A run with the model as shipped: no candidate logics, one shared price, no D multiplier.
-BASELINE_PARAMS = {"logics": [], "price_by_position": False, "d_price_mult": 1.0}
+BASELINE_PARAMS = {
+    "logics": [],
+    "price_by_position": False,
+    "d_price_mult": 1.0,
+    "gar_params": {},
+}
+
+
+def save_gar_build(conn: psycopg.Connection, season_id: int, params: dict) -> None:
+    """Record the non-default GAR options a season's rows were built with."""
+    conn.execute(
+        """INSERT INTO model.gar_build (season_id, params) VALUES (%s, %s)
+           ON CONFLICT (season_id) DO UPDATE SET params = EXCLUDED.params, built_at = now()""",
+        (season_id, Jsonb(params)),
+    )
+    conn.commit()
+
+
+def load_gar_params(conn: psycopg.Connection) -> dict:
+    """The non-default GAR options in use: the union over seasons (a mixed build shows
+    every option any season was built with)."""
+    out: dict = {}
+    for r in conn.execute("SELECT params FROM model.gar_build ORDER BY season_id"):
+        out.update(r["params"])
+    return out
 
 
 def last_eval(conn: psycopg.Connection, season_id: int, baseline: bool = False) -> dict | None:
@@ -588,7 +612,11 @@ def last_eval(conn: psycopg.Connection, season_id: int, baseline: bool = False) 
     if baseline:
         # Exact per key: jsonb containment would let [] match any logics list.
         for key, val in BASELINE_PARAMS.items():
-            sql += " AND params -> %s = %s"
+            if key == "gar_params":
+                # Runs saved before 2026-12-10 used the default GAR (no key).
+                sql += " AND coalesce(params -> %s, '{}'::jsonb) = %s"
+            else:
+                sql += " AND params -> %s = %s"
             args += [key, Jsonb(val)]
     row = conn.execute(sql + " ORDER BY run_id DESC LIMIT 1", args).fetchone()
     return row["metrics"] if row else None

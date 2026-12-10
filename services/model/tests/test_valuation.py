@@ -397,6 +397,9 @@ def test_contract_so_far_is_the_seasons_played_under_it_per_season():
     assert to_date_valuation(contract_to_date(hit, poor, caps, m), hit, MIN).category == (
         "Dead money"
     )
+    # Just under replacement (-0.4 GAR a season) is not a clear deficit: Fair.
+    near = [(20242025, _row(20242025, -0.02)), (20252026, _row(20252026, -0.02))]
+    assert to_date_valuation(contract_to_date(hit, near, caps, m), hit, MIN).category == "Fair"
 
 
 def test_whole_contract_is_played_seasons_plus_the_projected_rest_per_season():
