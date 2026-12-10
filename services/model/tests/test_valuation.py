@@ -122,14 +122,34 @@ def test_relative_categories_rank_each_position_against_itself():
     from nhl_model.valuation import relative_categories
 
     # D surpluses are larger in dollars, but each position gets its own top and bottom.
-    f = [("F", 0.9, 1e6, _val(s)) for s in range(-5, 6)]  # -5 .. 5 (x1)
-    d = [("D", 0.9, 1e6, _val(s * 2)) for s in range(-5, 6)]
+    f = [("F", 0.9, 1e6, _val(s * 1e6)) for s in range(-5, 6)]  # -5 .. 5 M$
+    d = [("D", 0.9, 1e6, _val(s * 2e6)) for s in range(-5, 6)]
     out = relative_categories(f + d)
     cats = [v.category for v in out]
     assert cats[10] == "Bargain" and cats[21] == "Bargain"  # best F and best D
     assert cats[5] == "Fair"
     # bottom needs the overpay to be likely: prob 0.9 of being worth it -> stays Fair
     assert cats[0] == "Fair"
+
+
+def test_bargain_needs_the_good_value_floor_too():
+    from nhl_model.valuation import relative_categories
+
+    # 2026-12-10: cheap D whose best surplus is +0.9 M$ is not a Bargain.
+    d = [("D", 0.9, 8e5, _val(s * 1e5)) for s in range(-9, 10)]
+    assert relative_categories(d)[-1].category == "Fair"
+
+
+def test_good_value_still_applies_below_the_top_share():
+    from nhl_model.valuation import relative_categories
+
+    # 20 F from -0.5 to +9 M$: the top two are Bargains, the 2-8 M$ rest Good value,
+    # anything under 2 M$ Fair (or Overpay at the bottom).
+    f = [("F", 0.9, 1e6, _val(s * 5e5)) for s in range(-1, 19)]
+    cats = [c.category for c in relative_categories(f)]
+    assert cats[-2:] == ["Bargain", "Bargain"]
+    assert cats[5] == "Good value"  # +2.0 M$
+    assert cats[4] == "Fair"  # +1.5 M$
 
 
 def test_relative_categories_need_probability_and_keep_dead_money():
