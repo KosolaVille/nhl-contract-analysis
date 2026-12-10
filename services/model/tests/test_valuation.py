@@ -343,7 +343,8 @@ def test_contract_so_far_is_the_seasons_played_under_it_per_season():
     m = Market(0.004, 0.0, 10)  # $400K per GAR at a $100M cap
     caps = {20242025: (CAP, MIN), 20252026: (CAP, MIN), 20262027: (CAP, MIN)}
     hit = 5_000_000.0
-    past = [(20242025, _row(20242025, 0.6)), (20252026, None)]  # 12 GAR, then no NHL games
+    # 12 GAR, then a season out injured: left out, value and cap hit alike.
+    past = [(20242025, _row(20242025, 0.6)), (20252026, None)]
     rel = Reliability(
         weight={("F", "ev_offense"): 1.0},
         mean={("F", c): 0.0 for c in COMPONENTS},
@@ -358,20 +359,24 @@ def test_contract_so_far_is_the_seasons_played_under_it_per_season():
         progress=0.4,
     )
     t = contract_to_date(hit, past, caps, m, now, 0.4)
-    assert t.seasons == pytest.approx(2.4)
-    assert t.gar == pytest.approx(12 + 0 + 4.8)
-    # Value: 1M + 0.4M x 12, the minimum for the empty season, 0.4 x (1M + 0.4M x 12).
-    value = (MIN + 4_800_000) + MIN + 0.4 * (MIN + 0.004 * CAP * 12)
+    assert t.seasons == pytest.approx(1.4)
+    assert t.gar == pytest.approx(12 + 4.8)
+    # Value: 1M + 0.4M x 12, then 0.4 x (1M + 0.4M x 12) for this season so far.
+    value = (MIN + 4_800_000) + 0.4 * (MIN + 0.004 * CAP * 12)
     assert t.value == pytest.approx(value)
-    assert t.cap_paid == pytest.approx(2.4 * hit)
+    assert t.cap_paid == pytest.approx(1.4 * hit)
     v = to_date_valuation(t, hit, MIN)
-    assert v.value == round(value / 2.4) and v.surplus == round((value - 2.4 * hit) / 2.4)
+    assert v.value == round(value / 1.4) and v.surplus == round((value - 1.4 * hit) / 1.4)
     assert v.category == "Fair" and v.value_low == v.value_high == v.value
     # A contract that began this season has no completed season: no view.
     assert contract_to_date(hit, [], caps, m, now, 0.4) is None
-    # Paid well over the minimum for nothing: Dead money.
-    idle = contract_to_date(hit, [(20242025, None), (20252026, None)], caps, m)
-    assert to_date_valuation(idle, hit, MIN).category == "Dead money"
+    # Only seasons out injured: nothing to judge yet.
+    assert contract_to_date(hit, [(20242025, None), (20252026, None)], caps, m) is None
+    # Paid well over the minimum for below-replacement play: Dead money.
+    poor = [(20242025, _row(20242025, -0.1)), (20252026, _row(20252026, -0.1))]
+    assert to_date_valuation(contract_to_date(hit, poor, caps, m), hit, MIN).category == (
+        "Dead money"
+    )
 
 
 def test_whole_contract_is_played_seasons_plus_the_projected_rest_per_season():

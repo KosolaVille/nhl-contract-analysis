@@ -59,7 +59,7 @@ export function MethodologyPage() {
         season's own play, scaled to a full season at its pace, with no history. It appears once a player has played a
         quarter of his usual ice time. <em>Contract so far</em> asks whether the deal has paid off: the seasons played
         under it, as they happened, each priced at its own cap with today's price per goal, shown per season. A season
-        spent outside the NHL counts as replacement level. Ratings are computed separately in each view with the same
+        without NHL games (usually out injured, with the cap relief that brings) is left out. Ratings are computed separately in each view with the same
         rules.
       </p>
 
