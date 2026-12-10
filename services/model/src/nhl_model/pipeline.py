@@ -102,7 +102,7 @@ def run(
     progress: float | None = None,
 ) -> Run:
     """logics: accepted optional logics, from {"aging_curve", "aging_33plus", "trend",
-    "old_toi_pace", "role_replacement", "season_noise"}.
+    "old_toi_pace", "role_replacement", "season_noise", "position_base"}.
 
     progress: share of the target season's games played. When the season is under way
     (0 < progress < 1) its GAR rows are the season so far: they are kept out of every fit
@@ -208,7 +208,11 @@ def run(
     market_d = replace(market, price_pct=market.price_pct * d_price_mult)
     market_youth = fit_market(samples, with_youth=True)
     by_pos = {
-        pos: fit_market([s for s in samples if s.position_group == pos]) for pos in ("F", "D")
+        pos: fit_market(
+            [s for s in samples if s.position_group == pos],
+            with_base="position_base" in logics,
+        )
+        for pos in ("F", "D")
     }
 
     def _market_for(pos: str) -> Market:
@@ -299,6 +303,7 @@ def run(
             toi_sec=p.toi_sec,
             remaining=cap_path(caps, target, left),
             price_pct=m.price_pct,
+            base_pct=m.base_pct,
             curve=full_curve,
             birth_date=birth_dates.get(c["player_id"]),
             stat_map=stat_map,

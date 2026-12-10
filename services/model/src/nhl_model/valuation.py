@@ -286,6 +286,9 @@ class Market:
     rfa_discount_pct: float  # share of the cap an RFA deal saves (usually negative)
     n: int
     youth_pct: float = 0.0  # share of the cap paid per year under YOUTH_AGE
+    # Candidate "position_base" (Ville 2026-12-10): a share of the cap paid for the role,
+    # whatever the GAR (an intercept). 0 = the line goes through the minimum.
+    base_pct: float = 0.0
 
 
 def _solve(a: list[list[float]], b: list[float]) -> list[float] | None:
@@ -304,14 +307,24 @@ def _solve(a: list[list[float]], b: list[float]) -> list[float] | None:
     return [m[i][n] / m[i][i] for i in range(n)]
 
 
-def fit_market(samples: list[MarketSample], with_youth: bool = False) -> Market:
-    """Least squares, no intercept: y = price * gar + rfa * is_rfa [+ youth * years_under_26].
+def fit_market(
+    samples: list[MarketSample], with_youth: bool = False, with_base: bool = False
+) -> Market:
+    """Least squares: y = price * gar + rfa * is_rfa [+ youth * years_under_26] [+ base];
+    no intercept unless with_base.
 
+    with_base adds an intercept (base_pct): the market pays a defenceman's role something
+    whatever his GAR, and forcing the line through the minimum steepened the price per
+    goal until the top defencemen read as worth 17 M$.
     Terms whose column is all zero (no RFA deals, no young players) are dropped.
     """
     cols = [lambda s: s.projected_gar, lambda s: 1.0 if s.is_rfa else 0.0]
     if with_youth:
         cols.append(lambda s: s.youth)
+    else:
+        cols.append(lambda s: 0.0)  # keeps the base at index 3
+    if with_base:
+        cols.append(lambda s: 1.0)
     keep = [i for i, f in enumerate(cols) if any(f(s) for s in samples)]
     if 0 not in keep:
         return Market(0.0, 0.0, len(samples))
@@ -326,7 +339,9 @@ def fit_market(samples: list[MarketSample], with_youth: bool = False) -> Market:
         sxy = sum(s.projected_gar * s.cap_pct_above_min for s in samples)
         return Market(sxy / sxx if sxx else 0.0, 0.0, len(samples))
     coef = dict(zip(keep, sol, strict=True))
-    return Market(coef.get(0, 0.0), coef.get(1, 0.0), len(samples), coef.get(2, 0.0))
+    return Market(
+        coef.get(0, 0.0), coef.get(1, 0.0), len(samples), coef.get(2, 0.0), coef.get(3, 0.0)
+    )
 
 
 # The CBA caps one player's cap hit at 20 % of the upper limit.
@@ -334,11 +349,12 @@ MAX_CONTRACT_SHARE = 0.20
 
 
 def dollars(gar: float, cap: float, min_salary: float, market: Market) -> float:
-    """What the league pays a UFA for this GAR: the minimum plus the price per goal.
+    """What the league pays a UFA for this GAR: the minimum plus the price per goal (plus
+    the role base under the position_base candidate).
 
     Bounded by what a contract can be (Ville 2026-12-10): no player is worth less than
     the league minimum, nor more than the maximum contract."""
-    raw = min_salary + market.price_pct * cap * gar
+    raw = min_salary + market.base_pct * cap + market.price_pct * cap * gar
     return min(max(raw, min_salary), MAX_CONTRACT_SHARE * cap)
 
 
@@ -437,7 +453,7 @@ def prob_worth_cap_hit(
     """P(value > cap hit): normal GAR error with the projection's own spread."""
     if market.price_pct <= 0:
         return 0.5
-    need = (cap_hit - min_salary) / (market.price_pct * cap)
+    need = (cap_hit - min_salary - market.base_pct * cap) / (market.price_pct * cap)
     sd = (p.gar_high50 - p.gar) / Z50
     if sd <= 0:
         return 1.0 if p.gar > need else 0.0

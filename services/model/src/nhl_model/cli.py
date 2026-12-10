@@ -206,7 +206,7 @@ def main(argv: list[str] | None = None) -> int:
         "--with",
         dest="with_logic",
         default="",
-        help="accepted optional logics, comma-separated: aging_curve,aging_33plus,trend,old_toi_pace,role_replacement,season_noise",
+        help="accepted optional logics, comma-separated: aging_curve,aging_33plus,trend,old_toi_pace,role_replacement,season_noise,position_base",
     )
     # Ville 2026-12-10: forwards and defencemen get their own market price per goal (D
     # about 1.9x F). --shared-price brings back the one price of before (with
@@ -246,6 +246,10 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--d-price-mult must be positive")
     if getattr(args, "d_price_mult", 1.0) != 1.0 and getattr(args, "price_by_position", False):
         parser.error("--d-price-mult applies to the shared price: add --shared-price")
+    if "position_base" in getattr(args, "with_logic", "") and not getattr(
+        args, "price_by_position", True
+    ):
+        parser.error("position_base needs the per-position price: drop --shared-price")
     if getattr(args, "compare_d_price", "") and getattr(args, "price_by_position", False):
         parser.error("--compare-d-price applies to the shared price: add --shared-price")
 
@@ -459,7 +463,8 @@ def main(argv: list[str] | None = None) -> int:
             for pos, sg in r.sigma_by_position.items():
                 print(f"  {pos}: projection sigma {sg:.3f} GAR/60")
             for pos, m in r.market_by_position.items():
-                print(f"  {pos}: price per goal {m.price_pct * cap:,.0f} $ (n={m.n})")
+                base = f", base {m.base_pct * cap:,.0f} $" if m.base_pct else ""
+                print(f"  {pos}: price per goal {m.price_pct * cap:,.0f} ${base} (n={m.n})")
             counts: dict[tuple[str, str], int] = {}
             for _, p, val in r.valued:
                 key = (p.position_group, val.category)

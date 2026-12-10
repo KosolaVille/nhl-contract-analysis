@@ -55,8 +55,12 @@ def cap_path(
     return out
 
 
-def breakeven_gar(cap_hit: float, cap: float, minimum: float, price_pct: float) -> float:
-    return (cap_hit - minimum) / (price_pct * cap) if price_pct > 0 else float("inf")
+def breakeven_gar(
+    cap_hit: float, cap: float, minimum: float, price_pct: float, base_pct: float = 0.0
+) -> float:
+    if price_pct <= 0:
+        return float("inf")
+    return (cap_hit - minimum - base_pct * cap) / (price_pct * cap)
 
 
 @dataclass(frozen=True)
@@ -168,6 +172,7 @@ def break_even(
     remaining: list[tuple[int, float, float]],
     price_pct: float,
     curve: Curve,
+    base_pct: float = 0.0,
     birth_date: date | None,
     stat_map: StatMap,
     comps: list[Comparable],
@@ -186,7 +191,7 @@ def break_even(
             )
         base = projected_gar if season == first or later_gar is None else later_gar
         expected = base + shift * hours
-        need = breakeven_gar(cap_hit, cap, minimum, price_pct)
+        need = breakeven_gar(cap_hit, cap, minimum, price_pct, base_pct)
         years.append(
             Year(
                 season_id=season,
