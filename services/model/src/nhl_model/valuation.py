@@ -229,9 +229,17 @@ def fit_market(samples: list[MarketSample], with_youth: bool = False) -> Market:
     return Market(coef.get(0, 0.0), coef.get(1, 0.0), len(samples), coef.get(2, 0.0))
 
 
+# The CBA caps one player's cap hit at 20 % of the upper limit.
+MAX_CONTRACT_SHARE = 0.20
+
+
 def dollars(gar: float, cap: float, min_salary: float, market: Market) -> float:
-    """What the league pays a UFA for this GAR: the minimum plus the price per goal."""
-    return max(0.0, min_salary + market.price_pct * cap * gar)
+    """What the league pays a UFA for this GAR: the minimum plus the price per goal.
+
+    Bounded by what a contract can be (Ville 2026-12-10): no player is worth less than
+    the league minimum, nor more than the maximum contract."""
+    raw = min_salary + market.price_pct * cap * gar
+    return min(max(raw, min_salary), MAX_CONTRACT_SHARE * cap)
 
 
 @dataclass(frozen=True)

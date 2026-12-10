@@ -47,7 +47,9 @@ def test_replacement_player_is_worth_the_minimum():
     m = Market(0.004, -0.01, 10)
     assert dollars(0.0, CAP, MIN, m) == MIN
     assert dollars(10.0, CAP, MIN, m) == pytest.approx(MIN + 4_000_000)
-    assert dollars(-1000.0, CAP, MIN, m) == 0.0
+    # Never below the league minimum, never above the maximum contract (20 % of the cap).
+    assert dollars(-1000.0, CAP, MIN, m) == MIN
+    assert dollars(1000.0, CAP, MIN, m) == pytest.approx(0.20 * CAP)
 
 
 @pytest.mark.parametrize(
