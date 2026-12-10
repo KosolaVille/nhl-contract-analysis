@@ -121,18 +121,35 @@ def worse_than(previous: dict | None, now: dict) -> list[str]:
     if not previous:
         return []
     out = []
-    # Comparable only on the same list and the same view (projection or "This season").
-    same_list = previous.get("eye_total") == now.get("eye_total") and previous.get(
-        "eye_view", "projection"
-    ) == now.get("eye_view", "projection")
-    if same_list and now["eye_hits"] < previous.get("eye_hits", 0):
+    if comparable_eye(previous, now) and now["eye_hits"] < previous.get("eye_hits", 0):
         out.append(f"eye test {previous['eye_hits']} -> {now['eye_hits']}")
     for pos in ("F", "D"):
         key = f"corr_{pos}"
         a, b = previous.get(key), now.get(key)
-        if a is not None and b is not None and b < a - CORR_TOLERANCE:
+        if a is not None and b is None:
+            # A correlation that can no longer be computed is not "not worse".
+            out.append(f"{key} {a:.3f} -> none")
+        elif a is not None and b < a - CORR_TOLERANCE:
             out.append(f"{key} {a:.3f} -> {b:.3f}")
     return out
+
+
+def _expectations(m: dict) -> dict[str, str] | None:
+    eye = m.get("eye")
+    return {e["name"]: e["expected"] for e in eye} if eye else None
+
+
+def comparable_eye(previous: dict, now: dict) -> bool:
+    """Eye hits compare only on the same expectations (names and expected categories, not
+    just the list length) and the same view (projection or "This season")."""
+    same_view = previous.get("eye_view", "projection") == now.get("eye_view", "projection")
+    before, after = _expectations(previous), _expectations(now)
+    same_list = (
+        before == after
+        if before is not None and after is not None
+        else previous.get("eye_total") == now.get("eye_total")
+    )
+    return same_view and same_list
 
 
 def report(now: dict, previous: dict | None) -> str:
@@ -158,10 +175,10 @@ def report(now: dict, previous: dict | None) -> str:
     if previous:
         bad = worse_than(previous, now)
         p_eye = f"{previous.get('eye_hits')}/{previous.get('eye_total')}"
-        if previous.get("eye_total") != now["eye_total"]:
-            p_eye += ", the eye-test list has changed since"
-        elif previous.get("eye_view", "projection") != now.get("eye_view", "projection"):
-            p_eye += f" on the {previous.get('eye_view', 'projection')} view"
+        if previous.get("eye_view", "projection") != now.get("eye_view", "projection"):
+            p_eye += f" on the {previous.get('eye_view', 'projection')} view, not compared"
+        elif not comparable_eye(previous, now):
+            p_eye += ", the eye-test expectations have changed since, not compared"
         lines.append(
             "   vs baseline eval: "
             + (("WORSE: " + "; ".join(bad)) if bad else f"not worse (eye test was {p_eye})")

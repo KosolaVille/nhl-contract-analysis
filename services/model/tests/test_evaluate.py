@@ -55,3 +55,33 @@ def test_names_match_without_case_accents_or_extra_spaces():
 
 def test_changed_eye_test_list_is_not_counted_as_worse():
     assert worse_than({"eye_hits": 9, "eye_total": 16}, {"eye_hits": 3, "eye_total": 17}) == []
+
+
+def test_lost_correlation_and_changed_expectations_are_not_hidden():
+    def eye(expected_c):
+        blank = {"actual": None, "value": None, "cap_hit": None, "hit": False}
+        return [
+            {"name": "A One", "expected": "Bargain", **blank},
+            {"name": "C Three", "expected": expected_c, **blank},
+        ]
+
+    prev = {"eye_hits": 2, "eye_total": 2, "eye": eye("Dead money"), "corr_F": 0.8, "corr_D": 0.6}
+    # A correlation that can no longer be computed counts as worse.
+    gone = {**prev, "corr_D": None}
+    assert worse_than(prev, gone) == ["corr_D 0.600 -> none"]
+    # Same length, different expectation: hits are not compared, either way.
+    changed = {**prev, "eye_hits": 0, "eye": eye("Fair")}
+    assert worse_than(prev, changed) == []
+    rep = report(
+        {
+            **changed,
+            "categories_F": {},
+            "categories_D": {},
+            "mean_ufa_surplus_F": None,
+            "mean_ufa_surplus_D": None,
+        },
+        prev,
+    )
+    assert "expectations have changed" in rep
+    # Same expectations: a lost hit is flagged.
+    assert worse_than(prev, {**prev, "eye_hits": 1}) == ["eye test 2 -> 1"]
