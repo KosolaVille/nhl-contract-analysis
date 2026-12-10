@@ -54,7 +54,7 @@ def _key(name: str) -> str:
     return " ".join(plain.casefold().split())
 
 
-def _corr(pairs: list[tuple[float, float]]) -> float | None:
+def corr(pairs: list[tuple[float, float]]) -> float | None:
     n = len(pairs)
     if n < 3:
         return None
@@ -94,7 +94,7 @@ def evaluate(rows: list[ValuedRow], eye_test: dict[str, str] | None = None) -> d
     }
     for pos in ("F", "D"):
         ufa = [r for r in rows if r.position_group == pos and r.signing_status == "UFA"]
-        c = _corr([(r.value, r.cap_hit) for r in ufa])
+        c = corr([(r.value, r.cap_hit) for r in ufa])
         metrics[f"corr_{pos}"] = round(c, 4) if c is not None else None
         metrics[f"mean_ufa_surplus_{pos}"] = (
             round(sum(r.surplus for r in ufa) / len(ufa)) if ufa else None

@@ -75,3 +75,18 @@ def test_birth_dates_load(make_database):
             "VALUES (2, 'Young', 'Player', 'C', '2004-05-01')"
         )
         assert load_birth_dates(conn) == {2: date(2004, 5, 1)}
+
+
+def test_eval_round_trip_uses_registry_position(database_url):
+    """load_valued_rows -> evaluate -> save_eval -> last_eval on a real database."""
+    import psycopg
+    from nhl_model.evaluate import evaluate
+    from nhl_model.repository import last_eval, load_valued_rows, save_eval
+    from psycopg.rows import dict_row
+
+    with psycopg.connect(database_url, row_factory=dict_row) as conn:
+        rows = load_valued_rows(conn, 20262027)
+        assert all(r.position_group in ("F", "D") for r in rows)
+        metrics = evaluate(rows)
+        save_eval(conn, 20262027, metrics, {"test": True}, None)
+        assert last_eval(conn, 20262027)["eye_total"] == metrics["eye_total"]
