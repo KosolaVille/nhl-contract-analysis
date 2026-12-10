@@ -433,21 +433,27 @@ def save_values(
 
 
 def load_valued_rows(conn: psycopg.Connection, season_id: int) -> list[ValuedRow]:
-    """The saved valuation of a season, with names, positions and signing status."""
+    """The saved valuation of a season, with names, positions and signing status.
+
+    Position as in load_players (registry first, else the latest NHL season report);
+    a row with no known skater position is left out rather than guessed."""
     rows = conn.execute(
-        """SELECT p.first_name || ' ' || p.last_name AS name,
-                  CASE WHEN p.position = 'D' THEN 'D' ELSE 'F' END AS position_group,
+        """SELECT coalesce(p.first_name || ' ' || p.last_name, '') AS name,
+                  COALESCE(p.position, latest.position) AS position,
                   c.signing_status, cv.cap_hit, cv.value, cv.surplus, cv.category
              FROM model.contract_value cv
              JOIN contracts.contract c USING (contract_id)
-             JOIN core.player p ON p.player_id = cv.player_id
+             LEFT JOIN core.player p ON p.player_id = cv.player_id
+             LEFT JOIN LATERAL (
+                   SELECT position FROM core.nhl_skater_season n
+                    WHERE n.player_id = cv.player_id ORDER BY season_id DESC LIMIT 1) latest ON true
             WHERE cv.season_id = %s""",
         (season_id,),
     ).fetchall()
     return [
         ValuedRow(
             r["name"],
-            r["position_group"],
+            position_group(r["position"]),
             r["signing_status"],
             float(r["cap_hit"]),
             float(r["value"]),
@@ -455,6 +461,7 @@ def load_valued_rows(conn: psycopg.Connection, season_id: int) -> list[ValuedRow
             r["category"],
         )
         for r in rows
+        if position_group(r["position"]) is not None
     ]
 
 

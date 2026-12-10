@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import logging
 import os
+import subprocess
 import sys
 from dataclasses import asdict
 
@@ -26,6 +27,7 @@ from nhl_model.backtest import (
     shrunk_projector,
     toi_prior_projector,
 )
+from nhl_model.evaluate import corr as _eval_corr
 from nhl_model.gar import Params, season_gar
 from nhl_model.pipeline import run as run_valuation
 from nhl_model.repository import (
@@ -47,19 +49,6 @@ from nhl_model.repository import (
     save_values,
     season_progress,
 )
-
-
-def _corr(pairs: list[tuple[float, float]]) -> float:
-    n = len(pairs)
-    if n < 3:
-        return float("nan")
-    mx = sum(x for x, _ in pairs) / n
-    my = sum(y for _, y in pairs) / n
-    sxy = sum((x - mx) * (y - my) for x, y in pairs)
-    sxx = sum((x - mx) ** 2 for x, _ in pairs)
-    syy = sum((y - my) ** 2 for _, y in pairs)
-    return sxy / (sxx * syy) ** 0.5 if sxx and syy else float("nan")
-
 
 # Defencemen Ville watches when the D price is compared (2026-12-10).
 WATCH_D = (
@@ -94,7 +83,7 @@ def _compare_d_price(conn, args, caps, logics, progress, mults: list[float]) -> 
             progress=progress,
         )
         corr = {
-            pos: _corr(
+            pos: _corr_or_nan(
                 [
                     (float(v.value), float(c["cap_hit"]))
                     for c, p, v in r.valued
@@ -132,6 +121,24 @@ def _compare_d_price(conn, args, caps, logics, progress, mults: list[float]) -> 
                 )
 
 
+def _corr_or_nan(pairs: list[tuple[float, float]]) -> float:
+    c = _eval_corr(pairs)
+    return float("nan") if c is None else c
+
+
+def _git_sha() -> str | None:
+    """GIT_SHA if set (CI/containers), else the checkout's HEAD when git is available."""
+    if os.environ.get("GIT_SHA"):
+        return os.environ["GIT_SHA"]
+    try:
+        out = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, timeout=5
+        )
+        return out.stdout.strip() or None
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
 def _run_eval(conn, season: int, params: dict, save: bool = True) -> None:
     """Score the saved valuation against the eval and the previous eval run."""
     from nhl_model.evaluate import evaluate, report
@@ -143,7 +150,7 @@ def _run_eval(conn, season: int, params: dict, save: bool = True) -> None:
     now = evaluate(rows)
     print(report(now, last_eval(conn, season)))
     if save:
-        save_eval(conn, season, now, params, os.environ.get("GIT_SHA"))
+        save_eval(conn, season, now, params, _git_sha())
 
 
 def season_range(first: int, last: int) -> list[int]:
@@ -376,7 +383,7 @@ def main(argv: list[str] | None = None) -> int:
                     for c, p, val in r.valued
                     if p.position_group == pos and c["signing_status"] == "UFA"
                 ]
-                print(f"  {pos}: value vs UFA cap hit corr {_corr(ufa):.3f} (n={len(ufa)})")
+                print(f"  {pos}: value vs UFA cap hit corr {_corr_or_nan(ufa):.3f} (n={len(ufa)})")
             print(f"valued {n} contracts, skipped {r.skipped} without NHL history")
             _run_eval(
                 conn,
