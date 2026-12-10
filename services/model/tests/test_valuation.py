@@ -1,3 +1,4 @@
+from dataclasses import replace
 from datetime import date
 
 import pytest
@@ -220,3 +221,16 @@ def test_a_few_minutes_this_season_barely_move_the_rates():
     rate = (1 - w) * 1.0 + w * -2.0
     assert p.gar_full == pytest.approx(rate * (0.6 * 20 + 0.4 * 0.5 / 0.4), abs=1e-2)
     assert p.gar > 5  # with the league's 40 % his rate would be -0.2 per 60 and the season negative
+
+
+def test_a_bad_penalty_run_this_season_is_shrunk_too():
+    rel = Reliability(
+        weight={("D", "ev_offense"): 1.0, ("D", "penalties"): 0.3},
+        mean={**{("D", c): 0.0 for c in COMPONENTS}, ("D", "penalties"): -0.05},
+        replacement={"D": 0.0},
+    )
+    history = [replace(_row(s, 0.2), position_group="D") for s in (20232024, 20242025, 20252026)]
+    now = replace(_row(20262027, 0.2, toi=0.4 * 72_000), position_group="D")  # 8 h
+    now.components["penalties"] = -2.4  # -0.3 per 60, six times the usual
+    p = project(history, 20262027, rel, sigma_per60=0.2, current=now, progress=0.4)
+    assert p.realized_gar == pytest.approx(1.6 + 0.3 * -2.4 + 0.7 * -0.05 * 8)

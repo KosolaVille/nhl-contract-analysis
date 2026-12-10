@@ -63,8 +63,9 @@ class Projection:
 
 
 # Components of the season so far that count only as much as they are reliable, like in
-# the projection: goals above expected are mostly luck in a part-season (Ville 2026-12-10).
-SHRUNK_WHEN_EARNED = ("finishing",)
+# the projection: goals above expected and the penalty balance are mostly noise in a
+# part-season (Ville 2026-12-10).
+SHRUNK_WHEN_EARNED = ("finishing", "penalties")
 
 
 def project(
