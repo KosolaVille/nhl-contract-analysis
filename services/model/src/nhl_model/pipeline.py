@@ -26,11 +26,14 @@ from nhl_model.gar import GarRow, replacement_rates, with_replacement_rates
 from nhl_model.valuation import (
     OLD_NOW_AGE,
     YOUTH_AGE,
+    Z90,
+    FutureYear,
     Market,
     MarketSample,
     Projection,
     ToDate,
     Valuation,
+    WholeContract,
     contract_to_date,
     fit_market,
     prob_worth_cap_hit,
@@ -40,6 +43,7 @@ from nhl_model.valuation import (
     signing_season,
     to_date_valuation,
     value_contract,
+    whole_contract,
 )
 
 MIN_FIT_TOI_SEC = 18_000  # 300 minutes of projected ice time to enter the market fit
@@ -63,6 +67,8 @@ class Run:
     # "Contract so far" view: seasons played under the contract, per season; contracts
     # with no completed season under them are left out.
     to_date_view: list[tuple[dict, ToDate, Valuation]] = field(default_factory=list)
+    # "Whole contract" view (the default): played seasons + the projected rest, per season.
+    contract_view: list[tuple[dict, WholeContract, Valuation]] = field(default_factory=list)
 
 
 def _history(gar: GarBySeason, target: int) -> dict[int, list[GarRow]]:
@@ -273,6 +279,49 @@ def run(
             stat_map=stat_map,
             comps=comps,
         )
+    contract_view = []
+    for c, p, v in valued:
+        b = be.get(c["contract_id"])
+        if b is None:
+            continue
+        # A finished target season (its rows still in gar) counts as played, as in
+        # "Contract so far"; one under way stays projected (its earned GAR is in p.gar).
+        mins = {sid: m for sid, _, m in cap_path(caps, target, len(b.years))}
+        hours = p.toi_sec / 3600
+        sig = sigma_pos.get(p.position_group) or sigma
+        future = [
+            FutureYear(
+                y.season_id,
+                y.cap,
+                mins[y.season_id],
+                y.expected_gar,
+                # This season: the projection's own (narrower) range; later: a full season.
+                (p.gar_high - p.gar) / Z90 if y.season_id == target else sig * hours,
+            )
+            for y in b.years
+            if not (target in gar and y.season_id == target)
+        ]
+        first = c["start_season"] // 10000
+        done = [
+            (sid, rows_by_key.get((c["player_id"], sid)))
+            for sid in (y * 10000 + y + 1 for y in range(first, last))
+        ]
+        past = contract_to_date(float(c["cap_hit"]), done, caps, _market_for(p.position_group))
+        w = whole_contract(
+            float(c["cap_hit"]), past, future, _market_for(p.position_group), v.factors
+        )
+        if w is not None:
+            contract_view.append((c, w, w.valuation))
+    if relative_category:
+        pos_of = {p.player_id: p.position_group for _, p, _ in valued}
+        cats = relative_categories(
+            [
+                (pos_of[c["player_id"]], w.prob_worth, float(c["cap_hit"]), v)
+                for c, w, v in contract_view
+            ]
+        )
+        contract_view = [(c, w, nv) for (c, w, _), nv in zip(contract_view, cats, strict=True)]
+
     return Run(
         market,
         by_pos,
@@ -284,4 +333,5 @@ def run(
         be,
         season_view,
         to_date_view,
+        contract_view,
     )

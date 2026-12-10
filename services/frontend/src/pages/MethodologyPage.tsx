@@ -52,7 +52,9 @@ export function MethodologyPage() {
         <li><strong>Fair</strong>: everything else.</li>
       </ul>
       <p>
-        <strong>Views.</strong> <em>Projection</em> asks what the player is worth this season, blending this season with
+        <strong>Views.</strong> <em>Whole contract</em> (the default) asks whether the whole deal is good: the
+        seasons already played under it as they happened, plus every remaining season as projected with the aging
+        curve, each priced at its own cap, shown per season so long and short deals compare. <em>Projection</em> asks what the player is worth this season, blending this season with
         the last three. <em>This season</em> asks whether the team is getting its money's worth right now: only this
         season's own play, scaled to a full season at its pace, with no history. It appears once a player has played a
         quarter of his usual ice time. <em>Contract so far</em> asks whether the deal has paid off: the seasons played

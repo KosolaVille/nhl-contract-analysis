@@ -8,8 +8,9 @@ import { Status } from "../components/Status";
 import { ValueTable } from "../components/ValueTable";
 
 type Tab = "best" | "worst" | "cap";
-type View = "projection" | "season" | "to_date";
+type View = "contract" | "projection" | "season" | "to_date";
 const VIEWS: { id: View; label: string; title: string }[] = [
+  { id: "contract", label: "Whole contract", title: "The whole contract: seasons played as they happened, the rest projected with the aging curve, per season" },
   { id: "projection", label: "Projection", title: "Full-season projection: this season blended with the last three" },
   { id: "season", label: "This season", title: "Only this season's own play, at its pace, against this season's cap hit" },
   { id: "to_date", label: "Contract so far", title: "The seasons played under this contract, as they happened, per season" },
@@ -28,7 +29,7 @@ export function Home() {
   const [category, setCategory] = useState("");
   const [status, setStatus] = useState("");
   const [includeElc, setIncludeElc] = useState(false);
-  const [view, setView] = useState<View>("projection");
+  const [view, setView] = useState<View>("contract");
   const [size, setSize] = useState(25);
   const teams = useApi("teams", () => getCached<Team[]>("/teams"));
 
@@ -130,7 +131,9 @@ export function Home() {
             <p className="source">
               {view === "season"
                 ? "Ranked by this season's own play at its pace, minus this season's cap hit. Players who have played under a quarter of their usual ice time are left out (too early). "
-                : view === "to_date"
+                : view === "contract"
+                  ? "Ranked by surplus per season over the whole contract: seasons played as they happened, the rest projected. "
+                  : view === "to_date"
                   ? "Ranked by surplus per season over the seasons played under the contract, as they happened. Contracts that began this season are left out. "
                   : "Ranked by this season's surplus: projected value minus cap hit. "}
               Ratings compare each player with his own position.{" "}

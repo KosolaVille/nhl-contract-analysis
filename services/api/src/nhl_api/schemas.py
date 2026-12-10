@@ -238,7 +238,8 @@ class ContractValueRow(BaseModel):
 class ViewValue(BaseModel):
     """One value view of a contract (Ville 2026-12-10), per season over `seasons`:
     "season" = this season's own play at its pace (absent while too early);
-    "to_date" = the seasons played under the contract (absent if it began this season)."""
+    "to_date" = the seasons played under the contract (absent if it began this season);
+    "contract" = the whole contract, played seasons plus the projected rest."""
 
     view: str
     cap_hit: Decimal  # per season

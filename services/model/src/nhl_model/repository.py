@@ -19,7 +19,7 @@ from nhl_model.features import (
     previous_seasons,
 )
 from nhl_model.gar import COMPONENTS, GarRow, SituationRow, SkaterSeason
-from nhl_model.valuation import Market, Projection, ToDate, Valuation
+from nhl_model.valuation import Z90, Market, Projection, ToDate, Valuation, WholeContract
 
 
 def load_history(conn: psycopg.Connection, season_id: int) -> dict[int, list[SeasonRow]]:
@@ -349,6 +349,7 @@ def save_values(
     progress: float | None = None,
     season_view: list[tuple[dict, Projection, Valuation]] | None = None,
     to_date_view: list[tuple[dict, ToDate, Valuation]] | None = None,
+    contract_view: list[tuple[dict, WholeContract, Valuation]] | None = None,
 ) -> int:
     conn.execute(
         """INSERT INTO model.market_fit (season_id, price_pct, rfa_discount_pct, n_contracts,
@@ -491,6 +492,40 @@ def save_values(
                     Jsonb({k: round(x, 3) for k, x in t.components.items()}),
                 )
                 for c, t, v in to_date_view or []
+            ],
+        )
+        # "Whole contract": value, cap hit and surplus per season over the whole contract;
+        # gar and its 90 % range per season.
+        cur.execute(
+            "DELETE FROM model.contract_value_view WHERE season_id = %s AND view = 'contract'",
+            (season_id,),
+        )
+        cur.executemany(
+            """INSERT INTO model.contract_value_view
+                   (contract_id, season_id, view, player_id, cap_hit, gar, gar_low, gar_high,
+                    value, value_low, value_high, surplus, category, seasons, toi_sec,
+                    factors, components)
+               VALUES (%s, %s, 'contract', %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, NULL,
+                       %s, %s)""",
+            [
+                (
+                    c["contract_id"],
+                    season_id,
+                    c["player_id"],
+                    c["cap_hit"],
+                    w.gar_per_season,
+                    round(w.gar_per_season - Z90 * w.gar_sd, 3),
+                    round(w.gar_per_season + Z90 * w.gar_sd, 3),
+                    v.value,
+                    v.value_low,
+                    v.value_high,
+                    v.surplus,
+                    v.category,
+                    w.seasons,
+                    Jsonb(v.factors),
+                    Jsonb({}),
+                )
+                for c, w, v in contract_view or []
             ],
         )
     conn.commit()

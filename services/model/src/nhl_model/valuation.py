@@ -551,3 +551,68 @@ def to_date_valuation(t: ToDate, cap_hit: float, min_salary: float, n_factors: i
         rfa_saving=None,
         factors=[(k, round(g, 2)) for k, g in factors[:n_factors]],
     )
+
+
+# "Whole contract" view (Ville 2026-12-10, the default): the seasons already played under
+# the contract as they happened, plus every remaining season (this one included) as
+# projected, history and aging curve in, each priced at its own cap. Shown per season.
+@dataclass(frozen=True)
+class FutureYear:
+    season_id: int
+    cap: float
+    minimum: float
+    gar: float  # expected GAR that season
+    sd: float  # its standard error, GAR
+
+
+@dataclass(frozen=True)
+class WholeContract:
+    gar_per_season: float
+    gar_sd: float  # per season; seasons of one player move together, so sds add
+    seasons: int
+    valuation: Valuation
+    prob_worth: float  # P(value per season > cap hit)
+
+
+def whole_contract(
+    cap_hit: float,
+    past: ToDate | None,
+    future: list[FutureYear],
+    market: Market,
+    factors: list[tuple[str, float]],
+) -> WholeContract | None:
+    """past: the completed seasons under the contract (no season under way); future: the
+    rest of it from this season on. None when nothing is left to project."""
+    if not future:
+        return None
+    seasons = len(future) + (int(past.seasons) if past else 0)
+    gar = (past.gar if past else 0.0) + sum(y.gar for y in future)
+    value = (past.value if past else 0.0) + sum(
+        dollars(y.gar, y.cap, y.minimum, market) for y in future
+    )
+    sd_dollars = sum(market.price_pct * y.cap * y.sd for y in future) / seasons
+    sd_gar = sum(y.sd for y in future) / seasons
+    per = value / seasons
+    gar_per = gar / seasons
+    if sd_dollars > 0:
+        prob = 1 - NormalDist(per, sd_dollars).cdf(cap_hit)
+    else:
+        prob = 1.0 if per > cap_hit else 0.0
+    prob_dead = NormalDist(gar_per, sd_gar).cdf(0.0) if sd_gar > 0 else float(gar_per <= 0)
+    minimum = future[0].minimum
+    dead = prob_dead >= DEAD_MONEY_MIN_PROB and cap_hit > 2 * minimum
+    # The range stays within what a contract can be, averaged like the value.
+    floor = sum(y.minimum for y in future) / len(future)
+    ceiling = sum(MAX_CONTRACT_SHARE * y.cap for y in future) / len(future)
+    v = Valuation(
+        value=round(per),
+        value_low=round(max(per - Z90 * sd_dollars, min(floor, per))),
+        value_high=round(min(per + Z90 * sd_dollars, max(ceiling, per))),
+        value_low50=round(max(per - Z50 * sd_dollars, min(floor, per))),
+        value_high50=round(min(per + Z50 * sd_dollars, max(ceiling, per))),
+        surplus=round(per - cap_hit),
+        category="Dead money" if dead else "Fair",
+        rfa_saving=None,
+        factors=factors,
+    )
+    return WholeContract(round(gar_per, 3), round(sd_gar, 3), seasons, v, prob)
