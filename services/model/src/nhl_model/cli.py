@@ -140,7 +140,8 @@ def _git_sha() -> str | None:
 
 
 def _run_eval(conn, season: int, params: dict, save: bool = True) -> None:
-    """Score the saved valuation against the eval and the previous eval run."""
+    """Score the saved valuation against the eval and the latest baseline run (the
+    model as shipped), so a candidate is never judged against another candidate."""
     from nhl_model.evaluate import evaluate, report
 
     rows = load_valued_rows(conn, season)
@@ -148,7 +149,7 @@ def _run_eval(conn, season: int, params: dict, save: bool = True) -> None:
         print(f"-- eval: no saved valuation for {season}")
         return
     now = evaluate(rows)
-    print(report(now, last_eval(conn, season)))
+    print(report(now, last_eval(conn, season, baseline=True)))
     if save:
         save_eval(conn, season, now, params, _git_sha())
 

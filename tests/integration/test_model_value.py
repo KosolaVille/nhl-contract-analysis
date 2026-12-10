@@ -121,3 +121,18 @@ def test_eval_round_trip_uses_registry_then_season_report_position(make_database
         saved = last_eval(conn, 20262027)
         assert saved["eye_total"] == metrics["eye_total"]
         assert saved["categories_F"] == {"Fair": 1}
+        assert (
+            conn.execute(
+                "SELECT git_sha FROM model.eval_run ORDER BY run_id DESC LIMIT 1"
+            ).fetchone()["git_sha"]
+            == "abc1234"
+        )
+
+        # The baseline is the newest run of the model as shipped, not a later candidate.
+        assert last_eval(conn, 20262027, baseline=True) is None
+        base = {"logics": [], "price_by_position": False, "d_price_mult": 1.0}
+        save_eval(conn, 20262027, {**metrics, "eye_hits": 6}, base, "b1")
+        cand = {"logics": ["aging_curve"], "price_by_position": False, "d_price_mult": 1.0}
+        save_eval(conn, 20262027, {**metrics, "eye_hits": 5}, cand, "c1")
+        assert last_eval(conn, 20262027)["eye_hits"] == 5
+        assert last_eval(conn, 20262027, baseline=True)["eye_hits"] == 6

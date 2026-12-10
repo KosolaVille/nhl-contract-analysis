@@ -148,9 +148,9 @@ def report(now: dict, previous: dict | None) -> str:
         if previous.get("eye_total") != now["eye_total"]:
             p_eye += ", the eye-test list has changed since"
         lines.append(
-            "   vs previous eval: "
+            "   vs baseline eval: "
             + (("WORSE: " + "; ".join(bad)) if bad else f"not worse (eye test was {p_eye})")
         )
     else:
-        lines.append("   vs previous eval: none saved yet")
+        lines.append("   vs baseline eval: none saved yet")
     return "\n".join(lines)
