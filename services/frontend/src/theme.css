@@ -107,3 +107,24 @@ input[type="checkbox"] { accent-color: var(--ice); width: 1rem; height: 1rem; }
 
 .footer .brand, .footer .brand:hover { color: var(--text); }
 .hero-text { max-width: 640px; }
+
+/* Table rows: headshot next to the name, logo next to the team, podium chips for the top three. */
+.row-player, .row-team { display: inline-flex; align-items: center; gap: 0.6rem; vertical-align: middle; }
+.row-avatar {
+  width: 30px; height: 30px; flex: none; border-radius: 50%; object-fit: cover;
+  background: var(--panel-2); border: 1px solid var(--border-strong);
+}
+.row-avatar-empty { display: grid; place-items: center; font: 700 0.72rem/1 var(--display); letter-spacing: 0.02em; color: var(--muted); }
+.row-team-logo { width: 22px; height: 22px; flex: none; object-fit: contain; }
+.row-team-logo.team-logo-fallback { width: 8px; height: 8px; margin: 0 7px; font-size: 0; border-radius: 50%; background: currentColor; }
+.rank-chip {
+  display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  font: 700 0.95rem/1 var(--display); color: #07111f;
+}
+.rank-1 { background: linear-gradient(135deg, #fff1b8, #e0b54a); box-shadow: 0 0 12px -2px rgb(224 181 74 / 0.7); }
+.rank-2 { background: linear-gradient(135deg, #f4f7fb, #aab6c5); }
+.rank-3 { background: linear-gradient(135deg, #f6d2b4, #b9774a); }
+@media (max-width: 760px) {
+  .row-avatar { width: 24px; height: 24px; }
+  .row-team-logo { display: none; }
+}
