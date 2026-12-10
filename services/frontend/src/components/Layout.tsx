@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { getCached, useApi, type ModelInfo } from "../api";
+import { ApiError, getCached, useApi, type ModelInfo } from "../api";
 import { season } from "../format";
 import { BrandMark } from "./BrandMark";
 import { DocumentTitle } from "./DocumentTitle";
@@ -19,6 +19,12 @@ export function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const model = useApi("model", () => getCached<ModelInfo>("/model"));
   useEffect(() => setMenuOpen(false), [pathname]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   return (
     <div className="app">
@@ -52,7 +58,7 @@ export function Layout() {
           </button>
         </div>
       </header>
-      <main id="main" className="content">
+      <main id="main" className="content" tabIndex={-1}>
         <Outlet />
       </main>
       <footer className="footer">
@@ -88,7 +94,9 @@ export function Layout() {
                   <li>Updated {new Date(model.data.built_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</li>
                 </>
               ) : (
-                <li className="muted">{model.loading ? "Loading…" : "Not built yet"}</li>
+                <li className="muted">
+                  {model.loading ? "Loading…" : model.error instanceof ApiError && model.error.status === 404 ? "Not built yet" : "Unavailable right now"}
+                </li>
               )}
               <li><Link to="/methodology">How it works</Link></li>
             </ul>

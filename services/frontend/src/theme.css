@@ -22,6 +22,9 @@ body::before {
   mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 85%);
 }
 
+.search-icon { z-index: 1; }
+.content:focus { outline: none; }
+
 /* Headings: tighter, crisper display type. */
 h1 { letter-spacing: 0.005em; }
 h2 { letter-spacing: 0.02em; }
@@ -37,7 +40,7 @@ h2 { letter-spacing: 0.02em; }
 .table tbody tr:last-child td { border-bottom: 0; }
 
 /* Form controls: one look for selects, checkboxes and buttons. */
-select {
+.filters select {
   appearance: none; -webkit-appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%238fa6c2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
   background-repeat: no-repeat !important; background-position: right 0.65rem center !important; background-size: 10px !important;
@@ -63,7 +66,7 @@ input[type="checkbox"] { accent-color: var(--ice); width: 1rem; height: 1rem; }
 
 /* Cards fade up gently when a page arrives. The home hero (3D map, fixed bottom sheet) and the
    team hero (view-transition morph) are left out: a transform there would break them. */
-.content > section:not(.hero), .content > .page-head { animation: page-in 0.35s var(--ease-out) both; }
+.content > section:not(.hero), .content > .page-head { animation: page-in 0.35s var(--ease-out) backwards; }
 @keyframes page-in { from { opacity: 0; transform: translateY(6px); } }
 
 /* 404 */
@@ -102,6 +105,5 @@ input[type="checkbox"] { accent-color: var(--ice); width: 1rem; height: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .content > section:not(.hero), .content > .page-head { animation: none; } }
 
-.search-icon { z-index: 1; }
 .footer .brand, .footer .brand:hover { color: var(--text); }
 .hero-text { max-width: 640px; }

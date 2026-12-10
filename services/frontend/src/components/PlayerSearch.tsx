@@ -19,30 +19,36 @@ export function PlayerSearch({ compact = false }: { compact?: boolean }) {
       setHits([]);
       return;
     }
+    let alive = true;
     const t = setTimeout(() => {
       getJson<PlayerSummary[]>("/players", { q: q.trim(), limit: 8 }).then(
         (h) => {
+          if (!alive) return;
           setHits(h);
           setActive(-1);
         },
-        () => setHits([]),
+        () => alive && setHits([]),
       );
     }, 200);
-    return () => clearTimeout(t);
+    return () => {
+      alive = false;
+      clearTimeout(t);
+    };
   }, [q]);
 
   useEffect(() => {
-    if (!compact) return;
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement;
-      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
       if (el.closest("input, textarea, select, [contenteditable='true']")) return;
+      // Hidden (e.g. inside the closed phone menu): leave the key alone.
+      if (!input.current || input.current.offsetParent === null) return;
       e.preventDefault();
-      input.current?.focus();
+      input.current.focus();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [compact]);
+  }, []);
 
   const close = () => {
     setQ("");
@@ -50,14 +56,17 @@ export function PlayerSearch({ compact = false }: { compact?: boolean }) {
     setActive(-1);
   };
 
+  const listId = compact ? "search-results-top" : "search-results";
+  const showList = open && hits.length > 0;
+
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "ArrowDown" && hits.length) {
+    if (e.key === "ArrowDown" && showList) {
       e.preventDefault();
       setActive((a) => (a + 1) % hits.length);
-    } else if (e.key === "ArrowUp" && hits.length) {
+    } else if (e.key === "ArrowUp" && showList) {
       e.preventDefault();
       setActive((a) => (a <= 0 ? hits.length - 1 : a - 1));
-    } else if (e.key === "Enter" && hits.length) {
+    } else if (e.key === "Enter" && showList) {
       e.preventDefault();
       navigate(`/players/${hits[Math.max(active, 0)].player_id}`);
       close();
@@ -68,8 +77,6 @@ export function PlayerSearch({ compact = false }: { compact?: boolean }) {
     }
   };
 
-  const listId = compact ? "search-results-top" : "search-results";
-  const showList = open && hits.length > 0;
   return (
     <div className={`search ${compact ? "search-compact" : ""}`}>
       <svg className="search-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
@@ -84,17 +91,19 @@ export function PlayerSearch({ compact = false }: { compact?: boolean }) {
         onChange={(e) => setQ(e.target.value)}
         onKeyDown={onKeyDown}
         onFocus={() => setOpen(true)}
-        onBlur={() => setTimeout(() => setOpen(false), 150)}
+        onBlur={() => setOpen(false)}
         aria-label="Search players"
         role="combobox"
         aria-expanded={showList}
-        aria-controls={listId}
+        aria-controls={showList ? listId : undefined}
+        aria-autocomplete="list"
         aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
         autoComplete="off"
       />
       {compact && !q && <kbd className="search-kbd" aria-hidden="true">/</kbd>}
       {showList && (
-        <ul className="search-results" id={listId} role="listbox">
+        // mousedown would blur the input and close the list before the click lands
+        <ul className="search-results" id={listId} role="listbox" onMouseDown={(e) => e.preventDefault()}>
           {hits.map((p, i) => (
             <li key={p.player_id} id={`${listId}-${i}`} role="option" aria-selected={i === active}>
               <Link to={`/players/${p.player_id}`} onClick={close} className={i === active ? "active" : undefined}>
