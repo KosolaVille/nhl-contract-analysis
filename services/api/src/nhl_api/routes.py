@@ -249,7 +249,7 @@ def contract_values(
     order: str = Query("best", pattern="^(best|worst)$"),
     position: str | None = Query(None, pattern="^(F|D)$"),
     team: str | None = Query(None, pattern="^[A-Za-z]{3}$"),
-    category: str | None = Query(None, pattern="^(Bargain|Fair|Overpay|Dead money)$"),
+    category: str | None = Query(None, pattern="^(Bargain|Good value|Fair|Overpay|Dead money)$"),
     signing_status: str | None = Query(None, pattern="^(UFA|RFA|ELC)$"),
     include_elc: bool = False,
     limit: int = Query(25, ge=1, le=500),
@@ -403,6 +403,7 @@ def team_grades(conn: Conn, season_id: int | None = None):
                (SELECT count(*) FROM inforce i WHERE i.team = trim(t.team_abbrev)) - count(v.surplus)
                  AS n_unvalued,
                count(*) FILTER (WHERE v.category = 'Bargain') AS bargains,
+               count(*) FILTER (WHERE v.category = 'Good value') AS good_value,
                count(*) FILTER (WHERE v.category = 'Fair') AS fair,
                count(*) FILTER (WHERE v.category = 'Overpay') AS overpays,
                count(*) FILTER (WHERE v.category = 'Dead money') AS dead_money,

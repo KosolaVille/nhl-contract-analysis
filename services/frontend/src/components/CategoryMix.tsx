@@ -2,12 +2,13 @@ import type { TeamGrade } from "../api";
 
 const PARTS = [
   { key: "bargains", label: "Bargain", cls: "cat-bargain" },
+  { key: "good_value", label: "Good value", cls: "cat-good" },
   { key: "fair", label: "Fair", cls: "cat-fair" },
   { key: "overpays", label: "Overpay", cls: "cat-overpay" },
   { key: "dead_money", label: "Dead money", cls: "cat-dead" },
 ] as const;
 
-/** One stacked bar showing how a team's valued contracts split across the four ratings. */
+/** One stacked bar showing how a team's valued contracts split across the ratings. */
 export function CategoryMix({ grade }: { grade: TeamGrade }) {
   const total = PARTS.reduce((s, p) => s + grade[p.key], 0);
   if (total === 0) return null;

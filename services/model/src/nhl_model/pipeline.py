@@ -24,6 +24,7 @@ from nhl_model.breakeven import (
 from nhl_model.features import age_on, previous_seasons
 from nhl_model.gar import GarRow, replacement_rates, with_replacement_rates
 from nhl_model.valuation import (
+    OLD_NOW_AGE,
     YOUTH_AGE,
     Market,
     MarketSample,
@@ -127,8 +128,10 @@ def run(
             return None
         group = (h[0] if h else now).position_group
         sig = sigma_pos.get(group) or sigma
+        born = birth_dates.get(player_id)
+        old = born is not None and age_on(born, season) >= OLD_NOW_AGE
         return project(
-            h or [], season, rel, sig, shift(h, season) if h else 0.0, now, progress or 0.0
+            h or [], season, rel, sig, shift(h, season) if h else 0.0, now, progress or 0.0, old
         )
 
     samples = []

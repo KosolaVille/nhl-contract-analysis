@@ -67,6 +67,10 @@ class Projection:
 # part-season (Ville 2026-12-10).
 SHRUNK_WHEN_EARNED = ("finishing", "penalties")
 
+# D (Ville 2026-12-10): from this age, this season weighs this many times its usual share.
+OLD_NOW_AGE = 35
+OLD_NOW_MULT = 2.0
+
 
 def project(
     history: list[GarRow],
@@ -76,6 +80,7 @@ def project(
     rate_shift: float = 0.0,
     current: GarRow | None = None,
     progress: float = 0.0,
+    old: bool = False,
 ) -> Projection | None:
     """Shrunk per-60 rates from the three seasons before target, times expected ice time.
 
@@ -85,7 +90,15 @@ def project(
     In season (Q1, Ville 2026-12-10): `current` is the target season so far and `progress`
     the share of the league's games played. The season's value is then the GAR already
     earned plus a projection for the rest of the season, in which this season's rates and
-    ice time weigh as much as the share of the season played. Only the rest is uncertain."""
+    ice time weigh as much as the share of the season played.
+
+    C (Ville 2026-12-10): the value and category come from the full-season projection,
+    so a player back from injury is judged on what he is expected to do, not on the games
+    he missed. The GAR earned so far is reported beside it (realized_gar).
+
+    D (Ville 2026-12-10): for an old player (`old`), this season counts OLD_NOW_MULT times
+    as much and is taken as it is, without shrinking it toward the position mean: at his
+    age the current season says more about him than his past."""
     by_season = {r.season_id: r for r in history}
     used = []
     for w, sid in zip(SEASON_WEIGHTS, previous_seasons(target), strict=True):
@@ -109,9 +122,14 @@ def project(
     now_w = a
     if a > 0.0 and used and toi > 0:
         now_w = min(a, current.toi_all_sec / toi)
+    if old and a > 0.0:
+        now_w = min(1.0, OLD_NOW_MULT * now_w)
+
+    def prior_rate(value) -> float:
+        return sum(w * per60(value(r), r.toi_all_sec) for w, _, r in used) / wsum if used else 0.0
 
     def blend(value) -> float:
-        prior = sum(w * per60(value(r), r.toi_all_sec) for w, _, r in used) / wsum if used else 0.0
+        prior = prior_rate(value)
         if a == 0.0:
             return prior
         now = per60(value(current), current.toi_all_sec)
@@ -122,19 +140,27 @@ def project(
         # Ice time is a role, not a noisy rate: it moves with the share of the season.
         toi = pace if not used else (1 - a) * toi + a * pace
     full_hours = toi / 3600
-    rest_hours = full_hours * (1 - a)
 
     rates = {}
     for c in COMPONENTS:
         k = rel.weight.get((pos, c), 0.0)
-        rates[c] = k * blend(lambda r, c=c: r.components[c]) + (1 - k) * rel.mean.get((pos, c), 0.0)
+        mean = rel.mean.get((pos, c), 0.0)
+        if old and a > 0.0 and used:
+            # D: the past is shrunk as usual, this season is taken as it is.
+            past = k * prior_rate(lambda r, c=c: r.components[c]) + (1 - k) * mean
+            now = per60(current.components[c], current.toi_all_sec)
+            rates[c] = (1 - now_w) * past + now_w * now
+        else:
+            rates[c] = k * blend(lambda r, c=c: r.components[c]) + (1 - k) * mean
     if rate_shift:
         rates["aging"] = rate_shift
     repl_rate = blend(lambda r: r.replacement)
     gar_full = sum(rates.values()) * full_hours - repl_rate * full_hours
 
-    comps = {c: v * rest_hours for c, v in rates.items()}
-    repl = repl_rate * rest_hours
+    # C: the value is the full-season projection; what is known of this season narrows
+    # its interval as far as this season's rates are used.
+    comps = {c: v * full_hours for c, v in rates.items()}
+    repl = repl_rate * full_hours
     realized = realized_toi = None
     if a > 0.0:
         earned = dict(current.components)
@@ -142,19 +168,17 @@ def project(
         for c in SHRUNK_WHEN_EARNED:
             k = rel.weight.get((pos, c), 0.0)
             earned[c] = k * earned[c] + (1 - k) * rel.mean.get((pos, c), 0.0) * now_hours
-        for c in COMPONENTS:
-            comps[c] += earned[c]
-        repl += current.replacement
         realized = sum(earned[c] for c in COMPONENTS) - current.replacement
         realized_toi = current.toi_all_sec
-    gar = sum(comps.values()) - repl
-    half = Z90 * sigma_per60 * rest_hours
-    half50 = Z50 * sigma_per60 * rest_hours
+    gar = gar_full
+    spread_hours = full_hours * (1 - now_w) if a > 0.0 else full_hours
+    half = Z90 * sigma_per60 * spread_hours
+    half50 = Z50 * sigma_per60 * spread_hours
     return Projection(
         player_id=(used[0][2] if used else current).player_id,
         target=target,
         position_group=pos,
-        toi_sec=round((current.toi_all_sec if a else 0.0) + rest_hours * 3600, 1),
+        toi_sec=round(full_hours * 3600, 1),
         components={c: round(v, 3) for c, v in comps.items()},
         replacement=round(repl, 3),
         gar=round(gar, 3),
@@ -326,6 +350,8 @@ def value_contract(
 # be worth more than the cap hit; Overpay mirrors it at the bottom. Dead money is kept.
 RELATIVE_SHARE = 0.10
 RELATIVE_MIN_PROB = 0.60
+# E (Ville 2026-12-10): a clear surplus outside the position's top 10 % is "Good value".
+GOOD_VALUE_MIN_SURPLUS = 2_000_000
 
 
 def prob_worth_cap_hit(
@@ -366,6 +392,8 @@ def relative_categories(
         cat = "Fair"
         if v.surplus > 0 and v.surplus >= top and prob >= RELATIVE_MIN_PROB:
             cat = "Bargain"
+        elif v.surplus >= GOOD_VALUE_MIN_SURPLUS and prob >= RELATIVE_MIN_PROB:
+            cat = "Good value"
         elif v.surplus < 0 and v.surplus <= bottom and 1 - prob >= RELATIVE_MIN_PROB:
             cat = "Overpay"
         out.append(replace(v, category=cat))

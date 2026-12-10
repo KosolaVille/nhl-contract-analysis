@@ -26,11 +26,16 @@ export function MethodologyPage() {
         component shrunk toward the position average according to how repeatable it has proven to be. Defense
         components shrink more than offense. Projected ice time comes from the same seasons.
       </p>
+      <p>
+        During a season the rating comes from a full-season projection in which this season counts as much as the
+        share of it the player has played, so a player back from injury is judged on what he is expected to do. The
+        goals earned so far are shown beside it. For players aged 35 and over, this season counts twice as much and
+        is not shrunk toward the average.
+      </p>
 
       <h2>3. Price per goal</h2>
       <p>
-        The price is fitted separately for forwards and defensemen on UFA and RFA contracts (entry-level deals
-        excluded): the share of the salary cap above the minimum paid per projected goal, at the moment of signing.
+        One price for forwards and defensemen is fitted on UFA and RFA contracts (entry-level deals excluded): the share of the salary cap above the minimum paid per projected goal, at the moment of signing.
         An RFA term captures how much cheaper restricted free agents sign for; it is shown as the RFA saving.
       </p>
 
@@ -41,6 +46,7 @@ export function MethodologyPage() {
       </p>
       <ul>
         <li><strong>Bargain</strong>: surplus in the top 10% of the position and at least 60% likely to be worth the cap hit.</li>
+        <li><strong>Good value</strong>: not in the top 10%, but a surplus of at least $2M that is at least 60% likely.</li>
         <li><strong>Overpay</strong>: surplus in the bottom 10% and at least 60% likely to be worth less than the cap hit.</li>
         <li><strong>Dead money</strong>: at least 60 % likely to be at or below replacement level while paid more than twice the minimum.</li>
         <li><strong>Fair</strong>: everything else.</li>

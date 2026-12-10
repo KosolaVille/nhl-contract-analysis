@@ -58,8 +58,12 @@ def main(argv: list[str] | None = None) -> int:
     g = sub.add_parser("gar", help="Goals Above Replacement per skater season (MoneyPuck)")
     g.add_argument("--from-season", type=int, default=20152016)
     g.add_argument("--to-season", type=int, required=True)
-    g.add_argument("--credit-per-ixg", type=float, default=0.0, help="individual offence")
-    g.add_argument("--goals-per-a1", type=float, default=0.0, help="per primary assist")
+    # Unset = the model default in Params (individual offence is on since 2026-12-10).
+    g.add_argument("--credit-per-ixg", type=float, default=None, help="individual offence")
+    g.add_argument("--goals-per-a1", type=float, default=None, help="per primary assist")
+    g.add_argument("--hd-extra", type=float, default=None, help="defence: high-danger xGA")
+    g.add_argument("--goals-per-block", type=float, default=None, help="defence: blocks")
+    g.add_argument("--goals-per-dz-start", type=float, default=None, help="defence: DZ starts")
     sub.add_parser("backtest", help="Reliability-shrunk projection vs naive, 2018-19..2025-26")
     sub.add_parser(
         "backtest-impact",
@@ -88,9 +92,14 @@ def main(argv: list[str] | None = None) -> int:
                 logging.info("features %s: %d players", season_id, n)
         elif args.cmd == "gar":
             for season_id in season_range(args.from_season, args.to_season):
-                params = Params(
-                    credit_per_ixg=args.credit_per_ixg, goals_per_primary_assist=args.goals_per_a1
-                )
+                chosen = {
+                    "credit_per_ixg": args.credit_per_ixg,
+                    "goals_per_primary_assist": args.goals_per_a1,
+                    "hd_extra": args.hd_extra,
+                    "goals_per_block": args.goals_per_block,
+                    "goals_per_dz_start": args.goals_per_dz_start,
+                }
+                params = Params(**{k: v for k, v in chosen.items() if v is not None})
                 n = save_gar(conn, season_gar(load_skater_seasons(conn, season_id), params))
                 logging.info("gar %s: %d skaters", season_id, n)
         elif args.cmd == "backtest":
@@ -164,6 +173,29 @@ def main(argv: list[str] | None = None) -> int:
                     f"wins {res.wins}/{len(res.seasons)}  passed={res.passed}"
                 )
                 save_backtest(conn, name, "reliability_shrinkage(impact)", res, asdict(params))
+            # B (Ville 2026-12-10): defence merits, judged on defencemen's actual impact.
+            d_gar = {s: [r for r in rows if r.position_group == "D"] for s, rows in gar.items()}
+            d_base = compare_impact(base, base, d_gar, impact)
+            bs = [b for b, _ in d_base.seasons.values() if b is not None]
+            print(f"defence baseline (D only) corr {sum(bs) / len(bs):.3f}")
+            for hd, blk, dz in (
+                (0.5, 0.0, 0.0),
+                (0.0, 0.02, 0.0),
+                (0.0, 0.0, 0.01),
+                (0.5, 0.02, 0.01),
+                (1.0, 0.02, 0.01),
+            ):
+                params = Params(hd_extra=hd, goals_per_block=blk, goals_per_dz_start=dz)
+                alt = {sid: season_gar(rows, params) for sid, rows in raw.items()}
+                cand = measured_with(alt, lambda g: shrunk_projector(reliability(g)))
+                res = compare_impact(base, cand, d_gar, impact)
+                cs = [c for _, c in res.seasons.values() if c is not None]
+                name = f"defence hd={hd} blk={blk} dz={dz}"
+                print(
+                    f"{name:<34} D corr {sum(cs) / len(cs):.3f} vs {sum(bs) / len(bs):.3f}  "
+                    f"wins {res.wins}/{len(res.seasons)}  passed={res.passed}"
+                )
+                save_backtest(conn, name, "reliability_shrinkage(impact,D)", res, asdict(params))
         elif args.cmd == "value":
             caps = load_caps(conn)
             logics = frozenset(x for x in args.with_logic.split(",") if x)

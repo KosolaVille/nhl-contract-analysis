@@ -77,6 +77,7 @@ export function Home() {
                 <select value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Rating">
                   <option value="">All ratings</option>
                   <option>Bargain</option>
+                  <option>Good value</option>
                   <option>Fair</option>
                   <option>Overpay</option>
                   <option>Dead money</option>

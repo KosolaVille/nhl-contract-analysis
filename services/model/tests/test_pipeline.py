@@ -105,7 +105,8 @@ def test_season_under_way_counts_what_was_earned():
     live = run(gar, contracts, CAPS, 20262027, relative_category=False, progress=0.4)
     p_live = next(p for c, p, _ in live.valued if c["player_id"] == 20)
     assert p_live.realized_gar == pytest.approx(0.5)
-    assert p_live.gar < 12  # history alone says 20
+    # Full-season projection: 60 % history (1 GAR/h) + 40 % this season (0.5 in 8 h), 20 h.
+    assert p_live.gar == pytest.approx(20 * (0.6 * 1.0 + 0.4 * 0.5 / 8), rel=1e-3)
     steady = next(p for c, p, _ in live.valued if c["player_id"] == 10)
     assert steady.gar == pytest.approx(10.0, rel=1e-3)  # on pace: same as before
     assert live.market.price_pct == pytest.approx(base.market.price_pct, rel=1e-3)

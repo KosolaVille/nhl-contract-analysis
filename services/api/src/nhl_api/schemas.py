@@ -295,6 +295,7 @@ class TeamGrade(BaseModel):
     n_valued: int
     n_unvalued: int  # approved contracts in force the model could not value
     bargains: int
+    good_value: int = 0
     fair: int
     overpays: int
     dead_money: int
