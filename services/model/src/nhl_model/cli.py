@@ -28,7 +28,7 @@ from nhl_model.backtest import (
     toi_prior_projector,
 )
 from nhl_model.evaluate import corr as _eval_corr
-from nhl_model.gar import Params, season_gar
+from nhl_model.gar import DEPTH_RANKS, Params, role_levels, season_gar, with_role_replacement
 from nhl_model.pipeline import run as run_valuation
 from nhl_model.repository import (
     build_season,
@@ -197,7 +197,7 @@ def main(argv: list[str] | None = None) -> int:
         "--with",
         dest="with_logic",
         default="",
-        help="accepted optional logics, comma-separated: aging_curve,aging_33plus,trend,old_toi_pace",
+        help="accepted optional logics, comma-separated: aging_curve,aging_33plus,trend,old_toi_pace,role_replacement",
     )
     v.add_argument("--price-by-position", action="store_true", help="price per goal F / D")
     v.add_argument(
@@ -309,6 +309,24 @@ def main(argv: list[str] | None = None) -> int:
                     f"wins {res.wins}/{len(res.seasons)}  passed={res.passed}"
                 )
                 save_backtest(conn, name, "reliability_shrinkage(impact)", res, asdict(params))
+            # Q6 (Ville 2026-12-10): role-based replacement level, the same impact test.
+            mean = lambda v: sum(v) / len(v) if v else float("nan")  # noqa: E731
+            alt = {sid: with_role_replacement(rows, role_levels(rows)) for sid, rows in gar.items()}
+            cand = measured_with(alt, lambda g: shrunk_projector(reliability(g)))
+            res = compare_impact(base, cand, gar, impact)
+            cs = [c for _, c in res.seasons.values() if c is not None]
+            bs = [b for b, _ in res.seasons.values() if b is not None]
+            print(
+                f"{'role_replacement':<28} corr {mean(cs):.3f} vs {mean(bs):.3f}  "
+                f"wins {res.wins}/{len(res.seasons)}  passed={res.passed}"
+            )
+            save_backtest(
+                conn,
+                "role_replacement",
+                "reliability_shrinkage(impact)",
+                res,
+                {"depth_ranks": DEPTH_RANKS},
+            )
             # B (Ville 2026-12-10): defence merits, judged on defencemen's actual impact.
             d_gar = {s: [r for r in rows if r.position_group == "D"] for s, rows in gar.items()}
             d_base = compare_impact(base, base, d_gar, impact)
