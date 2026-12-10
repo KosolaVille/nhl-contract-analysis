@@ -1,0 +1,103 @@
+/* Contract value visuals: rating colours, surplus bars, team grade mix, cap summary.
+   Loaded after styles.css and polish.css, so these rules win. */
+
+/* ---------- Rating palette ----------
+   Severity ramp: green (Bargain) -> neutral ice (Fair) -> amber (Overpay) -> red (Dead money).
+   Before, Overpay was red and Dead money grey, which read Dead money as the milder of the two. */
+:root {
+  --cat-bargain: #4ade80;
+  --cat-fair: #9fb8d4;
+  --cat-overpay: #fbbf24;
+  --cat-dead: #f87171;
+}
+.badge.cat { font-weight: 700; padding: 0.12rem 0.6rem; }
+.cat-bargain { --c: var(--cat-bargain); }
+.cat-fair { --c: var(--cat-fair); }
+.cat-overpay { --c: var(--cat-overpay); }
+.cat-dead { --c: var(--cat-dead); }
+.badge.cat-bargain, .badge.cat-fair, .badge.cat-overpay, .badge.cat-dead {
+  color: var(--c);
+  border-color: color-mix(in srgb, var(--c) 45%, transparent);
+  background: color-mix(in srgb, var(--c) 10%, transparent);
+}
+.badge.cat-dead { background: color-mix(in srgb, var(--c) 18%, transparent); }
+.badge.cat-fair { background: rgb(255 255 255 / 0.04); }
+
+/* ---------- Surplus cell with a diverging bar ---------- */
+.surplus-cell { min-width: 9.5rem; }
+.surplus-wrap { display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.6rem; width: 100%; }
+.surplus-track {
+  position: relative; flex: 1; max-width: 4.5rem; height: 6px; border-radius: 3px;
+  background: rgb(255 255 255 / 0.06);
+}
+.surplus-track::before { /* zero line */
+  content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--border-strong);
+}
+.surplus-fill { position: absolute; top: 0; bottom: 0; max-width: 50%; border-radius: 3px; }
+.surplus-fill.up { left: 50%; background: linear-gradient(90deg, color-mix(in srgb, var(--good) 50%, transparent), var(--good)); }
+.surplus-fill.down { right: 50%; background: linear-gradient(270deg, color-mix(in srgb, var(--bad) 50%, transparent), var(--bad)); }
+.surplus-dot { display: none; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--c); }
+.surplus-num.short { display: none; }
+.surplus-num { min-width: 5.2rem; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* ---------- Tables ---------- */
+.contract-table td.num, .contract-table th.num { font-variant-numeric: tabular-nums; }
+.contract-table tbody tr:nth-child(even) { background: rgb(255 255 255 / 0.015); }
+.contract-table tbody tr:hover { background: rgb(127 211 255 / 0.07); }
+.contract-table .player-col a { font-weight: 600; }
+
+/* ---------- Team grade: category mix ---------- */
+.cat-mix { margin: 1.1rem 0 0.4rem; }
+.cat-mix-bar { display: flex; gap: 3px; height: 12px; border-radius: 6px; overflow: hidden; }
+.cat-mix-seg { display: block; min-width: 6px; background: var(--c); opacity: 0.85; }
+.cat-mix-seg.cat-fair { opacity: 0.45; }
+.cat-mix-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin: 0.65rem 0 0; padding: 0; font-size: 0.88rem; color: var(--muted); }
+.cat-mix-legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.cat-mix-legend strong { font-family: var(--display); font-size: 1.25rem; color: var(--text); line-height: 1; }
+.cat-mix-legend li.zero { opacity: 0.5; }
+.cat-mix-legend .dot { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+.tg-facts.tg-extremes { grid-template-columns: 1fr 1fr; padding-top: 0.9rem; border-top: 1px solid var(--border); }
+.tg-extremes dd { font-size: 1.15rem; }
+
+/* ---------- Cap summary ---------- */
+.cap-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin: 0.4rem 0 0.8rem; }
+.cap-summary > div { padding: 0.55rem 0.8rem; border-radius: 10px; background: rgb(7 17 31 / 0.45); border: 1px solid var(--border); }
+.cs-label { display: block; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.cap-summary strong { font-family: var(--display); font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---------- Roster players without a contract ---------- */
+.chip-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.6rem 0 0; padding: 0; }
+.chip {
+  display: inline-block; padding: 0.3rem 0.75rem; border-radius: 999px; font-size: 0.85rem; font-weight: 500;
+  color: var(--text); background: rgb(127 211 255 / 0.06); border: 1px solid var(--border);
+  transition: background 0.15s, border-color 0.15s;
+}
+.chip:hover { background: rgb(127 211 255 / 0.14); border-color: var(--border-strong); text-decoration: none; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 760px) {
+  .cap-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tg-facts.tg-extremes { grid-template-columns: 1fr; }
+  /* keep the player name visible while the table scrolls sideways */
+  .contract-table .player-col {
+    position: sticky; left: 0; z-index: 1;
+    background: var(--panel-solid);
+    box-shadow: 1px 0 0 var(--border);
+  }
+  .contract-table tbody tr:nth-child(even) .player-col { background: #12243c; }
+  .surplus-track { display: none; }
+  .surplus-cell { min-width: 0; }
+}
+/* Phones: keep player, position, cap hit, surplus and rating; the rest is on the player page. */
+@media (max-width: 560px) {
+  .contract-table .hide-sm { display: none; }
+  .contract-table th, .contract-table td { padding-left: 0.4rem; padding-right: 0.4rem; }
+  .contract-table .tag { display: none; }
+  .surplus-dot { display: inline-block; }
+  .surplus-wrap { gap: 0.4rem; }
+  .surplus-num { min-width: 0; }
+  .surplus-num.full { display: none; }
+  .surplus-num.short { display: inline; }
+  .contract-table { font-size: 0.84rem; }
+  .card:has(> .scroll > .contract-table), .card:has(.contract-table) { padding-left: 0.8rem; padding-right: 0.8rem; }
+}

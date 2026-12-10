@@ -69,6 +69,22 @@ export function factorLabel(key: string): string {
   return FACTOR_LABELS[key] ?? key.replace(/_/g, " ");
 }
 
+/** "+$10.5M" / "−$950K": signed amount rounded to one decimal of a million, for narrow screens. */
+export function signedMoneyShort(value: string | number | null | undefined): string {
+  if (value === null || value === undefined || value === "") return "–";
+  const n = Number(value);
+  if (n === 0) return "$0";
+  const a = Math.abs(n);
+  const body = a >= 1_000_000 ? `$${(a / 1_000_000).toFixed(1).replace(/\.0$/, "")}M` : `$${Math.round(a / 1_000)}K`;
+  return `${n > 0 ? "+" : "−"}${body}`;
+}
+
+/** Width in % (0-100) of a surplus bar; ±$10M or more fills the bar, any non-zero surplus shows a sliver. */
+export function surplusBarWidth(surplus: number, full = 10_000_000): number {
+  if (!Number.isFinite(surplus) || surplus === 0) return 0;
+  return Math.max(4, Math.min(100, (Math.abs(surplus) / full) * 100));
+}
+
 /** CSS modifier for a category badge. */
 export function categoryClass(category: string | null): string {
   return { Bargain: "cat-bargain", Fair: "cat-fair", Overpay: "cat-overpay", "Dead money": "cat-dead" }[category ?? ""] ?? "cat-fair";

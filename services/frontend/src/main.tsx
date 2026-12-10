@@ -16,6 +16,7 @@ import "@fontsource/barlow-condensed/600.css";
 import "@fontsource/barlow-condensed/700.css";
 import "./styles.css";
 import "./polish.css";
+import "./values.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

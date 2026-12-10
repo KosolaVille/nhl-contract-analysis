@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { age, categoryClass, factorLabel, money, pct, season, signedMoney, toi } from "./format";
+import { age, categoryClass, factorLabel, money, pct, season, signedMoney, signedMoneyShort, surplusBarWidth, toi } from "./format";
 
 describe("format", () => {
   it("money", () => {
@@ -26,5 +26,28 @@ describe("value helpers", () => {
     expect(factorLabel("ev_offense")).toBe("Even-strength offense");
     expect(factorLabel("new_thing")).toBe("new thing");
     expect(categoryClass("Dead money")).toBe("cat-dead");
+  });
+});
+
+describe("surplusBarWidth", () => {
+  it("is empty at zero and for bad input", () => {
+    expect(surplusBarWidth(0)).toBe(0);
+    expect(surplusBarWidth(Number.NaN)).toBe(0);
+  });
+  it("scales with size, shows a sliver for small values and caps at 100", () => {
+    expect(surplusBarWidth(5_000_000)).toBe(50);
+    expect(surplusBarWidth(-5_000_000)).toBe(50);
+    expect(surplusBarWidth(10_000)).toBe(4);
+    expect(surplusBarWidth(25_000_000)).toBe(100);
+  });
+});
+
+describe("signedMoneyShort", () => {
+  it("rounds to one decimal of a million with a sign", () => {
+    expect(signedMoneyShort(10_502_000)).toBe("+$10.5M");
+    expect(signedMoneyShort(-3_997_000)).toBe("−$4M");
+    expect(signedMoneyShort(-950_000)).toBe("−$950K");
+    expect(signedMoneyShort(0)).toBe("$0");
+    expect(signedMoneyShort(null)).toBe("–");
   });
 });

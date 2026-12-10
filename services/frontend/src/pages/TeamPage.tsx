@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getCached, getJson, useApi, type ContractValueRow, type RosterPlayer, type Team, type TeamCap, type TeamGrade } from "../api";
+import { CategoryMix } from "../components/CategoryMix";
 import { GradeBadge } from "../components/GradeBadge";
 import { TeamLogo } from "../components/TeamLogo";
 import { accentColor, TEAM_INFO } from "../data/teamInfo";
@@ -54,11 +55,8 @@ export function TeamPage() {
               </p>
             </div>
           </div>
-          <dl className="tg-facts">
-            <div><dt>Bargain</dt><dd className="pos">{grade.bargains}</dd></div>
-            <div><dt>Fair</dt><dd>{grade.fair}</dd></div>
-            <div><dt>Overpay</dt><dd className="neg">{grade.overpays}</dd></div>
-            <div><dt>Dead money</dt><dd>{grade.dead_money}</dd></div>
+          <CategoryMix grade={grade} />
+          <dl className="tg-facts tg-extremes">
             <div>
               <dt>Best contract</dt>
               <dd>{grade.best_player_id ? <Link to={`/players/${grade.best_player_id}`}>{grade.best_name}</Link> : "–"} <span className="pos">{signedMoney(grade.best_surplus)}</span></dd>
@@ -75,32 +73,34 @@ export function TeamPage() {
         </section>
       )}
       <section className="card">
-        <h2>Salary cap {cap.data ? season(cap.data.season_id) : ""}</h2>
+        <h2>Contracts {cap.data ? season(cap.data.season_id) : ""}</h2>
         <Status loading={cap.loading} error={cap.error} />
         {cap.data && (
           <>
+            <div className="cap-summary">
+              <div><span className="cs-label">Committed</span><strong>{money(committed)}</strong></div>
+              <div><span className="cs-label">Cap</span><strong>{money(upper)}</strong></div>
+              <div><span className="cs-label">Space</span><strong className={Number(cap.data.space) >= 0 ? "pos" : "neg"}>{money(cap.data.space)}</strong></div>
+              <div><span className="cs-label">Contracts</span><strong>{cap.data.contracts.length}</strong></div>
+            </div>
             <div className="capbar" aria-label={`${usedPct.toFixed(1)}% of the cap committed`}>
               <div className="capbar-used" style={{ width: `${usedPct}%` }} />
             </div>
-            <p className="muted">
-              Committed {money(committed)} of {money(upper)} · Space {money(cap.data.space)} ·{" "}
-              {cap.data.contracts.length} approved contracts
-            </p>
             <ContractTable rows={cap.data.contracts} showTeam={false} values={valueMap} />
           </>
         )}
       </section>
       {missing.length > 0 && (
         <section className="card">
-          <h2>On the roster, contract not yet approved</h2>
-          <p className="muted">
-            {missing.map((p, i) => (
-              <span key={p.player_id}>
-                {i > 0 && ", "}
-                <Link to={`/players/${p.player_id}`}>{p.first_name} {p.last_name}</Link>
-              </span>
+          <h2>On the roster, no contract on file yet</h2>
+          <p className="muted small">Mostly entry-level and depth deals whose terms were not found in public reports.</p>
+          <ul className="chip-list">
+            {missing.map((p) => (
+              <li key={p.player_id}>
+                <Link className="chip" to={`/players/${p.player_id}`}>{p.first_name} {p.last_name}</Link>
+              </li>
             ))}
-          </p>
+          </ul>
         </section>
       )}
     </>
