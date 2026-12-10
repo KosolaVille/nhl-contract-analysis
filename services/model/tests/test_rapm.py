@@ -118,3 +118,25 @@ def test_lambda_is_chosen_by_cross_validation():
     lam, errors = rapm.choose_lambda(d, grid=(10.0, 1e3, 1e7))
     assert set(errors) == {10.0, 1e3, 1e7}
     assert lam != 1e7  # a huge penalty throws the signal away
+
+
+def test_overlapping_shifts_of_one_player_keep_him_on():
+    shifts = (
+        _line(HOME, H1, 1, 0, 100)
+        + [ShiftIn(H1[0], HOME, 1, 90, 150)]  # overlaps his first shift
+        + _line(HOME, H1[1:], 1, 100, 150)
+        + _line(AWAY, A1, 1, 0, 150)
+    )
+    stints, diag = rapm.build_stints(_game(shifts), GOALIES)
+    assert diag.seconds_5v5 == 150
+    assert all(H1[0] in s.home for s in stints)
+
+
+def test_zone_start_is_flipped_for_the_away_attack():
+    stint = rapm.Stint(2024020001, 0, 30, H1, A1, "D", 1)
+    d = rapm.design([stint])
+    names = ["intercept", *rapm.COVARIATES]
+    home_row, away_row = d.X.toarray()[:, : d.n_cov]
+    on = lambda row: {n for n, v in zip(names, row, strict=True) if v}  # noqa: E731
+    assert on(home_row) == {"intercept", "home", "zone_d", "lead_1"}
+    assert on(away_row) == {"intercept", "zone_o", "trail_1"}

@@ -185,9 +185,15 @@ def _run_rapm(conn, seasons: list[int], lam: float | None) -> None:
     for season_id in seasons:
         stints: list[rapm.Stint] = []
         diag = rapm.GameDiagnostics()
-        games = 0
+        games = no_stints = no_shots = 0
         for game in iter_rapm_games(conn, season_id):
             s, d = rapm.build_stints(game, goalies)
+            if not s:
+                no_stints += 1
+                continue
+            if not game.shots:
+                no_shots += 1  # stints without xG would pull the rates down
+                continue
             stints += s
             diag.add(d)
             games += 1
@@ -203,8 +209,11 @@ def _run_rapm(conn, seasons: list[int], lam: float | None) -> None:
             f"rapm {season_id}: {games} games, {hours:.1f} h of 5v5 per game, "
             f"{diag.shots_5v5} shots ({unmatched:.1%} unmatched), "
             f"goals matched to play-by-play {goal_match:.1%}, lambda {fit.lam:g}, "
-            f"{len(fit.xgf60)} players"
+            f"{len(fit.xgf60)} players; left out: {no_stints} games without 5v5 stints, "
+            f"{no_shots} without MoneyPuck shots"
         )
+        if fit.cv_error and fit.lam in (min(fit.cv_error), max(fit.cv_error)):
+            print("  WARNING: lambda is at the edge of the grid; the CV choice is uncertain")
         # checks on the data join: MoneyPuck time vs NHL times, and 5v5 per game
         if goal_match < 0.9 or unmatched > 0.1 or not 0.6 < hours < 1.0:
             print("  WARNING: the shot/shift join looks wrong; check before using this season")
@@ -216,6 +225,8 @@ def _run_rapm(conn, seasons: list[int], lam: float | None) -> None:
             games,
             {
                 **{k: v for k, v in vars(diag).items()},
+                "games_no_stints": no_stints,
+                "games_no_shots": no_shots,
                 "intercept": fit.intercept,
                 "covariates": fit.covariates,
                 "cv_error": {str(k): v for k, v in fit.cv_error.items()},

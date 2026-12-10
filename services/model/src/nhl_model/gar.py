@@ -223,12 +223,13 @@ def components(
         return f / SKATERS_ON_ICE[sit], a / SKATERS_ON_ICE[sit]
 
     ev_f, ev_a = effect("5on5")
-    if params.rapm_ev and r.rapm_xgf60 is not None and r.rapm_xga60 is not None:
+    use_rapm = params.rapm_ev and r.rapm_xgf60 is not None and r.rapm_xga60 is not None
+    if use_rapm:
         h5 = r.situations["5on5"].toi_sec / 3600 if "5on5" in r.situations else 0.0
         ev_f, ev_a = r.rapm_xgf60 * h5, -r.rapm_xga60 * h5
     hd = 0.0
     s5, t5 = r.situations.get("5on5"), teams.get((r.team, "5on5"))
-    if params.hd_extra and s5 and t5:
+    if params.hd_extra and s5 and t5 and not use_rapm:  # RAPM already holds the defence
         _, hd_a = _on_off(
             SituationRow(s5.toi_sec, 0.0, s5.on_hd_xga), _TeamTotals(t5.toi, 0.0, t5.hd_xga)
         )

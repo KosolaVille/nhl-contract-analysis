@@ -28,6 +28,7 @@ are goals, the units of ev_offense and ev_defense in GAR.
 from __future__ import annotations
 
 import bisect
+from array import array
 from collections.abc import Iterable
 from dataclasses import dataclass
 
@@ -142,14 +143,18 @@ def build_stints(game: GameIn, goalies: set[int]) -> tuple[list[Stint], GameDiag
         for s in shifts:
             starts.setdefault(s.start_sec, []).append(s)
             ends.setdefault(s.end_sec, []).append(s)
-        on: dict[int, int] = {}  # player -> team
+        # open shifts per player: the feed can hold overlapping shifts for one player
+        on: dict[int, int] = {}
+        team_of: dict[int, int] = {}
         for a, b in zip(times, times[1:], strict=False):
             for s in ends.get(a, []):
-                on.pop(s.player_id, None)
+                on[s.player_id] -= 1
             for s in starts.get(a, []):
-                on[s.player_id] = s.team_id
-            home = tuple(sorted(p for p, t in on.items() if t == game.home_team_id))
-            away = tuple(sorted(p for p, t in on.items() if t == game.away_team_id))
+                on[s.player_id] = on.get(s.player_id, 0) + 1
+                team_of[s.player_id] = s.team_id
+            here = [p for p, n in on.items() if n > 0]
+            home = tuple(sorted(p for p in here if team_of[p] == game.home_team_id))
+            away = tuple(sorted(p for p in here if team_of[p] == game.away_team_id))
             if len(home) != 5 or len(away) != 5:
                 continue
             diff = 0
@@ -222,7 +227,9 @@ def design(stints: Iterable[Stint]) -> Design:
     col = {p: i for i, p in enumerate(players)}
     k = 1 + len(COVARIATES)
     n_p = len(players)
-    rows, cols, vals, y, w, grp = [], [], [], [], [], []
+    # compact arrays: a season is ~800k rows x ~21 entries
+    rows, cols = array("i"), array("i")
+    y, w, grp = array("d"), array("d"), array("b")
     toi: dict[int, int] = {}
     r = 0
     for s in stints:
@@ -233,27 +240,20 @@ def design(stints: Iterable[Stint]) -> Design:
             att, dfn = (s.home, s.away) if home_att else (s.away, s.home)
             zone = s.home_zone if home_att else (_FLIP[s.home_zone] if s.home_zone else None)
             diff = s.home_diff if home_att else -s.home_diff
-            cov = [1.0, *_cov_row(home_att, zone, diff)]
-            for j, v in enumerate(cov):
-                if v:
-                    rows.append(r)
-                    cols.append(j)
-                    vals.append(v)
-            for p in att:
-                rows.append(r)
-                cols.append(k + col[p])
-                vals.append(1.0)
-            for p in dfn:
-                rows.append(r)
-                cols.append(k + n_p + col[p])
-                vals.append(1.0)
+            cov = [1.0, *_cov_row(home_att, zone, diff)]  # all entries are 0 or 1
+            idx = [j for j, v in enumerate(cov) if v]
+            idx += [k + col[p] for p in att]
+            idx += [k + n_p + col[p] for p in dfn]
+            rows.extend([r] * len(idx))
+            cols.extend(idx)
             xg = s.home_xg if home_att else s.away_xg
             y.append(xg * 3600.0 / s.seconds)
             w.append(float(s.seconds))
             grp.append(fold)
             r += 1
-    X = sparse.csr_matrix((vals, (rows, cols)), shape=(r, k + 2 * n_p))
-    return Design(X, np.array(y), np.array(w), np.array(grp), players, toi)
+    ri, ci = np.frombuffer(rows, dtype=np.int32), np.frombuffer(cols, dtype=np.int32)
+    X = sparse.csr_matrix((np.ones(len(ri)), (ri, ci)), shape=(r, k + 2 * n_p))
+    return Design(X, np.array(y), np.array(w), np.array(grp, dtype=np.int64), players, toi)
 
 
 def _penalty(d: Design, lam: float) -> np.ndarray:
