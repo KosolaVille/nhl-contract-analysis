@@ -1,6 +1,10 @@
+import type { CSSProperties } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getJson, useApi, type Contract, type Player, type PlayerValue, type SeasonRates } from "../api";
-import { Status } from "../components/Status";
+import { getCached, getJson, useApi, type Contract, type Player, type PlayerValue, type SeasonRates, type Team } from "../api";
+import { TeamLogo } from "../components/TeamLogo";
+import { CategoryBadge } from "../components/ValueTable";
+import { accentColor } from "../data/teamInfo";
+import { Empty, PageSkeleton, Status } from "../components/Status";
 import { BreakEvenTable, ValueCard } from "../components/ValueCard";
 import { age, money, num, pct, positionName, season, toi } from "../format";
 
@@ -10,34 +14,55 @@ export function PlayerPage() {
   const contracts = useApi(`c:${id}`, () => getJson<Contract[]>(`/players/${id}/contracts`));
   const rates = useApi(`r:${id}`, () => getJson<SeasonRates[]>(`/players/${id}/season-rates`));
   const value = useApi(`v:${id}`, () => getJson<PlayerValue>(`/players/${id}/value`));
+  const teams = useApi("teams", () => getCached<Team[]>("/teams"));
 
-  if (!player.data) return <Status loading={player.loading} error={player.error} />;
+  if (!player.data) return <PageSkeleton loading={player.loading} error={player.error} />;
   const p = player.data;
   const current = contracts.data?.[contracts.data.length - 1];
+  const v = value.data;
+  const team = teams.data?.find((t) => t.team_abbrev === p.current_team_abbrev);
+  const teamColor = p.current_team_abbrev ? accentColor(p.current_team_abbrev) : "#7fd3ff";
+  const initials = `${p.first_name?.[0] ?? ""}${p.last_name?.[0] ?? ""}`;
 
   return (
     <>
-      <section className="player-head card">
-        {p.headshot_url && <img className="headshot" src={p.headshot_url} alt="" />}
-        <div>
-          <h1>{p.first_name} {p.last_name}</h1>
+      <header className="player-hero" style={{ "--team": teamColor } as CSSProperties}>
+        {team?.logo_url && <img className="player-hero-mark" src={team.logo_url} alt="" aria-hidden="true" />}
+        <div className="player-hero-photo">
+          {p.headshot_url ? <img className="headshot" src={p.headshot_url} alt="" /> : <span className="headshot headshot-empty" aria-hidden="true">{initials}</span>}
+          {team && <TeamLogo abbrev={team.team_abbrev} url={team.logo_url} className="player-hero-badge" />}
+        </div>
+        <div className="player-hero-text">
+          <p className="eyebrow">
+            {positionName(p.position)}
+            {p.current_team_abbrev && <> · <Link to={`/teams/${p.current_team_abbrev}`}>{team?.name ?? p.current_team_abbrev}</Link></>}
+          </p>
+          <h1><span className="first">{p.first_name}</span> {p.last_name}</h1>
           <p className="muted">
-            {positionName(p.position)} ·{" "}
-            {p.current_team_abbrev ? <Link to={`/teams/${p.current_team_abbrev}`}>{p.current_team_abbrev}</Link> : "–"} ·
             Age {age(p.birth_date) ?? "–"} · Shoots {p.shoots_catches ?? "–"}
             {p.height_cm ? ` · ${p.height_cm} cm` : ""}
             {p.weight_kg ? ` · ${p.weight_kg} kg` : ""}
+            {p.birth_country ? ` · ${[p.birth_city, p.birth_country].filter(Boolean).join(", ")}` : ""}
           </p>
         </div>
-      </section>
+        <dl className="hero-stats">
+          <div><dt>Cap hit</dt><dd>{current ? money(current.cap_hit) : "–"}</dd></div>
+          <div><dt>Model value</dt><dd>{v?.value ? money(v.value) : "–"}</dd></div>
+          <div>
+            <dt>Rating</dt>
+            <dd>{v?.category ? <CategoryBadge category={v.category} /> : <span className="muted">{v?.status === "goalie" ? "Goalie model soon" : "–"}</span>}</dd>
+          </div>
+          <div><dt>Signed through</dt><dd>{current ? season(current.start_season + (current.length_years - 1) * 10001) : "–"}</dd></div>
+        </dl>
+      </header>
 
       <div className="grid-2">
         <section className="card">
           <h2>Contract</h2>
           {current ? (
-            <dl className="facts">
+            <dl className="kv">
               <dt>Cap hit</dt><dd className="big">{money(current.cap_hit)}</dd>
-              <dt>Term</dt><dd>{current.length_years} years, {season(current.start_season)} → {season(current.start_season + (current.length_years - 1) * 10001)}</dd>
+              <dt>Term</dt><dd>{current.length_years} {current.length_years === 1 ? "year" : "years"}, {season(current.start_season)} → {season(current.start_season + (current.length_years - 1) * 10001)}</dd>
               <dt>% of cap at signing</dt><dd>{current.cap_hit_pct ? `${Number(current.cap_hit_pct).toFixed(2)}%` : "–"}</dd>
               <dt>Signed as</dt><dd>{current.signing_status}{current.signing_team_abbrev ? ` with ${current.signing_team_abbrev}` : ""}</dd>
               <dt>Expires as</dt><dd>{current.expiry_status ?? "–"}</dd>
@@ -57,7 +82,7 @@ export function PlayerPage() {
       <section className="card">
         <h2>Regular-season rates</h2>
         <Status loading={rates.loading} error={rates.error} />
-        {rates.data && rates.data.length === 0 && <p className="muted">No NHL season data.</p>}
+        {rates.data && rates.data.length === 0 && <Empty title="No NHL seasons yet">Stats appear after the first regular-season game.</Empty>}
         {rates.data && rates.data.length > 0 && (
           <div className="scroll">
             <table className="table">
