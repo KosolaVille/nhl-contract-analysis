@@ -177,7 +177,8 @@ def main(argv: list[str] | None = None) -> int:
             d_gar = {s: [r for r in rows if r.position_group == "D"] for s, rows in gar.items()}
             d_base = compare_impact(base, base, d_gar, impact)
             bs = [b for b, _ in d_base.seasons.values() if b is not None]
-            print(f"defence baseline (D only) corr {sum(bs) / len(bs):.3f}")
+            avg = lambda v: sum(v) / len(v) if v else float("nan")  # noqa: E731
+            print(f"defence baseline (D only) corr {avg(bs):.3f}")
             for hd, blk, dz in (
                 (0.5, 0.0, 0.0),
                 (0.0, 0.02, 0.0),
@@ -192,7 +193,7 @@ def main(argv: list[str] | None = None) -> int:
                 cs = [c for _, c in res.seasons.values() if c is not None]
                 name = f"defence hd={hd} blk={blk} dz={dz}"
                 print(
-                    f"{name:<34} D corr {sum(cs) / len(cs):.3f} vs {sum(bs) / len(bs):.3f}  "
+                    f"{name:<34} D corr {avg(cs):.3f} vs {avg(bs):.3f}  "
                     f"wins {res.wins}/{len(res.seasons)}  passed={res.passed}"
                 )
                 save_backtest(conn, name, "reliability_shrinkage(impact,D)", res, asdict(params))

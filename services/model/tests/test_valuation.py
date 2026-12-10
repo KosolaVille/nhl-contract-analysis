@@ -210,6 +210,17 @@ def test_old_player_this_season_counts_double_and_unshrunk():
     hours = old.toi_sec / 3600
     expected = (0.4 * 1.0 + 0.6 * 0.0) + 0.6 * (-3.0 / 6.0)
     assert old.gar == pytest.approx(expected * hours, rel=1e-3)
+    # Late in the season the weight can reach 1, but the unplayed part stays uncertain.
+    late = project(
+        history,
+        20262027,
+        rel,
+        0.2,
+        current=_row(20262027, 0.0, toi=0.6 * 72_000),
+        progress=0.6,
+        old=True,
+    )
+    assert late.gar_high > late.gar
 
 
 def test_lucky_goals_this_season_count_only_as_much_as_finishing_is_reliable():

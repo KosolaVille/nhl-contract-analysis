@@ -58,7 +58,7 @@ export function ValueCard({ v }: { v: PlayerValue }) {
           <strong className={Number(v.realized_gar) >= 0 ? "pos" : "neg"}>{num(v.realized_gar, 1)} GAR</strong>
           {v.games_played ? <> in {v.games_played} GP (82-game pace {num((Number(v.realized_gar) / v.games_played) * 82, 1)})</> : null}
           {v.season_progress && (
-            <span className="muted"> · value = GAR earned + projection for the remaining {Math.round((1 - Number(v.season_progress)) * 100)}% of the season</span>
+            <span className="muted"> · value = full-season projection, {Math.round(Number(v.season_progress) * 100)}% of the season played</span>
           )}
         </p>
       )}

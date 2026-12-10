@@ -88,9 +88,8 @@ def project(
     and, if accepted, the player's own trend.
 
     In season (Q1, Ville 2026-12-10): `current` is the target season so far and `progress`
-    the share of the league's games played. The season's value is then the GAR already
-    earned plus a projection for the rest of the season, in which this season's rates and
-    ice time weigh as much as the share of the season played.
+    the share of the league's games played. This season's rates and ice time weigh as much
+    as the share of the season played (and only as far as the player has played it).
 
     C (Ville 2026-12-10): the value and category come from the full-season projection,
     so a player back from injury is judged on what he is expected to do, not on the games
@@ -122,6 +121,8 @@ def project(
     now_w = a
     if a > 0.0 and used and toi > 0:
         now_w = min(a, current.toi_all_sec / toi)
+    # The interval narrows only as far as this season is actually known, before D's boost.
+    known = now_w if a > 0.0 else 0.0
     if old and a > 0.0:
         now_w = min(1.0, OLD_NOW_MULT * now_w)
 
@@ -171,7 +172,7 @@ def project(
         realized = sum(earned[c] for c in COMPONENTS) - current.replacement
         realized_toi = current.toi_all_sec
     gar = gar_full
-    spread_hours = full_hours * (1 - now_w) if a > 0.0 else full_hours
+    spread_hours = full_hours * (1 - known)
     half = Z90 * sigma_per60 * spread_hours
     half50 = Z50 * sigma_per60 * spread_hours
     return Projection(

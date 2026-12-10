@@ -60,7 +60,7 @@ def test_contract_values_round_trip(make_database):
         row = conn.execute(
             "SELECT category, factors, value FROM model.contract_value WHERE season_id = 20262027"
         ).fetchone()
-        assert row["category"] in {"Bargain", "Fair", "Overpay", "Dead money"}
+        assert row["category"] in {"Bargain", "Good value", "Fair", "Overpay", "Dead money"}
         assert row["factors"][0][0] == "ev_offense"
         assert (
             conn.execute("SELECT n_contracts FROM model.market_fit").fetchone()["n_contracts"] == 1
