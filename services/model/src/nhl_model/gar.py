@@ -324,3 +324,68 @@ def with_replacement_rates(rows: list[GarRow], rates: dict[str, float]) -> list[
         repl = rates[r.position_group] * r.toi_all_sec / 3600
         out.append(replace(r, replacement=round(repl, 4), gar=round(r.total - repl, 4)))
     return out
+
+
+# ------------------------------------------------------------------ role-based replacement
+# Candidate "role_replacement" (Q6, Ville 2026-12-10). A player off the waiver wire can
+# fill a depth role, not a top one: ice time beyond what a team's depth regulars play
+# (forwards ranked 7-12, defencemen 5-6 by all-situations ice time; GAR rows keep no
+# 5v5 time, so the ranks are close to, not exactly, the complement of the fringe pool)
+# has to come from a regular. Those
+# extra hours are measured against the depth regulars' rate instead of the fringe pool's,
+# so heavy minutes alone no longer earn the full replacement credit.
+DEPTH_RANKS = {"F": (6, 12), "D": (4, 6)}  # (first rank excluded, last rank included)
+
+
+@dataclass(frozen=True)
+class RoleLevel:
+    fringe: float  # per 60, the usual replacement rate
+    depth: float  # per 60, the depth regulars' total
+    depth_hours: float  # median season hours of a depth regular
+
+
+def role_levels(rows: list[GarRow]) -> dict[str, RoleLevel]:
+    """Per position: fringe and depth-regular rates and the depth regulars' median hours,
+    from one or more complete seasons of GAR rows."""
+    by_team: dict[tuple[int, str, str], list[GarRow]] = defaultdict(list)
+    for r in rows:
+        by_team[(r.season_id, r.team, r.position_group)].append(r)
+    depth: dict[str, list[GarRow]] = defaultdict(list)
+    for (_, _, pos), group in by_team.items():
+        if pos not in DEPTH_RANKS:
+            continue
+        lo, hi = DEPTH_RANKS[pos]
+        group.sort(key=lambda r: r.toi_all_sec, reverse=True)
+        depth[pos].extend(group[lo:hi])
+    fringe = replacement_rates(rows)
+    out = {}
+    for pos, members in depth.items():
+        toi = sum(r.toi_all_sec for r in members)
+        if not toi:
+            continue
+        hours = sorted(r.toi_all_sec / 3600 for r in members)
+        out[pos] = RoleLevel(
+            fringe=fringe.get(pos, 0.0),
+            depth=sum(r.total for r in members) / toi * 3600,
+            depth_hours=hours[len(hours) // 2],
+        )
+    return out
+
+
+def with_role_replacement(
+    rows: list[GarRow], levels: dict[str, RoleLevel], share: float = 1.0
+) -> list[GarRow]:
+    """Rows with replacement set by role: fringe rate up to the depth regulars' hours
+    (times share, for a season under way), the depth rate beyond them. The depth rate
+    only ever raises the bar (never below the fringe rate)."""
+    out = []
+    for r in rows:
+        lv = levels.get(r.position_group)
+        if lv is None:
+            out.append(r)
+            continue
+        hours = r.toi_all_sec / 3600
+        base = min(hours, lv.depth_hours * share)
+        repl = lv.fringe * base + max(lv.depth, lv.fringe) * (hours - base)
+        out.append(replace(r, replacement=round(repl, 4), gar=round(r.total - repl, 4)))
+    return out

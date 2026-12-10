@@ -22,7 +22,13 @@ from nhl_model.breakeven import (
     fit_stat_map,
 )
 from nhl_model.features import age_on, previous_seasons
-from nhl_model.gar import GarRow, replacement_rates, with_replacement_rates
+from nhl_model.gar import (
+    GarRow,
+    replacement_rates,
+    role_levels,
+    with_replacement_rates,
+    with_role_replacement,
+)
 from nhl_model.valuation import (
     OLD_NOW_AGE,
     YOUTH_AGE,
@@ -93,18 +99,28 @@ def run(
     progress: float | None = None,
 ) -> Run:
     """logics: accepted optional logics, from {"aging_curve", "aging_33plus", "trend",
-    "old_toi_pace"}.
+    "old_toi_pace", "role_replacement"}.
 
     progress: share of the target season's games played. When the season is under way
     (0 < progress < 1) its GAR rows are the season so far: they are kept out of every fit
     and backtest and used only to value the target season (Q1/Q7, 2026-12-10)."""
     birth_dates = birth_dates or {}
     current: dict[int, GarRow] = {}
-    if progress is not None and 0 < progress < 1 and target in gar:
-        gar_now = gar[target]
+    under_way = progress is not None and 0 < progress < 1 and target in gar
+    gar_now = gar.get(target, []) if under_way else []
+    if under_way:
         gar = {sid: rows for sid, rows in gar.items() if sid < target}
-        recent = [r for sid in sorted(gar)[-REPLACEMENT_SEASONS:] for r in gar[sid]]
-        rows = with_replacement_rates(gar_now, replacement_rates(recent)) if recent else gar_now
+    # Levels come from the rows as built (fringe replacement), before any role rewrite.
+    recent = [r for sid in sorted(gar)[-REPLACEMENT_SEASONS:] for r in gar[sid]]
+    if "role_replacement" in logics:
+        # Each complete season against its own role levels (Q6 candidate).
+        gar = {sid: with_role_replacement(rows, role_levels(rows)) for sid, rows in gar.items()}
+    if under_way:
+        rows = gar_now
+        if recent and "role_replacement" in logics:
+            rows = with_role_replacement(gar_now, role_levels(recent), progress or 1.0)
+        elif recent:
+            rows = with_replacement_rates(gar_now, replacement_rates(recent))
         current = {r.player_id: r for r in rows}
     rel = reliability(gar)
     shrunk = shrunk_projector(rel)

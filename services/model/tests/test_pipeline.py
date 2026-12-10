@@ -160,3 +160,68 @@ def test_defence_price_multiplier_raises_defencemen_only():
     assert d_up and sum(d_up) > sum(d_base)
     with pytest.raises(ValueError):
         run(gar, contracts, CAPS, 20262027, d_price_mult=0.0)
+
+
+def role_league(seasons, hours_of=lambda pid: 10.0):
+    """14 forwards, one team: total 0 for the top 6, -0.1 per hour for ranks 7-12 (depth),
+    -0.5 per hour for the two fringe players, whose rate is the replacement level."""
+    out = {}
+    for sid in seasons:
+        rows = []
+        for pid in range(1, 15):
+            h = hours_of(pid) if pid <= 6 else (10.0 if pid <= 12 else 2.0)
+            rate = 0.2 if pid <= 6 else (-0.1 if pid <= 12 else -0.5)
+            comps = {c: 0.0 for c in COMPONENTS}
+            comps["ev_offense"] = rate * h
+            repl = -0.5 * h
+            rows.append(
+                GarRow(pid, sid, "AAA", "F", h * 3600, comps, rate * h, repl, rate * h - repl)
+            )
+        out[sid] = rows
+    return out
+
+
+def test_role_replacement_lowers_heavy_minutes_only():
+    seasons = [y * 10000 + y + 1 for y in range(2014, 2026)]
+    gar = role_league(seasons, lambda pid: 20.0)  # top six play 20 h, depth 10 h
+    contracts = [contract(pid, "UFA", 2e6) for pid in range(1, 13)]
+    base = run(gar, contracts, CAPS, 20262027, relative_category=False)
+    role = run(
+        gar,
+        contracts,
+        CAPS,
+        20262027,
+        relative_category=False,
+        logics=frozenset({"role_replacement"}),
+    )
+    gar_of = lambda r: {c["player_id"]: p.gar for c, p, _ in r.valued}  # noqa: E731
+    b, g = gar_of(base), gar_of(role)
+    # Top six: 10 h over the depth hours now cost -0.1 instead of -0.5 per hour: 4 GAR less.
+    assert g[1] == pytest.approx(b[1] - 4.0, abs=0.05)
+    assert g[8] == pytest.approx(b[8], abs=0.05)  # a depth forward is unchanged
+
+
+def test_role_replacement_in_season_uses_fringe_levels_of_complete_seasons():
+    seasons = [y * 10000 + y + 1 for y in range(2014, 2026)]
+    gar = role_league(seasons, lambda pid: 20.0)
+    # Half the season played: top six 10 h so far, depth 5 h.
+    now = role_league([20262027], lambda pid: 10.0)[20262027]
+    gar[20262027] = [
+        replace(r, toi_all_sec=r.toi_all_sec / 2, components={}, total=r.total / 2)
+        if r.player_id > 6
+        else r
+        for r in now
+    ]
+    contracts = [contract(1, "UFA", 2e6)]
+    role = run(
+        gar,
+        contracts,
+        CAPS,
+        20262027,
+        relative_category=False,
+        progress=0.5,
+        logics=frozenset({"role_replacement"}),
+    )
+    (p,) = [p for c, p, _ in role.valued]
+    # 10 h earned 2.0; depth hours halved to 5: 5 h at -0.5 and 5 h at -0.1 -> repl -3.
+    assert p.realized_gar == pytest.approx(2.0 + 3.0, abs=1e-3)

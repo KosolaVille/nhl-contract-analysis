@@ -139,3 +139,46 @@ def test_individual_offence_counts_above_position_average():
     assert on[1].components["shooting"] == pytest.approx(4 * 0.5)
     assert on[2].components["shooting"] == pytest.approx(-4 * 0.5)
     assert on[1].components["playmaking"] == pytest.approx(7 * 0.25)
+
+
+def _grow(pid, team, hours, total, pos="F", repl_rate=-0.5, sid=S):
+    from nhl_model.gar import GarRow
+
+    toi = hours * 3600
+    repl = repl_rate * hours
+    return GarRow(pid, sid, team, pos, toi, {}, total, repl, total - repl)
+
+
+def test_role_levels_use_depth_regulars_by_team():
+    from nhl_model.gar import role_levels
+
+    # One team, 14 F: ranks 7-12 play 10 h and total -1 each (-0.1 per hour).
+    rows = [_grow(i, "AAA", 20 - i, 0.0) for i in range(6)]
+    rows += [_grow(10 + i, "AAA", 10, -1.0) for i in range(6)]
+    rows += [_grow(20 + i, "AAA", 2, -1.0) for i in range(2)]
+    lv = role_levels(rows)["F"]
+    assert lv.fringe == pytest.approx(-0.5)
+    assert lv.depth == pytest.approx(-0.1)
+    assert lv.depth_hours == pytest.approx(10)
+
+
+def test_role_replacement_charges_the_depth_rate_beyond_depth_hours():
+    from nhl_model.gar import RoleLevel, with_role_replacement
+
+    lv = {"F": RoleLevel(fringe=-0.5, depth=-0.1, depth_hours=10)}
+    top, depth = with_role_replacement([_grow(1, "AAA", 20, 0.0), _grow(2, "AAA", 8, 0.0)], lv)
+    # 10 h at -0.5 and 10 h at -0.1: replacement -6, GAR 6 (was 10 at the fringe rate).
+    assert top.replacement == pytest.approx(-6.0)
+    assert top.gar == pytest.approx(6.0)
+    assert depth.gar == pytest.approx(4.0)  # all inside depth hours: unchanged
+    # A season half played halves the depth hours.
+    (half,) = with_role_replacement([_grow(1, "AAA", 10, 0.0)], lv, share=0.5)
+    assert half.gar == pytest.approx(5 * 0.5 + 5 * 0.1)
+
+
+def test_role_replacement_never_lowers_the_bar():
+    from nhl_model.gar import RoleLevel, with_role_replacement
+
+    lv = {"F": RoleLevel(fringe=-0.5, depth=-0.9, depth_hours=10)}
+    (r,) = with_role_replacement([_grow(1, "AAA", 20, 0.0)], lv)
+    assert r.gar == pytest.approx(10.0)
