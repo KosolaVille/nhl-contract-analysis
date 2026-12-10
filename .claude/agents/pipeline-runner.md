@@ -34,7 +34,8 @@ through `cmd //c "docker compose ... 2>&1"` and filter out the `Container` lines
 1. `git status --short`. If there are uncommitted changes to tracked files, stop and
    report them. Then `git switch main` and `git pull --ff-only origin main`. Record
    `git log --oneline -1`.
-2. Build: `docker compose --profile tools build model`, then
+2. Build: `GIT_SHA=$(git rev-parse --short HEAD) docker compose --profile tools build model`
+   (the eval records the commit), then
    `docker compose build migrate api frontend`.
 3. Migrate: `docker compose run --rm migrate`. Record which migrations were applied.
 4. Restart the served apps: `docker compose up -d api frontend`.

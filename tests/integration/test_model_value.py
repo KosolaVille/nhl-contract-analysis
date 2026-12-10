@@ -77,16 +77,47 @@ def test_birth_dates_load(make_database):
         assert load_birth_dates(conn) == {2: date(2004, 5, 1)}
 
 
-def test_eval_round_trip_uses_registry_position(database_url):
-    """load_valued_rows -> evaluate -> save_eval -> last_eval on a real database."""
-    import psycopg
+def test_eval_round_trip_uses_registry_then_season_report_position(make_database):
+    """load_valued_rows -> evaluate -> save_eval -> last_eval, with seeded rows: the
+    position comes from the registry, else the latest season report; a row with no
+    skater position is left out (it used to count as a forward)."""
     from nhl_model.evaluate import evaluate
     from nhl_model.repository import last_eval, load_valued_rows, save_eval
-    from psycopg.rows import dict_row
+    from psycopg.types.json import Jsonb
 
-    with psycopg.connect(database_url, row_factory=dict_row) as conn:
-        rows = load_valued_rows(conn, 20262027)
-        assert all(r.position_group in ("F", "D") for r in rows)
-        metrics = evaluate(rows)
-        save_eval(conn, 20262027, metrics, {"test": True}, None)
-        assert last_eval(conn, 20262027)["eye_total"] == metrics["eye_total"]
+    url = make_database()
+    with psycopg.connect(url, row_factory=dict_row) as conn:
+        conn.execute(
+            "INSERT INTO core.player (player_id, first_name, last_name, position) VALUES "
+            "(1, 'Reg', 'Center', 'C'), (2, 'Report', 'Defence', NULL), "
+            "(3, 'No', 'Position', NULL)"
+        )
+        conn.execute(
+            "INSERT INTO core.nhl_skater_season (player_id, season_id, game_type, position) "
+            "VALUES (2, 20252026, 2, 'D')"
+        )
+        for pid in (1, 2, 3):
+            cid = conn.execute(
+                """INSERT INTO contracts.contract (player_id, signing_date, start_season,
+                       length_years, cap_hit, signing_status, approved_by)
+                   VALUES (%s, %s, 20252026, 3, 3000000, 'UFA', 'ville')
+                   RETURNING contract_id""",
+                (pid, date(2025, 7, 1)),
+            ).fetchone()["contract_id"]
+            conn.execute(
+                """INSERT INTO model.contract_value (contract_id, season_id, player_id, cap_hit,
+                       projected_gar, gar_low, gar_high, value, value_low, value_high, surplus,
+                       category, factors, components)
+                   VALUES (%s, 20262027, %s, 3000000, 5, 1, 9, 4000000, 2000000, 6000000,
+                           1000000, 'Fair', %s, %s)""",
+                (cid, pid, Jsonb([]), Jsonb({})),
+            )
+        rows = {r.name: r.position_group for r in load_valued_rows(conn, 20262027)}
+        assert rows == {"Reg Center": "F", "Report Defence": "D"}
+
+        metrics = evaluate(list(load_valued_rows(conn, 20262027)))
+        assert metrics["categories_D"] == {"Fair": 1}
+        save_eval(conn, 20262027, metrics, {"test": True}, "abc1234")
+        saved = last_eval(conn, 20262027)
+        assert saved["eye_total"] == metrics["eye_total"]
+        assert saved["categories_F"] == {"Fair": 1}

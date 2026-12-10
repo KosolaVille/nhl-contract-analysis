@@ -93,7 +93,8 @@ services:
       api: { condition: service_healthy }
 
   model:
-    build: { context: ., args: { PACKAGE: nhl-model } }
+    # GIT_SHA=$(git rev-parse --short HEAD) docker compose build model
+    build: { context: ., args: { PACKAGE: nhl-model, GIT_SHA: "${GIT_SHA:-}" } }
     command: ["nhl-model", "features", "--to-season", "20262027"]
     environment:
       <<: *db-env
