@@ -864,7 +864,11 @@ def save_next_contracts(
                 round(test.mae_comparables, 5),
                 round(test.mae_market, 5),
                 test.passed,
-                Jsonb({g: [n, round(a, 5), round(b, 5)] for g, (n, a, b) in test.by_group.items()}),
+                Jsonb(
+                    {g: [n, round(a, 5), round(b, 5)] for g, (n, a, b) in test.by_group.items()}
+                    # term error in years: plain match, age-weighted match
+                    | {"term_years": [test.n, round(test.mae_term, 3), round(test.mae_term_age, 3)]}
+                ),
             ),
         )
     conn.commit()

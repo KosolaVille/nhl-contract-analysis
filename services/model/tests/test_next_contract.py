@@ -234,3 +234,27 @@ def test_deserved_term_ends_by_the_max_end_age():
     assert flat(33).best_term == 4  # ages 34, 35, 36, 37
     assert flat(38).best_term == 1  # a one-year deal is always possible
     assert flat(25).best_term == 8
+
+
+def test_loo_prefers_the_age_weighted_term_when_term_follows_age():
+    # Term falls with age; points vary a lot and say nothing about the term.
+    deals = []
+    for i in range(1, 41):
+        age = 22 + (i % 13)
+        deals.append(
+            Deal(
+                contract_id=i,
+                player_id=i,
+                position_group="F",
+                status="UFA",
+                signing_season=20252026,
+                age=age,
+                cap_pct=0.05,
+                term=max(1, 8 - max(0, age - 27)),
+                cap_hit=5e6,
+                platform=Platform(200, float((i * 37) % 90), 18.0, 0.5, 0.1),
+            )
+        )
+    t = loo_test(deals, {d.contract_id: 0.05 for d in deals})
+    assert t.mae_term_age < t.mae_term
+    assert t.term_by_age
