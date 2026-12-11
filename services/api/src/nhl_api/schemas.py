@@ -235,6 +235,39 @@ class ContractValueRow(BaseModel):
     projected_gar: Decimal
 
 
+class CardStats(BaseModel):
+    """Regular-season NHL totals over one season or a career. Skaters fill the skater fields,
+    goalies the goalie fields; the others stay null."""
+
+    games_played: int | None = None
+    goals: int | None = None
+    assists: int | None = None
+    points: int | None = None
+    plus_minus: int | None = None
+    toi_per_game_sec: Decimal | None = None
+    points_per_60: Decimal | None = None
+    wins: int | None = None
+    shutouts: int | None = None
+    save_pct: Decimal | None = None
+    goals_against_avg: Decimal | None = None
+
+
+class PlayerCard(PlayerSummary):
+    """Everything a player card and the comparison page show, in one row per player."""
+
+    sweater_number: int | None
+    season_id: int
+    season: CardStats
+    career: CardStats
+    cap_hit: Decimal | None
+    end_season: int | None
+    signing_status: str | None
+    expiry_status: str | None
+    value: Decimal | None
+    surplus: Decimal | None
+    category: str | None
+
+
 class ViewValue(BaseModel):
     """One value view of a contract (Ville 2026-12-10), per season over `seasons`:
     "season" = this season's own play at its pace (absent while too early);

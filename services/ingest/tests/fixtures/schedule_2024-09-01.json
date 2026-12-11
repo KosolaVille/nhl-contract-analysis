@@ -1,0 +1,6 @@
+{"nextStartDate": "2024-10-08", "previousStartDate": "2024-08-25", "gameWeek": [
+  {"date": "2024-09-21", "dayAbbrev": "SAT", "numberOfGames": 1, "games": [
+    {"id": 2024010001, "season": 20242025, "gameType": 1, "gameState": "OFF", "homeTeam": {"id": 10, "abbrev": "TOR"}, "awayTeam": {"id": 8, "abbrev": "MTL"}}
+  ]},
+  {"date": "2024-09-22", "dayAbbrev": "SUN", "numberOfGames": 0, "games": []}
+]}
