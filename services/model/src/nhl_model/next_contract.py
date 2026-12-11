@@ -130,8 +130,17 @@ def scales(deals: list[Deal]) -> Scales:
     return out
 
 
-def distance(a: dict[str, float], b: dict[str, float], sc: Scales) -> float:
-    return sqrt(sum(((a[f] - b[f]) / sc[f]) ** 2 for f in FEATURES))
+# Term candidate (machine run 2026-12-11: Kucherov, 33, read a likely 8 years): age counts
+# this many times in the match for the term only. Used if it lowers the term error (LOO).
+TERM_AGE_WEIGHT = 3.0
+
+
+def distance(
+    a: dict[str, float], b: dict[str, float], sc: Scales, age_weight: float = 1.0
+) -> float:
+    return sqrt(
+        sum(((a[f] - b[f]) / sc[f]) ** 2 * (age_weight**2 if f == "age" else 1.0) for f in FEATURES)
+    )
 
 
 @dataclass(frozen=True)
@@ -150,6 +159,7 @@ def nearest(
     sc: Scales,
     k: int = K,
     exclude_player: int | None = None,
+    age_weight: float = 1.0,
 ) -> list[Neighbour]:
     me = _features(age, p)
     pool = [
@@ -160,7 +170,8 @@ def nearest(
         and d.player_id != exclude_player
     ]
     ranked = sorted(
-        ((d, distance(me, d.features(), sc)) for d in pool), key=lambda x: (x[1], x[0].contract_id)
+        ((d, distance(me, d.features(), sc, age_weight)) for d in pool),
+        key=lambda x: (x[1], x[0].contract_id),
     )[:k]
     return [Neighbour(d, dist, 1 / (dist + DIST_EPS)) for d, dist in ranked]
 
@@ -184,12 +195,20 @@ class Likely:
     neighbours: list[Neighbour]
 
 
-def likely(neighbours: list[Neighbour], cap: float) -> Likely | None:
+def likely_term(neighbours: list[Neighbour]) -> int:
+    ws = [n.weight for n in neighbours]
+    return round(weighted_median([float(n.deal.term) for n in neighbours], ws))
+
+
+def likely(
+    neighbours: list[Neighbour], cap: float, term_neighbours: list[Neighbour] | None = None
+) -> Likely | None:
+    """term_neighbours: a separate match for the term (age-weighted), if in use."""
     if not neighbours:
         return None
     ws = [n.weight for n in neighbours]
     pct = sum(n.deal.cap_pct * n.weight for n in neighbours) / sum(ws)
-    term = round(weighted_median([float(n.deal.term) for n in neighbours], ws))
+    term = likely_term(term_neighbours or neighbours)
     return Likely(pct, pct * cap, term, neighbours)
 
 
@@ -294,6 +313,13 @@ class LooTest:
     mae_comparables: float
     mae_market: float
     by_group: dict[str, tuple[int, float, float]] = field(default_factory=dict)
+    # Term error in years: the plain match vs the age-weighted one (TERM_AGE_WEIGHT).
+    mae_term: float = 0.0
+    mae_term_age: float = 0.0
+
+    @property
+    def term_by_age(self) -> bool:
+        return self.n > 0 and self.mae_term_age < self.mae_term
 
     @property
     def passed(self) -> bool:
@@ -308,6 +334,7 @@ def loo_test(
     it. Deals without one are left out of both errors."""
     sc = scales(deals)
     errs: dict[str, list[tuple[float, float]]] = {}
+    term_errs: list[tuple[float, float]] = []
     for d in deals:
         if d.contract_id not in market_pred:
             continue
@@ -316,6 +343,18 @@ def loo_test(
         if guess is None:
             continue
         e = (abs(guess.cap_pct - d.cap_pct), abs(market_pred[d.contract_id] - d.cap_pct))
+        by_age = nearest(
+            deals,
+            d.position_group,
+            d.status,
+            d.age,
+            d.platform,
+            sc,
+            K,
+            d.player_id,
+            TERM_AGE_WEIGHT,
+        )
+        term_errs.append((abs(guess.term - d.term), abs(likely_term(by_age) - d.term)))
         errs.setdefault(f"{d.position_group} {d.status}", []).append(e)
     flat = [e for es in errs.values() for e in es]
     if not flat:
@@ -325,4 +364,6 @@ def loo_test(
         fmean(a for a, _ in flat),
         fmean(b for _, b in flat),
         {g: (len(es), fmean(a for a, _ in es), fmean(b for _, b in es)) for g, es in errs.items()},
+        fmean(a for a, _ in term_errs),
+        fmean(b for _, b in term_errs),
     )

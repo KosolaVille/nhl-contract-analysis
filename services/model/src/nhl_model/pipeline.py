@@ -34,6 +34,7 @@ from nhl_model.gar import (
 from nhl_model.next_contract import (
     MAX_TERM,
     MIN_PLATFORM_GP,
+    TERM_AGE_WEIGHT,
     Deal,
     Extension,
     LooTest,
@@ -551,7 +552,22 @@ def _next_contracts(
         plat = platform(lines(pid, first_new))
         age_new = age_on(born, first_new)
         if plat is not None and plat.games >= MIN_PLATFORM_GP and age_new is not None:
-            lk = likely(nearest(deals, pos, status, age_new, plat, sc, exclude_player=pid), new_cap)
+            nb = nearest(deals, pos, status, age_new, plat, sc, exclude_player=pid)
+            by_age = (
+                nearest(
+                    deals,
+                    pos,
+                    status,
+                    age_new,
+                    plat,
+                    sc,
+                    exclude_player=pid,
+                    age_weight=TERM_AGE_WEIGHT,
+                )
+                if test.term_by_age
+                else None
+            )
+            lk = likely(nb, new_cap, by_age)
         ext = extended.get(pid)
         out.append(
             NextContract(

@@ -189,6 +189,10 @@ def _report_next_contracts(conn, season: int, r) -> None:
             f"{t.mae_comparables:.2%} of the cap vs market fit {t.mae_market:.2%} "
             f"-> {'PASSED' if t.passed else 'not passed (Lab only)'}"
         )
+        print(
+            f"  likely term error: plain match {t.mae_term:.2f} y, age-weighted "
+            f"{t.mae_term_age:.2f} y -> {'age-weighted' if t.term_by_age else 'plain'} in use"
+        )
         for g, (k, a, b) in sorted(t.by_group.items()):
             print(f"    {g:<6} n={k:<4} comparables {a:.2%}  market {b:.2%}")
     names = load_names(conn, [x.player_id for x in r.next_contracts])
