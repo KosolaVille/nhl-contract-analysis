@@ -82,6 +82,10 @@ class Params:
     # is floored too, so the D replacement level rises and part of the lift goes. Off until
     # backtest-impact (D) and eval accept it.
     d_offence_floor: bool = False
+    # Candidate rapm_ev (Ville 2026-12-10, RAPM data): ev_offense and ev_defense from the
+    # player's 5v5 RAPM (nhl_model.rapm) times his 5v5 hours instead of his on/off share.
+    # Players without a RAPM row keep on/off. Off until backtest-impact and eval accept it.
+    rapm_ev: bool = False
 
     @property
     def defence_merits(self) -> bool:
@@ -121,6 +125,9 @@ class SkaterSeason:
     # Actual goals for and against while he was on the ice, all situations (impact target).
     on_gf: float = 0.0
     on_ga: float = 0.0
+    # 5v5 RAPM (xG per 60 effects; xga60 + = more against), if fitted for the season.
+    rapm_xgf60: float | None = None
+    rapm_xga60: float | None = None
 
 
 @dataclass(frozen=True)
@@ -216,9 +223,13 @@ def components(
         return f / SKATERS_ON_ICE[sit], a / SKATERS_ON_ICE[sit]
 
     ev_f, ev_a = effect("5on5")
+    use_rapm = params.rapm_ev and r.rapm_xgf60 is not None and r.rapm_xga60 is not None
+    if use_rapm:
+        h5 = r.situations["5on5"].toi_sec / 3600 if "5on5" in r.situations else 0.0
+        ev_f, ev_a = r.rapm_xgf60 * h5, -r.rapm_xga60 * h5
     hd = 0.0
     s5, t5 = r.situations.get("5on5"), teams.get((r.team, "5on5"))
-    if params.hd_extra and s5 and t5:
+    if params.hd_extra and s5 and t5 and not use_rapm:  # RAPM already holds the defence
         _, hd_a = _on_off(
             SituationRow(s5.toi_sec, 0.0, s5.on_hd_xga), _TeamTotals(t5.toi, 0.0, t5.hd_xga)
         )
@@ -255,6 +266,16 @@ def components(
             above_average("a1", r.primary_assists) * params.goals_per_primary_assist
         ),
     }
+
+
+def with_rapm(rows: list[SkaterSeason], rapm: dict[int, tuple[float, float]]) -> list[SkaterSeason]:
+    """The same season with each player's 5v5 RAPM (xgf60, xga60) attached."""
+    return [
+        replace(r, rapm_xgf60=rapm[r.player_id][0], rapm_xga60=rapm[r.player_id][1])
+        if r.player_id in rapm
+        else r
+        for r in rows
+    ]
 
 
 def replacement_pool(rows: list[SkaterSeason]) -> set[int]:

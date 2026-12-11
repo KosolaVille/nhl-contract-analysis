@@ -5,6 +5,8 @@ description = "Contract valuation model: features, training and scoring."
 requires-python = ">=3.12"
 dependencies = [
     "nhl-core",
+    "numpy>=2.1",
+    "scipy>=1.14",
 ]
 
 [project.scripts]
