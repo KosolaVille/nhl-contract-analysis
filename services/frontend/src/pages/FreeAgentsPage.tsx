@@ -1,0 +1,128 @@
+import { Link, useSearchParams } from "react-router-dom";
+import { getCached, getJson, useApi, type ModelInfo, type NextContractRow } from "../api";
+import { Avatar, RankCell, TeamCellLink } from "../components/RowCells";
+import { Empty, Status } from "../components/Status";
+import { money, num, signedMoney } from "../format";
+
+type FaStatus = "UFA" | "RFA";
+type Order = "deserved" | "likely" | "gap" | "overpay";
+const SIZES = [25, 50, 100];
+const ORDERS: { id: Order; label: string }[] = [
+  { id: "deserved", label: "Deserved AAV" },
+  { id: "likely", label: "Likely AAV" },
+  { id: "gap", label: "Market underpays most" },
+  { id: "overpay", label: "Market overpays most" },
+];
+
+/** Upcoming free agents (Ville 2026-12-11): deserved vs likely next contract, RFA and UFA tabs. */
+export function FreeAgentsPage() {
+  const [params, setParams] = useSearchParams();
+  const status: FaStatus = params.get("status") === "RFA" ? "RFA" : "UFA";
+  const order = (ORDERS.find((o) => o.id === params.get("order"))?.id ?? "deserved") as Order;
+  const size = SIZES.includes(Number(params.get("top"))) ? Number(params.get("top")) : 25;
+  const position = ["F", "D"].includes(params.get("pos") ?? "") ? (params.get("pos") as string) : "";
+  const set = (key: string, value: string, fallback: string) =>
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (value === fallback) next.delete(key);
+        else next.set(key, value);
+        return next;
+      },
+      { replace: true, preventScrollReset: true },
+    );
+  const model = useApi("model", () => getCached<ModelInfo>("/model"));
+  const rows = useApi(`fa:${status}:${order}:${size}:${position}`, () =>
+    getJson<NextContractRow[]>("/next-contracts", { status, order, limit: size, position: position || undefined }),
+  );
+  const year = model.data ? Math.floor(model.data.season_id / 10000) + 1 : null;
+  const likelyShown = rows.data?.some((r) => r.likely_aav !== null) ?? false;
+
+  return (
+    <>
+      <header className="page-head">
+        <p className="eyebrow">Next contracts</p>
+        <h1>Free agents{year ? ` ${year}` : ""}</h1>
+        <p className="muted">
+          Every skater whose contract ends this season: the deal his play deserves, and the deal players like him have
+          signed. Players who have already extended are left out.
+        </p>
+      </header>
+
+      <section className="card">
+        <div className="card-head">
+          <div className="tabs" role="tablist">
+            {(["UFA", "RFA"] as const).map((s) => (
+              <button key={s} className={`tab ${status === s ? "active" : ""}`} role="tab" aria-selected={status === s} onClick={() => set("status", s, "UFA")}>
+                {s === "UFA" ? "Unrestricted (UFA)" : "Restricted (RFA)"}
+              </button>
+            ))}
+          </div>
+          <div className="filters">
+            <select value={order} onChange={(e) => set("order", e.target.value, "deserved")} aria-label="Order">
+              {ORDERS.map((o) => (
+                <option key={o.id} value={o.id} disabled={o.id !== "deserved" && !likelyShown}>{o.label}</option>
+              ))}
+            </select>
+            <select value={size} onChange={(e) => set("top", e.target.value, "25")} aria-label="List size">
+              {SIZES.map((n) => <option key={n} value={n}>Top {n}</option>)}
+            </select>
+            <select value={position} onChange={(e) => set("pos", e.target.value, "")} aria-label="Position">
+              <option value="">All skaters</option>
+              <option value="F">Forwards</option>
+              <option value="D">Defense</option>
+            </select>
+          </div>
+        </div>
+        <Status loading={rows.loading} error={rows.error} />
+        {rows.data && rows.data.length === 0 && <Empty title="No upcoming free agents yet">The list fills after the next model run.</Empty>}
+        {rows.data && rows.data.length > 0 && (
+          <div className="scroll">
+            <table className="table contract-table">
+              <thead>
+                <tr>
+                  <th className="num hide-sm">#</th>
+                  <th className="player-col">Player</th>
+                  <th className="hide-sm">Pos</th>
+                  <th>Team</th>
+                  <th className="num hide-sm">Age</th>
+                  <th className="num hide-sm">Cap hit now</th>
+                  <th className="num">Deserved</th>
+                  <th className="num">Likely</th>
+                  <th className="num"><span className="label-full">Deserved − Likely</span><span className="label-short" aria-hidden="true">Gap</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.data.map((r, i) => (
+                  <tr key={r.player_id}>
+                    <RankCell rank={i + 1} />
+                    <td className="player-col">
+                      <Link to={`/players/${r.player_id}`} className="row-player">
+                        <Avatar url={r.headshot_url} first={r.first_name} last={r.last_name} />
+                        <span>{r.first_name} {r.last_name}</span>
+                      </Link>
+                    </td>
+                    <td className="hide-sm">{r.position}</td>
+                    <td><TeamCellLink abbrev={r.team_abbrev} /></td>
+                    <td className="num hide-sm">{r.age ? num(r.age, 0) : "–"}</td>
+                    <td className="num hide-sm">{money(r.current_cap_hit)}</td>
+                    <td className="num"><strong>{money(r.deserved_aav)}</strong> <span className="muted">× {r.deserved_term}</span></td>
+                    <td className="num">{r.likely_aav !== null ? <>{money(r.likely_aav)} <span className="muted">× {r.likely_term}</span></> : <span className="muted">–</span>}</td>
+                    <td className={`num ${r.gap === null ? "muted" : Number(r.gap) >= 0 ? "pos" : "neg"}`}>{r.gap === null ? "–" : signedMoney(r.gap)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <p className="source">
+          Deserved: projected play along the aging curve, priced at what the league pays per goal above replacement, at the
+          term where the last year still earns its keep. Likely: the ten most similar signed {status} deals by age, points,
+          ice time and playing style, scaled to next season's cap.
+          {!likelyShown && rows.data && rows.data.length > 0 && " The likely column appears once it beats the market model in testing."}{" "}
+          A positive gap means the market likely pays less than the player is worth. <Link to="/methodology#next-contract">How it works</Link>
+        </p>
+      </section>
+    </>
+  );
+}

@@ -79,6 +79,27 @@ export function MethodologyPage() {
         passed stay out of the public numbers.
       </p>
 
+      <h2 id="next-contract">7. Next contract (upcoming free agents)</h2>
+      <p>
+        For every skater whose contract ends this season the model gives two numbers. <em>Deserved</em> is what his
+        play is worth: the full-season projection moved along the age curve for each year of a new deal, priced at
+        the league's price per goal at next season's cap (official, then +5% a year), with no RFA discount. The model
+        works out the average annual value for every term from one to eight years and suggests the longest term whose
+        last year is still worth at least three quarters of the AAV.
+      </p>
+      <p>
+        <em>Likely</em> is what the market will probably pay. It takes the ten signed UFA or RFA deals (matching his
+        status and position) closest to him in age at signing, points per 82 games, ice time per game, and offensive
+        and defensive GAR per 60 over the three seasons before the deal. Closer deals count more. Their share of the cap
+        is scaled to next season's cap, and the term is their weighted median. Points are part of the match because
+        teams pay for points more than for GAR. The difference between the two is what the market is likely to over- or
+        underpay; for an RFA a positive difference is the RFA discount.
+      </p>
+      <p>
+        Before the likely number is shown it must pass a test: every signed deal is predicted from the others (never
+        from the same player's deals), and the error has to be smaller than the market model's.
+      </p>
+
       <h2>Limits</h2>
       <p>
         Goalies are not valued yet. Players without NHL history are not valued. Contracts come from team

@@ -328,3 +328,85 @@ class TeamGrade(BaseModel):
     worst_player_id: int | None = None
     worst_name: str | None = None
     worst_surplus: Decimal | None = None
+
+
+class NextContractComparable(BaseModel):
+    """A signed deal the likely contract is based on (Q5)."""
+
+    player_id: int
+    name: str | None = None
+    signing_season: int
+    status: str
+    age: float
+    cap_hit: Decimal
+    cap_pct: float
+    aav_now: Decimal  # the same cap share at next season's cap
+    term: int
+    points_per82: float
+    toi_per_game: float
+    similarity: float
+
+
+class NextContractTerm(BaseModel):
+    term: int
+    aav: Decimal
+
+
+class NextContractYear(BaseModel):
+    season_id: int
+    cap: Decimal
+    gar: float
+    value: Decimal
+
+
+class NextContractExtension(BaseModel):
+    contract_id: int
+    cap_hit: Decimal
+    term: int
+    cap_pct: float
+
+
+class NextContractRow(BaseModel):
+    """An upcoming RFA or UFA (Ville 2026-12-11): deserved vs likely next contract."""
+
+    player_id: int
+    first_name: str
+    last_name: str
+    position: str | None
+    position_group: str
+    team_abbrev: str | None
+    headshot_url: str | None = None
+    fa_status: str  # RFA | UFA
+    age: Decimal | None
+    current_cap_hit: Decimal
+    deserved_aav: Decimal
+    deserved_term: int
+    likely_aav: Decimal | None = None  # None while the comparables have not passed Q7
+    likely_term: int | None = None
+    gap: Decimal | None = None  # deserved - likely
+    extended: bool = False
+
+
+class NextContractTest(BaseModel):
+    """Q7: leave-one-out error of the comparables vs the market fit, share of the cap."""
+
+    season_id: int
+    n_deals: int
+    mae_comparables: float
+    mae_market: float
+    passed: bool
+    built_at: datetime
+
+
+class PlayerNextContract(NextContractRow):
+    """The player-page card (Q2-Q6, Q8)."""
+
+    season_id: int
+    likely_status: str  # public | experimental | none
+    likely_cap_pct: float | None = None
+    rfa_discount: Decimal | None = None  # RFA only: deserved - likely
+    deserved_by_term: list[NextContractTerm] = []
+    deserved_years: list[NextContractYear] = []
+    comparables: list[NextContractComparable] = []
+    n_comparables: int = 0
+    extension: NextContractExtension | None = None

@@ -10,6 +10,7 @@ import { ScrollToTop } from "./ScrollToTop";
 const NAV = [
   { to: "/", label: "Players", end: true },
   { to: "/teams", label: "Teams" },
+  { to: "/free-agents", label: "Free agents" },
   { to: "/standings", label: "Standings" },
   { to: "/methodology", label: "Methodology" },
 ];

@@ -21,6 +21,7 @@ from nhl_model.breakeven import (
     cap_path,
     comparables,
     fit_stat_map,
+    next_season,
 )
 from nhl_model.features import age_on, previous_seasons
 from nhl_model.gar import (
@@ -29,6 +30,23 @@ from nhl_model.gar import (
     role_levels,
     with_replacement_rates,
     with_role_replacement,
+)
+from nhl_model.next_contract import (
+    MAX_TERM,
+    MIN_PLATFORM_GP,
+    Deal,
+    Extension,
+    LooTest,
+    NextContract,
+    SeasonLine,
+    deserved,
+    fa_status,
+    likely,
+    loo_test,
+    nearest,
+    platform,
+    scales,
+    split,
 )
 from nhl_model.valuation import (
     OLD_NOW_AGE,
@@ -78,6 +96,10 @@ class Run:
     contract_view: list[tuple[dict, WholeContract, Valuation]] = field(default_factory=list)
     # season_noise candidate: the sd of a one-hour GAR rate by position, when in use.
     rate_noise: dict[str, float] = field(default_factory=dict)
+    # Upcoming RFAs and UFAs (Ville 2026-12-11): deserved and likely next contract, and
+    # the leave-one-out test of the comparables against the market fit (Q7).
+    next_contracts: list[NextContract] = field(default_factory=list)
+    next_test: LooTest | None = None
 
 
 def _history(gar: GarBySeason, target: int) -> dict[int, list[GarRow]]:
@@ -100,13 +122,18 @@ def run(
     stat_samples: list[StatSample] | None = None,
     relative_category: bool = True,
     progress: float | None = None,
+    box: dict[tuple[int, int], tuple[int, float, float]] | None = None,
 ) -> Run:
     """logics: accepted optional logics, from {"aging_curve", "aging_33plus", "trend",
     "old_toi_pace", "role_replacement", "season_noise", "position_base"}.
 
     progress: share of the target season's games played. When the season is under way
     (0 < progress < 1) its GAR rows are the season so far: they are kept out of every fit
-    and backtest and used only to value the target season (Q1/Q7, 2026-12-10)."""
+    and backtest and used only to value the target season (Q1/Q7, 2026-12-10).
+
+    box: (player_id, season_id) -> (games, points, toi_sec) from the regular season box
+    score. With it, the run also predicts the next contract of every skater whose
+    contract ends after the target season (next_contracts, next_test)."""
     birth_dates = birth_dates or {}
     current: dict[int, GarRow] = {}
     under_way = progress is not None and 0 < progress < 1 and target in gar
@@ -180,6 +207,7 @@ def run(
         )
 
     samples = []
+    sample_ids: list[int] = []  # contract_id of each market sample
     for c in contracts:
         if c["signing_status"] not in ("UFA", "RFA"):
             continue
@@ -197,6 +225,7 @@ def run(
                 youth(c["player_id"], s),
             )
         )
+        sample_ids.append(c["contract_id"])
     if d_price_mult <= 0:
         raise ValueError("d_price_mult must be positive")
     # Candidate (2026-12-10): one price, but a defenceman's GAR counts d_price_mult times.
@@ -352,6 +381,25 @@ def run(
         )
         contract_view = [(c, w, nv) for (c, w, _), nv in zip(contract_view, cats, strict=True)]
 
+    next_contracts: list[NextContract] = []
+    next_test = None
+    if box is not None:
+        next_contracts, next_test = _next_contracts(
+            gar_all=gar,
+            current=current,
+            box=box,
+            contracts=contracts,
+            valued=valued,
+            caps=caps,
+            target=target,
+            birth_dates=birth_dates,
+            samples=samples,
+            sample_ids=sample_ids,
+            curve=full_curve,
+            market_for=_market_for,
+            with_base="position_base" in logics,
+        )
+
     return Run(
         market,
         by_pos,
@@ -365,4 +413,151 @@ def run(
         to_date_view,
         contract_view,
         noise,
+        next_contracts,
+        next_test,
     )
+
+
+def _july_1_age(born: date | None, season: int) -> float | None:
+    if born is None:
+        return None
+    return round((date(season // 10000, 7, 1) - born).days / 365.25, 2)
+
+
+def _next_contracts(
+    *,
+    gar_all: GarBySeason,
+    current: dict[int, GarRow],
+    box: dict[tuple[int, int], tuple[int, float, float]],
+    contracts: list[dict],
+    valued: list[tuple[dict, Projection, Valuation]],
+    caps: dict[int, tuple[float, float]],
+    target: int,
+    birth_dates: dict[int, date],
+    samples: list[MarketSample],
+    sample_ids: list[int],
+    curve,
+    market_for,
+    with_base: bool,
+) -> tuple[list[NextContract], LooTest]:
+    """Deserved and likely next contract for skaters whose contract ends after target."""
+    split_by_key = {
+        (r.player_id, r.season_id): split(r.components) for rows in gar_all.values() for r in rows
+    }
+    split_by_key |= {(pid, target): split(r.components) for pid, r in current.items()}
+
+    def lines(player_id: int, season: int) -> list[SeasonLine]:
+        out = []
+        for sid in previous_seasons(season):
+            b = box.get((player_id, sid))
+            g = split_by_key.get((player_id, sid))
+            if b is None or g is None:
+                continue
+            out.append(SeasonLine(b[0], b[1], b[2], g[0], g[1]))
+        return out
+
+    pos_of = {p.player_id: p.position_group for _, p, _ in valued}
+    for rows in gar_all.values():
+        for r in rows:
+            pos_of.setdefault(r.player_id, r.position_group)
+
+    deals = []
+    for c in contracts:
+        if c["signing_status"] not in ("UFA", "RFA"):
+            continue
+        s = signing_season(c["signing_date"], c["start_season"])
+        born = birth_dates.get(c["player_id"])
+        pos = pos_of.get(c["player_id"])
+        if s not in caps or born is None or pos is None:
+            continue
+        plat = platform(lines(c["player_id"], s))
+        if plat is None or plat.games < MIN_PLATFORM_GP:
+            continue
+        deals.append(
+            Deal(
+                contract_id=c["contract_id"],
+                player_id=c["player_id"],
+                position_group=pos,
+                status=c["signing_status"],
+                signing_season=s,
+                age=age_on(born, s),
+                cap_pct=float(c["cap_hit"]) / caps[s][0],
+                term=c["length_years"],
+                cap_hit=float(c["cap_hit"]),
+                platform=plat,
+            )
+        )
+
+    # Q7: the market fit's guess for each deal, refitted without it.
+    signed = {c["contract_id"]: c for c in contracts}
+    market_pred: dict[int, float] = {}
+    for i, (cid, smp) in enumerate(zip(sample_ids, samples, strict=True)):
+        others = [
+            o for j, o in enumerate(samples) if j != i and o.position_group == smp.position_group
+        ]
+        m = fit_market(others, with_base=with_base)
+        c = signed[cid]
+        s = signing_season(c["signing_date"], c["start_season"])
+        cap, minimum = caps[s]
+        market_pred[cid] = (
+            minimum / cap
+            + m.base_pct
+            + m.price_pct * smp.projected_gar
+            + (m.rfa_discount_pct if smp.is_rfa else 0.0)
+        )
+    test = loo_test(deals, market_pred)
+
+    year = target // 10000
+    first_new = next_season(target)
+    path = cap_path(caps, first_new, MAX_TERM)
+    new_cap = path[0][1]
+    extended = {
+        c["player_id"]: c
+        for c in contracts
+        if c["start_season"] == first_new and c["signing_status"] != "ELC"
+    }
+    sc = scales(deals)
+    out = []
+    for c, p, _ in valued:
+        if c["start_season"] // 10000 + c["length_years"] - 1 != year:
+            continue
+        pid = c["player_id"]
+        born = birth_dates.get(pid)
+        pos = p.position_group
+        status = fa_status(c.get("expiry_status"), _july_1_age(born, first_new))
+        d = deserved(
+            gar=p.gar_full if p.gar_full is not None else p.gar,
+            toi_sec=p.toi_sec,
+            position_group=pos,
+            age_now=age_on(born, target),
+            path=path,
+            market=market_for(pos),
+            curve=curve,
+            age_at=lambda season, born=born: age_on(born, season),
+        )
+        lk = None
+        plat = platform(lines(pid, first_new))
+        age_new = age_on(born, first_new)
+        if plat is not None and age_new is not None:
+            lk = likely(nearest(deals, pos, status, age_new, plat, sc, exclude_player=pid), new_cap)
+        ext = extended.get(pid)
+        out.append(
+            NextContract(
+                player_id=pid,
+                contract_id=c["contract_id"],
+                position_group=pos,
+                status=status,
+                age=age_new,
+                deserved=d,
+                likely=lk,
+                extension=Extension(
+                    ext["contract_id"],
+                    float(ext["cap_hit"]),
+                    ext["length_years"],
+                    float(ext["cap_hit"]) / new_cap,
+                )
+                if ext
+                else None,
+            )
+        )
+    return out, test

@@ -1,0 +1,313 @@
+"""Next contract for upcoming RFAs and UFAs (Ville, Q1-Q8, 2026-12-11). Pure functions.
+
+Two answers for every skater whose contract ends after the season being valued:
+
+Deserved: what his play is worth. The full-season projection is moved along the aging
+curve for every season of a new deal and priced like any value (the per-position price
+per goal, no RFA discount; Q3). For each term of 1..MAX_TERM years the AAV is the average
+yearly value. The best term is the longest one whose last year is still worth at least
+LAST_YEAR_SHARE of the AAV: past that the team pays for years it will regret.
+
+Likely: what the market will probably pay him. The K signed UFA/RFA deals nearest to him
+(same position group, same status) on age at signing and the platform before it (points
+per 82, ice time per game, offensive and defensive GAR per 60), each weighted by
+1 / (distance + DIST_EPS). AAV = the weighted cap share scaled to the next season's cap;
+term = the weighted median term. Points are in because the market pays for points more
+than for GAR.
+
+Q7: a leave-one-out test predicts every signed deal from the others (no deal of the same
+player) and compares the error with the market fit (the per-position price per goal with
+the RFA term), also refitted without the deal. Likely goes public only if it is better.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from math import sqrt
+from statistics import fmean, pstdev
+
+from nhl_model.aging import Curve, age_change
+from nhl_model.valuation import Market, dollars
+
+MAX_TERM = 8  # a team can re-sign its own player for 8 years
+LAST_YEAR_SHARE = 0.75
+K = 10
+SHOWN = 5  # comparables shown on the player page (Q5)
+DIST_EPS = 0.25
+MIN_PLATFORM_GP = 40  # games in the platform seasons for a deal to be a comparable
+UFA_AGE = 27  # with no expiry status stored: 27 or older on 1 July -> UFA (CBA, simplified)
+FEATURES = ("age", "points_per82", "toi_per_game", "off_per60", "def_per60")
+OFFENCE = ("ev_offense", "finishing", "powerplay", "shooting", "playmaking")
+DEFENCE = ("ev_defense", "penalty_kill", "hd_defense", "blocks", "usage")
+
+
+@dataclass(frozen=True)
+class Platform:
+    """A player's play in the seasons before a signing (or before free agency)."""
+
+    games: int
+    points_per82: float
+    toi_per_game: float  # minutes
+    off_per60: float  # GAR per 60 from offensive components
+    def_per60: float  # GAR per 60 from defensive components
+
+
+@dataclass(frozen=True)
+class SeasonLine:
+    """Box score and GAR split for one player-season."""
+
+    games: int
+    points: float
+    toi_sec: float
+    offence: float  # GAR from OFFENCE components
+    defence: float  # GAR from DEFENCE components
+
+
+def split(components: dict[str, float]) -> tuple[float, float]:
+    return (
+        sum(components.get(k, 0.0) for k in OFFENCE),
+        sum(components.get(k, 0.0) for k in DEFENCE),
+    )
+
+
+def platform(lines: list[SeasonLine]) -> Platform | None:
+    games = sum(x.games for x in lines)
+    toi = sum(x.toi_sec for x in lines)
+    if games <= 0 or toi <= 0:
+        return None
+    return Platform(
+        games=games,
+        points_per82=82 * sum(x.points for x in lines) / games,
+        toi_per_game=toi / games / 60,
+        off_per60=sum(x.offence for x in lines) / toi * 3600,
+        def_per60=sum(x.defence for x in lines) / toi * 3600,
+    )
+
+
+@dataclass(frozen=True)
+class Deal:
+    """A signed UFA/RFA deal, as a comparable."""
+
+    contract_id: int
+    player_id: int
+    position_group: str
+    status: str  # RFA | UFA (signing status)
+    signing_season: int
+    age: float
+    cap_pct: float  # cap hit / cap of the signing season
+    term: int
+    cap_hit: float
+    platform: Platform
+
+    def features(self) -> dict[str, float]:
+        return _features(self.age, self.platform)
+
+
+def _features(age: float, p: Platform) -> dict[str, float]:
+    return {
+        "age": age,
+        "points_per82": p.points_per82,
+        "toi_per_game": p.toi_per_game,
+        "off_per60": p.off_per60,
+        "def_per60": p.def_per60,
+    }
+
+
+Scales = dict[str, float]
+
+
+def scales(deals: list[Deal]) -> Scales:
+    """Standard deviation of each feature over the deals (1.0 where it is zero)."""
+    out = {}
+    for f in FEATURES:
+        xs = [d.features()[f] for d in deals]
+        sd = pstdev(xs) if len(xs) > 1 else 0.0
+        out[f] = sd if sd > 0 else 1.0
+    return out
+
+
+def distance(a: dict[str, float], b: dict[str, float], sc: Scales) -> float:
+    return sqrt(sum(((a[f] - b[f]) / sc[f]) ** 2 for f in FEATURES))
+
+
+@dataclass(frozen=True)
+class Neighbour:
+    deal: Deal
+    distance: float
+    weight: float
+
+
+def nearest(
+    deals: list[Deal],
+    position_group: str,
+    status: str,
+    age: float,
+    p: Platform,
+    sc: Scales,
+    k: int = K,
+    exclude_player: int | None = None,
+) -> list[Neighbour]:
+    me = _features(age, p)
+    pool = [
+        d
+        for d in deals
+        if d.position_group == position_group
+        and d.status == status
+        and d.player_id != exclude_player
+    ]
+    ranked = sorted(
+        ((d, distance(me, d.features(), sc)) for d in pool), key=lambda x: (x[1], x[0].contract_id)
+    )[:k]
+    return [Neighbour(d, dist, 1 / (dist + DIST_EPS)) for d, dist in ranked]
+
+
+def weighted_median(values: list[float], weights: list[float]) -> float:
+    pairs = sorted(zip(values, weights, strict=True))
+    half = sum(weights) / 2
+    acc = 0.0
+    for v, w in pairs:
+        acc += w
+        if acc >= half:
+            return v
+    return pairs[-1][0]
+
+
+@dataclass(frozen=True)
+class Likely:
+    cap_pct: float
+    aav: float
+    term: int
+    neighbours: list[Neighbour]
+
+
+def likely(neighbours: list[Neighbour], cap: float) -> Likely | None:
+    if not neighbours:
+        return None
+    ws = [n.weight for n in neighbours]
+    pct = sum(n.deal.cap_pct * n.weight for n in neighbours) / sum(ws)
+    term = round(weighted_median([float(n.deal.term) for n in neighbours], ws))
+    return Likely(pct, pct * cap, term, neighbours)
+
+
+@dataclass(frozen=True)
+class DeservedYear:
+    season_id: int
+    cap: float
+    gar: float
+    value: float
+
+
+@dataclass(frozen=True)
+class Deserved:
+    years: list[DeservedYear]  # MAX_TERM seasons from the first of the new deal
+    aav_by_term: dict[int, float]  # term -> AAV
+    best_term: int
+
+    @property
+    def aav(self) -> float:
+        return self.aav_by_term[self.best_term]
+
+
+def deserved(
+    *,
+    gar: float,
+    toi_sec: float,
+    position_group: str,
+    age_now: float | None,
+    path: list[tuple[int, float, float]],
+    market: Market,
+    curve: Curve,
+    age_at: Callable[[int], float | None],
+) -> Deserved:
+    """gar: the full-season projection for the season now (age_now); path: (season, cap,
+    minimum) for the seasons of the new deal; age_at: the player's age in a season."""
+    hours = toi_sec / 3600
+    years = []
+    for season, cap, minimum in path:
+        shift = 0.0
+        later = age_at(season)
+        if age_now is not None and later is not None:
+            shift = age_change(curve, position_group, age_now, later) * hours
+        g = gar + shift
+        years.append(DeservedYear(season, cap, g, dollars(g, cap, minimum, market)))
+    by_term = {n: fmean(y.value for y in years[:n]) for n in range(1, len(years) + 1)}
+    best = max(n for n, aav in by_term.items() if years[n - 1].value >= LAST_YEAR_SHARE * aav)
+    return Deserved(years, by_term, best)
+
+
+@dataclass(frozen=True)
+class Extension:
+    """A deal already signed for the next season (Q8): shown next to the prediction."""
+
+    contract_id: int
+    cap_hit: float
+    term: int
+    cap_pct: float
+
+
+@dataclass(frozen=True)
+class NextContract:
+    player_id: int
+    contract_id: int  # the expiring contract
+    position_group: str
+    status: str  # RFA | UFA at free agency
+    age: float | None  # in the first season of the new deal
+    deserved: Deserved
+    likely: Likely | None
+    extension: Extension | None = None
+
+    @property
+    def gap(self) -> float | None:
+        """Deserved - Likely AAV: > 0, the market likely pays him less than he is worth."""
+        return None if self.likely is None else self.deserved.aav - self.likely.aav
+
+
+def fa_status(expiry_status: str | None, age_on_july_1: float | None) -> str:
+    if expiry_status in ("RFA", "UFA"):
+        return expiry_status
+    if age_on_july_1 is not None and age_on_july_1 >= UFA_AGE:
+        return "UFA"
+    return "RFA"
+
+
+@dataclass(frozen=True)
+class LooTest:
+    """Q7: leave-one-out error of the comparables vs the market fit, in cap share."""
+
+    n: int
+    mae_comparables: float
+    mae_market: float
+    by_group: dict[str, tuple[int, float, float]] = field(default_factory=dict)
+
+    @property
+    def passed(self) -> bool:
+        return self.n > 0 and self.mae_comparables < self.mae_market
+
+
+def loo_test(
+    deals: list[Deal],
+    market_pred: dict[int, float],
+) -> LooTest:
+    """market_pred: contract_id -> the market fit's cap share for the deal, fitted without
+    it. Deals without one are left out of both errors."""
+    sc = scales(deals)
+    errs: dict[str, list[tuple[float, float]]] = {}
+    for d in deals:
+        if d.contract_id not in market_pred:
+            continue
+        nb = nearest(deals, d.position_group, d.status, d.age, d.platform, sc, K, d.player_id)
+        guess = likely(nb, 1.0)
+        if guess is None:
+            continue
+        e = (abs(guess.cap_pct - d.cap_pct), abs(market_pred[d.contract_id] - d.cap_pct))
+        errs.setdefault(f"{d.position_group} {d.status}", []).append(e)
+    flat = [e for es in errs.values() for e in es]
+    if not flat:
+        return LooTest(0, 0.0, 0.0)
+    return LooTest(
+        len(flat),
+        fmean(a for a, _ in flat),
+        fmean(b for _, b in flat),
+        {g: (len(es), fmean(a for a, _ in es), fmean(b for _, b in es)) for g, es in errs.items()},
+    )
