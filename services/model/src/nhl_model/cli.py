@@ -44,6 +44,7 @@ from nhl_model.repository import (
     iter_rapm_games,
     last_eval,
     load_birth_dates,
+    load_box,
     load_caps,
     load_contracts,
     load_gar,
@@ -59,6 +60,7 @@ from nhl_model.repository import (
     save_features,
     save_gar,
     save_gar_build,
+    save_next_contracts,
     save_rapm,
     save_values,
     season_progress,
@@ -173,6 +175,30 @@ def _run_eval(conn, season: int, params: dict, save: bool = True) -> None:
     print(report(now, last_eval(conn, season, baseline=True)))
     if save:
         save_eval(conn, season, now, params, _git_sha())
+
+
+def _report_next_contracts(conn, season: int, r) -> None:
+    """Save and print the upcoming RFA/UFA predictions and their Q7 test."""
+    n = save_next_contracts(conn, season, r.next_contracts, r.next_test)
+    t = r.next_test
+    ext = sum(1 for x in r.next_contracts if x.extension)
+    print(f"next contracts: {n} expiring skaters ({ext} already extended)")
+    if t is not None:
+        print(
+            f"  likely-contract test (leave one out, n={t.n}): comparables MAE "
+            f"{t.mae_comparables:.2%} of the cap vs market fit {t.mae_market:.2%} "
+            f"-> {'PASSED' if t.passed else 'not passed (Lab only)'}"
+        )
+        for g, (k, a, b) in sorted(t.by_group.items()):
+            print(f"    {g:<6} n={k:<4} comparables {a:.2%}  market {b:.2%}")
+    names = load_names(conn, [x.player_id for x in r.next_contracts])
+    top = sorted(r.next_contracts, key=lambda x: -x.deserved.aav)[:10]
+    for x in top:
+        lk = f"likely {x.likely.aav / 1e6:5.2f} M$ x {x.likely.term}" if x.likely else "likely -"
+        print(
+            f"  {names.get(x.player_id, x.player_id):<20} {x.status} deserved "
+            f"{x.deserved.aav / 1e6:5.2f} M$ x {x.deserved.best_term}  {lk}"
+        )
 
 
 def season_range(first: int, last: int) -> list[int]:
@@ -544,6 +570,7 @@ def main(argv: list[str] | None = None) -> int:
                 relative_category=not args.interval_category,
                 stat_samples=load_stat_samples(conn),
                 progress=progress,
+                box=load_box(conn),
             )
             n_now = sum(1 for _, p, _ in r.valued if p.realized_gar is not None)
             print(f"valued with this season so far: {n_now} contracts")
@@ -603,6 +630,7 @@ def main(argv: list[str] | None = None) -> int:
                 ]
                 print(f"  {pos}: value vs UFA cap hit corr {_corr_or_nan(ufa):.3f} (n={len(ufa)})")
             print(f"valued {n} contracts, skipped {r.skipped} without NHL history")
+            _report_next_contracts(conn, args.season, r)
             _run_eval(
                 conn,
                 args.season,

@@ -205,6 +205,51 @@ export interface ModelInfo {
   price_pct: string;
 }
 
+/** Upcoming RFA/UFA (Ville 2026-12-11): the contract he deserves vs the one he will likely get. */
+export interface NextContractRow {
+  player_id: number;
+  first_name: string;
+  last_name: string;
+  position: string | null;
+  position_group: "F" | "D";
+  team_abbrev: string | null;
+  headshot_url: string | null;
+  fa_status: "RFA" | "UFA";
+  age: string | null;
+  current_cap_hit: string;
+  deserved_aav: string;
+  deserved_term: number;
+  likely_aav: string | null; // null until the comparables pass the test
+  likely_term: number | null;
+  gap: string | null; // deserved - likely
+  extended: boolean;
+}
+export interface NextContractComparable {
+  player_id: number;
+  name: string | null;
+  signing_season: number;
+  status: string;
+  age: number;
+  cap_hit: string;
+  cap_pct: number;
+  aav_now: string;
+  term: number;
+  points_per82: number;
+  toi_per_game: number;
+  similarity: number;
+}
+export interface PlayerNextContract extends NextContractRow {
+  season_id: number;
+  likely_status: "public" | "experimental" | "none";
+  likely_cap_pct: number | null;
+  rfa_discount: string | null;
+  deserved_by_term: { term: number; aav: string }[];
+  deserved_years: { season_id: number; cap: string; gar: number; value: string }[];
+  comparables: NextContractComparable[];
+  n_comparables: number;
+  extension: { contract_id: number; cap_hit: string; term: number; cap_pct: number } | null;
+}
+
 /** Regular-season NHL totals: skaters fill the skater fields, goalies the goalie fields. */
 export interface CardStats {
   games_played: number | null;

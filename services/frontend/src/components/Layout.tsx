@@ -12,6 +12,7 @@ const NAV = [
   { to: "/cards", label: "Cards" },
   { to: "/compare", label: "Compare" },
   { to: "/teams", label: "Teams" },
+  { to: "/free-agents", label: "Free agents" },
   { to: "/standings", label: "Standings" },
   { to: "/methodology", label: "Methodology" },
 ];

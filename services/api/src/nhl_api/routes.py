@@ -372,6 +372,128 @@ def player_value(conn: Conn, player_id: int, season_id: int | None = None):
     }
 
 
+NEXT_ORDER = {
+    "deserved": "n.deserved_aav DESC",
+    "likely": "n.likely_aav DESC NULLS LAST",
+    "gap": "(n.deserved_aav - n.likely_aav) DESC NULLS LAST",
+    "overpay": "(n.deserved_aav - n.likely_aav) ASC NULLS LAST",
+}
+NEXT_COLS = """
+    n.player_id, p.first_name, p.last_name, p.position, n.position_group,
+    trim(p.current_team_abbrev) AS team_abbrev, p.headshot_url, n.fa_status, n.age,
+    c.cap_hit AS current_cap_hit, n.deserved_aav, n.deserved_term, n.likely_aav,
+    n.likely_term, n.likely_cap_pct, n.extension IS NOT NULL AS extended
+"""
+
+
+def _next_test(conn: psycopg.Connection, season_id: int) -> dict | None:
+    return conn.execute(
+        "SELECT * FROM model.next_contract_test WHERE season_id = %s", (season_id,)
+    ).fetchone()
+
+
+def _next_season_id(conn: psycopg.Connection, season_id: int | None) -> int | None:
+    if season_id:
+        return season_id
+    row = conn.execute("SELECT max(season_id) AS s FROM model.next_contract").fetchone()
+    return row["s"] if row else None
+
+
+def _likely(row: dict, show: bool) -> dict:
+    """Likely is public only once it beats the market fit (Q7); else experimental."""
+    if not show:
+        row = {**row, "likely_aav": None, "likely_term": None, "likely_cap_pct": None}
+    gap = None
+    if row["likely_aav"] is not None:
+        gap = row["deserved_aav"] - row["likely_aav"]
+    return {**row, "gap": gap}
+
+
+@router.get("/next-contracts", response_model=list[schemas.NextContractRow], tags=["model"])
+def next_contracts(
+    conn: Conn,
+    season_id: int | None = None,
+    status: str | None = Query(None, pattern="^(RFA|UFA)$"),
+    position: str | None = Query(None, pattern="^(F|D)$"),
+    order: str = Query("deserved", pattern="^(deserved|likely|gap|overpay)$"),
+    limit: int = Query(25, ge=1, le=200),
+    experimental: bool = False,
+):
+    """Upcoming RFAs and UFAs: the contract each deserves and the one he will likely get.
+    Players already extended are left out (Q8). The likely contract is shown only after
+    the comparables beat the market fit in the leave-one-out test, unless experimental."""
+    season_id = _next_season_id(conn, season_id)
+    if season_id is None:
+        return []
+    test = _next_test(conn, season_id)
+    show = experimental or bool(test and test["passed"])
+    sql = f"""
+        SELECT {NEXT_COLS}
+          FROM model.next_contract n
+          JOIN core.player p USING (player_id)
+          JOIN contracts.contract c USING (contract_id)
+         WHERE n.season_id = %(season_id)s AND n.extension IS NULL
+    """
+    params: dict = {"season_id": season_id, "limit": limit}
+    if status:
+        sql += " AND n.fa_status = %(status)s"
+        params["status"] = status
+    if position:
+        sql += " AND n.position_group = %(position)s"
+        params["position"] = position
+    if order in ("likely", "gap", "overpay") and not show:
+        order = "deserved"
+    sql += f" ORDER BY {NEXT_ORDER[order]}, n.player_id LIMIT %(limit)s"
+    return [_likely(r, show) for r in conn.execute(sql, params).fetchall()]
+
+
+@router.get("/next-contracts/test", response_model=schemas.NextContractTest | None, tags=["model"])
+def next_contract_test(conn: Conn, season_id: int | None = None):
+    """Q7: how well the comparables predict signed deals, against the market fit."""
+    season_id = _next_season_id(conn, season_id)
+    return _next_test(conn, season_id) if season_id else None
+
+
+@router.get(
+    "/players/{player_id}/next-contract",
+    response_model=schemas.PlayerNextContract | None,
+    tags=["model"],
+)
+def player_next_contract(
+    conn: Conn, player_id: int, season_id: int | None = None, experimental: bool = False
+):
+    """The player's next contract, if his contract ends after the valued season."""
+    if not _player_exists(conn, player_id):
+        raise HTTPException(404, "player not found")
+    season_id = _next_season_id(conn, season_id)
+    if season_id is None:
+        return None
+    row = conn.execute(
+        f"""
+        SELECT {NEXT_COLS}, n.season_id, n.deserved_by_term, n.deserved_years, n.comparables,
+               n.n_comparables, n.extension
+          FROM model.next_contract n
+          JOIN core.player p USING (player_id)
+          JOIN contracts.contract c USING (contract_id)
+         WHERE n.player_id = %s AND n.season_id = %s
+        """,
+        (player_id, season_id),
+    ).fetchone()
+    if row is None:
+        return None
+    test = _next_test(conn, season_id)
+    passed = bool(test and test["passed"])
+    out = _likely(row, passed or experimental)
+    if row["likely_aav"] is None:
+        out["likely_status"] = "none"
+    else:
+        out["likely_status"] = "public" if passed else "experimental"
+    if not (passed or experimental):
+        out["comparables"] = []
+    out["rfa_discount"] = out["gap"] if row["fa_status"] == "RFA" else None
+    return out
+
+
 def _scoped(expr: str, scope: str) -> str:
     """Wrap an aggregate for one scope: "s" = the current season only, "c" = the career."""
     return (

@@ -110,3 +110,34 @@
 .segmented button + button { border-left: 1px solid var(--border); }
 .segmented button.active { background: var(--ice); color: var(--bg, #0b1220); font-weight: 600; }
 .view-line { margin: 0.35rem 0 0.6rem; display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
+
+/* Next contract (Ville 2026-12-11): deserved vs likely for upcoming RFAs and UFAs. */
+.next-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin: 0.4rem 0 0.8rem; }
+.next-box {
+  display: flex; flex-direction: column; gap: 0.15rem; padding: 0.9rem 1rem;
+  border: 1px solid var(--border); border-radius: 12px; background: rgb(127 211 255 / 0.04);
+}
+.next-box.deserved { border-color: var(--border-strong); box-shadow: inset 3px 0 0 var(--ice); }
+.next-box.likely { box-shadow: inset 3px 0 0 var(--warn); }
+.next-box.pending { opacity: 0.75; box-shadow: none; border-style: dashed; }
+.next-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.next-aav { font-family: var(--display); font-size: 2.2rem; font-weight: 700; line-height: 1.05; }
+.next-term { font-size: 0.95rem; color: var(--text); }
+.next-gap { margin: 0 0 0.6rem; font-weight: 500; }
+.next-extended {
+  margin: 0 0 0.8rem; padding: 0.6rem 0.8rem; border-radius: 10px;
+  background: rgb(74 222 128 / 0.08); border: 1px solid rgb(74 222 128 / 0.3);
+}
+.next-sub { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 1rem 0 0.4rem; }
+.term-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
+.term-bars li { display: grid; grid-template-columns: 2.2rem 1fr 4.5rem; align-items: center; gap: 0.6rem; font-variant-numeric: tabular-nums; }
+.term-n { color: var(--muted); font-size: 0.85rem; }
+.term-bar { height: 0.55rem; border-radius: 99px; background: rgb(127 211 255 / 0.08); overflow: hidden; }
+.term-bar span { display: block; height: 100%; border-radius: inherit; background: rgb(127 211 255 / 0.35); }
+.term-bars li.best .term-bar span { background: var(--ice); box-shadow: 0 0 10px rgb(127 211 255 / 0.5); }
+.term-bars li.best .term-n, .term-bars li.best .term-aav { color: var(--text); font-weight: 600; }
+.term-aav { text-align: right; font-size: 0.9rem; }
+@media (max-width: 640px) {
+  .next-pair { grid-template-columns: 1fr; }
+  .next-aav { font-size: 1.8rem; }
+}

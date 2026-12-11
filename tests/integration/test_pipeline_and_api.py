@@ -48,6 +48,7 @@ def test_migrations_are_recorded(database_url):
         "0019_gar_build",
         "0020_game_feeds",
         "0021_skater_rapm",
+        "0022_next_contract",
     ]
 
 

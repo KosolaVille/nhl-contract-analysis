@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { getCached, getJson, useApi, type Contract, type Player, type PlayerValue, type SeasonRates, type Team } from "../api";
+import { getCached, getJson, useApi, type Contract, type Player, type PlayerNextContract, type PlayerValue, type SeasonRates, type Team } from "../api";
+import { NextContractCard } from "../components/NextContractCard";
 import { TeamLogo } from "../components/TeamLogo";
 import { CategoryBadge } from "../components/ValueTable";
 import { accentColor } from "../data/teamInfo";
@@ -22,6 +23,7 @@ export function PlayerPage() {
   const rates = useApi(`r:${id}`, () => getJson<SeasonRates[]>(`/players/${id}/season-rates`));
   const value = useApi(`v:${id}`, () => getJson<PlayerValue>(`/players/${id}/value`));
   const teams = useApi("teams", () => getCached<Team[]>("/teams"));
+  const next = useApi(`n:${id}`, () => getJson<PlayerNextContract | null>(`/players/${id}/next-contract`));
 
   if (!player.data) return <PageSkeleton loading={player.loading} error={player.error} />;
   const p = player.data;
@@ -96,6 +98,8 @@ export function PlayerPage() {
           <section className="card"><h2>Contract value</h2><Status loading={value.loading} error={value.error} /></section>
         )}
       </div>
+
+      {next.data && <NextContractCard n={next.data} />}
 
       {value.data && <BreakEvenTable v={value.data} />}
 

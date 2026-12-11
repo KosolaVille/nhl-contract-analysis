@@ -19,6 +19,7 @@ from nhl_model.features import (
     previous_seasons,
 )
 from nhl_model.gar import COMPONENTS, GarRow, SituationRow, SkaterSeason
+from nhl_model.next_contract import SHOWN, LooTest, NextContract
 from nhl_model.rapm import EventIn, GameIn, ShiftIn, ShotIn
 from nhl_model.valuation import Z90, Market, Projection, ToDate, Valuation, WholeContract
 
@@ -310,7 +311,7 @@ def load_contracts(conn: psycopg.Connection) -> list[dict]:
     """Approved, non-voided contracts."""
     return conn.execute(
         """SELECT contract_id, player_id, signing_date, start_season, length_years,
-                  cap_hit, signing_status, years
+                  cap_hit, signing_status, expiry_status, years
              FROM contracts.contract WHERE status <> 'voided'"""
     ).fetchall()
 
@@ -737,3 +738,134 @@ def load_rapm(conn: psycopg.Connection) -> dict[int, dict[int, tuple[float, floa
     for r in conn.execute("SELECT player_id, season_id, xgf60, xga60 FROM model.skater_rapm"):
         out[r["season_id"]][r["player_id"]] = (float(r["xgf60"]), float(r["xga60"]))
     return dict(out)
+
+
+def load_box(conn: psycopg.Connection) -> dict[tuple[int, int], tuple[int, float, float]]:
+    """(player_id, season_id) -> (games, points, toi_sec), regular season box score."""
+    rows = conn.execute(
+        """SELECT player_id, season_id, games_played, points, toi_sec
+             FROM core.nhl_skater_season
+            WHERE game_type = 2 AND games_played > 0"""
+    ).fetchall()
+    return {
+        (r["player_id"], r["season_id"]): (
+            int(r["games_played"]),
+            float(r["points"] or 0),
+            float(r["toi_sec"] or 0),
+        )
+        for r in rows
+    }
+
+
+def save_next_contracts(
+    conn: psycopg.Connection, season_id: int, rows: list[NextContract], test: LooTest | None
+) -> int:
+    """Replace the season's next-contract predictions and their test (Q1-Q8, 2026-12-11)."""
+    ids = sorted(
+        {n.player_id for n in rows}
+        | {nb.deal.player_id for n in rows if n.likely for nb in n.likely.neighbours}
+    )
+    names = {
+        r["player_id"]: f"{r['first_name']} {r['last_name']}"
+        for r in conn.execute(
+            "SELECT player_id, first_name, last_name FROM core.player WHERE player_id = ANY(%s)",
+            (ids,),
+        ).fetchall()
+    }
+    conn.execute("DELETE FROM model.next_contract WHERE season_id = %s", (season_id,))
+    with conn.cursor() as cur:
+        cur.executemany(
+            """INSERT INTO model.next_contract
+                   (player_id, season_id, contract_id, position_group, fa_status, age,
+                    deserved_aav, deserved_term, deserved_by_term, deserved_years,
+                    likely_aav, likely_term, likely_cap_pct, comparables, n_comparables,
+                    extension)
+               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
+            [
+                (
+                    n.player_id,
+                    season_id,
+                    n.contract_id,
+                    n.position_group,
+                    n.status,
+                    n.age,
+                    round(n.deserved.aav),
+                    n.deserved.best_term,
+                    Jsonb(
+                        [
+                            {"term": t, "aav": round(a)}
+                            for t, a in sorted(n.deserved.aav_by_term.items())
+                        ]
+                    ),
+                    Jsonb(
+                        [
+                            {
+                                "season_id": y.season_id,
+                                "cap": round(y.cap),
+                                "gar": round(y.gar, 2),
+                                "value": round(y.value),
+                            }
+                            for y in n.deserved.years
+                        ]
+                    ),
+                    round(n.likely.aav) if n.likely else None,
+                    n.likely.term if n.likely else None,
+                    round(n.likely.cap_pct, 5) if n.likely else None,
+                    Jsonb(
+                        [
+                            {
+                                "player_id": nb.deal.player_id,
+                                "name": names.get(nb.deal.player_id),
+                                "signing_season": nb.deal.signing_season,
+                                "status": nb.deal.status,
+                                "age": round(nb.deal.age, 1),
+                                "cap_hit": round(nb.deal.cap_hit),
+                                "cap_pct": round(nb.deal.cap_pct, 5),
+                                "aav_now": round(nb.deal.cap_pct * n.likely.aav / n.likely.cap_pct)
+                                if n.likely.cap_pct
+                                else round(nb.deal.cap_hit),
+                                "term": nb.deal.term,
+                                "points_per82": round(nb.deal.platform.points_per82, 1),
+                                "toi_per_game": round(nb.deal.platform.toi_per_game, 1),
+                                "similarity": round(nb.weight, 3),
+                            }
+                            for nb in n.likely.neighbours[:SHOWN]
+                        ]
+                        if n.likely
+                        else []
+                    ),
+                    len(n.likely.neighbours) if n.likely else 0,
+                    Jsonb(
+                        {
+                            "contract_id": n.extension.contract_id,
+                            "cap_hit": round(n.extension.cap_hit),
+                            "term": n.extension.term,
+                            "cap_pct": round(n.extension.cap_pct, 5),
+                        }
+                    )
+                    if n.extension
+                    else None,
+                )
+                for n in rows
+            ],
+        )
+    if test is not None:
+        conn.execute(
+            """INSERT INTO model.next_contract_test
+                   (season_id, n_deals, mae_comparables, mae_market, passed, by_group)
+               VALUES (%s, %s, %s, %s, %s, %s)
+               ON CONFLICT (season_id) DO UPDATE SET n_deals = EXCLUDED.n_deals,
+                   mae_comparables = EXCLUDED.mae_comparables,
+                   mae_market = EXCLUDED.mae_market, passed = EXCLUDED.passed,
+                   by_group = EXCLUDED.by_group, built_at = now()""",
+            (
+                season_id,
+                test.n,
+                round(test.mae_comparables, 5),
+                round(test.mae_market, 5),
+                test.passed,
+                Jsonb({g: [n, round(a, 5), round(b, 5)] for g, (n, a, b) in test.by_group.items()}),
+            ),
+        )
+    conn.commit()
+    return len(rows)
