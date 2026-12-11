@@ -205,6 +205,34 @@ export interface ModelInfo {
   price_pct: string;
 }
 
+/** Regular-season NHL totals: skaters fill the skater fields, goalies the goalie fields. */
+export interface CardStats {
+  games_played: number | null;
+  goals: number | null;
+  assists: number | null;
+  points: number | null;
+  plus_minus: number | null;
+  toi_per_game_sec: string | null;
+  points_per_60: string | null;
+  wins: number | null;
+  shutouts: number | null;
+  save_pct: string | null;
+  goals_against_avg: string | null;
+}
+export interface PlayerCard extends PlayerSummary {
+  sweater_number: number | null;
+  season_id: number;
+  season: CardStats;
+  career: CardStats;
+  cap_hit: string | null;
+  end_season: number | null;
+  signing_status: string | null;
+  expiry_status: string | null;
+  value: string | null;
+  surplus: string | null;
+  category: Category | null;
+}
+
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
     super(message);
