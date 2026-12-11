@@ -2,6 +2,8 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
+import { CardsPage } from "./pages/CardsPage";
+import { ComparePage } from "./pages/ComparePage";
 import { Home } from "./pages/Home";
 import { MethodologyPage } from "./pages/MethodologyPage";
 import { NotFound } from "./pages/NotFound";
@@ -19,6 +21,7 @@ import "./styles.css";
 import "./polish.css";
 import "./theme.css";
 import "./values.css";
+import "./cards.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -30,6 +33,8 @@ createRoot(document.getElementById("root")!).render(
           <Route path="teams" element={<TeamsPage />} />
           <Route path="teams/:abbrev" element={<TeamPage />} />
           <Route path="standings" element={<StandingsPage />} />
+          <Route path="compare" element={<ComparePage />} />
+          <Route path="cards" element={<CardsPage />} />
           <Route path="methodology" element={<MethodologyPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>

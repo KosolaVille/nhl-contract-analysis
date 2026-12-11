@@ -69,6 +69,30 @@ def client(make_database, reader_url_for):
             """INSERT INTO core.nhl_skater_season (player_id, season_id, game_type, games_played,
                    goals, assists, points, toi_sec) VALUES (1, 20262027, 2, 30, 5, 5, 10, 28800)"""
         )
+        # Card data: roster numbers and per-stint NHL stats (player 1 was traded mid-2025-26).
+        for pid, num in ((1, 91), (2, 44), (4, 35)):
+            conn.execute(
+                """INSERT INTO core.roster_entry (season_id, team_abbrev, player_id,
+                       sweater_number) VALUES (20262027, 'TOR', %s, %s)""",
+                (pid, num),
+            )
+        conn.cursor().executemany(
+            """INSERT INTO core.skater_season_stats (player_id, season_id, game_type, league,
+                   sequence, games_played, goals, assists, points, plus_minus, toi_per_game_sec)
+               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
+            [
+                (1, 20252026, 2, "NHL", 1, 40, 10, 20, 30, 5, 1200),
+                (1, 20252026, 2, "NHL", 2, 40, 10, 10, 20, -1, 1200),
+                (1, 20252026, 3, "NHL", 3, 10, 5, 5, 10, 2, 1200),  # playoffs: left out
+                (1, 20262027, 2, "NHL", 1, 30, 5, 5, 10, 3, 960),
+                (1, 20242025, 2, "AHL", 1, 70, 40, 40, 80, 0, None),  # minors: left out
+            ],
+        )
+        conn.execute(
+            """INSERT INTO core.goalie_season_stats (player_id, season_id, game_type, league,
+                   sequence, games_played, wins, shutouts, shots_against, goals_against, toi_sec)
+               VALUES (4, 20262027, 2, 'NHL', 1, 10, 6, 1, 300, 24, 36000)"""
+        )
         progress = season_progress(conn, 20262027)
         assert progress == pytest.approx(0.4)
         r = run(load_gar(conn), load_contracts(conn), load_caps(conn), 20262027, progress=progress)
@@ -187,3 +211,38 @@ def test_whole_contract_view_covers_played_and_remaining_seasons(client):
     rows = client.get("/api/v1/values", params={"view": "contract"}).json()
     assert [r["last_name"] for r in rows][0] == "Cheap"
     assert len(rows) == 3
+
+
+def test_player_cards_combine_stats_contract_and_value(client):
+    cards = {c["last_name"]: c for c in client.get("/api/v1/cards").json()}
+    assert set(cards) == {"Cheap", "Fair", "Pricey", "Goalie", "Rookie"}
+    cheap = cards["Cheap"]
+    assert cheap["sweater_number"] == 91 and cheap["season_id"] == 20262027
+    assert cheap["season"]["points"] == 10 and cheap["season"]["games_played"] == 30
+    assert float(cheap["season"]["toi_per_game_sec"]) == 960
+    assert float(cheap["season"]["points_per_60"]) == pytest.approx(
+        10 * 3600 / (30 * 960), abs=1e-3
+    )
+    # Career = regular-season NHL stints summed: 2025-26 (two teams) + 2026-27.
+    assert cheap["career"]["games_played"] == 110 and cheap["career"]["points"] == 60
+    assert cheap["career"]["plus_minus"] == 7
+    assert float(cheap["cap_hit"]) == 1_000_000 and cheap["end_season"] == 20272028
+    assert cheap["category"] is not None and float(cheap["surplus"]) > 0
+    goalie = cards["Goalie"]
+    assert goalie["season"]["wins"] == 6 and goalie["season"]["points"] is None
+    assert float(goalie["season"]["save_pct"]) == pytest.approx(0.92)
+    assert float(goalie["season"]["goals_against_avg"]) == pytest.approx(2.4)
+    assert goalie["category"] is None  # goalies are not valued yet
+    assert cards["Rookie"]["season"]["games_played"] is None
+
+
+def test_player_cards_filters(client):
+    names = [c["last_name"] for c in client.get("/api/v1/cards").json()]
+    assert names[0] == "Cheap"  # most points first
+    ids = client.get("/api/v1/cards", params={"ids": "2,4"}).json()
+    assert {c["player_id"] for c in ids} == {2, 4}
+    assert [
+        c["last_name"] for c in client.get("/api/v1/cards", params={"position": "G"}).json()
+    ] == ["Goalie"]
+    assert client.get("/api/v1/cards", params={"team": "BOS"}).json() == []
+    assert client.get("/api/v1/cards", params={"ids": "1,2,3,4,5"}).status_code == 422

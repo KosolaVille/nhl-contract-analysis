@@ -1,0 +1,299 @@
+/* Player cards (/cards deck, compare page). Sizes are in em of the card's own font size,
+   which follows --card-w, so one card scales as a whole. */
+
+.pcard {
+  --card-w: 300px;
+  --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; --glare: 0;
+  width: var(--card-w);
+  aspect-ratio: 5 / 7;
+  font-size: calc(var(--card-w) / 20);
+  perspective: 1200px;
+  flex: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pcard-inner {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--flip, 0deg)));
+  transition: transform 0.7s var(--ease-out, ease);
+  border-radius: 0.9em;
+  outline: none;
+  cursor: default;
+}
+.pcard.is-live .pcard-inner { cursor: pointer; }
+.pcard.is-live:hover .pcard-inner { transition: transform 0.12s linear; }
+.pcard.is-flipped { --flip: 180deg; }
+.pcard.is-flipped:hover .pcard-inner { transition: transform 0.7s var(--ease-out, ease); }
+.pcard-inner:focus-visible { box-shadow: 0 0 0 3px var(--ice); }
+
+.pcard-face {
+  position: absolute; inset: 0; overflow: hidden;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; isolation: isolate;
+  border-radius: 0.9em;
+  /* The frame: a bevelled border in the rarity colour around a dark card stock. */
+  padding: 0.45em;
+  background:
+    linear-gradient(#0a1626, #0a1626) padding-box,
+    var(--frame, linear-gradient(150deg, #9fb8d4, #3b5778 45%, #9fb8d4)) border-box;
+  border: 0.32em solid transparent;
+  box-shadow:
+    0 1.6em 3em -1.2em rgb(0 0 0 / 0.9),
+    0 0 2.4em -0.8em color-mix(in srgb, var(--team) 70%, transparent);
+  display: flex; flex-direction: column;
+}
+.pcard-back { transform: rotateY(180deg); }
+
+/* --- Front ------------------------------------------------------------------------- */
+.pcard-photo {
+  position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden;
+  border-radius: 0.5em 0.5em 0 0;
+  background:
+    radial-gradient(120% 90% at 50% 10%, color-mix(in srgb, var(--team-1) 85%, #fff 8%), color-mix(in srgb, var(--team-1) 55%, #02060c) 70%),
+    var(--team-1);
+  isolation: isolate;
+}
+.pcard-stripes {
+  position: absolute; inset: 0; z-index: -1;
+  background: repeating-linear-gradient(115deg, transparent 0 1.1em, color-mix(in srgb, var(--team-2) 22%, transparent) 1.1em 1.35em);
+  mask-image: linear-gradient(200deg, #000 10%, transparent 65%);
+}
+.pcard-watermark {
+  position: absolute; z-index: -1; width: 95%; right: -28%; bottom: -12%;
+  opacity: 0.16; transform: rotate(-12deg); filter: saturate(0.6);
+}
+.pcard-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.photo-action .pcard-img { object-position: 50% 28%; }
+.photo-commons .pcard-img { object-position: 50% 22%; }
+/* The headshot is a transparent cut-out bust: stand it on the plate, large. */
+.photo-headshot .pcard-img {
+  inset: auto 0 0 auto; left: 50%; width: auto; height: 92%; transform: translateX(-50%);
+  object-fit: contain; filter: drop-shadow(0 0.6em 1em rgb(0 0 0 / 0.55));
+}
+.photo-action::after, .photo-commons::after, .photo-headshot::after {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 30%;
+  background: linear-gradient(transparent, rgb(6 14 26 / 0.85));
+}
+.photo-loading::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.08) 50%, transparent 70%) -100% 0 / 200% 100%;
+  animation: pcard-shimmer 1.4s linear infinite;
+}
+@keyframes pcard-shimmer { to { background-position: 100% 0; } }
+.pcard-initials {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: var(--display); font-weight: 700; font-size: 6em; color: rgb(255 255 255 / 0.18);
+}
+.pcard-number {
+  position: absolute; top: 0.25em; left: 0.45em; z-index: 2;
+  font-family: var(--display); font-weight: 700; font-size: 2.6em; line-height: 1;
+  color: #fff; text-shadow: 0 0.06em 0.3em rgb(0 0 0 / 0.6);
+}
+.pcard-logo {
+  position: absolute; top: 0.5em; right: 0.5em; z-index: 2; width: 2.6em; height: 2.6em;
+  object-fit: contain; filter: drop-shadow(0 0.1em 0.3em rgb(0 0 0 / 0.6));
+}
+.pcard-logo.team-logo-fallback { display: grid; place-items: center; font-weight: 700; font-size: 0.9em; }
+.pcard-pos {
+  position: absolute; left: 0.6em; top: 3.55em; z-index: 2;
+  padding: 0.1em 0.45em; border-radius: 0.3em;
+  font-family: var(--display); font-weight: 700; font-size: 0.85em; letter-spacing: 0.08em;
+  background: rgb(6 14 26 / 0.6); color: #fff; border: 1px solid rgb(255 255 255 / 0.25);
+}
+
+.pcard-plate {
+  position: relative; z-index: 2; margin: -1.5em -0.1em 0; padding: 0.35em 0.8em 0.3em;
+  display: flex; flex-direction: column; line-height: 1;
+  background: linear-gradient(100deg, var(--team-1), color-mix(in srgb, var(--team-1) 60%, #02060c));
+  clip-path: polygon(0 0.55em, 100% 0, 100% 100%, 0 100%);
+  border-bottom: 0.14em solid var(--team-2);
+}
+.pcard-first { font-size: 0.8em; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(255 255 255 / 0.8); padding-top: 0.5em; }
+.pcard-last {
+  font-family: var(--display); font-weight: 700; font-size: 1.95em; text-transform: uppercase; letter-spacing: 0.02em;
+  color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pcard-stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0.45em 0.2em 0.2em; gap: 0.2em; }
+.pcard-stats div { text-align: center; }
+.pcard-stats dt { font-size: 0.62em; letter-spacing: 0.14em; color: var(--muted); }
+.pcard-stats dd { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.45em; line-height: 1.1; color: var(--text); font-variant-numeric: tabular-nums; }
+.pcard-foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.4em;
+  padding: 0.35em 0.4em 0.1em; border-top: 1px solid rgb(255 255 255 / 0.08); font-size: 0.82em;
+}
+.pcard-foot small { color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.8em; margin-right: 0.25em; }
+.pcard-foot > span:first-child { font-weight: 600; }
+.pcard-cat, .pcard-season {
+  padding: 0.12em 0.55em; border-radius: 999px; font-weight: 700; font-size: 0.85em;
+  color: var(--rare-ink, #0a1626); background: var(--rare, #9fb8d4);
+}
+.pcard-season { background: rgb(255 255 255 / 0.08); color: var(--muted); font-weight: 600; }
+
+/* Glare follows the pointer; foil only on the shinier finishes. */
+.pcard-glare {
+  position: absolute; inset: 0; pointer-events: none; z-index: 5; opacity: calc(var(--glare) * 0.9);
+  background: radial-gradient(circle at var(--mx) var(--my), rgb(255 255 255 / 0.3), transparent 45%);
+  mix-blend-mode: overlay; transition: opacity 0.3s;
+}
+.pcard-foil { display: none; }
+
+/* --- Finishes by the model's verdict ----------------------------------------------- */
+.finish-holo {
+  --frame: linear-gradient(135deg, #fff3b0, #e0a526 25%, #fff6c9 45%, #b8860b 70%, #ffe27a);
+  --rare: linear-gradient(90deg, #ffe27a, #f5b82e); --rare-ink: #2a1a00;
+}
+.finish-holo .pcard-foil {
+  display: block; position: absolute; inset: 0; pointer-events: none; z-index: 4; mix-blend-mode: color-dodge;
+  opacity: calc(0.22 + var(--glare) * 0.3);
+  background:
+    repeating-linear-gradient(115deg, #ff6b6b 0%, #ffd93d 7%, #6bff95 14%, #4dc3ff 21%, #c77dff 28%, #ff6b6b 35%)
+      calc(var(--mx) * 0.6) calc(var(--my) * 0.6) / 220% 220%;
+  mask-image: linear-gradient(transparent 0%, #000 50%, #000 100%);
+  animation: pcard-holo 6s linear infinite;
+}
+@keyframes pcard-holo { to { background-position: 220% 220%; } }
+.finish-holo .pcard-face { box-shadow: 0 1.6em 3em -1.2em rgb(0 0 0 / 0.9), 0 0 2.6em -0.6em rgb(255 210 90 / 0.55); }
+.finish-foil { --frame: linear-gradient(135deg, #e6fbff, #7fd3ff 30%, #f4feff 50%, #4aa3d8 75%, #d8f6ff); --rare: #7fd3ff; }
+.finish-foil .pcard-foil {
+  display: block; position: absolute; inset: 0; pointer-events: none; z-index: 4; mix-blend-mode: soft-light;
+  opacity: calc(var(--glare) * 0.6);
+  background: linear-gradient(115deg, transparent 30%, rgb(200 240 255 / 0.9) 48%, transparent 66%) var(--mx) 0 / 250% 100%;
+}
+.finish-base { --frame: linear-gradient(150deg, color-mix(in srgb, var(--team) 80%, #fff), color-mix(in srgb, var(--team) 60%, #000) 50%, color-mix(in srgb, var(--team) 80%, #fff)); --rare: #9fb8d4; }
+.finish-worn { --frame: linear-gradient(150deg, #c98a4a, #6b4422 50%, #c98a4a); --rare: #fbbf24; }
+.finish-faded { --frame: linear-gradient(150deg, #7b8794, #3a434d 50%, #7b8794); --rare: #f87171; }
+.finish-faded .pcard-photo { filter: grayscale(0.55) contrast(0.95); }
+.finish-plain { --frame: linear-gradient(150deg, #5d7899, #24384f 50%, #5d7899); }
+
+/* --- Back -------------------------------------------------------------------------- */
+.pcard-back {
+  gap: 0.55em; padding: 0.9em 0.95em 0.7em;
+  background:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.025) 0 0.5em, transparent 0.5em 1em) padding-box,
+    radial-gradient(120% 70% at 100% 0%, color-mix(in srgb, var(--team-1) 55%, #0a1626), #0a1626 70%) padding-box,
+    var(--frame, #5d7899) border-box;
+  font-size: 0.86em;
+}
+.pcard-back-head { display: flex; align-items: center; gap: 0.6em; padding-bottom: 0.5em; border-bottom: 1px solid rgb(255 255 255 / 0.1); }
+.pcard-back-num {
+  flex: none; width: 2.3em; height: 2.3em; display: grid; place-items: center; border-radius: 0.4em;
+  font-family: var(--display); font-weight: 700; font-size: 1.5em; color: #fff;
+  background: var(--team-1); border: 0.12em solid var(--team-2);
+}
+.pcard-back-head strong { display: block; font-family: var(--display); font-size: 1.5em; text-transform: uppercase; line-height: 1.05; }
+.pcard-back-head span { color: var(--muted); font-size: 0.9em; }
+.pcard-kv { display: grid; grid-template-columns: auto 1fr; gap: 0.25em 0.8em; margin: 0; }
+.pcard-kv dt { color: var(--muted); font-size: 0.92em; }
+.pcard-kv dd { margin: 0; text-align: right; font-weight: 600; }
+.pcard-kv .pos { color: var(--good); }
+.pcard-kv .neg { color: var(--bad); }
+.pcard-lines { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.95em; }
+.pcard-lines th, .pcard-lines td { padding: 0.3em 0.2em; text-align: right; border-bottom: 1px solid rgb(255 255 255 / 0.07); }
+.pcard-lines thead th { color: var(--muted); font-weight: 600; font-size: 0.85em; letter-spacing: 0.06em; }
+.pcard-lines tbody th { text-align: left; font-weight: 600; color: var(--muted); }
+.pcard-back-links { display: flex; gap: 0.5em; margin-top: auto; }
+.pcard-back-links a {
+  flex: 1; text-align: center; padding: 0.45em; border-radius: 999px; font-weight: 600;
+  background: rgb(127 211 255 / 0.1); border: 1px solid var(--border-strong); color: var(--text);
+}
+.pcard-back-links a:hover { background: rgb(127 211 255 / 0.2); text-decoration: none; }
+.pcard-credit { margin: 0; min-height: 1.2em; font-size: 0.78em; color: var(--muted); line-height: 1.3; }
+.pcard-credit a { color: inherit; text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pcard-inner { transition: none !important; }
+  .finish-holo .pcard-foil, .photo-loading::before { animation: none; }
+}
+
+/* --- /cards deck --------------------------------------------------------------------- */
+.deck-page .page-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
+.deck-stage {
+  --card-w: min(320px, 78vw);
+  position: relative; height: calc(var(--card-w) * 1.4 + 3rem); margin: 0.5rem auto 0;
+  display: grid; place-items: center; overflow: hidden; touch-action: pan-y;
+  outline: none;
+}
+.deck-stage::before {
+  content: ""; position: absolute; inset: auto 10% 0.6rem; height: 2.4rem; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent);
+}
+.deck-slot {
+  position: absolute; left: 50%; top: 1rem;
+  transform:
+    translateX(calc(-50% + var(--off) * var(--card-w) * 0.62 + var(--drag, 0px)))
+    translateZ(0) scale(calc(1 - min(var(--abs), 3) * 0.13))
+    rotateY(calc(var(--off) * -18deg)) rotateZ(calc(var(--off) * 2deg));
+  transition: transform 0.55s var(--ease-out, ease), opacity 0.4s, filter 0.4s;
+  z-index: calc(10 - var(--abs));
+  opacity: calc(1 - var(--abs) * 0.22);
+  filter: brightness(calc(1 - var(--abs) * 0.18));
+}
+.deck-slot .pcard { --card-w: inherit; width: var(--card-w); }
+.deck-stage.is-dragging .deck-slot { transition: none; }
+.deck-slot.is-side { cursor: pointer; }
+.deck-slot.is-side .pcard-inner { pointer-events: none; }
+.deck-controls { display: flex; align-items: center; justify-content: center; gap: 0.9rem; margin: 0.4rem 0 0.2rem; }
+.deck-btn {
+  width: 2.8rem; height: 2.8rem; border-radius: 50%; display: grid; place-items: center; font-size: 1.2rem;
+  background: var(--panel); border: 1px solid var(--border-strong); color: var(--text); cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+.deck-btn:hover:not(:disabled) { background: rgb(127 211 255 / 0.14); transform: translateY(-1px); }
+.deck-btn:disabled { opacity: 0.35; cursor: default; }
+.deck-count { min-width: 7.5rem; text-align: center; font-variant-numeric: tabular-nums; color: var(--muted); }
+.deck-count strong { color: var(--text); font-family: var(--display); font-size: 1.3rem; }
+.deck-scrub { display: block; width: min(560px, 100%); margin: 0.6rem auto 0; accent-color: var(--ice); }
+.deck-hint { text-align: center; color: var(--muted); font-size: 0.85rem; margin: 0.4rem 0 0; }
+.deck-hint kbd { font: inherit; padding: 0 0.35em; border: 1px solid var(--border-strong); border-radius: 4px; }
+.deck-actions { display: flex; justify-content: center; gap: 0.6rem; margin-top: 0.9rem; flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .deck-slot { transform: translateX(calc(-50% + var(--off) * var(--card-w) * 0.85 + var(--drag, 0px))) scale(calc(1 - min(var(--abs), 3) * 0.1)); }
+}
+
+/* --- /compare ------------------------------------------------------------------------ */
+.compare-pick { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.compare-pick .search { flex: 1 1 260px; max-width: 420px; }
+.compare-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.compare-chip {
+  display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.25rem 0.35rem 0.25rem 0.3rem; border-radius: 999px;
+  background: rgb(255 255 255 / 0.05); border: 1px solid var(--border); font-size: 0.9rem;
+}
+.compare-chip .row-avatar { width: 26px; height: 26px; }
+.compare-chip button {
+  width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center;
+  background: rgb(255 255 255 / 0.08); color: var(--muted); font-size: 0.95rem; line-height: 1;
+}
+.compare-chip button:hover { background: rgb(248 113 113 / 0.25); color: #fff; }
+.compare-note { color: var(--warn); font-size: 0.88rem; margin: 0.5rem 0 0; }
+.compare-cards {
+  --card-w: 250px;
+  display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1rem; justify-items: center;
+  margin: 1.2rem 0 1rem;
+}
+.compare-cards .pcard { --card-w: inherit; }
+.compare-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.compare-table th, .compare-table td { padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.compare-table thead th { font-family: var(--display); font-size: 1.05rem; text-align: left; }
+.compare-table thead th a { color: var(--text); }
+.compare-table tbody th { text-align: left; font-weight: 600; color: var(--muted); width: 22%; font-size: 0.9rem; }
+.compare-table tbody th abbr { text-decoration: none; border-bottom: 1px dotted var(--muted); cursor: help; }
+.cmp-cell { display: flex; flex-direction: column; gap: 0.3rem; }
+.cmp-val { font-variant-numeric: tabular-nums; font-weight: 600; display: flex; align-items: center; gap: 0.35rem; }
+.cmp-bar { height: 6px; border-radius: 3px; background: rgb(255 255 255 / 0.06); overflow: hidden; }
+.cmp-bar span { display: block; height: 100%; border-radius: 3px; background: color-mix(in srgb, var(--team, var(--ice)) 70%, #fff 10%); opacity: 0.55; transition: width 0.5s var(--ease-out, ease); }
+.cmp-lead .cmp-val { color: #fff; }
+.cmp-lead .cmp-bar span { opacity: 1; box-shadow: 0 0 10px color-mix(in srgb, var(--team, var(--ice)) 70%, transparent); }
+.cmp-lead .cmp-val::after {
+  content: "▲"; font-size: 0.65rem; color: var(--good);
+}
+.cmp-neg .cmp-bar span { background: var(--bad); }
+.compare-empty { display: grid; gap: 1rem; justify-items: center; text-align: center; padding: 2rem 1rem; }
+.compare-empty .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
+@media (max-width: 760px) {
+  .compare-cards { --card-w: min(150px, calc((100vw - 3rem) / var(--n))); gap: 0.5rem; }
+  .compare-table th, .compare-table td { padding: 0.5rem 0.35rem; font-size: 0.85rem; }
+  .compare-table tbody th { width: 28%; }
+}
+.player-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.6rem; }
+.deck-actions .btn-link, .compare-empty .btn-link, .player-actions .btn-link { margin-left: 0; padding: 0.4rem 0.9rem; font-size: 0.88rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

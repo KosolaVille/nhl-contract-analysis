@@ -5,6 +5,8 @@ import { getCached, type Player, type Team } from "../api";
 const SITE = "NHL Contract Analysis";
 const STATIC: Record<string, string> = {
   "/teams": "Teams",
+  "/cards": "Player cards",
+  "/compare": "Compare players",
   "/standings": "Standings",
   "/methodology": "How the model works",
 };
