@@ -13,7 +13,6 @@ import io
 import zipfile
 from dataclasses import dataclass
 from typing import Any
-from urllib.parse import quote
 
 PERIOD_SEC = 1200
 SHIFT_TYPE_CODE = 517  # shift charts list goals too (typeCode 505); only shifts are kept
@@ -47,9 +46,17 @@ def game_type_of(game_id: int) -> int:
 
 
 # ---------------------------------------------------------------- game list
-def games_endpoint(season_id: int, game_type: int = 2) -> str:
-    exp = quote(f"season={season_id} and gameType={game_type}", safe="=")
-    return f"/stats/rest/en/game?limit=-1&cayenneExp={exp}"
+# The stats REST game list (/stats/rest/en/game) answers "Invalid filter" since
+# 2026-12-11, so games come from the web API's weekly schedule: /schedule/{date} returns
+# the week from that date (gameWeek) and nextStartDate.
+def schedule_endpoint(day: str) -> str:
+    return f"/schedule/{day}"
+
+
+def season_window(season_id: int) -> tuple[str, str]:
+    """Dates that hold every game of a season (COVID seasons ran into the summer)."""
+    y = season_id // 10000
+    return f"{y}-09-01", f"{y + 1}-10-15"
 
 
 @dataclass(frozen=True)
@@ -62,26 +69,33 @@ class GameRef:
     away_team_id: int | None
 
 
-def parse_games(payload: dict[str, Any]) -> list[GameRef]:
-    out = []
-    for g in stats_rows(payload, "game list"):
-        gid = int(g["id"])
-        out.append(
-            GameRef(
-                game_id=gid,
-                season_id=int(g.get("season") or season_of_game(gid)),
-                game_type=int(g.get("gameType") or game_type_of(gid)),
-                game_date=g.get("gameDate"),
-                home_team_id=g.get("homeTeamId"),
-                away_team_id=g.get("visitingTeamId"),
+@dataclass(frozen=True)
+class ScheduleWeek:
+    games: list[GameRef]
+    next_start: str | None
+
+
+def parse_schedule_week(payload: dict[str, Any]) -> ScheduleWeek:
+    games = []
+    for day in payload.get("gameWeek", []):
+        for g in day.get("games", []):
+            gid = int(g["id"])
+            games.append(
+                GameRef(
+                    game_id=gid,
+                    season_id=int(g.get("season") or season_of_game(gid)),
+                    game_type=int(g.get("gameType") or game_type_of(gid)),
+                    game_date=day.get("date"),
+                    home_team_id=(g.get("homeTeam") or {}).get("id"),
+                    away_team_id=(g.get("awayTeam") or {}).get("id"),
+                )
             )
-        )
-    return sorted(out, key=lambda g: g.game_id)
+    return ScheduleWeek(games, payload.get("nextStartDate"))
 
 
 # ------------------------------------------------------------- shift charts
 def shifts_endpoint(game_id: int) -> str:
-    return f"/stats/rest/en/shiftcharts?limit=-1&cayenneExp=gameId={game_id}"
+    return f"/stats/rest/en/shiftcharts?cayenneExp=gameId={game_id}"
 
 
 @dataclass(frozen=True)

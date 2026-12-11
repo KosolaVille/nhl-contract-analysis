@@ -47,14 +47,16 @@ def _full_shift_chart() -> dict:
     return {"data": rows, "total": len(rows)}
 
 
+def _schedule() -> dict[str, dict]:
+    return {
+        gf.schedule_endpoint(day): _json(f"schedule_{day}.json")
+        for day in ("2024-09-01", "2024-10-08")
+    }
+
+
 def _sources(fail_second_game: bool = True) -> tuple[FixtureSource, FixtureSource]:
-    stats = FixtureSource(
-        {
-            gf.games_endpoint(SEASON): _json("stats_games_20242025.json"),
-            gf.shifts_endpoint(GAME): _full_shift_chart(),
-        }
-    )
-    web = FixtureSource({gf.pbp_endpoint(GAME): _json("pbp_2024020001.json")})
+    stats = FixtureSource({gf.shifts_endpoint(GAME): _full_shift_chart()})
+    web = FixtureSource({gf.pbp_endpoint(GAME): _json("pbp_2024020001.json"), **_schedule()})
     if not fail_second_game:
         stats.overrides[gf.shifts_endpoint(2024020002)] = {"data": [], "total": 0}
         web.overrides[gf.pbp_endpoint(2024020002)] = {"plays": []}
@@ -104,15 +106,16 @@ def test_game_feeds_load_and_resume(fresh_db):
         # games without data are not fetched again unless asked
         stats, web = _sources(fail_second_game=False)
         run_game_feeds(conn, stats, web, [SEASON], today=TODAY)
-        assert stats.calls == [gf.games_endpoint(SEASON)]
+        assert stats.calls == []
         run_game_feeds(conn, stats, web, [SEASON], today=TODAY, retry=True)
         assert gf.shifts_endpoint(2024020002) in stats.calls
 
 
 def test_game_feeds_all_failed_is_failed(fresh_db):
     with psycopg.connect(fresh_db, row_factory=dict_row) as conn:
-        stats = FixtureSource({gf.games_endpoint(SEASON): _json("stats_games_20242025.json")})
-        result = run_game_feeds(conn, stats, FixtureSource(), [SEASON], today=TODAY)
+        result = run_game_feeds(
+            conn, FixtureSource(), FixtureSource(_schedule()), [SEASON], today=TODAY
+        )
         assert result.status == "failed" and result.stats["games_failed"] == 2
         run = conn.execute(
             "SELECT status FROM ops.ingest_run WHERE run_id = %s", (result.run_id,)

@@ -1,0 +1,9 @@
+{"nextStartDate": "2025-10-20", "previousStartDate": "2024-10-01", "gameWeek": [
+  {"date": "2024-10-08", "dayAbbrev": "TUE", "numberOfGames": 2, "games": [
+    {"id": 2024020002, "season": 20242025, "gameType": 2, "gameState": "OFF", "homeTeam": {"id": 4, "abbrev": "PHI"}, "awayTeam": {"id": 7, "abbrev": "BUF"}},
+    {"id": 2024020001, "season": 20242025, "gameType": 2, "gameState": "OFF", "homeTeam": {"id": 10, "abbrev": "TOR"}, "awayTeam": {"id": 6, "abbrev": "BOS"}}
+  ]},
+  {"date": "2024-10-09", "dayAbbrev": "WED", "numberOfGames": 1, "games": [
+    {"id": 2023030411, "season": 20232024, "gameType": 3, "gameState": "OFF", "homeTeam": {"id": 13, "abbrev": "FLA"}, "awayTeam": {"id": 22, "abbrev": "EDM"}}
+  ]}
+]}

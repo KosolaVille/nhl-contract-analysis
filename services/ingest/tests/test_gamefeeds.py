@@ -35,23 +35,22 @@ def test_game_id_decodes_season_and_type():
 
 def test_endpoints():
     assert gf.shifts_endpoint(2024020001) == (
-        "/stats/rest/en/shiftcharts?limit=-1&cayenneExp=gameId=2024020001"
+        "/stats/rest/en/shiftcharts?cayenneExp=gameId=2024020001"
     )
     assert gf.pbp_endpoint(2024020001) == "/gamecenter/2024020001/play-by-play"
-    assert gf.games_endpoint(20242025) == (
-        "/stats/rest/en/game?limit=-1&cayenneExp=season=20242025%20and%20gameType=2"
-    )
+    assert gf.schedule_endpoint("2024-09-01") == "/schedule/2024-09-01"
+    assert gf.season_window(20202021) == ("2020-09-01", "2021-10-15")
     assert gf.moneypuck_shots_url(2024).endswith("/moneypuck/downloads/shots_2024.zip")
     assert gf.moneypuck_lines_path(2024) == (
         "/moneypuck/playerData/seasonSummary/2024/regular/lines.csv"
     )
 
 
-def test_game_list_is_sorted_with_home_and_away():
-    games = gf.parse_games(load("stats_games_20242025.json"))
-    assert [g.game_id for g in games] == [2024020001, 2024020002]
-    first = games[0]
-    assert (first.season_id, first.game_type) == (20242025, 2)
+def test_schedule_week_lists_games_with_date_and_teams():
+    week = gf.parse_schedule_week(load("schedule_2024-10-08.json"))
+    assert week.next_start == "2025-10-20"
+    first = next(g for g in week.games if g.game_id == 2024020001)
+    assert (first.season_id, first.game_type, first.game_date) == (20242025, 2, "2024-10-08")
     assert (first.home_team_id, first.away_team_id) == (10, 6)
 
 
@@ -166,3 +165,29 @@ def test_moneypuck_shot_without_ids_fails_loudly():
 def test_moneypuck_lines_fail_loudly_on_a_changed_format():
     with pytest.raises(ValueError, match="lineId"):
         gf.parse_moneypuck_lines("line_id,season,team,situation,icetime\n")
+
+
+class _Web:
+    def __init__(self, routes):
+        self.routes, self.calls = routes, []
+
+    def get(self, endpoint):
+        from nhl_ingest.client import ApiResponse
+
+        self.calls.append(endpoint)
+        return ApiResponse(endpoint, 200, self.routes[endpoint])
+
+
+def test_season_games_follow_the_weeks_and_keep_the_season():
+    from nhl_ingest.games import season_games
+
+    web = _Web(
+        {
+            "/schedule/2024-09-01": load("schedule_2024-09-01.json"),
+            "/schedule/2024-10-08": load("schedule_2024-10-08.json"),
+        }
+    )
+    games = season_games(web, 20242025)
+    # the 2023-24 playoff game on the page is left out; preseason stays (run filters type)
+    assert [g.game_id for g in games] == [2024010001, 2024020001, 2024020002]
+    assert web.calls == ["/schedule/2024-09-01", "/schedule/2024-10-08"]  # 2025-10-20 > window

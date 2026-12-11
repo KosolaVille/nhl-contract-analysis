@@ -72,7 +72,7 @@ machine; the cloud environment cannot reach these hosts.
 
 | Source | Endpoint | Table |
 | --- | --- | --- |
-| NHL stats REST | `/stats/rest/en/game?cayenneExp=season=... and gameType=2` | game list |
+| NHL web API | `/schedule/{date}` (week by week; the stats REST `game` list answers "Invalid filter" since 2026-12-11) | game list |
 | NHL stats REST | `/stats/rest/en/shiftcharts?cayenneExp=gameId=...` | `core.nhl_shift` |
 | NHL web API | `/gamecenter/{gameId}/play-by-play` | `core.nhl_pbp_event` |
 | MoneyPuck | `shots_{year}.zip` (linked from moneypuck.com/data.htm) | `core.moneypuck_shot` |
