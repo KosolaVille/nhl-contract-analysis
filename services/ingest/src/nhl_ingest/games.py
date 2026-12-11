@@ -106,6 +106,8 @@ def season_games(web: NhlSource, season_id: int) -> list[gf.GameRef]:
         if not week.next_start or week.next_start <= day or week.next_start > last:
             break
         day = week.next_start
+    else:
+        raise ValueError(f"schedule for {season_id} not done after {MAX_SCHEDULE_WEEKS} pages")
     if not seen:
         raise ValueError(f"no games in the schedule for {season_id}")
     return sorted(seen.values(), key=lambda g: g.game_id)
