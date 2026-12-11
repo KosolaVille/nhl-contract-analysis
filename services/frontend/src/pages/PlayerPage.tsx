@@ -60,10 +60,10 @@ export function PlayerPage() {
             {p.weight_kg ? ` · ${p.weight_kg} kg` : ""}
             {p.birth_country ? ` · ${[p.birth_city, p.birth_country].filter(Boolean).join(", ")}` : ""}
           </p>
-          <div className="player-actions">
+          {p.current_team_abbrev && <div className="player-actions">
             <Link className="btn-link" to={`/cards?at=${p.player_id}${p.current_team_abbrev ? `&team=${p.current_team_abbrev}` : ""}`}>View card</Link>
             <Link className="btn-link" to={`/compare?ids=${p.player_id}`}>Compare</Link>
-          </div>
+          </div>}
         </div>
         <dl className="hero-stats">
           <div><dt>Cap hit</dt><dd>{current ? money(current.cap_hit) : "–"}</dd></div>

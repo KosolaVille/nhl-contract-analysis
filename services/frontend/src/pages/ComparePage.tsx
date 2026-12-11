@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { getCached, getJson, useApi, type PlayerCard as Card, type PlayerSummary } from "../api";
 import { compareRows, isGoalie, parseIds, type Scope } from "../cards";
@@ -20,12 +20,24 @@ export function ComparePage() {
 
   const key = ids.join(",");
   const cards = useApi(key ? `cmp:${key}` : null, () => getJson<Card[]>("/cards", { ids: key }));
-  // Keep the visitor's order, not the API's.
-  const picked = useMemo(
-    () => ids.map((id) => cards.data?.find((c) => c.player_id === id)).filter((c): c is Card => Boolean(c)),
+  // Keep the visitor's order, not the API's. Goalies and skaters never share a table: a mixed
+  // link keeps the kind of the first player.
+  const picked = useMemo(() => {
+    const found = ids.map((id) => cards.data?.find((c) => c.player_id === id)).filter((c): c is Card => Boolean(c));
+    return found.filter((c) => isGoalie(c) === isGoalie(found[0]));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [cards.data, key],
-  );
+  }, [cards.data, key]);
+  // Ids the API did not return (not on a team now, or the other kind of player): drop them
+  // from the link so they do not take up a slot.
+  useEffect(() => {
+    if (!cards.data || cards.loading) return;
+    const keep = picked.map((c) => c.player_id);
+    if (keep.length !== ids.length) {
+      setNote(keep.length ? "Some players could not be compared: only current players, and goalies only with goalies." : "Only players currently on an NHL team can be compared.");
+      setIds(keep);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cards.data, cards.loading, key]);
   const rows = useMemo(() => compareRows(picked, scope), [picked, scope]);
 
   const setIds = (next: number[]) => {
@@ -38,6 +50,7 @@ export function ComparePage() {
     setNote(null);
     if (ids.includes(p.player_id)) return;
     if (ids.length >= MAX) return setNote(`Up to ${MAX} players at a time. Remove one first.`);
+    if (ids.length && cards.loading) return setNote("One moment, still loading the first pick.");
     if (picked.length && isGoalie(picked[0]) !== (p.position === "G")) {
       return setNote("Goalies are compared with goalies, skaters with skaters.");
     }

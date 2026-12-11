@@ -36,26 +36,45 @@ export function CardsPage() {
 
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
-  // Start at the player named in the URL (?at=), or keep the current one when filters change.
+  // A new deck (data loaded, filter or order changed) opens at the player named in the URL
+  // (?at=, from "View card"), otherwise at the top.
   useEffect(() => {
     if (!deck.length) return;
     const i = at ? deck.findIndex((c) => c.player_id === at) : -1;
     setIndex(i >= 0 ? i : 0);
+    setFlipped(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deck]);
 
   const go = useCallback(
     (i: number) => {
       if (!deck.length) return;
-      const next = Math.max(0, Math.min(deck.length - 1, i));
-      setIndex(next);
+      setIndex(Math.max(0, Math.min(deck.length - 1, i)));
       setFlipped(false);
-      const p = new URLSearchParams(params);
-      p.set("at", String(deck[next].player_id));
-      setParams(p, { replace: true, preventScrollReset: true });
     },
-    [deck, params, setParams],
+    [deck],
   );
+
+  // Once the deck stops moving (scrubbing fires many steps), remember the card in the URL and
+  // let the nearby cards look up their photos.
+  const [settled, setSettled] = useState(-1);
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setSettled(index);
+      const id = deck[index]?.player_id;
+      if (!id) return;
+      setParams(
+        (prev) => {
+          if (prev.get("at") === String(id)) return prev;
+          const p = new URLSearchParams(prev);
+          p.set("at", String(id));
+          return p;
+        },
+        { replace: true, preventScrollReset: true },
+      );
+    }, 250);
+    return () => clearTimeout(t);
+  }, [index, deck, setParams]);
 
   const setFilter = (key: string, value: string) => {
     const p = new URLSearchParams(params);
@@ -129,7 +148,7 @@ export function CardsPage() {
         <PlayerCard
           card={c}
           live={off === 0}
-          load={Math.abs(off) <= 2}
+          load={Math.abs(off) <= 2 && settled === index}
           flipped={off === 0 ? flipped : false}
           onFlip={off === 0 ? setFlipped : undefined}
         />

@@ -86,12 +86,15 @@ def client(make_database, reader_url_for):
                 (1, 20252026, 3, "NHL", 3, 10, 5, 5, 10, 2, 1200),  # playoffs: left out
                 (1, 20262027, 2, "NHL", 1, 30, 5, 5, 10, 3, 960),
                 (1, 20242025, 2, "AHL", 1, 70, 40, 40, 80, 0, None),  # minors: left out
+                (2, 20262027, 2, "NHL", 1, 10, 2, 3, 5, 0, 1200),
+                (2, 20262027, 2, "NHL", 2, 10, 1, 4, 5, 0, None),  # stint without TOI
             ],
         )
         conn.execute(
             """INSERT INTO core.goalie_season_stats (player_id, season_id, game_type, league,
                    sequence, games_played, wins, shutouts, shots_against, goals_against, toi_sec)
-               VALUES (4, 20262027, 2, 'NHL', 1, 10, 6, 1, 300, 24, 36000)"""
+               VALUES (4, 20262027, 2, 'NHL', 1, 10, 6, 1, 300, 24, 36000),
+                      (4, 20252026, 2, 'NHL', 1, 10, 4, 0, NULL, 30, 36000)"""
         )
         progress = season_progress(conn, 20262027)
         assert progress == pytest.approx(0.4)
@@ -233,6 +236,14 @@ def test_player_cards_combine_stats_contract_and_value(client):
     assert float(goalie["season"]["save_pct"]) == pytest.approx(0.92)
     assert float(goalie["season"]["goals_against_avg"]) == pytest.approx(2.4)
     assert goalie["category"] is None  # goalies are not valued yet
+    # Save % only over stints with shots against; GAA over stints with time on ice.
+    assert float(goalie["career"]["save_pct"]) == pytest.approx(0.92)
+    assert float(goalie["career"]["goals_against_avg"]) == pytest.approx(2.7)
+    # A stint without TOI counts in the totals but not in the rates.
+    fair = cards["Fair"]["season"]
+    assert fair["games_played"] == 20 and fair["points"] == 10
+    assert float(fair["toi_per_game_sec"]) == 1200
+    assert float(fair["points_per_60"]) == pytest.approx(1.5)
     assert cards["Rookie"]["season"]["games_played"] is None
 
 

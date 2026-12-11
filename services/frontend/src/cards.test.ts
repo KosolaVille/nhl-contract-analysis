@@ -53,6 +53,7 @@ describe("leaderOf and barsFor", () => {
   it("scales bars to the largest absolute value", () => {
     expect(barsFor([50, 100, null])).toEqual([50, 100, 0]);
     expect(barsFor([0, 0])).toEqual([0, 0]);
+    expect(barsFor([2, 4, null], "low")).toEqual([100, 50, 0]);
   });
 });
 

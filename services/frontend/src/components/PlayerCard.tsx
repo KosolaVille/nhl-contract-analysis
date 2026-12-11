@@ -73,20 +73,12 @@ export function PlayerCard({
       onPointerMove={onMove}
       onPointerLeave={onLeave}
     >
-      <div
-        className="pcard-inner"
-        role="button"
-        tabIndex={live ? 0 : -1}
-        aria-pressed={flipped}
-        aria-label={`${name} card, ${flipped ? "back" : "front"}. Press to flip.`}
-        onClick={() => live && setFlipped(!flipped)}
-        onKeyDown={(e) => {
-          if (live && (e.key === "Enter" || e.key === " ")) {
-            e.preventDefault();
-            setFlipped(!flipped);
-          }
-        }}
-      >
+      {live && (
+        <button type="button" className="pcard-flip visually-hidden" onClick={() => setFlipped(!flipped)}>
+          Flip {name}'s card to the {flipped ? "front" : "back"}
+        </button>
+      )}
+      <div className="pcard-inner" onClick={() => live && setFlipped(!flipped)}>
         {/* Front */}
         <div className="pcard-face pcard-front" aria-hidden={flipped}>
           <div className={`pcard-photo photo-${img?.kind ?? "loading"}`}>

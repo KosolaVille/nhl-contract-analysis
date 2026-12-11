@@ -25,7 +25,7 @@
 .pcard.is-live:hover .pcard-inner { transition: transform 0.12s linear; }
 .pcard.is-flipped { --flip: 180deg; }
 .pcard.is-flipped:hover .pcard-inner { transition: transform 0.7s var(--ease-out, ease); }
-.pcard-inner:focus-visible { box-shadow: 0 0 0 3px var(--ice); }
+.pcard:has(.pcard-flip:focus-visible) .pcard-inner { box-shadow: 0 0 0 3px var(--ice); }
 
 .pcard-face {
   position: absolute; inset: 0; overflow: hidden;
@@ -143,15 +143,14 @@
   --rare: linear-gradient(90deg, #ffe27a, #f5b82e); --rare-ink: #2a1a00;
 }
 .finish-holo .pcard-foil {
-  display: block; position: absolute; inset: 0; pointer-events: none; z-index: 4; mix-blend-mode: color-dodge;
-  opacity: calc(0.22 + var(--glare) * 0.3);
-  background:
-    repeating-linear-gradient(115deg, #ff6b6b 0%, #ffd93d 7%, #6bff95 14%, #4dc3ff 21%, #c77dff 28%, #ff6b6b 35%)
-      calc(var(--mx) * 0.6) calc(var(--my) * 0.6) / 220% 220%;
-  mask-image: linear-gradient(transparent 0%, #000 50%, #000 100%);
-  animation: pcard-holo 6s linear infinite;
+  display: block; position: absolute; inset: 0; pointer-events: none; z-index: 4; mix-blend-mode: overlay;
+  opacity: calc(0.35 + var(--glare) * 0.35);
+  background: linear-gradient(115deg, #ff6b6b, #ffd93d 12%, #6bff95 24%, #4dc3ff 36%, #c77dff 48%, #ff6b6b 60%, #ffd93d 72%, #6bff95 84%, #4dc3ff)
+    var(--mx) var(--my) / 300% 300% no-repeat;
+  mask-image: linear-gradient(160deg, transparent 5%, #000 45%, transparent 60%, #000 80%);
+  animation: pcard-holo 8s ease-in-out infinite alternate;
 }
-@keyframes pcard-holo { to { background-position: 220% 220%; } }
+@keyframes pcard-holo { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
 .finish-holo .pcard-face { box-shadow: 0 1.6em 3em -1.2em rgb(0 0 0 / 0.9), 0 0 2.6em -0.6em rgb(255 210 90 / 0.55); }
 .finish-foil { --frame: linear-gradient(135deg, #e6fbff, #7fd3ff 30%, #f4feff 50%, #4aa3d8 75%, #d8f6ff); --rare: #7fd3ff; }
 .finish-foil .pcard-foil {

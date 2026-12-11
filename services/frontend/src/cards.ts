@@ -123,7 +123,7 @@ export function compareRows(cards: PlayerCard[], scope: Scope): CompareRow[] {
         values: raw.map((v) => (v === null ? "–" : spec.format(v))),
         raw,
         leader: spec.better ? leaderOf(raw, spec.better) : null,
-        bars: barsFor(raw),
+        bars: barsFor(raw, spec.better ?? "high"),
       };
     })
     .filter((r) => r.raw.some((v) => v !== null) || CONTRACT_ROWS.some((s) => s.label === r.label));
@@ -137,7 +137,14 @@ export function leaderOf(raw: (number | null)[], better: "high" | "low"): number
   return at.length === 1 ? at[0][1] : null;
 }
 
-export function barsFor(raw: (number | null)[]): number[] {
+/** Bar widths 0-100. Higher-is-better rows scale to the largest value; lower-is-better rows
+ * (GAA) give the best (smallest) value the full bar. */
+export function barsFor(raw: (number | null)[], better: "high" | "low" = "high"): number[] {
+  if (better === "low") {
+    const present = raw.filter((v): v is number => v !== null && v > 0);
+    const min = present.length ? Math.min(...present) : 0;
+    return raw.map((v) => (v === null || v <= 0 || !min ? 0 : Math.max(3, (min / v) * 100)));
+  }
   const max = Math.max(0, ...raw.map((v) => Math.abs(v ?? 0)));
   return raw.map((v) => (v === null || max === 0 ? 0 : Math.max(3, (Math.abs(v) / max) * 100)));
 }

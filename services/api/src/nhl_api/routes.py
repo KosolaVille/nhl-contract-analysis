@@ -372,40 +372,65 @@ def player_value(conn: Conn, player_id: int, season_id: int | None = None):
     }
 
 
+def _scoped(expr: str, scope: str) -> str:
+    """Wrap an aggregate for one scope: "s" = the current season only, "c" = the career."""
+    return (
+        f"FILTER (WHERE season_id = %(season)s AND {expr})"
+        if scope == "s"
+        else f"FILTER (WHERE {expr})"
+    )
+
+
+# Per-scope totals. Rates use only the stints that report their denominator (TOI, shots), so
+# a stint without time on ice does not inflate points per 60 or GAA.
+SKATER_AGG = ",\n".join(
+    f"sum({col}) {_scoped(cond, sc)} AS {sc}_{name}"
+    for sc in ("s", "c")
+    for name, col, cond in (
+        ("gp", "games_played", "true"),
+        ("g", "goals", "true"),
+        ("a", "assists", "true"),
+        ("p", "points", "true"),
+        ("pm", "plus_minus", "true"),
+        ("toi", "games_played * toi_per_game_sec", "toi_per_game_sec IS NOT NULL"),
+        ("gp_timed", "games_played", "toi_per_game_sec IS NOT NULL"),
+        ("p_timed", "points", "toi_per_game_sec IS NOT NULL"),
+    )
+)
+GOALIE_AGG = ",\n".join(
+    f"sum({col}) {_scoped(cond, sc)} AS g{sc}_{name}"
+    for sc in ("s", "c")
+    for name, col, cond in (
+        ("gp", "games_played", "true"),
+        ("w", "wins", "true"),
+        ("so", "shutouts", "true"),
+        ("sa", "shots_against", "shots_against IS NOT NULL AND goals_against IS NOT NULL"),
+        ("ga_shots", "goals_against", "shots_against IS NOT NULL AND goals_against IS NOT NULL"),
+        ("toi", "toi_sec", "toi_sec IS NOT NULL AND goals_against IS NOT NULL"),
+        ("ga_timed", "goals_against", "toi_sec IS NOT NULL AND goals_against IS NOT NULL"),
+    )
+)
+CARD_COLS = ", ".join(
+    f"{t}.{name.split(' AS ')[1]}"
+    for t, agg in (("sk", SKATER_AGG), ("gk", GOALIE_AGG))
+    for name in agg.split(",\n")
+)
+CARD_IDS = "(%(ids)s::int[] IS NULL OR player_id = ANY(%(ids)s))"
 CARD_SQL = f"""
     WITH roster AS (
         SELECT DISTINCT ON (player_id) player_id, sweater_number
           FROM core.roster_entry
-         WHERE season_id = %(season)s
+         WHERE season_id = %(season)s AND {CARD_IDS}
          ORDER BY player_id, last_seen_at DESC
     ), sk AS (
-        SELECT player_id,
-               sum(games_played) FILTER (WHERE season_id = %(season)s) AS s_gp,
-               sum(goals) FILTER (WHERE season_id = %(season)s) AS s_g,
-               sum(assists) FILTER (WHERE season_id = %(season)s) AS s_a,
-               sum(points) FILTER (WHERE season_id = %(season)s) AS s_p,
-               sum(plus_minus) FILTER (WHERE season_id = %(season)s) AS s_pm,
-               sum(games_played * toi_per_game_sec) FILTER (WHERE season_id = %(season)s) AS s_toi,
-               sum(games_played) AS c_gp, sum(goals) AS c_g, sum(assists) AS c_a,
-               sum(points) AS c_p, sum(plus_minus) AS c_pm,
-               sum(games_played * toi_per_game_sec) AS c_toi,
-               sum(points) FILTER (WHERE toi_per_game_sec IS NOT NULL) AS c_p_timed,
-               sum(games_played) FILTER (WHERE toi_per_game_sec IS NOT NULL) AS c_gp_timed
+        SELECT player_id, {SKATER_AGG}
           FROM core.skater_season_stats
-         WHERE league = 'NHL' AND game_type = 2
+         WHERE league = 'NHL' AND game_type = 2 AND {CARD_IDS}
          GROUP BY player_id
     ), gk AS (
-        SELECT player_id,
-               sum(games_played) FILTER (WHERE season_id = %(season)s) AS s_gp,
-               sum(wins) FILTER (WHERE season_id = %(season)s) AS s_w,
-               sum(shutouts) FILTER (WHERE season_id = %(season)s) AS s_so,
-               sum(shots_against) FILTER (WHERE season_id = %(season)s) AS s_sa,
-               sum(goals_against) FILTER (WHERE season_id = %(season)s) AS s_ga,
-               sum(toi_sec) FILTER (WHERE season_id = %(season)s) AS s_toi,
-               sum(games_played) AS c_gp, sum(wins) AS c_w, sum(shutouts) AS c_so,
-               sum(shots_against) AS c_sa, sum(goals_against) AS c_ga, sum(toi_sec) AS c_toi
+        SELECT player_id, {GOALIE_AGG}
           FROM core.goalie_season_stats
-         WHERE league = 'NHL' AND game_type = 2
+         WHERE league = 'NHL' AND game_type = 2 AND {CARD_IDS}
          GROUP BY player_id
     ), con AS (
         SELECT DISTINCT ON (player_id) contract_id, player_id, cap_hit, signing_status,
@@ -413,14 +438,11 @@ CARD_SQL = f"""
                (start_season / 10000 + length_years - 1) * 10000
                  + (start_season / 10000 + length_years) AS end_season
           FROM contracts.contract
-         WHERE status = 'active' AND years @> (%(season)s / 10000)
+         WHERE status = 'active' AND years @> (%(season)s / 10000) AND {CARD_IDS}
          ORDER BY player_id, cap_hit DESC
     )
     SELECT {PLAYER_SUMMARY_COLS}, r.sweater_number, %(season)s AS season_id,
-           sk.s_gp, sk.s_g, sk.s_a, sk.s_p, sk.s_pm, sk.s_toi,
-           sk.c_gp, sk.c_g, sk.c_a, sk.c_p, sk.c_pm, sk.c_toi, sk.c_p_timed, sk.c_gp_timed,
-           gk.s_gp AS gs_gp, gk.s_w, gk.s_so, gk.s_sa, gk.s_ga, gk.s_toi AS gs_toi,
-           gk.c_gp AS gc_gp, gk.c_w, gk.c_so, gk.c_sa, gk.c_ga, gk.c_toi AS gc_toi,
+           {CARD_COLS},
            con.cap_hit, con.end_season, con.signing_status, con.expiry_status,
            coalesce(vv.value, cv.value) AS value,
            coalesce(vv.surplus, cv.surplus) AS surplus,
@@ -435,7 +457,7 @@ CARD_SQL = f"""
        AND vv.view = 'contract'
       LEFT JOIN model.contract_value cv
         ON cv.contract_id = con.contract_id AND cv.season_id = %(model_season)s
-     WHERE p.current_team_abbrev IS NOT NULL
+     WHERE p.current_team_abbrev IS NOT NULL AND (%(ids)s::int[] IS NULL OR p.player_id = ANY(%(ids)s))
 """
 
 
@@ -447,31 +469,29 @@ def _card(row: dict) -> dict:
     """Shape one CARD_SQL row: skater or goalie totals for the season and the career."""
     goalie = row["position"] == "G"
 
-    def stats(prefix: str) -> dict:
+    def stats(sc: str) -> dict:
         if goalie:
-            g = "gs_" if prefix == "s_" else "gc_"
-            sa, ga, toi = row[prefix + "sa"], row[prefix + "ga"], row[g + "toi"]
+            g = lambda k: row[f"g{sc}_{k}"]  # noqa: E731
+            sa, ga = g("sa"), g("ga_shots")
             return {
-                "games_played": row[g + "gp"],
-                "wins": row[prefix + "w"],
-                "shutouts": row[prefix + "so"],
-                "save_pct": round(1 - Decimal(ga) / sa, 4) if sa and ga is not None else None,
-                "goals_against_avg": _ratio(ga, toi, 3600),
+                "games_played": g("gp"),
+                "wins": g("w"),
+                "shutouts": g("so"),
+                "save_pct": round(1 - Decimal(ga) / sa, 4) if sa else None,
+                "goals_against_avg": _ratio(g("ga_timed"), g("toi"), 3600),
             }
-        toi = row[prefix + "toi"]
-        gp = row[prefix + "gp"]
-        timed_p = row["s_p"] if prefix == "s_" else row["c_p_timed"]
+        k = lambda name: row[f"{sc}_{name}"]  # noqa: E731
         return {
-            "games_played": gp,
-            "goals": row[prefix + "g"],
-            "assists": row[prefix + "a"],
-            "points": row[prefix + "p"],
-            "plus_minus": row[prefix + "pm"],
-            "toi_per_game_sec": _ratio(toi, row["c_gp_timed"] if prefix == "c_" else gp),
-            "points_per_60": _ratio(timed_p, toi, 3600),
+            "games_played": k("gp"),
+            "goals": k("g"),
+            "assists": k("a"),
+            "points": k("p"),
+            "plus_minus": k("pm"),
+            "toi_per_game_sec": _ratio(k("toi"), k("gp_timed")),
+            "points_per_60": _ratio(k("p_timed"), k("toi"), 3600),
         }
 
-    return {**row, "season": stats("s_"), "career": stats("c_")}
+    return {**row, "season": stats("s"), "career": stats("c")}
 
 
 @router.get("/cards", response_model=list[schemas.PlayerCard], tags=["players"])
@@ -486,6 +506,7 @@ def player_cards(
     params: dict = {
         "season": _current_season(conn),
         "model_season": _model_season(conn, required=False),
+        "ids": [int(i) for i in ids.split(",")] if ids else None,
     }
     sql = CARD_SQL
     if team:
@@ -496,10 +517,9 @@ def player_cards(
     elif position in ("D", "G"):
         sql += " AND p.position = %(pos)s"
         params["pos"] = position
-    if ids:
-        sql += " AND p.player_id = ANY(%(ids)s)"
-        params["ids"] = [int(i) for i in ids.split(",")]
-    sql += " ORDER BY coalesce(sk.s_p, 0) DESC, coalesce(gk.s_w, 0) DESC, p.last_name, p.first_name"
+    sql += (
+        " ORDER BY coalesce(sk.s_p, 0) DESC, coalesce(gk.gs_w, 0) DESC, p.last_name, p.first_name"
+    )
     return [_card(r) for r in conn.execute(sql, params).fetchall()]
 
 
