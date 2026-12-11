@@ -88,7 +88,7 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
         ))}
       </ol>
       <p className="muted small">
-        Highlighted: the longest term whose last year is still worth at least three quarters of the AAV.
+        Highlighted: the longest term whose last year is still worth at least three quarters of the average (as a share of the cap), ending by age 37.
       </p>
 
       {n.comparables.length > 0 && (
