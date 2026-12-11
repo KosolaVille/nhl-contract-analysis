@@ -201,3 +201,36 @@ def test_run_predicts_next_contracts_for_expiring_deals():
     assert n3.extension is not None and n3.extension.cap_hit == 2e6
     assert r.next_test is not None and r.next_test.n > 0
     assert run(gar, contracts, caps, 20262027, births, relative_category=False).next_contracts == []
+
+
+def test_deserved_aav_never_exceeds_the_max_contract_of_the_first_season():
+    growing = [(20272028 + k * 10001, 100e6 * 1.05**k, 1e6) for k in range(8)]
+    d = deserved(
+        gar=40.0,
+        toi_sec=72_000,
+        position_group="D",
+        age_now=27,
+        path=growing,
+        market=MARKET,
+        curve={},
+        age_at=lambda s: 27 + (s // 10000 - 2026),
+    )
+    assert max(d.aav_by_term.values()) == pytest.approx(20e6)
+
+
+def test_deserved_term_ends_by_the_max_end_age():
+    def flat(age):
+        return deserved(
+            gar=10.0,
+            toi_sec=72_000,
+            position_group="F",
+            age_now=age,
+            path=PATH,
+            market=MARKET,
+            curve={},
+            age_at=lambda s: age + (s // 10000 - 2026),
+        )
+
+    assert flat(33).best_term == 4  # ages 34, 35, 36, 37
+    assert flat(38).best_term == 1  # a one-year deal is always possible
+    assert flat(25).best_term == 8

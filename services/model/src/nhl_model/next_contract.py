@@ -5,8 +5,10 @@ Two answers for every skater whose contract ends after the season being valued:
 Deserved: what his play is worth. The full-season projection is moved along the aging
 curve for every season of a new deal and priced like any value (the per-position price
 per goal, no RFA discount; Q3). For each term of 1..MAX_TERM years the AAV is the average
-yearly value. The best term is the longest one whose last year is still worth at least
-LAST_YEAR_SHARE of the AAV: past that the team pays for years it will regret.
+yearly value, at most 20 % of the first season's cap (the CBA maximum). The best term is the
+longest one whose last year is still worth at least LAST_YEAR_SHARE of the average, in share
+of each season's cap (cap growth alone keeps nobody worth it), and that ends by the season
+he plays at MAX_END_AGE.
 
 Likely: what the market will probably pay him. The K signed UFA/RFA deals nearest to him
 (same position group, same status) on age at signing and the platform before it (points
@@ -28,10 +30,11 @@ from math import sqrt
 from statistics import fmean, pstdev
 
 from nhl_model.aging import Curve, age_change
-from nhl_model.valuation import Market, dollars
+from nhl_model.valuation import MAX_CONTRACT_SHARE, Market, dollars
 
 MAX_TERM = 8  # a team can re-sign its own player for 8 years
 LAST_YEAR_SHARE = 0.75
+MAX_END_AGE = 37  # the suggested term ends by the season he plays at this age (2026-12-11)
 K = 10
 SHOWN = 5  # comparables shown on the player page (Q5)
 DIST_EPS = 0.25
@@ -231,8 +234,20 @@ def deserved(
             shift = age_change(curve, position_group, age_now, later) * hours
         g = gar + shift
         years.append(DeservedYear(season, cap, g, dollars(g, cap, minimum, market)))
-    by_term = {n: fmean(y.value for y in years[:n]) for n in range(1, len(years) + 1)}
-    best = max(n for n, aav in by_term.items() if years[n - 1].value >= LAST_YEAR_SHARE * aav)
+    # The CBA caps the AAV at 20 % of the cap of the deal's first season, whatever the cap
+    # does later (machine run 2026-12-11: Makar read 25 M$ with later caps +5 %/yr).
+    ceiling = MAX_CONTRACT_SHARE * path[0][1]
+    by_term = {n: min(fmean(y.value for y in years[:n]), ceiling) for n in range(1, len(years) + 1)}
+    # Judged in share of the cap, so cap growth alone cannot keep a declining player's
+    # last year "worth it"; and no deal runs past MAX_END_AGE (32-39-year-olds read 8 years).
+    shares = [y.value / y.cap for y in years]
+    age_first = age_at(path[0][0])
+    longest = len(years)
+    if age_first is not None:
+        longest = max(1, min(longest, int(MAX_END_AGE - age_first) + 1))
+    best = max(
+        n for n in range(1, longest + 1) if shares[n - 1] >= LAST_YEAR_SHARE * fmean(shares[:n])
+    )
     return Deserved(years, by_term, best)
 
 

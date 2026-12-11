@@ -84,8 +84,9 @@ export function MethodologyPage() {
         For every skater whose contract ends this season the model gives two numbers. <em>Deserved</em> is what his
         play is worth: the full-season projection moved along the age curve for each year of a new deal, priced at
         the league's price per goal at next season's cap (official, then +5% a year), with no RFA discount. The model
-        works out the average annual value for every term from one to eight years and suggests the longest term whose
-        last year is still worth at least three quarters of the AAV.
+        works out the average annual value for every term from one to eight years (never above the maximum contract,
+        20% of the first season's cap) and suggests the longest term whose last year is still worth at least three
+        quarters of the average, measured as a share of each season's cap, and that ends by the season he plays at 37.
       </p>
       <p>
         <em>Likely</em> is what the market will probably pay. It takes the ten signed UFA or RFA deals (matching his
