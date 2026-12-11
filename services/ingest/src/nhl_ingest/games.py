@@ -40,8 +40,8 @@ def run_game_feeds(
     limit: int | None = None,
     retry: bool = False,
 ) -> IngestResult:
-    """stats answers api.nhle.com paths (game list, shift charts); web answers
-    api-web.nhle.com paths (play-by-play). limit caps the games per season (for a test run).
+    """stats answers api.nhle.com paths (shift charts); web answers api-web.nhle.com
+    paths (schedule, play-by-play). limit caps the games per season (for a test run).
     Failed games are retried on every run; games without (whole) data only with retry."""
     today = today or date.today()
     run_id = repo.start_run(
@@ -50,7 +50,7 @@ def run_game_feeds(
     result = IngestResult(run_id=run_id, status="running")
     for season_id in seasons:
         try:
-            games = gf.parse_games(stats.get(gf.games_endpoint(season_id, game_type)).data)
+            games = season_games(web, season_id)
         except Exception as exc:  # noqa: BLE001
             result.errors.append(f"game list {season_id}: {exc}")
             log.exception("game list %s failed", season_id)
@@ -88,6 +88,27 @@ def _finish_games(conn: psycopg.Connection, result: IngestResult) -> IngestResul
         )
         return result
     return _finish(conn, result)
+
+
+MAX_SCHEDULE_WEEKS = 70
+
+
+def season_games(web: NhlSource, season_id: int) -> list[gf.GameRef]:
+    """Every game of the season, from the weekly schedule (week by week, following
+    nextStartDate until the season window ends)."""
+    day, last = gf.season_window(season_id)
+    seen: dict[int, gf.GameRef] = {}
+    for _ in range(MAX_SCHEDULE_WEEKS):
+        week = gf.parse_schedule_week(web.get(gf.schedule_endpoint(day)).data)
+        for g in week.games:
+            if g.season_id == season_id:
+                seen[g.game_id] = g
+        if not week.next_start or week.next_start <= day or week.next_start > last:
+            break
+        day = week.next_start
+    if not seen:
+        raise ValueError(f"no games in the schedule for {season_id}")
+    return sorted(seen.values(), key=lambda g: g.game_id)
 
 
 def _load_game(
