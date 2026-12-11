@@ -49,6 +49,7 @@ from nhl_model.next_contract import (
     split,
 )
 from nhl_model.valuation import (
+    MAX_CONTRACT_SHARE,
     OLD_NOW_AGE,
     YOUTH_AGE,
     Z90,
@@ -208,6 +209,7 @@ def run(
 
     samples = []
     sample_ids: list[int] = []  # contract_id of each market sample
+    sample_players: list[int] = []
     for c in contracts:
         if c["signing_status"] not in ("UFA", "RFA"):
             continue
@@ -226,6 +228,7 @@ def run(
             )
         )
         sample_ids.append(c["contract_id"])
+        sample_players.append(c["player_id"])
     if d_price_mult <= 0:
         raise ValueError("d_price_mult must be positive")
     # Candidate (2026-12-10): one price, but a defenceman's GAR counts d_price_mult times.
@@ -395,6 +398,7 @@ def run(
             birth_dates=birth_dates,
             samples=samples,
             sample_ids=sample_ids,
+            sample_players=sample_players,
             curve=full_curve,
             market_for=_market_for,
             with_base="position_base" in logics,
@@ -436,6 +440,7 @@ def _next_contracts(
     birth_dates: dict[int, date],
     samples: list[MarketSample],
     sample_ids: list[int],
+    sample_players: list[int],
     curve,
     market_for,
     with_base: bool,
@@ -499,12 +504,13 @@ def _next_contracts(
         c = signed[cid]
         s = signing_season(c["signing_date"], c["start_season"])
         cap, minimum = caps[s]
-        market_pred[cid] = (
+        raw = (
             minimum / cap
             + m.base_pct
             + m.price_pct * smp.projected_gar
             + (m.rfa_discount_pct if smp.is_rfa else 0.0)
         )
+        market_pred[cid] = min(max(raw, minimum / cap), MAX_CONTRACT_SHARE)
     test = loo_test(deals, market_pred)
 
     year = target // 10000
@@ -517,10 +523,16 @@ def _next_contracts(
         if c["start_season"] == first_new and c["signing_status"] != "ELC"
     }
     sc = scales(deals)
-    out = []
+    # One prediction per player: if two of his contracts end now, the later-starting one.
+    expiring: dict[int, tuple[dict, Projection]] = {}
     for c, p, _ in valued:
         if c["start_season"] // 10000 + c["length_years"] - 1 != year:
             continue
+        seen = expiring.get(c["player_id"])
+        if seen is None or c["start_season"] > seen[0]["start_season"]:
+            expiring[c["player_id"]] = (c, p)
+    out = []
+    for c, p in expiring.values():
         pid = c["player_id"]
         born = birth_dates.get(pid)
         pos = p.position_group
@@ -538,7 +550,7 @@ def _next_contracts(
         lk = None
         plat = platform(lines(pid, first_new))
         age_new = age_on(born, first_new)
-        if plat is not None and age_new is not None:
+        if plat is not None and plat.games >= MIN_PLATFORM_GP and age_new is not None:
             lk = likely(nearest(deals, pos, status, age_new, plat, sc, exclude_player=pid), new_cap)
         ext = extended.get(pid)
         out.append(

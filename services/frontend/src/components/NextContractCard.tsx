@@ -17,7 +17,7 @@ export function gapText(gap: number, status: string): string {
   if (Math.abs(gap) < 250_000) return "The market is likely to pay about what he is worth.";
   if (gap > 0) {
     return status === "RFA"
-      ? `RFA status likely saves his team about ${money(gap)} a season.`
+      ? `RFA discount: his RFA status likely saves his team about ${money(gap)} a season.`
       : `The market is likely to pay him about ${money(gap)} a season less than he is worth.`;
   }
   return `The market is likely to pay him about ${money(-gap)} a season more than he is worth.`;
@@ -73,7 +73,6 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
 
       {gap !== null && (
         <p className={`next-gap ${gap >= 0 ? "pos" : "neg"}`}>
-          {n.fa_status === "RFA" && gap > 0 ? <>RFA discount {money(gap)}. </> : null}
           {gapText(gap, n.fa_status)}
         </p>
       )}
