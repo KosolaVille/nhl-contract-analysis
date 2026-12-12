@@ -378,6 +378,8 @@ class PlayerValue(BaseModel):
     built_at: datetime | None = None
     # This season so far (Q3): GAR earned, ice time and games, and the league's progress.
     realized_gar: Decimal | None = None
+    # The same season's GAR before finishing and penalty luck is evened out (season chart).
+    realized_gar_raw: Decimal | None = None
     realized_toi_sec: Decimal | None = None
     season_progress: Decimal | None = None
     games_played: int | None = None

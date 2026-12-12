@@ -42,7 +42,7 @@ export function NhlMap() {
     const onResize = () => setSelected(null);
     const onPointer = (e: PointerEvent) => {
       const target = e.target as Element;
-      if (!target.closest(".bubble, .map-marker")) setSelected(null);
+      if (!target.closest(".bubble, .map-marker, .map-team-btn")) setSelected(null);
     };
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
@@ -78,6 +78,12 @@ export function NhlMap() {
   const divisionOf = (abbrev: string) => byAbbrev.get(abbrev)?.division ?? null;
   const dimmed = (abbrev: string) => division !== null && divisionOf(abbrev) !== division;
   const entries = Object.entries(teamPositions);
+  // Phones: the map markers are too small and crowded to tap (Gemini QA 0002 #4), so the
+  // teams of the chosen division are also listed as full-size buttons under the map.
+  const gridTeams = entries
+    .map(([abbrev]) => abbrev)
+    .filter((abbrev) => !dimmed(abbrev))
+    .sort((a, b) => (byAbbrev.get(a)?.name ?? a).localeCompare(byAbbrev.get(b)?.name ?? b));
 
   return (
     <section className="map-section" aria-label="NHL teams on a map">
@@ -171,6 +177,23 @@ export function NhlMap() {
             onClose={() => setSelected(null)}
           />
         )}
+      </div>
+
+      <div className="map-team-grid" role="group" aria-label={division ? `${division} division teams` : "All teams"}>
+        {gridTeams.map((abbrev) => (
+          <button
+            key={abbrev}
+            type="button"
+            className={selected?.abbrev === abbrev ? "map-team-btn selected" : "map-team-btn"}
+            style={{ ["--team" as string]: accentColor(abbrev) }}
+            aria-pressed={selected?.abbrev === abbrev}
+            aria-label={byAbbrev.get(abbrev)?.name ?? abbrev}
+            onClick={(e) => open(abbrev, e.currentTarget)}
+          >
+            <TeamLogo abbrev={abbrev} url={byAbbrev.get(abbrev)?.logo_url ?? null} className="map-team-logo" />
+            <span>{abbrev}</span>
+          </button>
+        ))}
       </div>
     </section>
   );

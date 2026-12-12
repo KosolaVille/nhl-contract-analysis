@@ -98,7 +98,7 @@ export function Home() {
         <div className="hero-top">
         <div className="hero-text">
           <h1>Is that contract worth it?</h1>
-          <p className="muted">Stats and cap hits for every NHL player, and a value estimate for every skater contract. Pick a team on the map or search a player.</p>
+          <p className="muted">Stats and cap hits for every NHL player, and a value estimate for every skater and goalie contract. Pick a team on the map or search a player.</p>
           <PlayerSearch />
         </div>
         <Spotlight />
@@ -225,7 +225,7 @@ function ListSummary({ count, size, parts, filtered, onClear, model }: {
       </p>
       {model && (
         <p className="muted small">
-          Model updated {new Date(model.built_at).toLocaleDateString("en-US", { month: "short", day: "numeric" })} · {model.n_valued} skater contracts valued · goalies not yet
+          Model updated {new Date(model.built_at).toLocaleDateString("en-US", { month: "short", day: "numeric" })} · {model.n_valued} contracts valued (skaters and goalies)
         </p>
       )}
     </div>

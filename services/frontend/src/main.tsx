@@ -23,6 +23,7 @@ import "./polish.css";
 import "./theme.css";
 import "./values.css";
 import "./cards.css";
+import "./qa.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

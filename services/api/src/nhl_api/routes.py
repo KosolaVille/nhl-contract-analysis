@@ -511,6 +511,16 @@ def player_value(conn: Conn, player_id: int, season_id: int | None = None):
             WHERE player_id = %s AND season_id = %s AND game_type = 2""",
         (player_id, season_id),
     ).fetchone()
+    # The season chart shows the raw GAR of this season; realized_gar evens out finishing
+    # and penalty luck, so the card names both (Gemini QA 0002 #6).
+    raw = (
+        None
+        if goalie or row["realized_gar"] is None
+        else conn.execute(
+            "SELECT gar FROM model.skater_gar WHERE player_id = %s AND season_id = %s",
+            (player_id, season_id),
+        ).fetchone()
+    )
     views = {
         v["view"]: {**v, "factors": [tuple(f) for f in v["factors"]]}
         for v in conn.execute(
@@ -525,6 +535,7 @@ def player_value(conn: Conn, player_id: int, season_id: int | None = None):
     return {
         "views": views,
         "games_played": gp["games_played"] if gp and row["realized_gar"] is not None else None,
+        "realized_gar_raw": raw["gar"] if raw else None,
         **{k: row[k] for k in schemas.PlayerValue.model_fields if k in row},
         "status": "valued",
         "position_group": "G" if goalie else ("D" if player["position"] == "D" else "F"),

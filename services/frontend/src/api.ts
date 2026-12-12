@@ -216,6 +216,8 @@ export interface PlayerValue {
   breakeven: BreakEvenYear[];
   built_at: string | null;
   realized_gar: string | null;
+  /** The same season's GAR before finishing and penalty luck is evened out (as in the season chart). */
+  realized_gar_raw: string | null;
   realized_toi_sec: string | null;
   season_progress: string | null;
   games_played: number | null;

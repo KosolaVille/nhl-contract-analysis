@@ -154,8 +154,11 @@ def test_model_info(client):
 def test_player_value_shows_the_season_so_far(client):
     v = client.get("/api/v1/players/1/value").json()
     assert float(v["realized_gar"]) == pytest.approx(2.0)
+    # The raw season GAR (as in the season chart) is served beside the luck-evened one.
+    assert float(v["realized_gar_raw"]) == pytest.approx(2.0)
     assert v["games_played"] == 30 and float(v["season_progress"]) == pytest.approx(0.4)
-    assert client.get("/api/v1/players/2/value").json()["realized_gar"] is None
+    v2 = client.get("/api/v1/players/2/value").json()
+    assert v2["realized_gar"] is None and v2["realized_gar_raw"] is None
 
 
 def test_team_values_and_grades(client):
