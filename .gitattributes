@@ -1,0 +1,2 @@
+# Migrations are checksummed; keep them LF on every OS.
+*.sql text eol=lf
