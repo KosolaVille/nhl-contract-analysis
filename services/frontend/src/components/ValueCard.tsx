@@ -112,6 +112,11 @@ export function ValueCard({ v, view }: { v: PlayerValue; view?: string }) {
         <p className="so-far">
           <span className="so-far-label">This season so far</span>{" "}
           <strong className={Number(v.realized_gar) >= 0 ? "pos" : "neg"}>{num(v.realized_gar, 1)} GAR</strong>
+          {v.realized_gar_raw !== null && Math.abs(Number(v.realized_gar_raw) - Number(v.realized_gar)) >= 0.05 && (
+            <span className="muted" title="The season chart shows raw GAR. The value model evens out finishing and penalty luck, so its figure for the season so far differs.">
+              {" "}(luck-adjusted; {num(v.realized_gar_raw, 1)} raw, as in the season chart)
+            </span>
+          )}
           {v.games_played ? <> in {v.games_played} GP (82-game pace {num((Number(v.realized_gar) / v.games_played) * 82, 1)})</> : null}
           {v.season_progress && (
             <span className="muted"> · value = full-season projection, {Math.round(Number(v.season_progress) * 100)}% of the season played</span>

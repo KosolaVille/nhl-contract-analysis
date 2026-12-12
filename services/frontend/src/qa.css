@@ -1,0 +1,48 @@
+/* Fixes from the Gemini screenshot QA (docs/agent-tasks/reports/0002-gemini.md, #2-#10). */
+
+/* #8: grade badges keep their square shape next to wrapping text. */
+.grade { flex: none; }
+
+/* #4: phones get the teams as full-size buttons under the map (hidden on wider screens). */
+.map-team-grid { display: none; }
+@media (max-width: 760px) {
+  .map-team-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; margin-top: 0.75rem;
+  }
+  .map-team-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem;
+    min-height: 52px; padding: 0.35rem 0.2rem; border-radius: 10px; cursor: pointer;
+    background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
+    font: 600 0.75rem/1 var(--display); letter-spacing: 0.04em;
+  }
+  .map-team-btn.selected, .map-team-btn:active { border-color: var(--team); background: color-mix(in srgb, var(--team) 18%, var(--panel-2)); }
+  .map-team-logo { width: 26px; height: 26px; object-fit: contain; padding: 2px; border-radius: 6px; background: #eef4fb; }
+  .map-team-logo.team-logo-fallback { display: grid; place-items: center; font-size: 0.55rem; background: none; }
+}
+
+/* #3: every division chip and every value view stays visible on phones (wrap, no hidden scroll). */
+@media (max-width: 760px) {
+  .division-filter { flex-wrap: wrap; overflow: visible; }
+}
+@media (max-width: 560px) {
+  .segmented { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; overflow: visible; }
+  .segmented button { white-space: normal; text-align: center; }
+  .segmented button:nth-child(odd) { border-left: 0; }
+  .segmented button:nth-child(n + 3) { border-top: 1px solid var(--border); }
+}
+
+/* #2: the value list fits a 390 px phone: team as logo only, long names wrap. */
+@media (max-width: 560px) {
+  .contract-table .row-team-abbrev { display: none; }
+  .contract-table .row-team-logo { display: inline-block; }
+  .contract-table .row-team-logo.team-logo-fallback { width: auto; height: auto; margin: 0; font-size: 0.75rem; background: none; border-radius: 0; }
+  .contract-table .row-team { gap: 0; }
+  .contract-table td.player-col { white-space: normal; }
+  .contract-table .row-player { gap: 0.45rem; }
+  .contract-table .row-player span { line-height: 1.2; }
+}
+
+/* #10: the player hero's buttons are centred like the rest of the hero on phones. */
+@media (max-width: 560px) {
+  .player-hero .player-actions { justify-content: center; }
+}
