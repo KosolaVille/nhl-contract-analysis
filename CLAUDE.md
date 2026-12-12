@@ -2,6 +2,9 @@
 
 Guidance for Claude Code in this repository.
 
+Shared rules for every model (Claude, Codex, Gemini) are in `AGENTS.md`; read it first.
+Task cards for Codex and Gemini are in `docs/agent-tasks/`.
+
 - Python 3.12+, uv workspace. Install: `uv sync --all-packages`.
 - Tests: `uv run pytest`. Integration tests need `TEST_DATABASE_URL` (a Postgres superuser URL).
 - Lint/format: `uv run ruff check . && uv run ruff format .`
