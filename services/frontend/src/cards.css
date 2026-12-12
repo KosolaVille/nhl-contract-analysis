@@ -67,7 +67,7 @@
 .photo-commons .pcard-img { object-position: 50% 22%; }
 .pcard-photo.is-wide .pcard-img {
   object-fit: contain; object-position: 50% 58%;
-  mask-image: linear-gradient(transparent 0%, #000 30%, #000 80%, transparent 96%);
+  filter: drop-shadow(0 0.4em 1em rgb(0 0 0 / 0.5));
 }
 .pcard-img-fill {
   position: absolute; inset: -8%; width: 116%; height: 116%; object-fit: cover; pointer-events: none;
