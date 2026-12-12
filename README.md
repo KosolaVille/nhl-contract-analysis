@@ -123,6 +123,12 @@ After changing `src/data/teams.json`, regenerate it with
 Integration tests create and drop their own temporary database and replay saved API
 responses from `services/ingest/tests/fixtures/`, so they never call the NHL API.
 
+## Deployment
+
+The public site runs the same Compose stack on one server behind Cloudflare, with
+`docker-compose.prod.yml` on top. Merges to `main` deploy themselves after CI. Setup, backups
+and security: [docs/deploy.md](docs/deploy.md).
+
 ## Data sources
 
 - **NHL web API** (`api-web.nhle.com`): rosters, player stats, schedules, standings.

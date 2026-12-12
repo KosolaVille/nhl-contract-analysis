@@ -1,0 +1,67 @@
+# HTTPS entry point on the public server. Cloudflare sits in front and talks to this
+# server with a Cloudflare Origin certificate (Full (strict) mode). Connections that do
+# not present Cloudflare's client certificate are refused, so nobody can bypass
+# Cloudflare (and Cloudflare Access on the admin site) by calling the server directly.
+#
+# Files in deploy/certs/ (not in git, see docs/deploy.md):
+#   origin.pem, origin.key            Cloudflare Origin certificate for the domain
+#   cloudflare-origin-pull-ca.pem     Cloudflare's Authenticated Origin Pulls CA
+{
+	admin off
+	# Certificates come from Cloudflare (deploy/certs/), never from Let's Encrypt.
+	auto_https off
+}
+
+(cloudflare_tls) {
+	tls /certs/origin.pem /certs/origin.key {
+		client_auth {
+			mode require_and_verify
+			trust_pool file /certs/cloudflare-origin-pull-ca.pem
+		}
+	}
+}
+
+# Each site handles requests inside `route`, so these steps run in the written order
+# (check the secret first, then strip it, then proxy).
+(origin_secret) {
+	@not_cloudflare not header X-Origin-Secret {$ORIGIN_SECRET}
+}
+
+(headers) {
+	header Strict-Transport-Security "max-age=31536000"
+	header -Server
+}
+
+https://{$SITE_DOMAIN} {
+	import cloudflare_tls
+	import origin_secret
+	import headers
+	encode zstd gzip
+	route {
+		abort @not_cloudflare
+		request_header -X-Origin-Secret
+		reverse_proxy frontend:80
+	}
+}
+
+https://www.{$SITE_DOMAIN} {
+	import cloudflare_tls
+	import origin_secret
+	route {
+		abort @not_cloudflare
+		redir https://{$SITE_DOMAIN}{uri} permanent
+	}
+}
+
+# Contract review. Cloudflare Access asks for a one-time code sent to the owner's email
+# before a request reaches this point; the page's own password is the second lock.
+https://admin.{$SITE_DOMAIN} {
+	import cloudflare_tls
+	import origin_secret
+	import headers
+	route {
+		abort @not_cloudflare
+		request_header -X-Origin-Secret
+		reverse_proxy admin:8502
+	}
+}

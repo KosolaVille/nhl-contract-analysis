@@ -7,6 +7,7 @@ import { ComparePage } from "./pages/ComparePage";
 import { Home } from "./pages/Home";
 import { MethodologyPage } from "./pages/MethodologyPage";
 import { NotFound } from "./pages/NotFound";
+import { PrivacyPage } from "./pages/PrivacyPage";
 import { PlayerPage } from "./pages/PlayerPage";
 import { StandingsPage } from "./pages/StandingsPage";
 import { FreeAgentsPage } from "./pages/FreeAgentsPage";
@@ -39,6 +40,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="compare" element={<ComparePage />} />
           <Route path="cards" element={<CardsPage />} />
           <Route path="methodology" element={<MethodologyPage />} />
+          <Route path="privacy" element={<PrivacyPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

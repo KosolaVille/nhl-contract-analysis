@@ -1,0 +1,9 @@
+[Unit]
+Description=Run the NHL nightly job after the night's games (04:00 Finnish time)
+
+[Timer]
+OnCalendar=*-*-* 04:00:00 Europe/Helsinki
+Persistent=true
+
+[Install]
+WantedBy=timers.target
