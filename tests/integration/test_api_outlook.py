@@ -65,7 +65,7 @@ def client(make_database, reader_url_for):
             [
                 (1, 20242025, 2, "NHL", 1, "Toronto", 82, 30, 40, 70, 1200),
                 (1, 20252026, 2, "NHL", 1, "Boston", 40, 10, 20, 30, 1200),
-                (1, 20252026, 2, "NHL", 2, "Toronto", 40, 10, 10, 20, 1100),  # traded
+                (1, 20252026, 2, "NHL", 2, "Anaheim", 40, 10, 10, 20, 1100),  # traded
                 (1, 20252026, 3, "NHL", 3, "Toronto", 10, 5, 5, 10, 1200),  # playoffs
                 (1, 20232024, 2, "AHL", 1, "Marlies", 70, 40, 40, 80, None),  # minors
                 (1, 20262027, 2, "NHL", 1, "Toronto", 30, 5, 5, 10, 960),
@@ -98,7 +98,7 @@ def test_player_seasons_merge_stints_and_add_gar_and_cap_hit(client):
     assert [r["season_id"] for r in rows] == [20242025, 20252026, 20262027]
     traded = rows[1]
     assert traded["games_played"] == 80 and traded["points"] == 50 and traded["goals"] == 20
-    assert traded["teams"] == "Boston, Toronto"
+    assert traded["teams"] == "Boston, Anaheim"  # in the order played
     assert float(traded["gar"]) == pytest.approx(7.5)
     assert float(traded["cap_hit"]) == 5_000_000  # the expired deal still counts
     assert float(rows[2]["cap_hit"]) == 12_000_000

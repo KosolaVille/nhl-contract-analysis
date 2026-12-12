@@ -207,7 +207,8 @@ def player_seasons(conn: Conn, player_id: int):
     rows = conn.execute(
         """
         WITH s AS (
-            SELECT season_id, string_agg(DISTINCT team_name, ', ') AS teams,
+            SELECT season_id,
+                   array_agg(team_name ORDER BY sequence) AS team_list,
                    sum(games_played)::int AS games_played, sum(goals)::int AS goals,
                    sum(assists)::int AS assists, sum(points)::int AS points,
                    round(sum(games_played * toi_per_game_sec)::numeric
@@ -217,7 +218,7 @@ def player_seasons(conn: Conn, player_id: int):
              WHERE player_id = %(pid)s AND league = 'NHL' AND game_type = 2
              GROUP BY season_id
         )
-        SELECT s.*, g.gar,
+        SELECT s.season_id, s.team_list, s.games_played, s.goals, s.assists, s.points, s.toi_per_game_sec, g.gar,
                (SELECT max(c.cap_hit) FROM contracts.contract c
                  WHERE c.player_id = %(pid)s AND c.status <> 'voided'
                    AND c.years @> (s.season_id / 10000)) AS cap_hit
@@ -230,7 +231,15 @@ def player_seasons(conn: Conn, player_id: int):
     if not rows and not _player_exists(conn, player_id):
         raise HTTPException(404, "player not found")
     now = current["s"] if current else None
-    return [r | {"in_progress": r["season_id"] == now} for r in rows]
+    return [
+        r
+        | {
+            # Teams in the order he played for them, each once.
+            "teams": ", ".join(dict.fromkeys(t for t in r.pop("team_list") if t)) or None,
+            "in_progress": r["season_id"] == now,
+        }
+        for r in rows
+    ]
 
 
 # Seasons past the last announced cap grow by this much a year (the model's default
@@ -260,7 +269,7 @@ def _cap_path(conn: psycopg.Connection, seasons: list[int]) -> list[tuple[Decima
             last = s
         elif last is not None:
             years = s // 10000 - last // 10000
-            out.append((round(known[last] * Decimal(1 + CAP_GROWTH) ** years, 0), True))
+            out.append((round(known[last] * (1 + Decimal(str(CAP_GROWTH))) ** years, 0), True))
         else:
             out.append((None, True))
     return out

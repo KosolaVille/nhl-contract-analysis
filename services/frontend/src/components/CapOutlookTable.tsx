@@ -29,7 +29,7 @@ export function CapOutlookTable({ outlook }: { outlook: CapOutlook }) {
               {g.rows.map((p) => (
                 <tr key={p.player_id}>
                   <td>
-                    <Link to={`/players/${p.player_id}`}><span className="co-first">{p.first_name} </span><span className="co-initial">{p.first_name[0]}. </span>{p.last_name}</Link>
+                    <Link to={`/players/${p.player_id}`}><span className="co-first">{p.first_name} </span><span className="co-initial">{p.first_name ? `${p.first_name[0]}. ` : ""}</span>{p.last_name}</Link>
                     <span className="muted small"> {p.position}</span>
                     {(p.has_nmc || p.has_ntc) && <span className="co-clause" title={p.has_nmc ? "No-movement clause" : "No-trade clause"}>{p.has_nmc ? "NMC" : "NTC"}</span>}
                   </td>
@@ -41,7 +41,7 @@ export function CapOutlookTable({ outlook }: { outlook: CapOutlook }) {
                     if (c.kind === "free") {
                       return <td key={i} className="num"><span className={`co-fa co-${c.status.toLowerCase()}`}>{c.status}</span></td>;
                     }
-                    return <td key={i} className="num" aria-label="No contract" />;
+                    return <td key={i} className="num" />;
                   })}
                 </tr>
               ))}
@@ -63,7 +63,7 @@ export function CapOutlookTable({ outlook }: { outlook: CapOutlook }) {
             <tr>
               <th>Cap space</th>
               {outlook.seasons.map((s) => (
-                <td key={s.season_id} className={`num ${Number(s.space) >= 0 ? "pos" : "neg"}`}><strong>{money(s.space)}</strong></td>
+                <td key={s.season_id} className={`num ${s.space === null ? "" : Number(s.space) >= 0 ? "pos" : "neg"}`}><strong>{money(s.space)}</strong></td>
               ))}
             </tr>
             <tr>
@@ -83,7 +83,7 @@ export function CapOutlookTable({ outlook }: { outlook: CapOutlook }) {
       </div>
       <p className="source">
         Approved contracts of players on the roster now, signed extensions included. The last season of a deal is
-        underlined; the next column shows whether the player is then an unrestricted (UFA) or restricted (RFA) free agent.
+        underlined; the next column shows whether the player is then an unrestricted (UFA) or restricted (RFA) free agent; deals with no recorded status show FA and are not counted under deals ending.
         {projected && <> * Not announced yet: the last announced cap grown {Math.round(outlook.cap_growth * 100)}% a year.</>}
       </p>
     </>

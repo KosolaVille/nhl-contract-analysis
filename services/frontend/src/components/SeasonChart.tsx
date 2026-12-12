@@ -50,7 +50,7 @@ export function SeasonChart({ seasons, color }: { seasons: PlayerSeason[]; color
 
   return (
     <div className="season-chart" ref={box} onMouseLeave={() => setHover(null)}>
-      <svg viewBox={`0 0 ${W} ${height}`} role="img" aria-label={`Points and GAR per season, ${season(seasons[0].season_id)} to ${season(seasons[n - 1].season_id)}`}>
+      <svg viewBox={`0 0 ${W} ${height}`} role="group" aria-label={`Points and GAR per season, ${season(seasons[0].season_id)} to ${season(seasons[n - 1].season_id)}`}>
         <defs>
           <pattern id="sc-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <rect width="6" height="6" fill={color} opacity="0.35" />
@@ -116,6 +116,7 @@ export function SeasonChart({ seasons, color }: { seasons: PlayerSeason[]; color
               width={band}
               height={height}
               tabIndex={0}
+              role="img"
               aria-label={summary(s)}
               onMouseEnter={() => setHover(i)}
               onFocus={() => setHover(i)}
