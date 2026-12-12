@@ -201,3 +201,12 @@ input[type="checkbox"] { accent-color: var(--ice); width: 1rem; height: 1rem; }
   .card-head .filters select { width: 100%; min-width: 0; }
 }
 #rankings:focus { outline: none; }
+
+/* Mid-size screens: keep every top-bar link on one line. */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .topbar-inner { gap: 1rem; }
+  .topbar nav a { padding: 0.4rem 0.5rem; font-size: 0.88rem; }
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .topbar .brand-sub, .topbar .search-compact { display: none; }
+}
