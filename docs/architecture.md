@@ -2,8 +2,8 @@
 
 ## Data flow
 
-1. **Ingest** (`services/ingest`) runs on a schedule (Compose one-shot now, cron /
-   GitHub Actions later).
+1. **Ingest** (`services/ingest`) runs nightly on the server (`deploy/nightly.sh`,
+   a systemd timer), followed by the model rebuild.
    - `/standings/now` → teams, standings snapshot, current season
    - per team: `/roster/{team}/{season}` → players, roster entries;
      `/club-schedule-season/{team}/{season}` → games
@@ -42,8 +42,10 @@ Key tables:
 | migrations | `nhl-core` | `nhl-migrate` |
 | ingest | `nhl-ingest` | `nhl-ingest run` |
 | API | `nhl-api` | `uvicorn nhl_api.main:app` |
-| UI | `nhl-web` | `streamlit run services/web/src/nhl_web/app.py` |
-| contracts | `nhl-contracts` | library for now |
+| model | `nhl-model` | `nhl-model gar`, `nhl-model value`, ... |
+| contracts | `nhl-contracts` | `nhl-contracts import` |
+| admin | `nhl-admin` | Streamlit review and approval |
+| site | `services/frontend` | React, served by nginx |
 
 ## Security
 

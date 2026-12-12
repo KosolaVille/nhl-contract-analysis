@@ -1,0 +1,82 @@
+# Development
+
+## Setup
+
+```bash
+uv sync --all-packages
+cp .env.example .env          # set the passwords
+docker compose up --build     # database, migrations, first ingest, API, site
+```
+
+| Service | URL | What it is |
+|---|---|---|
+| Site | http://localhost:3000 | React site (nginx, proxies `/api`) |
+| API | http://localhost:8000/docs | FastAPI, OpenAPI docs |
+| Admin | http://localhost:8502 | Streamlit contract review (`docker compose up -d admin`) |
+| DB | localhost:5432 | PostgreSQL 16 |
+
+## Data
+
+```bash
+docker compose run --rm ingest                                # everything
+docker compose run --rm ingest nhl-ingest run --teams TOR,BOS # a subset
+
+# Season reports for the model (2015-16 onwards)
+docker compose run --rm ingest nhl-ingest backfill --to-season 20262027
+docker compose run --rm ingest nhl-ingest moneypuck --to-season 20262027
+
+# Player photos (NHL action shots, Wikimedia Commons fallback)
+docker compose run --rm ingest nhl-ingest images
+```
+
+## Contracts
+
+Contract records are collected from public announcements into `data/contracts/<TEAM>_<season>.json`
+(sources included), imported into a review queue and approved in the admin app:
+
+```bash
+docker compose --profile tools run --rm contracts nhl-contracts import data/contracts/MIN_20262027.json
+docker compose up -d admin
+```
+
+See [decisions/0003](decisions/0003-human-approval-for-contracts.md).
+
+## Model
+
+```bash
+docker compose --profile tools run --rm model nhl-model gar --to-season 20262027
+docker compose --profile tools run --rm model nhl-model value --season 20262027
+docker compose --profile tools run --rm model nhl-model backtest
+```
+
+Details: [model-gar.md](model-gar.md).
+
+## Tests and lint
+
+```bash
+uv run pytest                                   # unit tests
+TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres uv run pytest  # + integration
+uv run ruff check . && uv run ruff format --check .
+```
+
+Integration tests create and drop their own temporary database and replay saved API
+responses from `services/ingest/tests/fixtures/`, so they never call the NHL API.
+
+Front end (Node 22):
+
+```bash
+cd services/frontend
+npm install
+npm run dev        # http://localhost:5173, proxies /api to localhost:8000
+npm test && npm run build
+```
+
+The home page map is pre-projected into `src/data/mapData.ts` from Natural Earth (public domain).
+After changing `src/data/teams.json`, regenerate it with
+`node scripts/build-map.mjs <dir with ne_50m_admin_0_countries_lakes.geojson and ne_50m_admin_1_states_provinces_lakes.geojson>`.
+
+## Working with AI agents
+
+Rules shared by every agent are in [../AGENTS.md](../AGENTS.md). Task cards and reports for
+Codex and Gemini are in [agent-tasks/](agent-tasks/). Claude Code skills used in this repo are
+in `.claude/skills/` (MIT, Matt Pocock).

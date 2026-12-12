@@ -1,175 +1,162 @@
-# NHL Contract Analysis
+# FairPuck
 
-An NHL analytics platform built as a production-style data and AI system:
-a scheduled **Python ingest** loads NHL data into **PostgreSQL**, a read-only
-**FastAPI** service exposes it, and a **Streamlit** UI sits on top. Next come an
-**AI agent** that answers questions from the project's own database, a **contract
-fair-value model**, and a **contract data service** where AI proposes and a human approves.
+**Is that NHL contract worth it?** FairPuck estimates what every NHL contract is worth
+on the ice and compares it with the player's cap hit.
 
-> Status: early skeleton. Ingest, schema, API, UI and CI work; the agent, models and
-> contract workflow are next (see [Roadmap](#roadmap)).
+**Live site: [fairpuck.com](https://fairpuck.com)**
 
-## Quick start
+![FairPuck home page](docs/images/home.png)
 
-```bash
-cp .env.example .env          # change the passwords
-docker compose up --build
-```
+FairPuck is a one-person, non-commercial side project. It runs the whole pipeline that a
+product like this needs: daily data ingest, a statistical valuation model with a
+backtest, a read-only API, a React front end and a hardened production server that
+deploys itself.
 
-| Service | URL | What it is |
-|---|---|---|
-| Site | http://localhost:3000 | React public site (nginx, proxies `/api`) |
-| UI | http://localhost:8501 | Streamlit (legacy explorer) |
-| Admin | http://localhost:8502 | Streamlit contract review (`docker compose up -d admin`) |
-| API | http://localhost:8000/docs | FastAPI, OpenAPI docs |
-| DB | localhost:5432 | PostgreSQL 16 |
+## What it does
 
-`docker compose up` starts the database, applies migrations, runs one ingest pass
-(all 32 teams, a few minutes because the client is rate-limited on purpose) and starts
-the API and UI. Re-run the ingest any time:
+- **Contract value.** Every skater contract gets a dollar value from on-ice impact, compared with
+  its cap hit. The page shows a category (Bargain, Good value, Fair, Overpay, Dead money), an
+  uncertainty interval and the three or four factors behind the number.
+- **Three views of the same contract:** this season, the whole contract with an aging
+  curve, and the contract so far.
+- **Break-even.** What a player has to produce each season for his contract to be fair,
+  and how many comparable players got there.
+- **Teams.** Rosters, cap sheet, five-season cap outlook and a team grade.
+- **Players.** Season history charts, player cards and side-by-side comparison of up to three players.
+- **Upcoming free agents.** A projected next contract for each pending RFA and UFA.
+- **Goalies.** A separate model built on goals saved above expected (GSAx) by shot danger.
 
-```bash
-docker compose run --rm ingest                                # everything
-docker compose run --rm ingest nhl-ingest run --teams TOR,BOS # a subset
+<table>
+  <tr>
+    <td><img src="docs/images/player.png" alt="Player page with contract value card" /></td>
+    <td><img src="docs/images/team.png" alt="Team page with cap outlook" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/cards.png" alt="Player cards" /></td>
+    <td><img src="docs/images/mobile.png" alt="Home page on a phone" width="260" /></td>
+  </tr>
+</table>
 
-# Queue agent-collected contracts, then review them at http://localhost:8502
-# (set ADMIN_PASSWORD in .env first)
-docker compose --profile tools run --rm contracts nhl-contracts import data/contracts/MIN_20262027.json
-docker compose up -d admin
+## How the model works
 
-# Season reports for the valuation model (2015-16 onwards)
-docker compose run --rm ingest nhl-ingest backfill --to-season 20262027
-docker compose run --rm ingest nhl-ingest moneypuck --to-season 20262027
-```
+1. **GAR (goals above replacement)** per skater and season from MoneyPuck expected-goals
+   data: even-strength offence and defence (on-ice vs. the team without him), finishing,
+   power play, penalty kill, penalties and puck management. On-ice effects are shared
+   between the players on the ice.
+2. **Projection.** Recent seasons are weighted by how well each component repeats from season to season,
+   and an aging curve carries the projection through the contract.
+3. **Dollars.** The model fits what the league actually pays per goal of impact,
+   separately for forwards and defencemen, and turns projected GAR into a fair cap hit
+   with an uncertainty interval.
+4. **Backtest gate.** A new idea goes in only if it beats the current model in at least
+   5 of 8 seasons (2018-19 to 2025-26). For example, a 5v5 RAPM (ridge regression over
+   NHL shift and play-by-play data) was built and tested this way, and was left out because it did not pass.
+
+The full write-up is on the site: [fairpuck.com/methodology](https://fairpuck.com/methodology).
+Model notes: [docs/model-gar.md](docs/model-gar.md).
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    NHL[(api-web.nhle.com)] -->|httpx, retries,<br/>rate limit| ING[Ingest<br/>Python]
-    ING -->|raw JSON + sha256| RAW[(raw.api_response)]
-    ING -->|upserts| CORE[(core.*)]
-    ING -->|team changes,<br/>new players| OPS[(ops.change_event)]
-    OPS --> CDS[Contract data service]
-    CDS -->|LLM extraction,<br/>validation| Q[(review queue)]
-    Q -->|human approval| CON[(contracts.*)]
-    CORE --> API[FastAPI<br/>read-only DB role]
-    CON --> API
-    API --> UI[Streamlit<br/>later React]
-    API --> AG[Claude agent<br/>tool use]
+    V([Visitor]) --> CF[Cloudflare<br/>DNS, TLS, WAF, Access]
+    CF -->|mTLS + origin secret| CA[Caddy]
+    subgraph Server [Hetzner VM, Docker Compose]
+        CA --> FE[React site<br/>nginx]
+        FE -->|/api| API[FastAPI<br/>read-only role]
+        CA --> AD[Admin<br/>Streamlit]
+        API --> DB[(PostgreSQL)]
+        AD --> DB
+        JOB[Nightly job<br/>ingest + model] --> DB
+    end
+    NHL[(NHL API)] --> JOB
+    MP[(MoneyPuck)] --> JOB
+    GH[GitHub main<br/>green CI] -. pulled every 5 min .-> Server
 ```
 
-More detail: [docs/architecture.md](docs/architecture.md).
+**Design choices**
 
-### Why it is built this way
+- **One governed source of truth.** The site and the model read the project's own
+  database, never the NHL API directly. Every raw API response is archived with a
+  SHA-256 hash, so every number can be traced back to the response it came from.
+- **Least privilege.** The public API logs in as a read-only database role with a
+  statement timeout. Only Caddy publishes a port, and it accepts only Cloudflare
+  (client certificate plus a secret header). The admin area also sits behind Cloudflare Access.
+- **A human approves the data.** Contract records are collected from public
+  announcements with their sources. Rule checks validate them, and a person approves each one before it is used.
+  The database rejects overlapping contracts and keeps an audit log.
+- **Pull-based deploys.** The server polls GitHub, deploys a commit only when its CI is
+  green, smoke-tests it and rolls back on failure. No deploy keys live in GitHub.
 
-- **The agent reads our database, not the NHL API.** The NHL API is unofficial and
-  rate-limited; answers must be reproducible and traceable to a stored snapshot.
-  This is the same master-data thinking as in PLM integrations: one governed source of truth.
-- **Every raw response is archived** with a SHA-256 hash. Unchanged payloads are skipped,
-  so re-runs are cheap and every number in the database can be traced to the response it
-  came from.
-- **Least privilege.** The API and the agent's SQL tool log in as a read-only role with
-  `default_transaction_read_only` and a statement timeout. A bad or prompt-injected query
-  cannot change data.
-- **AI proposes, a human approves, everything is logged.** Contract records extracted by an
-  LLM go through rule-based validation and an approval queue; the database itself rejects
-  overlapping contracts, and every change is written to an audit log.
-- **The UI only talks to the API**, so Streamlit can be swapped for React without backend changes.
+More: [docs/architecture.md](docs/architecture.md) · [docs/deploy.md](docs/deploy.md) ·
+[decision records](docs/decisions/).
 
-Decision records: [docs/decisions/](docs/decisions/).
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Data and model | Python 3.12, uv workspace, httpx, pandas, NumPy, scikit-learn |
+| Storage | PostgreSQL 16, plain SQL migrations with checksums |
+| API | FastAPI, Pydantic |
+| Front end | React, TypeScript, Vite, d3-geo |
+| Admin | Streamlit |
+| Ops | Docker Compose, Caddy, nginx, Cloudflare, Hetzner, GitHub Actions |
+| Quality | pytest (unit + integration against real Postgres), Vitest, Ruff, shellcheck |
+
+## Built with AI agents
+
+I designed and directed the project, made the modelling and product decisions, reviewed
+the work and ran it in production. Most of the code was written by AI coding agents
+(Claude Code, with Codex and Gemini for some tasks), working from written specs, decision records
+and an automated review step. The working rules for the agents are in
+[AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md).
+
+## Run it locally
+
+```bash
+cp .env.example .env          # set the passwords
+docker compose up --build     # database, migrations, first ingest, API and site
+```
+
+| Service | URL |
+|---|---|
+| Site | http://localhost:3000 |
+| API docs | http://localhost:8000/docs |
+| Admin | http://localhost:8502 (`docker compose up -d admin`) |
+
+The first ingest takes a few minutes because the NHL client is rate-limited on purpose.
+Model commands, contract import and data backfills: [docs/development.md](docs/development.md).
 
 ## Repository layout
 
 ```
-db/migrations/          SQL migrations (raw, core, ops, contracts schemas)
-libs/nhl-core/          shared settings, DB helpers, migration runner (nhl-migrate)
-services/ingest/        NHL API client, parsers, upserts, change detection (nhl-ingest)
-services/api/           FastAPI, read-only
-services/frontend/      React + Vite public site (TypeScript)
-services/web/           Streamlit UI
-services/admin/         Streamlit admin: contract review and approval
-services/model/         model features (nhl-model)
-services/contracts/     contract data service (validation rules so far)
-services/agent/         Claude agent layer (planned)
-tests/integration/      pipeline + API tests against a real PostgreSQL
-.claude/skills/         Claude Code skills used in this repo (MIT, Matt Pocock)
+services/frontend/    React public site
+services/api/         FastAPI, read-only
+services/ingest/      NHL and MoneyPuck ingest (nhl-ingest)
+services/model/       GAR, valuation, aging, break-even, goalie model, backtests (nhl-model)
+services/contracts/   contract import and validation (nhl-contracts)
+services/admin/       contract review and approval
+libs/nhl-core/        shared settings, DB helpers, migration runner
+db/migrations/        SQL schema
+deploy/               production compose overlay, Caddy, deploy and backup scripts
+data/contracts/       approved contract records with sources, one file per team
+tests/integration/    pipeline and API tests against PostgreSQL
+docs/                 architecture, model, data sources, decisions, runbook
 ```
 
-It is a [uv](https://docs.astral.sh/uv/) workspace: one lock file, one package per service.
+## Data and credits
 
-## Development
+- **NHL** public web and stats APIs: rosters, stats, schedules, standings, shift charts.
+  Unofficial; used for non-commercial purposes. All NHL data belongs to the NHL.
+- **[MoneyPuck](https://moneypuck.com/data.htm)**: expected goals and shot data,
+  free for non-commercial use with credit. Advanced stats courtesy of MoneyPuck.com.
+- **Contracts**: team announcements and news reports, two independent sources where
+  possible. No scraping of commercial cap sites.
+- **Map**: [Natural Earth](https://www.naturalearthdata.com/) (public domain).
 
-```bash
-uv sync --all-packages
-uv run pytest                                   # unit tests
-TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres uv run pytest  # + integration
-uv run ruff check . && uv run ruff format --check .
-```
-
-Frontend (Node 22):
-
-```bash
-cd services/frontend
-npm install
-npm run dev        # http://localhost:5173, proxies /api to localhost:8000
-npm test && npm run build
-```
-
-The home page map is pre-projected into `src/data/mapData.ts` from Natural Earth (public domain).
-After changing `src/data/teams.json`, regenerate it with
-`node scripts/build-map.mjs <dir with ne_50m_admin_0_countries_lakes.geojson and ne_50m_admin_1_states_provinces_lakes.geojson>`.
-
-Integration tests create and drop their own temporary database and replay saved API
-responses from `services/ingest/tests/fixtures/`, so they never call the NHL API.
-
-## Deployment
-
-The public site runs the same Compose stack on one server behind Cloudflare, with
-`docker-compose.prod.yml` on top. Merges to `main` deploy themselves after CI. Setup, backups
-and security: [docs/deploy.md](docs/deploy.md).
-
-## Data sources
-
-- **NHL web API** (`api-web.nhle.com`): rosters, player stats, schedules, standings.
-  Unofficial and undocumented; community reference:
-  [Zmalski/NHL-API-Reference](https://github.com/Zmalski/NHL-API-Reference).
-  Used for personal, non-commercial purposes. All NHL data belongs to the NHL.
-- **NHL stats REST** (`api.nhle.com/stats/rest`): season reports for every skater and
-  goalie since 2015-16 (even-strength / power-play / shorthanded points and ice time,
-  shot attempts). Same terms as above.
-- **[MoneyPuck](https://moneypuck.com/data.htm)**: expected goals, Corsi and Fenwick by
-  situation. Free for non-commercial use with credit. Advanced stats courtesy of MoneyPuck.com.
-- **Salary cap figures**: [NHL.com](https://www.nhl.com/news/nhl-nhlpa-announce-team-payroll-ranges-for-next-3-seasons-through-2027-28).
-- **Map**: [Natural Earth](https://www.naturalearthdata.com/) country and state/province shapes (public domain). Arena locations and team colours are kept in `services/frontend/src/data/teams.json`.
-- **Contracts**: not available from the NHL API. Entered through the contract data service
-  from public announcements, with source and approver recorded. No scraping of
-  commercial cap sites.
-
-Details: [docs/data-sources.md](docs/data-sources.md).
-
-## Roadmap
-
-- [x] Schema, migrations, read-only role
-- [x] Ingest with retries, rate limiting, raw archive, change detection
-- [x] FastAPI + Streamlit skeleton, CI
-- [x] React public site skeleton: player search, player and team pages, standings, league contract list
-- [x] Historical season reports since 2015-16 (NHL stats REST + MoneyPuck)
-- [ ] Contract data service: work queue, LLM extraction with per-field confidence, approval UI
-- [ ] Fair value model: cap hit % of cap vs. expected from prior-season production, age, position, RFA/UFA
-- [ ] Aging curve and contract classification (bargain / fair / overpay / dead money)
-- [ ] Comparable contracts via vector similarity
-- [ ] Claude agent with tool use (`query_stats`, `compare_players`, `comparable_contracts`, ...), eval set, cost & latency logging
-- [ ] Game outcome forecasting module
-- [ ] Scheduled ingest + deployment to a small VPS
-- [ ] MCP server
-
-## Known limitations
-
-The fair value model will not see a team's full cap situation or the market at signing
-time (who else was available, how much cap space teams had). Its output is an estimate
-with stated uncertainty, not a verdict.
+FairPuck is not affiliated with the NHL, its teams or the NHLPA. Team names and logos
+are trademarks of their owners. Details: [docs/data-sources.md](docs/data-sources.md).
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Skills in `.claude/skills/` are MIT-licensed by Matt Pocock.
+Code: MIT, see [LICENSE](LICENSE). Skills in `.claude/skills/` are MIT-licensed by Matt Pocock.
