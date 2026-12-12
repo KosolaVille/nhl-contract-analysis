@@ -61,8 +61,8 @@ install -d -o deploy -g deploy /opt/nhl /var/log/nhl /var/backups/nhl
 install -d -m 700 -o deploy -g deploy "$APP_DIR/deploy/certs"
 [ -f "$APP_DIR/.env" ] || install -m 600 -o deploy -g deploy "$APP_DIR/.env.example" "$APP_DIR/.env"
 
-install -m 644 "$APP_DIR/deploy/systemd/nhl-nightly.service" "$APP_DIR/deploy/systemd/nhl-nightly.timer" /etc/systemd/system/
+install -m 644 "$APP_DIR"/deploy/systemd/nhl-*.service "$APP_DIR"/deploy/systemd/nhl-*.timer /etc/systemd/system/
 systemctl daemon-reload
-systemctl enable --now nhl-nightly.timer
+systemctl enable --now nhl-nightly.timer nhl-autodeploy.timer
 
 echo "Server ready. Next: fill in $APP_DIR/.env and $APP_DIR/deploy/certs/, then run deploy/deploy.sh as deploy."

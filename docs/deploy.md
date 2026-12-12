@@ -9,7 +9,7 @@ visitor ── HTTPS ── Cloudflare (DNS, cache, DDoS, Access for admin.) ─
   Hetzner server ─ Caddy :443 ─┬─ frontend (nginx: site, /api proxy, rate limit) ── api ── db
                                └─ admin (Streamlit, contract review) ─────────────────────── db
   systemd timer 04:00 Helsinki ─ backup, nhl-ingest, nhl-model
-  GitHub Actions (CI green on main) ─ ssh deploy@server deploy/deploy.sh (tip of main)
+  systemd timer every 5 min ─ deploy/auto-deploy.sh: new commit on main + all checks green → deploy.sh
 ```
 
 ## Files
@@ -23,7 +23,7 @@ visitor ── HTTPS ── Cloudflare (DNS, cache, DDoS, Access for admin.) ─
 | `deploy/backup.sh` | `pg_dump` to `/var/backups/nhl`, keeps 14 |
 | `deploy/nightly.sh` + `deploy/systemd/` | Nightly backup, ingest and model run at 04:00 Finnish time |
 | `deploy/server-setup.sh` | One-time server setup (Docker, firewall, SSH keys only, auto updates) |
-| `.github/workflows/deploy.yml` | Runs `deploy.sh` on the server after CI passes on `main` |
+| `deploy/auto-deploy.sh` + `nhl-autodeploy.timer` | Every 5 min: deploys a new commit on `main` once all its GitHub checks are green; a failed commit is not retried |
 
 ## One-time setup
 
@@ -34,7 +34,7 @@ an agent with SSH access.
    Registrar (the domain then uses Cloudflare DNS automatically).
 2. **Owner:** Hetzner Cloud account with two-factor login. Create a project.
 3. Create an SSH key pair for the server (`ssh-keygen -t ed25519`). Keep the private key
-   off GitHub except as the `DEPLOY_SSH_KEY` secret.
+   off GitHub. Deploys are pulled by the server, so GitHub holds no key to the server.
 4. Hetzner: create the server: Ubuntu 24.04, Helsinki, CX23 (or CAX11 / CX33 if CX23 is out
    of stock), the SSH key from step 3, **Backups on**.
 5. Hetzner Cloud Firewall, attached to the server:
@@ -79,16 +79,14 @@ an agent with SSH access.
     ```
     `migrate` resets the read-only role's password to the one in `.env`. Check counts
     (players, approved contracts, valued contracts) against the local database.
-12. GitHub → Settings → Secrets and variables → Actions: `DEPLOY_HOST` (server IP),
-    `DEPLOY_SSH_KEY` (private key from step 3), `DEPLOY_KNOWN_HOSTS`
-    (`ssh-keyscan -t ed25519 <server>`). From now on every merge to `main` deploys itself.
+12. Nothing to set up in GitHub: the server polls the public repository (`nhl-autodeploy.timer`).
 13. Free uptime check (e.g. UptimeRobot) on `https://<domain>/` emailing the owner.
 
 ## Everyday work
 
-- Change → PR → CI → merge. The Deploy workflow then checks out the tip of `main` on the server, builds, runs new
+- Change → PR → CI → merge. Within 5 minutes of CI passing on `main`, the server checks out the new tip, builds, runs new
   migrations, smoke-tests the home page and `/api/v1/teams`, and rolls the code back if
-  they fail. Logs: `/var/log/nhl/deploy.log`.
+  they fail. Logs: `/var/log/nhl/deploy.log`, `journalctl -u nhl-autodeploy`. A commit that failed is skipped until the next one; to retry by hand run `deploy/deploy.sh`.
 - Contract review: `https://admin.<domain>` (Access code by email, then the admin password).
 - Nightly job: `systemctl list-timers nhl-nightly.timer`, log `/var/log/nhl/nightly.log`.
 - Migrations must stay additive: a rollback restores old code, not the old schema.

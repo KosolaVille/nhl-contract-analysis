@@ -36,11 +36,11 @@ export function Layout() {
       <a className="skip-link" href="#main">Skip to content</a>
       <header className={`topbar ${menuOpen ? "menu-open" : ""}`}>
         <div className="topbar-inner">
-          <NavLink to="/" className="brand" aria-label="NHL Contract Analysis, front page">
+          <NavLink to="/" className="brand" aria-label="FairPuck, front page">
             <BrandMark />
             <span className="brand-text">
-              <span className="brand-name">NHL Contract Analysis</span>
-              <span className="brand-sub">Cap hits · value model</span>
+              <span className="brand-name">FairPuck</span>
+              <span className="brand-sub">NHL contract value</span>
             </span>
           </NavLink>
           <nav id="site-nav" aria-label="Main">
@@ -67,7 +67,7 @@ export function Layout() {
       <footer className="footer">
         <div className="footer-inner">
           <div className="footer-brand">
-            <Link to="/" className="brand"><BrandMark size={26} /><span className="brand-name">NHL Contract Analysis</span></Link>
+            <Link to="/" className="brand"><BrandMark size={26} /><span className="brand-name">FairPuck</span></Link>
             <p className="muted">
               A personal, non-commercial project that estimates what every NHL contract is worth on the ice.
               Not affiliated with the NHL or its teams.

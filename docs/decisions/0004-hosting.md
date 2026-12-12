@@ -1,6 +1,6 @@
 # 4. Host the public site on one small server behind Cloudflare
 
-Date: 2026-12-12. Status: accepted (repository preparation); no server bought yet.
+Date: 2026-12-12. Status: accepted; live at https://fairpuck.com since 2026-12-12.
 
 ## Context
 
@@ -21,10 +21,14 @@ services sleep after 15 minutes, which does not fit play-by-play and shot data.
   rule adds. The certificate alone is shared by every Cloudflare customer, so the header
   is what keeps others from routing their own Cloudflare zone to the server and skipping
   Access. The Hetzner Cloud Firewall limits port 443 to Cloudflare's addresses.
-- GitHub Actions deploys `main` over SSH after CI passes (`deploy/deploy.sh`), with a smoke
+- The server pulls: every 5 minutes it deploys a new commit on `main` once all GitHub checks
+  on it are green (`deploy/auto-deploy.sh` → `deploy/deploy.sh`), with a smoke
   test and automatic rollback of the code.
 - The server's database becomes the main copy; the local machine stays for development.
 - The site stays non-commercial (NHL terms of service, MoneyPuck terms).
+
+Pull instead of push (decided at launch): GitHub needs no SSH key or secret for the server,
+and the repository being public makes unauthenticated polling possible.
 
 ## Consequences
 
