@@ -6,8 +6,9 @@
 - **Allowed paths (write):**
   - `services/frontend/src/**` (not `api.ts`: its types follow the API and belong to Claude)
   - `docs/agent-tasks/reports/0002-gemini.md`
-- **Not allowed:** `package.json`, `package-lock.json`, `vite.config.ts`, `public/**`, any file
-  outside `services/frontend/src`, new dependencies.
+- **Not allowed:** `package.json`, `package-lock.json`, `vite.config.ts`, any other file outside
+  `services/frontend/src` except the report, new dependencies. Do not commit or push; the
+  local Claude does.
 - **Checks:** in `services/frontend`: `npm ci`, `npm test`, `npm run build`
 
 ## Part A — screenshot QA (report only)
@@ -19,8 +20,7 @@ cards page, and a 404. Screenshots go to `projektit/agents-local/gemini-0002/` o
 machine, not into the repo.
 
 In `docs/agent-tasks/reports/0002-gemini.md` list up to 10 issues, most severe first. For each:
-page, viewport, what is wrong, label (reproduced = seen in a screenshot, with its file name /
-hypothesis), and the file you think is responsible. Layout, overflow, contrast, tap targets,
+page, viewport, what is wrong, label (reproduced, with the screenshot file name, or hypothesis), and the file you think is responsible. Layout, overflow, contrast, tap targets,
 broken or clipped text, and loading/error states count. Taste changes to the design do not.
 
 ## Part B — one fix

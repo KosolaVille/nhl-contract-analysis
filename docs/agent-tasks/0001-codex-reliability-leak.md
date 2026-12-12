@@ -7,7 +7,7 @@
   - `services/model/tests/acceptance/**` (new folder; add an empty `__init__.py` only if pytest
     needs it)
   - `docs/agent-tasks/reports/0001-codex.md`
-- **Read-only:** everything else. Do not change `services/model/src/**`.
+- **Read-only:** everything else. Do not commit or push; the local Claude does. Do not change `services/model/src/**`.
 - **Checks:** `uv run ruff check . && uv run ruff format --check .` and `uv run pytest services/model`
 
 ## Background
@@ -49,7 +49,8 @@ The cloud Claude will implement, in `nhl_model.backtest`:
   only from seasons before `target`.
 - `walk_forward(gar: GarBySeason, fit=reliability, make=shrunk_projector) -> Projector`
   returns a projector that, for target t, projects with `make(reliability_before(gar, t, fit))`.
-  The fit is computed at most once per target.
+  The fit is computed at most once per target. Same pattern as `curve_before()` in
+  `nhl_model/aging.py`.
 
 Write tests in `services/model/tests/acceptance/test_0001_walk_forward.py` that pin:
 
@@ -64,13 +65,13 @@ Write tests in `services/model/tests/acceptance/test_0001_walk_forward.py` that 
    code.
 5. **Backtest wiring:** `compare(naive_projector, walk_forward(gar), gar)` gives, for each target,
    the same error as projecting that target with a fit on the truncated dict.
-6. **Edge cases:** no season before t (expect empty weights, so the projection is the position
-   mean minus replacement as `shrunk_projector` defines it, or document what you expect and
-   why), and a target with only one prior season.
+6. **Edge cases:** no season before t (the fit is `reliability({})`: empty weights, means and
+   replacement, so `shrunk_projector` returns 0 minus the blended replacement of the player's
+   own history; pin that, or document what you expect instead and why), and a target with only one prior season.
 
 Because the functions do not exist yet, mark every test
-`@pytest.mark.xfail(strict=True, raises=(ImportError, AttributeError), reason="card 0001: not implemented")`
-and import the new names inside each test. CI then stays green, a wrong implementation fails
+`@pytest.mark.xfail(strict=True, raises=ImportError, reason="card 0001: not implemented")`
+and import the new names inside each test body (never at module level). CI then stays green, a wrong implementation fails
 loudly, and the implementation PR must remove the marks.
 
 Use only synthetic `GarRow` data built in the test (see `services/model/tests/test_backtest.py`

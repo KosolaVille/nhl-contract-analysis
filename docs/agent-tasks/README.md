@@ -15,7 +15,7 @@ Rules for everyone: `AGENTS.md`.
 2. `git worktree add ..\worktrees\<card> -b <branch> <base SHA>` (folder `projektit/worktrees/`).
 3. Start the model in that worktree with this prompt and nothing else from the repo's secrets:
    "Read AGENTS.md and docs/agent-tasks/<card file>. Do the task exactly as written. Write only
-   the allowed paths. End with the handoff from the card."
+   the allowed paths. Do not commit or push. End with the handoff from the card."
    - Codex: `codex exec` with workspace write limited to the worktree, reasoning effort high.
    - Gemini: `agy` in the worktree.
    Never pass `.env` or any secret into the prompt or the worktree.

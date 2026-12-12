@@ -15,6 +15,7 @@ Task cards live in `docs/agent-tasks/`; read your card before you start.
 - Codex and Gemini work on Ville's machine in a separate worktree under `projektit/worktrees/`.
   The local Claude commits and pushes their work unchanged; it does not edit it.
 - Touch only the allowed paths. If the fix needs another path, stop and hand over the failing case.
+- Codex and Gemini do not commit or push themselves.
 - Reviewers and auditors are read-only: no edits, no commits, no GitHub comments unless asked.
 
 ## Never
@@ -41,7 +42,8 @@ Task cards live in `docs/agent-tasks/`; read your card before you start.
 - Model changes: compare base and candidate on the same snapshot; report eval and eye-test changes.
 - A backtest for target season t may only use data from seasons before t, fitted parameters
   included.
-- One price for all positions unless the task says otherwise.
+- Forwards and defencemen each have their own price per goal (the default, Ville 2026-12-10).
+  Do not use `--shared-price` or `--d-price-mult` unless the task says so.
 
 ## Contract data
 - Two independent sources per record, with URL, publication date and the fields each source
