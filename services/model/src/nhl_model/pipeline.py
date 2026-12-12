@@ -13,7 +13,7 @@ from nhl_model.backtest import (
     projection_rmse,
     rate_noise,
     reliability,
-    shrunk_projector,
+    walk_forward,
 )
 from nhl_model.breakeven import (
     BreakEven,
@@ -161,12 +161,14 @@ def run(
             rows = with_replacement_rates(gar_now, replacement_rates(recent))
         current = {r.player_id: r for r in rows}
     rel = reliability(gar)
-    shrunk = shrunk_projector(rel)
-    sigma = projection_rmse(shrunk, gar)
+    # Interval width: the error of past projections, each fitted only on the seasons before
+    # its target (walk-forward, card 0001). An all-season fit would have seen the answers.
+    past = walk_forward(gar)
+    sigma = projection_rmse(past, gar)
     # Per position: a defenceman's GAR varies less than a forward's (Q21 follow-up).
     sigma_pos = {
         pos: projection_rmse(
-            shrunk, {sid: [r for r in rows if r.position_group == pos] for sid, rows in gar.items()}
+            past, {sid: [r for r in rows if r.position_group == pos] for sid, rows in gar.items()}
         )
         for pos in ("F", "D")
     }
