@@ -24,6 +24,23 @@ log = logging.getLogger("nhl.migrate")
 LOCK_ID = 727_001  # arbitrary advisory lock key
 
 
+def checksum(data: bytes) -> str:
+    """Checksum of a migration file, the same for LF and CRLF line endings.
+
+    A Windows checkout (core.autocrlf) turns LF into CRLF, so a database migrated there
+    and moved to a Linux server would otherwise look as if every file had changed.
+    """
+    return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
+
+
+def accepted_checksums(data: bytes) -> set[str]:
+    """Recorded checksums that mean "unchanged": the current one, and the raw LF and CRLF
+    hashes that earlier versions of this runner stored."""
+    lf = data.replace(b"\r\n", b"\n")
+    crlf = lf.replace(b"\n", b"\r\n")
+    return {checksum(data), hashlib.sha256(lf).hexdigest(), hashlib.sha256(crlf).hexdigest()}
+
+
 def _ensure_bookkeeping(conn: psycopg.Connection) -> None:
     conn.execute("CREATE SCHEMA IF NOT EXISTS ops")
     conn.execute(
@@ -45,9 +62,8 @@ def pending_migrations(conn: psycopg.Connection, migrations_dir: Path) -> list[P
     files = sorted(migrations_dir.glob("[0-9][0-9][0-9][0-9]_*.sql"))
     todo = []
     for f in files:
-        checksum = hashlib.sha256(f.read_bytes()).hexdigest()
         if f.stem in applied:
-            if applied[f.stem] != checksum:
+            if applied[f.stem] not in accepted_checksums(f.read_bytes()):
                 raise RuntimeError(
                     f"Migration {f.name} was changed after it was applied. "
                     "Add a new migration instead of editing an old one."
@@ -81,12 +97,11 @@ def migrate(database_url: str, migrations_dir: Path) -> list[str]:
             _ensure_bookkeeping(conn)
             for f in pending_migrations(conn, migrations_dir):
                 log.info("applying %s", f.name)
-                checksum = hashlib.sha256(f.read_bytes()).hexdigest()
                 with conn.transaction():
                     conn.execute(f.read_text(encoding="utf-8"))
                     conn.execute(
                         "INSERT INTO ops.schema_migration (version, checksum) VALUES (%s, %s)",
-                        (f.stem, checksum),
+                        (f.stem, checksum(f.read_bytes())),
                     )
                 applied.append(f.stem)
         finally:
