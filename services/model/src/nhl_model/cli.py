@@ -708,9 +708,10 @@ def main(argv: list[str] | None = None) -> int:
                 ]
                 print(f"  {pos}: value vs UFA cap hit corr {_corr_or_nan(ufa):.3f} (n={len(ufa)})")
             n_g = len(shown.valued) if shown else 0
+            n_gc = len(g.valued) + g.skipped if g else 0  # goalie contracts in force
             print(
-                f"valued {n} contracts ({n_g} goalies), skipped "
-                f"{r.skipped - n_g} without NHL history"
+                f"valued {n} contracts ({n_g} goalies), skipped {r.skipped - n_gc} skaters "
+                f"without NHL history" + (f" and {n_gc - n_g} goalies" if n_gc - n_g else "")
             )
             _report_next_contracts(conn, args.season, r)
             _run_eval(

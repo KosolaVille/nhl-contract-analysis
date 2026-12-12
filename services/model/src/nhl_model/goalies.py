@@ -164,19 +164,22 @@ def shrunk_rates(
 ) -> dict[str, float]:
     """GSAx per expected goal faced, per danger: the season-weighted rate of the seasons
     used (and this season, weighing now_weight), shrunk toward the league rate. The
-    evidence is every expected goal faced in those seasons, against the prior's K."""
+    evidence is the weighted expected goals faced, against the prior's K."""
     out = {}
     for d in DANGERS:
         num = sum(w * r.gsax(d) for w, r in used)
         den = sum(w * r.xg[d] for w, r in used)
-        shots = sum(r.xg[d] for _, r in used)
+        top = max((w for w, _ in used), default=0.0)
         if current is not None and now_weight > 0:
             num += now_weight * current.gsax(d)
             den += now_weight * current.xg[d]
-            shots += current.xg[d]
+            top = max(top, now_weight)
         if den <= 0:
             out[d] = sh.mean[d]
             continue
+        # Evidence: the weighted shots in units of the heaviest season, so a season that
+        # counts 0.2 adds less than a full season's worth of certainty.
+        shots = den / top
         k = sh.k[d]
         out[d] = (shots * num / den + k * sh.mean[d]) / (shots + k)
     return out
@@ -213,7 +216,8 @@ def project_goalie(
     comps = {d: rates[d] * xg[d] for d in DANGERS}
     repl = sum(sh.replacement[d] * xg[d] for d in DANGERS)
     gar = sum(comps.values()) - repl
-    spread = sigma * sqrt(sum(xg.values())) * (1 - a)
+    # sigma is per sqrt(expected goal faced): the unplayed share's sd scales as a root.
+    spread = sigma * sqrt(sum(xg.values()) * (1 - a))
     realized = realized_comps = None
     if a > 0.0:
         row = gar_row(current, sh.replacement)
@@ -253,7 +257,7 @@ class GoalieTest:
 
 
 def _season_errors(seasons: GoalieBySeason, sh: Shrinkage, target: int):
-    """(n, sse_model, sse_league, sum of e^2/xg, sum of 1) for one held-out season."""
+    """(n, sse_model, sse_league, sum of e^2/xg) for one held-out season."""
     history: dict[int, list[GoalieSeason]] = {}
     for sid in previous_seasons(target):
         for r in seasons.get(sid, []):
@@ -276,32 +280,37 @@ def _season_errors(seasons: GoalieBySeason, sh: Shrinkage, target: int):
     return n, sse_m, sse_b, scaled
 
 
-def backtest(seasons: GoalieBySeason, complete: list[int] | None = None) -> GoalieTest:
+def backtest(seasons: GoalieBySeason) -> GoalieTest:
     """The last BACKTEST_SEASONS complete seasons, each predicted from the three before.
 
-    The shrinkage is fitted on all complete seasons (the league rate and talent spread
-    move little between seasons); the multiplier with the most seasons won is kept, ties
-    going to the stronger shrinkage."""
-    complete = sorted(complete if complete is not None else seasons)
-    targets = [s for s in complete if any(p in seasons for p in previous_seasons(s))]
+    No look-ahead: for each held-out season the league rate and the prior are fitted on
+    the seasons before it only, so the baseline is not scored on data it was fitted on.
+    The prior's multiplier is picked on the first half of the seasons tested (least total
+    error) and the gate counts all of them with that multiplier, so picking the best of
+    the grid does not by itself pass the gate."""
+    targets = [s for s in sorted(seasons) if any(p in seasons for p in previous_seasons(s))]
     targets = targets[-BACKTEST_SEASONS:]
-    fitted = {sid: seasons[sid] for sid in complete if sid in seasons}
-    best: GoalieTest | None = None
-    grid: dict[float, int] = {}
-    for mult in K_MULTS:
-        sh = fit_shrinkage(fitted, mult)
+
+    def results(mult: float):
         rows, scaled_sum, n_sum = [], 0.0, 0
         for t in targets:
-            n, sse_m, sse_b, scaled = _season_errors(fitted, sh, t)
+            before = {sid: rows_ for sid, rows_ in seasons.items() if sid < t}
+            n, sse_m, sse_b, scaled = _season_errors(seasons, fit_shrinkage(before, mult), t)
             if n:
                 rows.append((t, n, round(sse_m, 3), round(sse_b, 3)))
                 scaled_sum += scaled
                 n_sum += n
-        better = sum(1 for _, _, m, b in rows if m < b)
-        grid[mult] = better
-        sigma = sqrt(scaled_sum / n_sum) if n_sum else 1.0
-        test = GoalieTest(mult, rows, better, better >= PASS_SEASONS, round(sigma, 4), grid)
-        if best is None or better >= best.better:
-            best = test
-    assert best is not None
-    return GoalieTest(best.k_mult, best.seasons, best.better, best.passed, best.sigma, grid)
+        return rows, (sqrt(scaled_sum / n_sum) if n_sum else 1.0)
+
+    by_mult = {m: results(m) for m in K_MULTS}
+    grid = {m: sum(1 for _, _, a, b in rows if a < b) for m, (rows, _) in by_mult.items()}
+    half = max(1, len(targets) // 2)
+
+    def early_error(m: float) -> float:
+        return sum(a for _, _, a, _ in by_mult[m][0][:half])
+
+    # Ties go to the stronger shrinkage.
+    best = min(K_MULTS, key=lambda m: (early_error(m), -m))
+    rows, sigma = by_mult[best]
+    better = grid[best]
+    return GoalieTest(best, rows, better, better >= PASS_SEASONS, round(sigma, 4), grid)

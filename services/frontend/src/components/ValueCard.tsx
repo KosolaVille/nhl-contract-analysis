@@ -7,7 +7,7 @@ import { CategoryBadge } from "./ValueTable";
 const GOALS_PER_WIN = 6;
 
 const NO_VALUE: Record<string, string> = {
-  goalie: "Goalie model coming soon.",
+  goalie: "No goalie value yet: the goalie model has not passed its backtest, or he has no NHL goalie history.",
   no_history: "Not enough NHL data yet to value this contract.",
   no_contract: "No approved contract for this season yet.",
 };

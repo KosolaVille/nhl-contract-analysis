@@ -75,12 +75,13 @@ def test_replacement_pool_is_goalies_outside_each_teams_top_two():
 
 
 def test_projection_shrinks_toward_league_rate():
-    # The prior is worth as many expected goals as three seasons hold, at every danger.
-    k = {d: 300.0 * SHARE[d] for d in DANGERS}
+    # Season weights 0.5/0.3/0.2 make three equal seasons worth two of the heaviest one,
+    # so a prior of 200 xG (split like the shots) balances them.
+    k = {d: 200.0 * SHARE[d] for d in DANGERS}
     sh = Shrinkage(dict.fromkeys(DANGERS, 0.0), k, dict.fromkeys(DANGERS, 0.0))
     hist = [even(1, sid, "AAA", 100.0, 10.0) for sid in (20232024, 20242025, 20252026)]
     p = project_goalie(hist, 20262027, sh, sigma=1.0)
-    # 300 xG of evidence against a 300-xG prior: half of the observed 10 % survives.
+    # Equal evidence and prior: half of the observed 10 % survives.
     assert p.gar == pytest.approx(5.0, rel=1e-6)
     assert p.gar_low < p.gar < p.gar_high
     assert p.toi_sec == pytest.approx(180_000.0)

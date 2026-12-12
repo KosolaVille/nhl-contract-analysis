@@ -631,7 +631,12 @@ def run_goalies(
     level and the backtest, and is used only for the target season, as for skaters."""
     under_way = progress is not None and 0 < progress < 1 and target in seasons
     now_rows = {r.player_id: r for r in seasons.get(target, [])} if under_way else {}
-    complete = {sid: rows for sid, rows in seasons.items() if not (under_way and sid == target)}
+    # Nothing after target, and a season under way only for the target season itself.
+    complete = {
+        sid: rows
+        for sid, rows in seasons.items()
+        if sid < target or (sid == target and not under_way)
+    }
     test = goalie_backtest(complete)
     sh = fit_goalie_shrinkage(complete, test.k_mult)
     a = progress or 0.0
