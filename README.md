@@ -5,7 +5,7 @@ on the ice and compares it with the player's cap hit.
 
 **Live site: [fairpuck.com](https://fairpuck.com)**
 
-![FairPuck home page](docs/images/home.png)
+![FairPuck home page](docs/images/home.jpg)
 
 FairPuck is a one-person, non-commercial side project. It runs the whole pipeline that a
 product like this needs: daily data ingest, a statistical valuation model with a
@@ -32,7 +32,7 @@ deploys itself.
     <td><img src="docs/images/team.png" alt="Team page with cap outlook" /></td>
   </tr>
   <tr>
-    <td><img src="docs/images/cards.png" alt="Player cards" /></td>
+    <td><img src="docs/images/cards.jpg" alt="Player cards" /></td>
     <td><img src="docs/images/mobile.png" alt="Home page on a phone" width="260" /></td>
   </tr>
 </table>
