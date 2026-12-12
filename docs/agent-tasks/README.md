@@ -12,7 +12,7 @@ Rules for everyone: `AGENTS.md`.
 ## How the local Claude runs a card
 
 1. `cd ~\projektit\nhl-contract-analysis; git fetch origin`
-2. `git worktree add ..\worktrees\<card> -b <branch> <base SHA>` (folder `projektit/worktrees/`).
+2. `git worktree add ..\worktrees\<card> -b <branch> origin/main` (main must contain the card; that commit is the base SHA) (folder `projektit/worktrees/`).
 3. Start the model in that worktree with this prompt and nothing else from the repo's secrets:
    "Read AGENTS.md and docs/agent-tasks/<card file>. Do the task exactly as written. Write only
    the allowed paths. Do not commit or push. End with the handoff from the card."

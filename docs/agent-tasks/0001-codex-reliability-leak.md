@@ -1,7 +1,8 @@
 # 0001 — Codex: audit the backtest look-ahead hypothesis, then write acceptance tests
 
 - **Model:** OpenAI GPT-6.2-Sol via Codex CLI (reasoning effort high)
-- **Base SHA:** `6d8e5b3d20151a05f0097fd2646016b157432ef2`
+- **Base:** the main commit that merged PR 84 (which adds this card). The local Claude records
+  the exact SHA in its report. Code under audit is unchanged from `6d8e5b3`.
 - **Branch:** `codex/0001-reliability-leak`
 - **Allowed paths (write):**
   - `services/model/tests/acceptance/**` (new folder; add an empty `__init__.py` only if pytest

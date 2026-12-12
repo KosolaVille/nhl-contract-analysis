@@ -1,7 +1,8 @@
 # 0002 — Gemini: screenshot QA, then one frontend fix
 
 - **Model:** Google Gemini 4 Neon via Antigravity CLI (`agy`)
-- **Base SHA:** `6d8e5b3d20151a05f0097fd2646016b157432ef2`
+- **Base:** the main commit that merged PR 84 (which adds this card). The local Claude records
+  the exact SHA in its report. Code under audit is unchanged from `6d8e5b3`.
 - **Branch:** `gemini/0002-frontend-fix`
 - **Allowed paths (write):**
   - `services/frontend/src/**` (not `api.ts`: its types follow the API and belong to Claude)
