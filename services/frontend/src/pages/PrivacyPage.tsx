@@ -13,8 +13,9 @@ export function PrivacyPage() {
           Cloudflare may set a short-lived security cookie to tell people from bots.
         </li>
         <li>
-          The web server keeps a short technical log of requests (address, time, page requested) to keep the site
-          running and to stop abuse. The log is kept only for a limited time: old entries are overwritten automatically as new ones arrive.
+          Our server does not store visitors' IP addresses. It keeps only error messages, which show Cloudflare's
+          addresses, not yours. To slow down abuse, the server counts requests per address in memory for a few
+          seconds; nothing of it is written down.
         </li>
       </ul>
 
@@ -31,13 +32,19 @@ export function PrivacyPage() {
         </li>
       </ul>
 
-      <h2>Questions</h2>
+      <h2>Who runs this site</h2>
       <p>
-        Ask through the project's{" "}
+        FairPuck is run by one private person in Finland, who is responsible for this site. Contact:{" "}
+        <a href="mailto:contact@fairpuck.com">contact@fairpuck.com</a>. You can also open an issue on{" "}
         <a href="https://github.com/KosolaVille/nhl-contract-analysis/issues" target="_blank" rel="noreferrer">
-          GitHub issues
+          GitHub
         </a>
         .
+      </p>
+      <p>
+        The little processing there is rests on legitimate interest: keeping the site running and safe. If you
+        think your data is handled wrongly, you can complain to the Finnish Data Protection Ombudsman at{" "}
+        <a href="https://tietosuoja.fi/en" target="_blank" rel="noreferrer">tietosuoja.fi</a>.
       </p>
     </article>
   );
