@@ -49,7 +49,8 @@ def test_migrations_are_recorded(database_url):
         "0020_game_feeds",
         "0021_skater_rapm",
         "0022_next_contract",
-        "0023_goalie_test",
+        "0023_player_images",
+        "0024_goalie_test",
     ]
 
 

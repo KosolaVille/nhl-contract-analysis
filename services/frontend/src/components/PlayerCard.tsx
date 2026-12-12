@@ -36,8 +36,9 @@ export function PlayerCard({
   const team = teams.data?.find((t) => t.team_abbrev === card.current_team_abbrev);
   const abbrev = card.current_team_abbrev ?? "";
   const info = TEAM_INFO[abbrev];
-  const img = useCardImage(card.player_id, card.headshot_url, load);
+  const img = useCardImage(card, load);
   const r = rarity(card.category);
+  const wide = Boolean(img?.wide);
 
   const style = {
     "--team": accentColor(abbrev),
@@ -81,10 +82,21 @@ export function PlayerCard({
       <div className="pcard-inner" onClick={() => live && setFlipped(!flipped)}>
         {/* Front */}
         <div className="pcard-face pcard-front" aria-hidden={flipped}>
-          <div className={`pcard-photo photo-${img?.kind ?? "loading"}`}>
+          <div className={`pcard-photo photo-${img?.kind ?? "loading"} ${wide ? "is-wide" : ""}`}>
             {team?.logo_url && <img className="pcard-watermark" src={team.logo_url} alt="" aria-hidden="true" />}
             <span className="pcard-stripes" aria-hidden="true" />
-            {img?.src && <img className="pcard-img" src={img.src} alt={name} loading="lazy" draggable={false} />}
+            {/* A wide photo (NHL action shots are 16:9) is shown whole, over a blurred copy that
+                fills the card, so a player away from the centre is not cropped out. */}
+            {img?.src && wide && <img className="pcard-img-fill" src={img.src} alt="" aria-hidden="true" draggable={false} />}
+            {img?.src && (
+              <img
+                className="pcard-img"
+                src={img.src}
+                alt={name}
+                loading="lazy"
+                draggable={false}
+              />
+            )}
             {img?.kind === "none" && <span className="pcard-initials" aria-hidden="true">{card.first_name[0]}{card.last_name[0]}</span>}
             <span className="pcard-number">{card.sweater_number ?? ""}</span>
             {team && <TeamLogo abbrev={abbrev} url={team.logo_url} className="pcard-logo" />}
@@ -156,7 +168,7 @@ export function PlayerCard({
           </div>
           <p className="pcard-credit">
             {img?.kind === "commons" && img.credit ? (
-              <>Photo: <a href={img.credit.url} target="_blank" rel="noreferrer" tabIndex={flipped && live ? 0 : -1} onClick={(e) => e.stopPropagation()}>{img.credit.author}</a>, {img.credit.license}, via Wikimedia Commons</>
+              <>Photo: {img.credit.url ? <a href={img.credit.url} target="_blank" rel="noreferrer" tabIndex={flipped && live ? 0 : -1} onClick={(e) => e.stopPropagation()}>{img.credit.author}</a> : img.credit.author}{img.credit.license ? `, ${img.credit.license}` : ""}, via Wikimedia Commons</>
             ) : img?.kind === "action" || img?.kind === "headshot" ? (
               <>Photo: NHL</>
             ) : null}

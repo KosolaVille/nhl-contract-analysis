@@ -1,0 +1,15 @@
+{
+  "head": {"vars": ["id", "img"]},
+  "results": {
+    "bindings": [
+      {"id": {"type": "literal", "value": "8476458"},
+       "img": {"type": "uri", "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Ottawa%20Senators%20at%20Washington%20Capitals%20-%20January%2022%2C%202022%20-%20Trevor%20van%20Riemsdyk%20%2851847727204%29%20%281%29.jpg"}},
+      {"id": {"type": "literal", "value": "8477960"},
+       "img": {"type": "uri", "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Evans%2010%208%20%2854056250155%29%20%28cropped%29.jpg"}},
+      {"id": {"type": "literal", "value": "8477960"},
+       "img": {"type": "uri", "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Second.jpg"}},
+      {"id": {"type": "literal", "value": "not-a-number"},
+       "img": {"type": "uri", "value": "http://commons.wikimedia.org/wiki/Special:FilePath/X.jpg"}}
+    ]
+  }
+}

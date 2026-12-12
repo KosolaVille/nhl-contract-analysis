@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { getCached, getJson, useApi, type Contract, type Player, type PlayerNextContract, type PlayerValue, type SeasonRates, type Team } from "../api";
+import { getCached, getJson, useApi, type Contract, type Player, type PlayerNextContract, type PlayerSeason, type PlayerValue, type SeasonRates, type Team } from "../api";
 import { NextContractCard } from "../components/NextContractCard";
+import { SeasonChart } from "../components/SeasonChart";
 import { TeamLogo } from "../components/TeamLogo";
 import { CategoryBadge } from "../components/ValueTable";
 import { accentColor } from "../data/teamInfo";
@@ -23,6 +24,7 @@ export function PlayerPage() {
   const rates = useApi(`r:${id}`, () => getJson<SeasonRates[]>(`/players/${id}/season-rates`));
   const value = useApi(`v:${id}`, () => getJson<PlayerValue>(`/players/${id}/value`));
   const teams = useApi("teams", () => getCached<Team[]>("/teams"));
+  const seasons = useApi(`s:${id}`, () => getJson<PlayerSeason[]>(`/players/${id}/seasons`));
   const next = useApi(`n:${id}`, () => getJson<PlayerNextContract | null>(`/players/${id}/next-contract`));
 
   if (!player.data) return <PageSkeleton loading={player.loading} error={player.error} />;
@@ -102,6 +104,14 @@ export function PlayerPage() {
       {next.data && <NextContractCard n={next.data} />}
 
       {value.data && <BreakEvenTable v={value.data} />}
+
+      {seasons.data && seasons.data.length > 1 && (
+        <section className="card">
+          <h2>Season by season</h2>
+          <p className="muted small">NHL regular seasons. GAR is the model's goals above replacement, the measure the contract value is built on. Hover or tab through a season for the details.</p>
+          <SeasonChart seasons={seasons.data} color={teamColor} />
+        </section>
+      )}
 
       <section className="card">
         <h2>Regular-season rates</h2>

@@ -91,3 +91,28 @@ Raw payloads are not archived (about 2 per game would dwarf the database).
 MoneyPuck's `game_id` lacks the year: the full NHL id is `startYear * 1e6 + game_id`.
 `time` is read as seconds from the start of the game. Regular-season shootout attempts
 are dropped. Same terms as above: non-commercial, credit MoneyPuck.
+
+## Player card photos
+
+    uv run nhl-ingest images            # players not checked in 30 days
+    uv run nhl-ingest images --refresh  # every current player
+    uv run nhl-ingest images --placeholder <sha1>  # mark an arena photo NHL sends one player
+
+| Source | Endpoint | Table |
+| --- | --- | --- |
+| NHL | `assets.nhle.com/mugs/actionshots/1296x729/{id}.jpg` | `core.player_image` |
+| Wikidata | SPARQL `?p wdt:P3522 "{id}" ; wdt:P18 ?img` (P3522 = NHL.com player ID) | `core.player_image` |
+| Wikimedia Commons | `w/api.php?action=query&prop=imageinfo&iiprop=url\|extmetadata` | `core.player_image` |
+
+NHL answers every id with an image. Players without an action shot get a wide photo of a
+team's arena (152 of 819 current players on 2026-12-11), so a 200 does not mean a photo of
+the player. A placeholder is spotted by its SHA-1: served for two or more players, or
+already in `core.action_shot_placeholder`. A team's arena photo that only one player gets
+looks unique; mark it with `--placeholder`. Those players get a Commons photo when Wikidata
+has one, its licence is free (CC BY, CC BY-SA, CC0, public domain), its title or
+description has the player's full name side by side ("Trevor van Riemsdyk",
+"VincentTrocheck"; nicknames such as Matt for Matthew do not match), and its title does
+not show several players ("and", "&", "vs"). Otherwise the card shows the headshot. Rejected files are
+kept with the reason in `commons_rejected`. The card credits the author and licence of a
+Commons photo. Commons throttles after about 100 calls, so the client waits 3 s between
+calls and honours `Retry-After`. A failed lookup is due again on the next run.

@@ -141,3 +141,49 @@
   .next-pair { grid-template-columns: 1fr; }
   .next-aav { font-size: 1.8rem; }
 }
+
+/* Season chart (player page): two small multiples on one season axis. */
+.season-chart { position: relative; margin-top: 0.5rem; }
+.season-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sc-title { fill: var(--muted); font: 600 11px Inter, system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
+.sc-tick { fill: var(--muted); font: 11px Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.sc-label { fill: var(--text); font: 600 11px Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.sc-grid { stroke: rgb(127 211 255 / 0.08); stroke-width: 1; }
+.sc-zero { stroke: rgb(234 244 255 / 0.35); stroke-width: 1; }
+.sc-hover-band { fill: rgb(127 211 255 / 0.06); }
+.sc-hit { fill: transparent; cursor: default; outline: none; }
+.sc-hit:focus-visible { stroke: var(--ice); stroke-width: 1.5; }
+.season-chart path { transition: opacity 0.15s; }
+.sc-tip {
+  position: absolute; top: 0; pointer-events: none; z-index: 2; min-width: 170px;
+  background: var(--panel-solid); border: 1px solid var(--border-strong); border-radius: 10px;
+  padding: 0.55rem 0.7rem; box-shadow: var(--shadow-2); font-size: 0.85rem;
+  display: grid; gap: 0.1rem;
+}
+.sc-tip dl { display: grid; grid-template-columns: auto auto; gap: 0.05rem 0.9rem; margin: 0.3rem 0 0; }
+.sc-tip dt { color: var(--muted); }
+.sc-tip dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Cap outlook (team page). */
+.cap-outlook td.num, .cap-outlook th.num { min-width: 6.2rem; }
+.cap-outlook .co-group th, .cap-outlook .co-group td { padding-top: 0.9rem; font-family: var(--display); font-size: 1.05rem; letter-spacing: 0.03em; border-bottom-color: var(--border-strong); }
+.cap-outlook .co-group td { font-family: Inter, system-ui, sans-serif; font-size: 0.8rem; }
+.cap-outlook .co-hit { font-variant-numeric: tabular-nums; }
+.cap-outlook .co-last { text-decoration: underline; text-decoration-color: rgb(127 211 255 / 0.5); text-underline-offset: 4px; }
+.cap-outlook .co-fa { display: inline-block; padding: 0.05rem 0.45rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; border: 1px solid var(--border-strong); color: var(--text); }
+.cap-outlook .co-ufa { background: rgb(127 211 255 / 0.12); }
+.cap-outlook .co-rfa { background: rgb(251 191 36 / 0.12); border-color: rgb(251 191 36 / 0.45); }
+.cap-outlook .co-clause { margin-left: 0.4rem; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.05em; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 0 0.25rem; }
+.cap-outlook tfoot th, .cap-outlook tfoot td { border-top: 1px solid var(--border); }
+.cap-outlook tfoot tr:first-child th, .cap-outlook tfoot tr:first-child td { border-top: 1px solid var(--border-strong); }
+.cap-outlook tfoot th { text-align: left; font-weight: 600; color: var(--muted); }
+.sc-sofar { font-style: italic; }
+.cap-outlook .co-initial { display: none; }
+@media (max-width: 640px) { .cap-outlook .co-initial { display: inline; } }
+@media (max-width: 640px) {
+  .cap-outlook td.num, .cap-outlook th.num { min-width: 4.8rem; }
+  .cap-outlook .co-clause { display: none; }
+  .cap-outlook .co-first { display: none; }
+  .cap-outlook th, .cap-outlook td { padding-left: 0.45rem; padding-right: 0.45rem; }
+  .cap-outlook th:first-child, .cap-outlook td:first-child { position: sticky; left: 0; z-index: 1; background: var(--panel-solid); box-shadow: 1px 0 0 var(--border); }
+}

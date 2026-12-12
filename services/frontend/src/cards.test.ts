@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CardStats, PlayerCard } from "./api";
-import { barsFor, compareRows, frontStats, leaderOf, parseIds, rarity, sortCards, stripHtml, svPct } from "./cards";
+import { barsFor, compareRows, frontStats, leaderOf, parseIds, rarity, sortCards, svPct } from "./cards";
 
 const stats = (s: Partial<CardStats> = {}): CardStats => ({
   games_played: null, goals: null, assists: null, points: null, plus_minus: null, toi_per_game_sec: null,
@@ -12,7 +12,8 @@ function card(id: number, over: Partial<PlayerCard> = {}): PlayerCard {
     player_id: id, first_name: "Test", last_name: `P${id}`, position: "C", current_team_abbrev: "TOR",
     birth_date: null, headshot_url: null, sweater_number: id, season_id: 20262027,
     season: stats(), career: stats(), cap_hit: null, end_season: null, signing_status: null,
-    expiry_status: null, value: null, surplus: null, category: null, ...over,
+    expiry_status: null, value: null, surplus: null, category: null,
+    image_kind: null, image_url: null, image_author: null, image_license: null, image_page_url: null, ...over,
   };
 }
 
@@ -92,11 +93,5 @@ describe("sortCards", () => {
     expect(sortCards(cs, "cap").map((c) => c.player_id)).toEqual([3, 1, 2]);
     expect(sortCards(cs, "name").map((c) => c.last_name)).toEqual(["A", "B", "C"]);
     expect(sortCards(cs, "points")).toEqual(cs);
-  });
-});
-
-describe("stripHtml", () => {
-  it("leaves the photographer's name", () => {
-    expect(stripHtml('<a href="//commons.wikimedia.org/wiki/User:X">Jane &amp; Co</a>\n')).toBe("Jane & Co");
   });
 });

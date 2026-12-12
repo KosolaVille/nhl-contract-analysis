@@ -195,6 +195,163 @@ def player_season_rates(conn: Conn, player_id: int):
     ).fetchall()
 
 
+@router.get(
+    "/players/{player_id}/seasons",
+    response_model=list[schemas.PlayerSeason],
+    tags=["players"],
+)
+def player_seasons(conn: Conn, player_id: int):
+    """NHL regular seasons for the season chart: stints merged, the model's GAR and the
+    cap hit of the contract in force that season (expired deals included)."""
+    current = conn.execute("SELECT max(season_id) AS s FROM core.roster_entry").fetchone()
+    rows = conn.execute(
+        """
+        WITH s AS (
+            SELECT season_id,
+                   array_agg(team_name ORDER BY sequence) AS team_list,
+                   sum(games_played)::int AS games_played, sum(goals)::int AS goals,
+                   sum(assists)::int AS assists, sum(points)::int AS points,
+                   round(sum(games_played * toi_per_game_sec)::numeric
+                         / nullif(sum(games_played) FILTER (WHERE toi_per_game_sec IS NOT NULL),
+                                  0), 1) AS toi_per_game_sec
+              FROM core.skater_season_stats
+             WHERE player_id = %(pid)s AND league = 'NHL' AND game_type = 2
+             GROUP BY season_id
+        )
+        SELECT s.season_id, s.team_list, s.games_played, s.goals, s.assists, s.points, s.toi_per_game_sec, g.gar,
+               (SELECT max(c.cap_hit) FROM contracts.contract c
+                 WHERE c.player_id = %(pid)s AND c.status <> 'voided'
+                   AND c.years @> (s.season_id / 10000)) AS cap_hit
+          FROM s
+          LEFT JOIN model.skater_gar g ON g.player_id = %(pid)s AND g.season_id = s.season_id
+         ORDER BY s.season_id
+        """,
+        {"pid": player_id},
+    ).fetchall()
+    if not rows and not _player_exists(conn, player_id):
+        raise HTTPException(404, "player not found")
+    now = current["s"] if current else None
+    return [
+        r
+        | {
+            # Teams in the order he played for them, each once.
+            "teams": ", ".join(dict.fromkeys(t for t in r.pop("team_list") if t)) or None,
+            "in_progress": r["season_id"] == now,
+        }
+        for r in rows
+    ]
+
+
+# Seasons past the last announced cap grow by this much a year (the model's default
+# "Official + 5 %" scenario).
+CAP_GROWTH = 0.05
+
+
+def _season_after(season_id: int, n: int = 1) -> int:
+    first = season_id // 10000 + n
+    return first * 10000 + first + 1
+
+
+def _cap_path(conn: psycopg.Connection, seasons: list[int]) -> list[tuple[Decimal | None, bool]]:
+    """(upper limit, projected?) per season: announced caps as they are, later seasons
+    grown from the last announced one."""
+    known = {
+        r["season_id"]: r["salary_cap_upper"]
+        for r in conn.execute(
+            "SELECT season_id, salary_cap_upper FROM core.season WHERE salary_cap_upper IS NOT NULL"
+        ).fetchall()
+    }
+    out: list[tuple[Decimal | None, bool]] = []
+    last = max((s for s in known if s <= seasons[0]), default=None)
+    for s in seasons:
+        if s in known:
+            out.append((known[s], False))
+            last = s
+        elif last is not None:
+            years = s // 10000 - last // 10000
+            out.append((round(known[last] * (1 + Decimal(str(CAP_GROWTH))) ** years, 0), True))
+        else:
+            out.append((None, True))
+    return out
+
+
+@router.get("/teams/{abbrev}/cap-outlook", response_model=schemas.CapOutlook, tags=["contracts"])
+def team_cap_outlook(conn: Conn, abbrev: str, years: int = Query(5, ge=1, le=8)):
+    """Committed cap hits for this season and the next ones, per player on the team now
+    (approved contracts, signed extensions included), with each season's cap space and
+    how many deals end that season as UFA or RFA."""
+    team = abbrev.upper()
+    if not conn.execute("SELECT 1 FROM core.team WHERE team_abbrev = %s", (team,)).fetchone():
+        raise HTTPException(404, "team not found")
+    first = _current_season(conn)
+    seasons = [_season_after(first, i) for i in range(years)]
+    y0 = first // 10000
+    contracts = conn.execute(
+        """
+        SELECT c.player_id, p.first_name, p.last_name, p.position, p.headshot_url,
+               c.start_season, c.length_years, c.cap_hit, c.signing_status, c.expiry_status,
+               c.has_nmc, c.has_ntc
+          FROM contracts.contract c
+          JOIN core.player p USING (player_id)
+         WHERE c.status = 'active' AND p.current_team_abbrev = %(team)s
+           AND upper(c.years) > %(y0)s AND lower(c.years) < %(y1)s
+         ORDER BY c.player_id, c.start_season
+        """,
+        {"team": team, "y0": y0, "y1": y0 + years},
+    ).fetchall()
+    players: dict[int, dict] = {}
+    expiring = {s: {"UFA": 0, "RFA": 0} for s in seasons}
+    for c in contracts:
+        start = c["start_season"] // 10000
+        end = start + c["length_years"] - 1
+        row = players.setdefault(
+            c["player_id"],
+            {k: c[k] for k in ("player_id", "first_name", "last_name", "position", "headshot_url")}
+            | {"cap_hits": [None] * years},
+        )
+        for i in range(years):
+            if start <= y0 + i <= end:
+                row["cap_hits"][i] = c["cap_hit"]
+        # Rows are in start order, so the last deal sets when the player is next free.
+        row |= {
+            "end_season": end * 10000 + end + 1,
+            "expiry_status": c["expiry_status"],
+            "signing_status": c["signing_status"],
+            "has_nmc": c["has_nmc"],
+            "has_ntc": c["has_ntc"],
+        }
+    for row in players.values():
+        if row["end_season"] in expiring and row["expiry_status"]:
+            expiring[row["end_season"]][row["expiry_status"]] += 1
+    caps = _cap_path(conn, seasons)
+    out_seasons = []
+    for i, (s, (upper, projected)) in enumerate(zip(seasons, caps, strict=True)):
+        hits = [r["cap_hits"][i] for r in players.values() if r["cap_hits"][i] is not None]
+        committed = sum(hits, start=Decimal(0))
+        out_seasons.append(
+            {
+                "season_id": s,
+                "salary_cap_upper": upper,
+                "cap_projected": projected,
+                "committed": committed,
+                "space": (upper - committed) if upper is not None else None,
+                "n_contracts": len(hits),
+                "expiring_ufa": expiring[s]["UFA"],
+                "expiring_rfa": expiring[s]["RFA"],
+            }
+        )
+    ordered = sorted(
+        players.values(),
+        key=lambda r: (-(r["cap_hits"][0] or 0), -max(h or 0 for h in r["cap_hits"])),
+    )
+    return {
+        "team_abbrev": team,
+        "cap_growth": CAP_GROWTH,
+        "seasons": out_seasons,
+        "players": ordered,
+    }
+
+
 @router.get("/teams/{abbrev}/cap", response_model=schemas.TeamCap, tags=["contracts"])
 def team_cap(conn: Conn, abbrev: str, season_id: int | None = None):
     """Approved contracts covering the season for players currently on the team."""
@@ -573,8 +730,17 @@ CARD_SQL = f"""
            con.cap_hit, con.end_season, con.signing_status, con.expiry_status,
            coalesce(vv.value, cv.value) AS value,
            coalesce(vv.surplus, cv.surplus) AS surplus,
-           coalesce(vv.category, cv.category) AS category
+           coalesce(vv.category, cv.category) AS category,
+           CASE WHEN pi.action_status = 'real' THEN 'action'
+                WHEN pi.commons_url IS NOT NULL THEN 'commons' END AS image_kind,
+           CASE WHEN pi.action_status = 'real'
+                THEN 'https://assets.nhle.com/mugs/actionshots/1296x729/' || p.player_id || '.jpg'
+                ELSE pi.commons_url END AS image_url,
+           CASE WHEN pi.action_status <> 'real' THEN pi.commons_author END AS image_author,
+           CASE WHEN pi.action_status <> 'real' THEN pi.commons_license END AS image_license,
+           CASE WHEN pi.action_status <> 'real' THEN pi.commons_page_url END AS image_page_url
       FROM core.player p
+      LEFT JOIN core.player_image pi USING (player_id)
       LEFT JOIN roster r USING (player_id)
       LEFT JOIN sk USING (player_id)
       LEFT JOIN gk USING (player_id)

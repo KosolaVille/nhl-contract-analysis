@@ -100,6 +100,49 @@ export interface TeamCap {
   contracts: CurrentContract[];
 }
 
+/** One NHL regular season for the player page's season chart (stints merged). */
+export interface PlayerSeason {
+  season_id: number;
+  teams: string | null;
+  games_played: number | null;
+  goals: number | null;
+  assists: number | null;
+  points: number | null;
+  toi_per_game_sec: string | null;
+  gar: string | null;
+  cap_hit: string | null;
+  in_progress: boolean;
+}
+export interface CapOutlookSeason {
+  season_id: number;
+  salary_cap_upper: string | null;
+  cap_projected: boolean;
+  committed: string;
+  space: string | null;
+  n_contracts: number;
+  expiring_ufa: number;
+  expiring_rfa: number;
+}
+export interface CapOutlookPlayer {
+  player_id: number;
+  first_name: string;
+  last_name: string;
+  position: string | null;
+  headshot_url: string | null;
+  cap_hits: (string | null)[];
+  end_season: number;
+  expiry_status: string | null;
+  signing_status: string;
+  has_nmc: boolean;
+  has_ntc: boolean;
+}
+export interface CapOutlook {
+  team_abbrev: string;
+  cap_growth: number;
+  seasons: CapOutlookSeason[];
+  players: CapOutlookPlayer[];
+}
+
 export type Category = "Bargain" | "Good value" | "Fair" | "Overpay" | "Dead money";
 export interface ContractValueRow {
   contract_id: number;
@@ -278,6 +321,12 @@ export interface PlayerCard extends PlayerSummary {
   value: string | null;
   surplus: string | null;
   category: Category | null;
+  /** The card photo: "action" (NHL), "commons" (credited below) or null: use the headshot. */
+  image_kind: "action" | "commons" | null;
+  image_url: string | null;
+  image_author: string | null;
+  image_license: string | null;
+  image_page_url: string | null;
 }
 
 export class ApiError extends Error {

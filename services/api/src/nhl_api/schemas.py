@@ -202,6 +202,53 @@ class CurrentContract(BaseModel):
     clause_notes: str | None
 
 
+class PlayerSeason(BaseModel):
+    """One NHL regular season for the player page's season chart."""
+
+    season_id: int
+    teams: str | None
+    games_played: int | None
+    goals: int | None
+    assists: int | None
+    points: int | None
+    toi_per_game_sec: Decimal | None
+    gar: Decimal | None  # goals above replacement (model.skater_gar), None before the model
+    cap_hit: Decimal | None  # contract in force that season, if one is on file
+    in_progress: bool  # the season under way: totals so far
+
+
+class CapOutlookSeason(BaseModel):
+    season_id: int
+    salary_cap_upper: Decimal | None
+    cap_projected: bool  # not announced yet: last announced cap grown by cap_growth a year
+    committed: Decimal
+    space: Decimal | None
+    n_contracts: int
+    expiring_ufa: int  # deals whose last season this is
+    expiring_rfa: int
+
+
+class CapOutlookPlayer(BaseModel):
+    player_id: int
+    first_name: str
+    last_name: str
+    position: str | None
+    headshot_url: str | None
+    cap_hits: list[Decimal | None]  # one per season in CapOutlook.seasons
+    end_season: int  # last season under contract (signed extensions included)
+    expiry_status: str | None
+    signing_status: str
+    has_nmc: bool
+    has_ntc: bool
+
+
+class CapOutlook(BaseModel):
+    team_abbrev: str
+    cap_growth: float
+    seasons: list[CapOutlookSeason]
+    players: list[CapOutlookPlayer]
+
+
 class TeamCap(BaseModel):
     team_abbrev: str
     season_id: int
@@ -266,6 +313,11 @@ class PlayerCard(PlayerSummary):
     value: Decimal | None
     surplus: Decimal | None
     category: str | None
+    image_kind: str | None = None  # "action" (NHL), "commons" (credited) or none: headshot
+    image_url: str | None = None
+    image_author: str | None = None
+    image_license: str | None = None
+    image_page_url: str | None = None
 
 
 class ViewValue(BaseModel):
