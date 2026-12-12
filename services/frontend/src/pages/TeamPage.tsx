@@ -1,10 +1,11 @@
 import type { CSSProperties } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getCached, getJson, useApi, type ContractValueRow, type RosterPlayer, type Team, type TeamCap, type TeamGrade } from "../api";
+import { getCached, getJson, useApi, type CapOutlook, type ContractValueRow, type RosterPlayer, type Team, type TeamCap, type TeamGrade } from "../api";
 import { CategoryMix } from "../components/CategoryMix";
 import { GradeBadge } from "../components/GradeBadge";
 import { TeamLogo } from "../components/TeamLogo";
 import { accentColor, TEAM_INFO } from "../data/teamInfo";
+import { CapOutlookTable } from "../components/CapOutlookTable";
 import { ContractTable } from "../components/ContractTable";
 import { Status } from "../components/Status";
 import { money, season, signedMoney } from "../format";
@@ -16,6 +17,7 @@ export function TeamPage() {
   const team = teams.data?.find((t) => t.team_abbrev === abbrev);
   const info = TEAM_INFO[abbrev];
   const cap = useApi(`cap:${abbrev}`, () => getJson<TeamCap>(`/teams/${abbrev}/cap`));
+  const outlook = useApi(`outlook:${abbrev}`, () => getJson<CapOutlook>(`/teams/${abbrev}/cap-outlook`));
   const roster = useApi(`roster:${abbrev}`, () => getJson<RosterPlayer[]>(`/teams/${abbrev}/roster`));
   const values = useApi(`values:${abbrev}`, () => getJson<ContractValueRow[]>(`/teams/${abbrev}/values`));
   const grades = useApi("grades", () => getCached<TeamGrade[]>("/teams/grades"));
@@ -89,6 +91,13 @@ export function TeamPage() {
             <ContractTable rows={cap.data.contracts} showTeam={false} values={valueMap} />
           </>
         )}
+      </section>
+      <section className="card">
+        <h2>Cap outlook</h2>
+        <Status loading={outlook.loading} error={outlook.error} />
+        {outlook.data && (outlook.data.players.length > 0
+          ? <CapOutlookTable outlook={outlook.data} />
+          : <p className="muted">Contracts in review.</p>)}
       </section>
       {missing.length > 0 && (
         <section className="card">
