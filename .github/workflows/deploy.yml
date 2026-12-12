@@ -21,13 +21,12 @@ permissions:
 jobs:
   deploy:
     if: >-
-      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     environment: production
     env:
       DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-      SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
     steps:
       - name: Skip when no server is configured
         id: configured
@@ -50,6 +49,9 @@ jobs:
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
       - name: Deploy
         if: steps.configured.outputs.ok == 'true'
+        # Always the tip of main (deploy.sh checks it out), so runs that arrive out of
+        # order cannot put an older commit live. The checkout here only brings the newest
+        # deploy.sh itself.
         run: |
           ssh -o BatchMode=yes "deploy@$DEPLOY_HOST" \
-            "cd /opt/nhl/nhl-contract-analysis && git fetch --quiet origin main && git checkout --quiet --detach $SHA && deploy/deploy.sh $SHA"
+            "cd /opt/nhl/nhl-contract-analysis && git fetch --quiet origin main && git checkout --quiet --detach origin/main && deploy/deploy.sh"

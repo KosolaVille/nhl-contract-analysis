@@ -9,7 +9,7 @@ visitor ── HTTPS ── Cloudflare (DNS, cache, DDoS, Access for admin.) ─
   Hetzner server ─ Caddy :443 ─┬─ frontend (nginx: site, /api proxy, rate limit) ── api ── db
                                └─ admin (Streamlit, contract review) ─────────────────────── db
   systemd timer 04:00 Helsinki ─ backup, nhl-ingest, nhl-model
-  GitHub Actions (CI green on main) ─ ssh deploy@server deploy/deploy.sh <sha>
+  GitHub Actions (CI green on main) ─ ssh deploy@server deploy/deploy.sh (tip of main)
 ```
 
 ## Files
@@ -17,7 +17,7 @@ visitor ── HTTPS ── Cloudflare (DNS, cache, DDoS, Access for admin.) ─
 | File | Purpose |
 | --- | --- |
 | `docker-compose.prod.yml` | Production overrides: no open ports except Caddy, required passwords, log rotation |
-| `deploy/Caddyfile` | HTTPS with the Cloudflare Origin certificate; only Cloudflare may connect |
+| `deploy/Caddyfile` | HTTPS with the Cloudflare Origin certificate; only our Cloudflare zone gets through (client certificate + secret header) |
 | `deploy/check-env.sh` | Refuses missing or `change-me` secrets and missing certificates |
 | `deploy/deploy.sh` | Build, migrate, start, smoke test; rolls the code back on failure |
 | `deploy/backup.sh` | `pg_dump` to `/var/backups/nhl`, keeps 14 |
@@ -42,7 +42,8 @@ an agent with SSH access.
    - TCP 443 only from Cloudflare's ranges (<https://www.cloudflare.com/ips-v4>,
      <https://www.cloudflare.com/ips-v6>).
    Docker publishes port 443 past the server's own `ufw`, so this outside firewall matters.
-6. On the server as root: `bash deploy/server-setup.sh` (see the header of the script).
+6. On the server as root:
+   `curl -fsSL https://raw.githubusercontent.com/KosolaVille/nhl-contract-analysis/main/deploy/server-setup.sh | bash`
 7. Test NHL access from the server before anything else:
    `curl -sf https://api-web.nhle.com/v1/standings/now | head -c 200`. If it is refused, keep
    ingest on the local machine and copy its results (step 11) instead of the nightly ingest.
@@ -54,12 +55,17 @@ an agent with SSH access.
    - SSL/TLS → Origin Server → **Authenticated Origin Pulls** (global) on. Save Cloudflare's CA
      from <https://developers.cloudflare.com/ssl/static/authenticated_origin_pull_ca.pem> as
      `deploy/certs/cloudflare-origin-pull-ca.pem`.
+   - Rules → Transform Rules → **Modify Request Header**: for all requests, set header
+     `X-Origin-Secret` to a random value (`openssl rand -hex 32`). The same value goes to
+     `ORIGIN_SECRET` in `.env`. Caddy drops requests without it. This matters because the
+     origin-pull certificate is shared by all Cloudflare customers: without the header,
+     someone could point their own Cloudflare zone at the server and skip Access.
    - Zero Trust → Access → Applications: self-hosted app for `admin.<domain>`, policy
      *Allow* emails = the owner's address, login method *One-time PIN*.
 9. On the server as `deploy`, edit `/opt/nhl/nhl-contract-analysis/.env`: `SITE_DOMAIN`,
    new `POSTGRES_PASSWORD` and `READONLY_DB_PASSWORD` (`openssl rand -base64 32` each),
-   `ADMIN_PASSWORD` (16+ characters), `MODEL_SEASON`. Run `deploy/check-env.sh`.
-10. First start: `deploy/deploy.sh $(git rev-parse HEAD)`.
+   `ADMIN_PASSWORD` (16+ characters), `ORIGIN_SECRET` (step 8), `MODEL_SEASON`. Run `deploy/check-env.sh`.
+10. First start: `deploy/deploy.sh` (it deploys the tip of `main`).
 11. Copy the data once, from the local machine (repository folder):
     ```
     docker compose exec -T db pg_dump -U nhl_owner -d nhl -Fc > nhl.dump
@@ -80,12 +86,13 @@ an agent with SSH access.
 
 ## Everyday work
 
-- Change → PR → CI → merge. The Deploy workflow then builds on the server, runs new
+- Change → PR → CI → merge. The Deploy workflow then checks out the tip of `main` on the server, builds, runs new
   migrations, smoke-tests the home page and `/api/v1/teams`, and rolls the code back if
   they fail. Logs: `/var/log/nhl/deploy.log`.
 - Contract review: `https://admin.<domain>` (Access code by email, then the admin password).
 - Nightly job: `systemctl list-timers nhl-nightly.timer`, log `/var/log/nhl/nightly.log`.
 - Migrations must stay additive: a rollback restores old code, not the old schema.
+- Deploys and the nightly job share a lock, so they never run at the same time.
 
 ## Restore a backup
 

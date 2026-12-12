@@ -68,14 +68,15 @@ jobs:
         run: |
           mkdir -p /tmp/certs
           openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=example.com \
+            -addext 'subjectAltName=DNS:example.com,DNS:*.example.com' \
             -keyout /tmp/certs/origin.key -out /tmp/certs/origin.pem
           cp /tmp/certs/origin.pem /tmp/certs/cloudflare-origin-pull-ca.pem
-          docker run --rm -e SITE_DOMAIN=example.com \
+          docker run --rm -e SITE_DOMAIN=example.com -e ORIGIN_SECRET=x \
             -v "$PWD/deploy/Caddyfile:/etc/caddy/Caddyfile:ro" -v /tmp/certs:/certs:ro \
             caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile
       - name: Production compose file
         run: |
-          printf '%s\n' POSTGRES_PASSWORD=x READONLY_DB_PASSWORD=x ADMIN_PASSWORD=x SITE_DOMAIN=example.com > /tmp/prod.env
+          printf '%s\n' POSTGRES_PASSWORD=x READONLY_DB_PASSWORD=x ADMIN_PASSWORD=x ORIGIN_SECRET=x SITE_DOMAIN=example.com > /tmp/prod.env
           docker compose --env-file /tmp/prod.env -f docker-compose.yml -f docker-compose.prod.yml config --quiet
           # Only Caddy may publish a port.
           test "$(docker compose --env-file /tmp/prod.env -f docker-compose.yml -f docker-compose.prod.yml config --format json | jq '[.services[] | select(.ports) | .ports[]] | length')" = 1

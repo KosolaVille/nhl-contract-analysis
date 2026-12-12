@@ -16,8 +16,11 @@ services sleep after 15 minutes, which does not fit play-by-play and shot data.
   `docker-compose.prod.yml` on top. Cost about 7 EUR a month.
 - Cloudflare in front: DNS, HTTPS (Full (strict) with an Origin certificate), caching, DDoS
   protection, and Cloudflare Access (email one-time code) on `admin.<domain>`.
-- Only Caddy publishes a port (443). It accepts only Cloudflare's client certificate
-  (Authenticated Origin Pulls), so the origin cannot be reached around Cloudflare.
+- Only Caddy publishes a port (443). It requires Cloudflare's client certificate
+  (Authenticated Origin Pulls) and a secret header that only our zone's request header
+  rule adds. The certificate alone is shared by every Cloudflare customer, so the header
+  is what keeps others from routing their own Cloudflare zone to the server and skipping
+  Access. The Hetzner Cloud Firewall limits port 443 to Cloudflare's addresses.
 - GitHub Actions deploys `main` over SSH after CI passes (`deploy/deploy.sh`), with a smoke
   test and automatic rollback of the code.
 - The server's database becomes the main copy; the local machine stays for development.

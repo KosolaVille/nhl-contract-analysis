@@ -14,7 +14,7 @@ export function PrivacyPage() {
         </li>
         <li>
           The web server keeps a short technical log of requests (address, time, page requested) to keep the site
-          running and to stop abuse. Old entries are deleted automatically, normally within a few weeks.
+          running and to stop abuse. The log is kept only for a limited time: old entries are overwritten automatically as new ones arrive.
         </li>
       </ul>
 

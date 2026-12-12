@@ -9,11 +9,14 @@ SEASON=${SEASON:-20262027}
 LOG_DIR=${LOG_DIR:-/var/log/nhl}
 mkdir -p "$LOG_DIR"
 exec > >(tee -a "$LOG_DIR/nightly.log") 2>&1
+# One deploy or nightly job at a time.
+exec 9>/tmp/nhl-ops.lock
+flock 9
 echo "=== nightly $(date -u +%FT%TZ), season $SEASON"
 
 deploy/backup.sh
 "${COMPOSE[@]}" run --rm ingest nhl-ingest run
 "${COMPOSE[@]}" run --rm ingest nhl-ingest images
 "${COMPOSE[@]}" run --rm model nhl-model gar --to-season "$SEASON"
-"${COMPOSE[@]}" run --rm model nhl-model value
+"${COMPOSE[@]}" run --rm model nhl-model value --season "$SEASON"
 echo "=== nightly done $(date -u +%FT%TZ)"
