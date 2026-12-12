@@ -9,6 +9,8 @@ const STATIC: Record<string, string> = {
   "/compare": "Compare players",
   "/standings": "Standings",
   "/methodology": "How the model works",
+  "/about": "About",
+  "/privacy": "Privacy",
 };
 
 /** Keeps the browser tab title in step with the page, e.g. "Boston Bruins · FairPuck". */

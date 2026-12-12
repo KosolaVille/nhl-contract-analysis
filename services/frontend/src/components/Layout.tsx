@@ -69,8 +69,9 @@ export function Layout() {
           <div className="footer-brand">
             <Link to="/" className="brand"><BrandMark size={26} /><span className="brand-name">FairPuck</span></Link>
             <p className="muted">
-              A personal, non-commercial project that estimates what every NHL contract is worth on the ice.
-              Not affiliated with the NHL or its teams.
+              A one-person, non-commercial project that estimates what every NHL contract is worth on the ice.
+              It is a work in progress, updated and improved step by step. Not affiliated with the NHL or its teams.{" "}
+              <Link to="/about">About this project</Link>
             </p>
           </div>
           <div>
@@ -106,7 +107,7 @@ export function Layout() {
           </div>
         </div>
         <p className="footer-legal">
-          Team names and logos are trademarks of the NHL and its teams. <Link to="/privacy">Privacy</Link>
+          Team names and logos are trademarks of the NHL and its teams. <Link to="/about">About</Link> · <Link to="/privacy">Privacy</Link>
         </p>
       </footer>
     </div>
