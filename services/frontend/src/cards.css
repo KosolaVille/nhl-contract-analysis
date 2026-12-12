@@ -65,6 +65,14 @@
 .pcard-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .photo-action .pcard-img { object-position: 50% 28%; }
 .photo-commons .pcard-img { object-position: 50% 22%; }
+.pcard-photo.is-wide .pcard-img {
+  object-fit: contain; object-position: 50% 58%;
+  filter: drop-shadow(0 0.4em 1em rgb(0 0 0 / 0.5));
+}
+.pcard-img-fill {
+  position: absolute; inset: -8%; width: 116%; height: 116%; object-fit: cover; pointer-events: none;
+  filter: blur(14px) saturate(1.2) brightness(0.55);
+}
 /* The headshot is a transparent cut-out bust: stand it on the plate, large. */
 .photo-headshot .pcard-img {
   inset: auto 0 0 auto; left: 50%; width: auto; height: 92%; transform: translateX(-50%);

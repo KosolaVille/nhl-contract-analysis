@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
 import { getCached, useApi, type PlayerCard as Card, type Team } from "../api";
 import { frontStats, isGoalie, rarity, svPct } from "../cards";
@@ -38,6 +38,8 @@ export function PlayerCard({
   const info = TEAM_INFO[abbrev];
   const img = useCardImage(card, load);
   const r = rarity(card.category);
+  const [wide, setWide] = useState(false);
+  useEffect(() => setWide(false), [img?.src]);
 
   const style = {
     "--team": accentColor(abbrev),
@@ -81,10 +83,23 @@ export function PlayerCard({
       <div className="pcard-inner" onClick={() => live && setFlipped(!flipped)}>
         {/* Front */}
         <div className="pcard-face pcard-front" aria-hidden={flipped}>
-          <div className={`pcard-photo photo-${img?.kind ?? "loading"}`}>
+          <div className={`pcard-photo photo-${img?.kind ?? "loading"} ${wide ? "is-wide" : ""}`}>
             {team?.logo_url && <img className="pcard-watermark" src={team.logo_url} alt="" aria-hidden="true" />}
             <span className="pcard-stripes" aria-hidden="true" />
-            {img?.src && <img className="pcard-img" src={img.src} alt={name} loading="lazy" draggable={false} />}
+            {/* A wide photo (NHL action shots are 16:9) is shown whole, over a blurred copy that
+                fills the card, so a player away from the centre is not cropped out. */}
+            {img?.src && wide && <img className="pcard-img-fill" src={img.src} alt="" aria-hidden="true" draggable={false} />}
+            {img?.src && (
+              <img
+                className="pcard-img"
+                src={img.src}
+                alt={name}
+                loading="lazy"
+                draggable={false}
+                onError={() => setWide(false)}
+                onLoad={(e) => setWide(img.kind !== "headshot" && e.currentTarget.naturalWidth > e.currentTarget.naturalHeight * 1.15)}
+              />
+            )}
             {img?.kind === "none" && <span className="pcard-initials" aria-hidden="true">{card.first_name[0]}{card.last_name[0]}</span>}
             <span className="pcard-number">{card.sweater_number ?? ""}</span>
             {team && <TeamLogo abbrev={abbrev} url={team.logo_url} className="pcard-logo" />}
