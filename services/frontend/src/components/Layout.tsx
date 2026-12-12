@@ -105,7 +105,9 @@ export function Layout() {
             </ul>
           </div>
         </div>
-        <p className="footer-legal">Team names and logos are trademarks of the NHL and its teams.</p>
+        <p className="footer-legal">
+          Team names and logos are trademarks of the NHL and its teams. <Link to="/privacy">Privacy</Link>
+        </p>
       </footer>
     </div>
   );

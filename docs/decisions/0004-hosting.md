@@ -1,0 +1,31 @@
+# 4. Host the public site on one small server behind Cloudflare
+
+Date: 2026-12-12. Status: accepted (repository preparation); no server bought yet.
+
+## Context
+
+The site (React frontend, FastAPI, Postgres, admin page, nightly ingest and model runs) runs
+in Docker Compose on the owner's Windows machine. Going public needs an always-on host,
+HTTPS, a domain, and a way to deploy merged PRs without the owner using a command line.
+Free tiers were checked in December 2026: free Postgres plans stop at 1 GB and free web
+services sleep after 15 minutes, which does not fit play-by-play and shot data.
+
+## Decision
+
+- One Hetzner Cloud server (CX23 or similar, Helsinki) runs the same Compose stack with
+  `docker-compose.prod.yml` on top. Cost about 7 EUR a month.
+- Cloudflare in front: DNS, HTTPS (Full (strict) with an Origin certificate), caching, DDoS
+  protection, and Cloudflare Access (email one-time code) on `admin.<domain>`.
+- Only Caddy publishes a port (443). It accepts only Cloudflare's client certificate
+  (Authenticated Origin Pulls), so the origin cannot be reached around Cloudflare.
+- GitHub Actions deploys `main` over SSH after CI passes (`deploy/deploy.sh`), with a smoke
+  test and automatic rollback of the code.
+- The server's database becomes the main copy; the local machine stays for development.
+- The site stays non-commercial (NHL terms of service, MoneyPuck terms).
+
+## Consequences
+
+- One server to keep patched: unattended security upgrades and monthly image updates.
+- Migrations are never rolled back automatically; they must stay additive.
+- If NHL's API refuses the server, ingest stays on the local machine and its results are
+  copied to the server instead.

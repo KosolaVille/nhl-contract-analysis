@@ -1,0 +1,91 @@
+# Production overrides for the public server. Always use both files:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# deploy/deploy.sh does this for you; see docs/deploy.md.
+#
+# Differences from local use:
+# - No service publishes a port except Caddy on 443. The database, API and admin are
+#   reachable only inside Docker's network.
+# - Passwords have no defaults: compose stops if one is missing, and deploy/check-env.sh
+#   also refuses the "change-me" examples.
+# - Caddy terminates HTTPS with a Cloudflare Origin certificate and only accepts
+#   connections that present Cloudflare's client certificate (Authenticated Origin Pulls).
+# - Ingest and the old Streamlit site are not started by `up`; the nightly job runs ingest.
+
+# Container logs (including the web server's request log) rotate at 5 x 10 MB per service,
+# so visitor addresses are not kept for long. The privacy page relies on this.
+x-logging: &logging
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "5" }
+
+x-db-env: &db-env
+  DATABASE_URL: postgresql://${POSTGRES_USER:-nhl_owner}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-nhl}
+
+services:
+  db:
+    <<: *logging
+    ports: !reset []
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+
+  migrate:
+    environment:
+      <<: *db-env
+      READONLY_DB_PASSWORD: ${READONLY_DB_PASSWORD:?set READONLY_DB_PASSWORD in .env}
+
+  ingest:
+    profiles: ["tools"]
+    environment:
+      <<: *db-env
+
+  contracts:
+    environment:
+      <<: *db-env
+
+  model:
+    environment:
+      <<: *db-env
+
+  api:
+    <<: *logging
+    ports: !reset []
+    restart: unless-stopped
+    environment:
+      READONLY_DATABASE_URL: postgresql://${READONLY_DB_USER:-nhl_app_reader}:${READONLY_DB_PASSWORD:?set READONLY_DB_PASSWORD in .env}@db:5432/${POSTGRES_DB:-nhl}
+
+  web:
+    # The first Streamlit site, replaced by the React frontend. Not served in production.
+    profiles: ["legacy"]
+
+  frontend:
+    <<: *logging
+    ports: !reset []
+    restart: unless-stopped
+
+  admin:
+    <<: *logging
+    ports: !reset []
+    restart: unless-stopped
+    environment:
+      <<: *db-env
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}
+
+  caddy:
+    <<: *logging
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "443:443"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?set SITE_DOMAIN in .env, e.g. example.com}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./deploy/certs:/certs:ro
+      - caddy_data:/data
+    depends_on:
+      frontend: { condition: service_started }
+      admin: { condition: service_started }
+
+volumes:
+  caddy_data:
