@@ -68,9 +68,10 @@ function StandingRow({ r, logo, grade, maxPoints }: { r: TeamStanding; logo: str
     <tr className={r.divisionRank === DIVISION_SPOTS ? "cutline" : undefined} style={style}>
       <td className="num rank">{r.divisionRank}</td>
       <td>
-        <Link className="team-cell" to={`/teams/${r.team_abbrev}`}>
+        <Link className="team-cell" to={`/teams/${r.team_abbrev}`} title={r.name}>
           <TeamLogo abbrev={r.team_abbrev} url={logo} className="row-logo" />
-          <span className="tc-name">{r.name}</span>
+          <span className="tc-name label-full">{r.name}</span>
+          <span className="tc-name label-short">{r.team_abbrev}</span>
           {grade && <GradeBadge grade={grade} title={`Contract grade ${grade}`} />}
         </Link>
       </td>

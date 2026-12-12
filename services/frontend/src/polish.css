@@ -132,4 +132,19 @@
 .kv dd.big { font-family: var(--display); font-size: 1.6rem; font-weight: 700; line-height: 1; }
 .kv dt:last-of-type, .kv dd:last-of-type { border-bottom: 0; }
 .table.standings th, .table.standings td { padding-left: 0.45rem; padding-right: 0.45rem; }
-@media (max-width: 1180px) { .standings-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1180px) {
+  .standings-grid { grid-template-columns: minmax(0, 1fr); }
+  .standings-card { min-width: 0; }
+}
+@media (max-width: 560px) {
+  .standings-card { padding-left: 0.8rem; padding-right: 0.8rem; }
+  .table.standings { font-size: 0.84rem; }
+  .table.standings th, .table.standings td { padding-left: 0.3rem; padding-right: 0.3rem; }
+  .table.standings .rank { width: 1.4rem; }
+  .table.standings .row-logo { width: 22px; height: 22px; }
+  .table.standings .team-cell { gap: 0.4rem; }
+  .table.standings .grade-sm { width: 1.55rem; height: 1.55rem; font-size: 0.95rem; flex: none; }
+  .table.standings .pts-col { width: auto; min-width: 0; text-align: right; }
+  .table.standings .pts-bar { height: auto; padding-right: 0; }
+  .table.standings .pts-fill { display: none; }
+}
