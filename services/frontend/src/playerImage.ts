@@ -15,31 +15,38 @@ export interface CardImage {
   kind: "action" | "commons" | "headshot" | "none";
   src: string | null;
   credit?: Credit;
+  /** Wider than tall (NHL action shots are 16:9): the card shows it whole. */
+  wide?: boolean;
 }
 
 const cache = new Map<number, Promise<CardImage>>();
 
-function loads(src: string): Promise<boolean> {
+/** Loads the picture; its size, or null if it does not load. */
+function loads(src: string): Promise<{ w: number; h: number } | null> {
   return new Promise((resolve) => {
     const img = new Image();
-    img.onload = () => resolve(img.naturalWidth > 0);
-    img.onerror = () => resolve(false);
+    img.onload = () => resolve(img.naturalWidth > 0 ? { w: img.naturalWidth, h: img.naturalHeight } : null);
+    img.onerror = () => resolve(null);
     img.src = src;
   });
 }
 
+const isWide = (size: { w: number; h: number }) => size.w > size.h * 1.15;
+
 type ImageFields = Pick<PlayerCard, "player_id" | "headshot_url" | "image_kind" | "image_url" | "image_author" | "image_license" | "image_page_url">;
 
 async function resolve(c: ImageFields): Promise<CardImage> {
-  if (c.image_kind && c.image_url && (await loads(c.image_url))) {
+  const size = c.image_kind && c.image_url ? await loads(c.image_url) : null;
+  if (c.image_kind && c.image_url && size) {
     if (c.image_kind === "commons") {
       return {
         kind: "commons",
         src: c.image_url,
+        wide: isWide(size),
         credit: { author: c.image_author ?? "Unknown author", license: c.image_license ?? "", url: c.image_page_url ?? "" },
       };
     }
-    return { kind: "action", src: c.image_url };
+    return { kind: "action", src: c.image_url, wide: isWide(size) };
   }
   if (c.headshot_url && (await loads(c.headshot_url))) return { kind: "headshot", src: c.headshot_url };
   return { kind: "none", src: null };
