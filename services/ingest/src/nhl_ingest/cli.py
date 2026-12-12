@@ -3,11 +3,12 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
+from datetime import timedelta
 
 from nhl_core.config import get_settings
 from nhl_core.db import connect
 
-from nhl_ingest import games, reports
+from nhl_ingest import games, images, reports
 from nhl_ingest.backfill import MoneyPuckClient, run_moneypuck_import, run_stats_backfill
 from nhl_ingest.client import NhlApiClient
 from nhl_ingest.pipeline import run_ingest
@@ -58,8 +59,22 @@ def main(argv: list[str] | None = None) -> int:
     lines.add_argument("--to-season", type=int, required=True)
     lines.add_argument("--playoffs", action="store_true")
 
+    img = sub.add_parser(
+        "images",
+        help="Check player-card photos: NHL action shots, else Wikimedia Commons (credited).",
+    )
+    img.add_argument("--refresh", action="store_true", help="Check every current player again")
+    img.add_argument("--max-age-days", type=int, default=30)
+
     args = parser.parse_args(argv)
     settings = get_settings()
+
+    if args.command == "images":
+        with images.WebImageSource() as source, connect(settings.database_url) as conn:
+            result = images.run_image_check(
+                conn, source, refresh=args.refresh, max_age=timedelta(days=args.max_age_days)
+            )
+        return 0 if result.status in ("success", "partial") else 1
 
     if args.command == "backfill":
         seasons = reports.season_ids(args.from_season, args.to_season)

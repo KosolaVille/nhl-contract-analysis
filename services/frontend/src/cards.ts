@@ -2,11 +2,6 @@
 import type { CardStats, PlayerCard } from "./api";
 import { money, num, signedMoney, toi } from "./format";
 
-/** NHL's in-game action photo of the player (wide, 1296x729). Not every player has one. */
-export function actionShotUrl(playerId: number): string {
-  return `https://assets.nhle.com/mugs/actionshots/1296x729/${playerId}.jpg`;
-}
-
 export type Rarity = "holo" | "foil" | "base" | "worn" | "faded" | "plain";
 
 /** The card's finish follows the model's verdict on the contract: Bargain cards shine. */
@@ -168,10 +163,4 @@ export function sortCards(cards: PlayerCard[], by: CardSort): PlayerCard[] {
     default:
       return out;
   }
-}
-
-/** Plain text of a Commons metadata field (the Artist field is HTML). */
-export function stripHtml(html: string | undefined | null): string {
-  if (!html) return "";
-  return html.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
 }

@@ -36,7 +36,7 @@ export function PlayerCard({
   const team = teams.data?.find((t) => t.team_abbrev === card.current_team_abbrev);
   const abbrev = card.current_team_abbrev ?? "";
   const info = TEAM_INFO[abbrev];
-  const img = useCardImage(card.player_id, card.headshot_url, load);
+  const img = useCardImage(card, load);
   const r = rarity(card.category);
 
   const style = {

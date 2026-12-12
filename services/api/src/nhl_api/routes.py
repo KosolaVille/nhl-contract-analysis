@@ -568,8 +568,17 @@ CARD_SQL = f"""
            con.cap_hit, con.end_season, con.signing_status, con.expiry_status,
            coalesce(vv.value, cv.value) AS value,
            coalesce(vv.surplus, cv.surplus) AS surplus,
-           coalesce(vv.category, cv.category) AS category
+           coalesce(vv.category, cv.category) AS category,
+           CASE WHEN pi.action_status = 'real' THEN 'action'
+                WHEN pi.commons_url IS NOT NULL THEN 'commons' END AS image_kind,
+           CASE WHEN pi.action_status = 'real'
+                THEN 'https://assets.nhle.com/mugs/actionshots/1296x729/' || p.player_id || '.jpg'
+                ELSE pi.commons_url END AS image_url,
+           CASE WHEN pi.action_status <> 'real' THEN pi.commons_author END AS image_author,
+           CASE WHEN pi.action_status <> 'real' THEN pi.commons_license END AS image_license,
+           CASE WHEN pi.action_status <> 'real' THEN pi.commons_page_url END AS image_page_url
       FROM core.player p
+      LEFT JOIN core.player_image pi USING (player_id)
       LEFT JOIN roster r USING (player_id)
       LEFT JOIN sk USING (player_id)
       LEFT JOIN gk USING (player_id)

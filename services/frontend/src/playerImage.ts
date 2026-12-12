@@ -1,10 +1,10 @@
-// The big picture on a player card. Tried in order:
-// 1. NHL's in-game action photo (taken on the ice);
-// 2. a freely licensed photo from Wikimedia Commons, found through the player's NHL id on
-//    Wikidata (property P3522), credited with its author and licence;
+// The big picture on a player card, chosen by `nhl-ingest images` and served by /cards:
+// 1. NHL's in-game action photo, when the player has a real one (NHL sends an arena photo
+//    for players without one, so the browser cannot tell by itself);
+// 2. a freely licensed Wikimedia Commons photo, credited with its author and licence;
 // 3. the NHL headshot, which the card shows large on a team-colour backdrop.
 import { useEffect, useState } from "react";
-import { actionShotUrl, stripHtml } from "./cards";
+import type { PlayerCard } from "./api";
 
 export interface Credit {
   author: string;
@@ -28,64 +28,39 @@ function loads(src: string): Promise<boolean> {
   });
 }
 
-async function commonsPhoto(playerId: number): Promise<CardImage | null> {
-  const sparql = `SELECT ?img WHERE { ?p wdt:P3522 "${playerId}" ; wdt:P18 ?img } LIMIT 1`;
-  const wd = await fetch(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(sparql)}`, {
-    headers: { Accept: "application/sparql-results+json" },
-  });
-  if (!wd.ok) return null;
-  const file: string | undefined = (await wd.json())?.results?.bindings?.[0]?.img?.value;
-  if (!file) return null;
-  const title = `File:${decodeURIComponent(file.split("/").pop() ?? "")}`;
-  const qs = new URLSearchParams({
-    action: "query", titles: title, prop: "imageinfo", iiprop: "url|extmetadata", iiurlwidth: "900",
-    format: "json", origin: "*",
-  });
-  const info = await fetch(`https://commons.wikimedia.org/w/api.php?${qs}`);
-  if (!info.ok) return null;
-  const pages = (await info.json())?.query?.pages ?? {};
-  const ii = (Object.values(pages)[0] as { imageinfo?: Record<string, any>[] } | undefined)?.imageinfo?.[0];
-  const license = ii?.extmetadata?.LicenseShortName?.value;
-  if (!ii?.thumburl || !license) return null; // no licence on record: do not use it
-  return {
-    kind: "commons",
-    src: ii.thumburl,
-    credit: {
-      author: stripHtml(ii.extmetadata?.Artist?.value) || "Unknown author",
-      license: stripHtml(license),
-      url: ii.descriptionurl,
-    },
-  };
-}
+type ImageFields = Pick<PlayerCard, "player_id" | "headshot_url" | "image_kind" | "image_url" | "image_author" | "image_license" | "image_page_url">;
 
-async function resolve(playerId: number, headshot: string | null): Promise<CardImage> {
-  const action = actionShotUrl(playerId);
-  if (await loads(action)) return { kind: "action", src: action };
-  try {
-    const c = await commonsPhoto(playerId);
-    if (c && (await loads(c.src!))) return c;
-  } catch {
-    /* Wikidata or Commons unreachable: fall through to the headshot */
+async function resolve(c: ImageFields): Promise<CardImage> {
+  if (c.image_kind && c.image_url && (await loads(c.image_url))) {
+    if (c.image_kind === "commons") {
+      return {
+        kind: "commons",
+        src: c.image_url,
+        credit: { author: c.image_author ?? "Unknown author", license: c.image_license ?? "", url: c.image_page_url ?? "" },
+      };
+    }
+    return { kind: "action", src: c.image_url };
   }
-  if (headshot && (await loads(headshot))) return { kind: "headshot", src: headshot };
+  if (c.headshot_url && (await loads(c.headshot_url))) return { kind: "headshot", src: c.headshot_url };
   return { kind: "none", src: null };
 }
 
 /** The card picture; looked up only once `enabled` (cards near the one in view). */
-export function useCardImage(playerId: number, headshot: string | null, enabled = true): CardImage | null {
+export function useCardImage(card: ImageFields, enabled = true): CardImage | null {
   const [img, setImg] = useState<CardImage | null>(null);
   useEffect(() => {
     if (!enabled) return;
     let alive = true;
-    let p = cache.get(playerId);
+    let p = cache.get(card.player_id);
     if (!p) {
-      p = resolve(playerId, headshot);
-      cache.set(playerId, p);
+      p = resolve(card);
+      cache.set(card.player_id, p);
     }
     p.then((r) => alive && setImg(r));
     return () => {
       alive = false;
     };
-  }, [playerId, headshot, enabled]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [card.player_id, enabled]);
   return img;
 }

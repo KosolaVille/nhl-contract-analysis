@@ -276,6 +276,12 @@ export interface PlayerCard extends PlayerSummary {
   value: string | null;
   surplus: string | null;
   category: Category | null;
+  /** The card photo: "action" (NHL), "commons" (credited below) or null: use the headshot. */
+  image_kind: "action" | "commons" | null;
+  image_url: string | null;
+  image_author: string | null;
+  image_license: string | null;
+  image_page_url: string | null;
 }
 
 export class ApiError extends Error {
