@@ -1,0 +1,27 @@
+{
+  "batchcomplete": "",
+  "query": {
+    "pages": {
+      "115822390": {
+        "pageid": 115822390,
+        "ns": 6,
+        "title": "File:Ottawa Senators at Washington Capitals - January 22, 2022 - Trevor van Riemsdyk (51847727204) (1).jpg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Ottawa_Senators_at_Washington_Capitals.jpg/900px-Ottawa_Senators_at_Washington_Capitals.jpg",
+            "thumbwidth": 900,
+            "thumbheight": 600,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Ottawa_Senators_at_Washington_Capitals.jpg",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Ottawa_Senators_at_Washington_Capitals_-_January_22,_2022_-_Trevor_van_Riemsdyk_(51847727204)_(1).jpg",
+            "extmetadata": {
+              "ImageDescription": {"value": "Washington Capitals defenseman Trevor van Riemsdyk (57) during the game against the Ottawa Senators.", "source": "commons-desc-page"},
+              "Artist": {"value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/1234@N00\">Michael Miller</a> from Washington, D.C.", "source": "commons-desc-page"},
+              "LicenseShortName": {"value": "CC BY-SA 2.0", "source": "commons-desc-page", "hidden": ""}
+            }
+          }
+        ]
+      }
+    }
+  }
+}

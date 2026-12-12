@@ -266,6 +266,11 @@ class PlayerCard(PlayerSummary):
     value: Decimal | None
     surplus: Decimal | None
     category: str | None
+    image_kind: str | None = None  # "action" (NHL), "commons" (credited) or none: headshot
+    image_url: str | None = None
+    image_author: str | None = None
+    image_license: str | None = None
+    image_page_url: str | None = None
 
 
 class ViewValue(BaseModel):
