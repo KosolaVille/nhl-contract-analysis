@@ -9,6 +9,8 @@ import { Avatar } from "../components/RowCells";
 import { SurplusBadge } from "../components/SurplusCell";
 
 type Tab = "best" | "worst" | "cap";
+const POSITION_LABEL: Record<string, string> = { F: "Forwards", D: "Defense", G: "Goalies" };
+
 export type View = "contract" | "projection" | "season" | "to_date";
 const VIEWS: { id: View; label: string; title: string }[] = [
   { id: "contract", label: "Whole contract", title: "The whole contract: seasons played as they happened, the rest projected with the aging curve, per season" },
@@ -33,7 +35,7 @@ export function Home() {
   const tab = pick<Tab>("tab", ["best", "worst", "cap"], "best");
   const view = pick<View>("view", VIEWS.map((v) => v.id), "contract");
   const size = SIZES.includes(Number(params.get("top"))) ? Number(params.get("top")) : 25;
-  const position = pick("pos", ["", "F", "D"], "");
+  const position = pick("pos", ["", "F", "D", "G"], "");
   const team = params.get("team") ?? "";
   const category = pick("rating", ["", "Bargain", "Good value", "Fair", "Overpay", "Dead money"], "");
   const status = pick("signed", ["", "UFA", "RFA"], "");
@@ -129,9 +131,10 @@ export function Home() {
               ))}
             </select>
             <select value={position} onChange={(e) => setPosition(e.target.value)} aria-label="Position">
-              <option value="">All skaters</option>
+              <option value="">All positions</option>
               <option value="F">Forwards</option>
               <option value="D">Defense</option>
+              <option value="G">Goalies</option>
             </select>
             {tab !== "cap" && (
               <>
@@ -163,7 +166,7 @@ export function Home() {
         </div>
         {tab === "cap" ? (
           <>
-            <ListSummary count={contracts.loading ? undefined : contracts.data?.length} size={size} parts={["Current cap hits", position === "F" ? "Forwards" : position === "D" ? "Defense" : "", includeElc ? "Incl. ELC" : ""]} filtered={Boolean(position || includeElc)} onClear={clearFilters} />
+            <ListSummary count={contracts.loading ? undefined : contracts.data?.length} size={size} parts={["Current cap hits", POSITION_LABEL[position] ?? "", includeElc ? "Incl. ELC" : ""]} filtered={Boolean(position || includeElc)} onClear={clearFilters} />
             <Status loading={contracts.loading} error={contracts.error} />
             {contracts.data && <ContractTable rows={contracts.data} />}
           </>
@@ -175,7 +178,7 @@ export function Home() {
               parts={[
                 VIEWS.find((v) => v.id === view)!.label,
                 team && (teams.data?.find((t) => t.team_abbrev === team)?.name ?? team),
-                position === "F" ? "Forwards" : position === "D" ? "Defense" : "",
+                POSITION_LABEL[position] ?? "",
                 category,
                 status,
                 includeElc ? "Incl. ELC" : "",

@@ -107,7 +107,7 @@ export interface ContractValueRow {
   first_name: string;
   last_name: string;
   position: string | null;
-  position_group: "F" | "D";
+  position_group: "F" | "D" | "G";
   team_abbrev: string | null;
   headshot_url: string | null;
   signing_status: string;
@@ -151,6 +151,8 @@ export interface PlayerValue {
   player_id: number;
   season_id: number | null;
   status: "valued" | "goalie" | "no_contract" | "no_history";
+  /** F, D or G when valued (goalies: goals saved above replacement). */
+  position_group?: "F" | "D" | "G" | null;
   contract_id: number | null;
   signing_status: string | null;
   cap_hit: string | null;
@@ -211,7 +213,7 @@ export interface NextContractRow {
   first_name: string;
   last_name: string;
   position: string | null;
-  position_group: "F" | "D";
+  position_group: "F" | "D" | "G";
   team_abbrev: string | null;
   headshot_url: string | null;
   fa_status: "RFA" | "UFA";

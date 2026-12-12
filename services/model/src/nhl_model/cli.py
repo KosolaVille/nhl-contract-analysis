@@ -38,6 +38,7 @@ from nhl_model.gar import (
     with_role_replacement,
 )
 from nhl_model.pipeline import run as run_valuation
+from nhl_model.pipeline import run_goalies
 from nhl_model.repository import (
     build_season,
     complete_seasons_only,
@@ -50,6 +51,8 @@ from nhl_model.repository import (
     load_gar,
     load_gar_params,
     load_goalie_ids,
+    load_goalie_players,
+    load_goalie_seasons,
     load_names,
     load_rapm,
     load_skater_seasons,
@@ -60,6 +63,7 @@ from nhl_model.repository import (
     save_features,
     save_gar,
     save_gar_build,
+    save_goalie_test,
     save_next_contracts,
     save_rapm,
     save_values,
@@ -175,6 +179,74 @@ def _run_eval(conn, season: int, params: dict, save: bool = True) -> None:
     print(report(now, last_eval(conn, season, baseline=True)))
     if save:
         save_eval(conn, season, now, params, _git_sha())
+
+
+def _value_goalies(conn, args, caps, progress, r):
+    """Goalie contracts (Ville 2026-12-09 round 3: GSAx by danger, strongly shrunk).
+    The backtest decides whether they are saved; its result is saved either way."""
+    seasons = load_goalie_seasons(conn)
+    if not seasons:
+        print("goalies: no MoneyPuck goalie rows, skipped")
+        return None
+    fallback = r.market_by_position["F"] if args.price_by_position else r.market
+    g = run_goalies(
+        seasons,
+        load_contracts(conn),
+        load_goalie_players(conn),
+        caps,
+        args.season,
+        fallback,
+        progress,
+        relative_category=not args.interval_category,
+    )
+    t, cap = g.test, caps[args.season][0]
+    print(
+        f"goalies: backtest {t.better}/{len(t.seasons)} seasons closer than the league rate "
+        f"(n={t.n}, prior x{t.k_mult}, grid {t.grid}) -> "
+        + ("PASSED, saved" if t.passed else "not passed, goalie values NOT saved")
+    )
+    for sid, n, m, b in t.seasons:
+        print(f"  {sid}: n={n:<3} SSE model {m:8.1f}  league rate {b:8.1f}")
+    print(
+        "  prior K (xG faced): "
+        + ", ".join(f"{d} {k:.0f}" for d, k in g.shrinkage.k.items())
+        + "; replacement GSAx/xG: "
+        + ", ".join(f"{d} {x:+.3f}" for d, x in g.shrinkage.replacement.items())
+    )
+    print(
+        f"  price per goal ({g.market_source}, n={g.market.n}): "
+        f"{g.market.price_pct * cap:,.0f} $; valued {len(g.valued)}, "
+        f"skipped {g.skipped} with no MoneyPuck season"
+    )
+    counts: dict[str, int] = {}
+    for _, _, v in g.contract_view:
+        counts[v.category] = counts.get(v.category, 0) + 1
+    print(f"  whole-contract categories: {dict(sorted(counts.items()))}")
+    for c, p, v in (
+        sorted(g.valued, key=lambda x: -x[2].surplus)[:5]
+        + sorted(g.valued, key=lambda x: x[2].surplus)[:5]
+    ):
+        print(
+            f"  {c['player_id']} cap {float(c['cap_hit']):>11,.0f} value {v.value:>11,.0f} "
+            f"GAR {p.gar:5.1f} ({p.gar_low:.1f}..{p.gar_high:.1f}) {v.category}"
+        )
+    save_goalie_test(
+        conn,
+        args.season,
+        t,
+        {
+            "seasons": t.seasons,
+            "grid": {str(k): v for k, v in t.grid.items()},
+            "k": g.shrinkage.k,
+            "mean": g.shrinkage.mean,
+            "replacement": g.shrinkage.replacement,
+            "market_source": g.market_source,
+            "price_pct": g.market.price_pct,
+            "n_market": g.market.n,
+            "n_valued": len(g.valued),
+        },
+    )
+    return g
 
 
 def _report_next_contracts(conn, season: int, r) -> None:
@@ -585,17 +657,19 @@ def main(argv: list[str] | None = None) -> int:
             print(f"'Contract so far' view: {len(r.to_date_view)} contracts (rest new this season)")
             print(f"'Whole contract' view: {len(r.contract_view)} contracts")
             print(f"logics: {', '.join(sorted(logics)) or 'none'}")
+            g = _value_goalies(conn, args, caps, progress, r)
+            shown = g if g is not None and g.test.passed else None
             n = save_values(
                 conn,
                 args.season,
                 r.market,
                 r.sigma_per60,
-                r.valued,
+                r.valued + (shown.valued if shown else []),
                 r.breakeven,
                 progress,
-                r.season_view,
-                r.to_date_view,
-                r.contract_view,
+                r.season_view + (shown.season_view if shown else []),
+                r.to_date_view + (shown.to_date_view if shown else []),
+                r.contract_view + (shown.contract_view if shown else []),
             )
             cap = caps[args.season][0]
             print(f"market fit on {r.market.n} UFA/RFA contracts")
@@ -633,7 +707,11 @@ def main(argv: list[str] | None = None) -> int:
                     if p.position_group == pos and c["signing_status"] == "UFA"
                 ]
                 print(f"  {pos}: value vs UFA cap hit corr {_corr_or_nan(ufa):.3f} (n={len(ufa)})")
-            print(f"valued {n} contracts, skipped {r.skipped} without NHL history")
+            n_g = len(shown.valued) if shown else 0
+            print(
+                f"valued {n} contracts ({n_g} goalies), skipped "
+                f"{r.skipped - n_g} without NHL history"
+            )
             _report_next_contracts(conn, args.season, r)
             _run_eval(
                 conn,

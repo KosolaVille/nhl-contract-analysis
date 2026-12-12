@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import defaultdict
 from dataclasses import dataclass, field, replace
 from datetime import date
+from math import sqrt
 
 from nhl_model.aging import OLD_AGE, TREND_WEIGHT, age_change, aging_curve, trend
 from nhl_model.backtest import (
@@ -31,6 +32,11 @@ from nhl_model.gar import (
     with_replacement_rates,
     with_role_replacement,
 )
+from nhl_model.goalies import MIN_FIT_TOI_SEC as GOALIE_MIN_FIT_TOI_SEC
+from nhl_model.goalies import GoalieBySeason, GoalieTest, Shrinkage, project_goalie
+from nhl_model.goalies import backtest as goalie_backtest
+from nhl_model.goalies import fit_shrinkage as fit_goalie_shrinkage
+from nhl_model.goalies import gar_by_season as goalie_gar_rows
 from nhl_model.next_contract import (
     MAX_TERM,
     MIN_PLATFORM_GP,
@@ -589,3 +595,169 @@ def _next_contracts(
             )
         )
     return out, test
+
+
+@dataclass(frozen=True)
+class GoalieRun:
+    test: GoalieTest
+    shrinkage: Shrinkage
+    market: Market
+    market_source: str  # "goalies" or "forwards" (fallback when too few goalie deals)
+    valued: list[tuple[dict, Projection, Valuation]]
+    season_view: list[tuple[dict, Projection, Valuation]]
+    to_date_view: list[tuple[dict, ToDate, Valuation]]
+    contract_view: list[tuple[dict, WholeContract, Valuation]]
+    skipped: int  # goalie contracts in force without a MoneyPuck season to project from
+
+
+# The goalie price per goal needs this many UFA/RFA goalie deals; below it, or if the fit
+# is not positive, the forwards' price is used and the report says so.
+MIN_GOALIE_MARKET = 15
+
+
+def run_goalies(
+    seasons: GoalieBySeason,
+    contracts: list[dict],
+    goalie_ids: set[int],
+    caps: dict[int, tuple[float, float]],
+    target: int,
+    fallback_market: Market,
+    progress: float | None = None,
+    relative_category: bool = True,
+) -> GoalieRun:
+    """Goalie contracts in force in target, valued like skaters' on goalie GAR.
+
+    A season under way (0 < progress < 1) stays out of the shrinkage, the replacement
+    level and the backtest, and is used only for the target season, as for skaters."""
+    under_way = progress is not None and 0 < progress < 1 and target in seasons
+    now_rows = {r.player_id: r for r in seasons.get(target, [])} if under_way else {}
+    complete = {sid: rows for sid, rows in seasons.items() if not (under_way and sid == target)}
+    test = goalie_backtest(complete)
+    sh = fit_goalie_shrinkage(complete, test.k_mult)
+    a = progress or 0.0
+
+    def projection(player_id: int, season: int) -> Projection | None:
+        hist = [
+            r
+            for sid in previous_seasons(season)
+            for r in complete.get(sid, [])
+            if r.player_id == player_id
+        ]
+        now = now_rows.get(player_id) if season == target else None
+        return project_goalie(hist, season, sh, test.sigma, now, a if now else 0.0)
+
+    mine = [c for c in contracts if c["player_id"] in goalie_ids]
+    samples = []
+    for c in mine:
+        if c["signing_status"] not in ("UFA", "RFA"):
+            continue
+        s = signing_season(c["signing_date"], c["start_season"])
+        p = projection(c["player_id"], s)
+        if s not in caps or p is None or p.toi_sec < GOALIE_MIN_FIT_TOI_SEC:
+            continue
+        cap_s, min_s = caps[s]
+        samples.append(
+            MarketSample(
+                p.gar, c["signing_status"] == "RFA", (float(c["cap_hit"]) - min_s) / cap_s, "G"
+            )
+        )
+    market, source = fit_market(samples), "goalies"
+    if market.n < MIN_GOALIE_MARKET or market.price_pct <= 0:
+        market, source = fallback_market, "forwards"
+
+    cap, minimum = caps[target]
+    year = target // 10000
+    valued, skipped = [], 0
+    for c in mine:
+        first = c["start_season"] // 10000
+        if not first <= year < first + c["length_years"]:
+            continue
+        p = projection(c["player_id"], target)
+        if p is None:
+            skipped += 1
+            continue
+        valued.append(
+            (
+                c,
+                p,
+                value_contract(p, float(c["cap_hit"]), c["signing_status"], cap, minimum, market),
+            )
+        )
+
+    xg_per_hour = _xg_per_hour(complete)
+    season_view = []
+    if 0 < a < 1:
+        for c, p, _ in valued:
+            # sd of a season's GSAx over h hours is sigma * sqrt(xG per hour * h).
+            sp = season_projection(p, a, 0.0, test.sigma * sqrt(xg_per_hour))
+            if sp is not None:
+                v = value_contract(
+                    sp, float(c["cap_hit"]), c["signing_status"], cap, minimum, market
+                )
+                season_view.append((c, sp, v))
+
+    gar_rows = goalie_gar_rows(complete, sh.replacement)
+    rows_by_key = {(r.player_id, r.season_id): r for rows in gar_rows.values() for r in rows}
+    last = year + 1 if target in complete else year
+    to_date_view, contract_view = [], []
+    for c, p, v in valued:
+        first = c["start_season"] // 10000
+        done = [
+            (sid, rows_by_key.get((c["player_id"], sid)))
+            for sid in (y * 10000 + y + 1 for y in range(first, last))
+        ]
+        t = contract_to_date(float(c["cap_hit"]), done, caps, market, p, a)
+        if t is not None:
+            to_date_view.append((c, t, to_date_valuation(t, float(c["cap_hit"]), minimum)))
+        left = first + c["length_years"] - year
+        # A full later season: sd of GSAx is sigma * sqrt(xG faced).
+        full_sd = test.sigma * sqrt(xg_per_hour * p.toi_sec / 3600)
+        future = []
+        for sid, cap_y, min_y in cap_path(caps, target, left):
+            if target in complete and sid == target:
+                continue
+            sd = (p.gar_high - p.gar) / Z90 if sid == target else full_sd
+            future.append(FutureYear(sid, cap_y, min_y, p.gar_full or p.gar, sd))
+        past = contract_to_date(float(c["cap_hit"]), done, caps, market)
+        w = whole_contract(float(c["cap_hit"]), past, future, market, v.factors)
+        if w is not None:
+            contract_view.append((c, w, w.valuation))
+
+    if relative_category:
+
+        def rel(rows):
+            items = [
+                (
+                    "G",
+                    prob_worth_cap_hit(p, float(c["cap_hit"]), cap, minimum, market),
+                    float(c["cap_hit"]),
+                    v,
+                )
+                for c, p, v in rows
+            ]
+            new = relative_categories(items)
+            return [(c, p, nv) for (c, p, _), nv in zip(rows, new, strict=True)]
+
+        valued = rel(valued)
+        season_view = rel(season_view)
+        cats = relative_categories(
+            [
+                ("G", 1.0 if v.surplus > 0 else 0.0, float(c["cap_hit"]), v)
+                for c, _, v in to_date_view
+            ]
+        )
+        to_date_view = [(c, t, nv) for (c, t, _), nv in zip(to_date_view, cats, strict=True)]
+        cats = relative_categories(
+            [("G", w.prob_worth, float(c["cap_hit"]), v) for c, w, v in contract_view]
+        )
+        contract_view = [(c, w, nv) for (c, w, _), nv in zip(contract_view, cats, strict=True)]
+
+    return GoalieRun(
+        test, sh, market, source, valued, season_view, to_date_view, contract_view, skipped
+    )
+
+
+def _xg_per_hour(seasons: GoalieBySeason) -> float:
+    xg = sum(sum(r.xg.values()) for rows in seasons.values() for r in rows)
+    hours = sum(r.toi_sec for rows in seasons.values() for r in rows) / 3600
+    return xg / hours if hours else 2.5

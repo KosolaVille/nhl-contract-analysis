@@ -101,9 +101,20 @@ export function MethodologyPage() {
         from the same player's deals), and the error has to be smaller than the market model's.
       </p>
 
+      <h2>7. Goalies</h2>
+      <p>
+        A goalie is measured on goals saved above expected (GSAx): the expected goals of the shots he faced minus the
+        goals he allowed, split into low-, medium- and high-danger shots. Replacement level is the goalies outside each
+        team's top two by ice time, so GAR is what he saved beyond them on the same shots. Save rates are noisy, so each
+        danger level is pulled strongly toward the league rate: the pull is worth as many shots as the spread of save
+        rates beyond chance implies, and its strength is chosen in the backtest. Goalies get their own price per goal from
+        goalie contracts (the forwards' price if there are too few). Wins are shown at about six goals a win. Goalie values are published only while the goalie
+        projection beats the league rate in at least 5 of the 8 backtest seasons.
+      </p>
+
       <h2>Limits</h2>
       <p>
-        Goalies are not valued yet. Players without NHL history are not valued. Contracts come from team
+        Goalies have no age curve yet: their projection stays flat over the contract. Players without NHL history are not valued. Contracts come from team
         announcements and news reports and are reviewed by hand before they are used.
       </p>
 

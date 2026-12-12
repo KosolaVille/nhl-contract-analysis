@@ -19,6 +19,7 @@ from nhl_model.features import (
     previous_seasons,
 )
 from nhl_model.gar import COMPONENTS, GarRow, SituationRow, SkaterSeason
+from nhl_model.goalies import DANGERS, GoalieSeason, GoalieTest
 from nhl_model.next_contract import SHOWN, LooTest, NextContract
 from nhl_model.rapm import EventIn, GameIn, ShiftIn, ShotIn
 from nhl_model.valuation import Z90, Market, Projection, ToDate, Valuation, WholeContract
@@ -873,3 +874,63 @@ def save_next_contracts(
         )
     conn.commit()
     return len(rows)
+
+
+# ---------------------------------------------------------------- goalies (2026-12-11)
+
+
+def load_goalie_seasons(conn: psycopg.Connection) -> dict[int, list[GoalieSeason]]:
+    """MoneyPuck all-situations regular-season goalie rows, by season."""
+    rows = conn.execute(
+        """SELECT player_id, season_id, team, games_played, icetime_sec,
+                  low_danger_xgoals, medium_danger_xgoals, high_danger_xgoals,
+                  low_danger_goals, medium_danger_goals, high_danger_goals
+             FROM core.moneypuck_goalie_season
+            WHERE game_type = 2 AND situation = 'all' AND icetime_sec > 0"""
+    ).fetchall()
+    out: dict[int, list[GoalieSeason]] = defaultdict(list)
+    for r in rows:
+        out[r["season_id"]].append(
+            GoalieSeason(
+                player_id=r["player_id"],
+                season_id=r["season_id"],
+                team=r["team"] or "?",
+                toi_sec=_f(r["icetime_sec"]),
+                games=int(r["games_played"] or 0),
+                xg={d: _f(r[f"{d}_xgoals"]) for d in DANGERS},
+                goals={d: _f(r[f"{d}_goals"]) for d in DANGERS},
+            )
+        )
+    return out
+
+
+def load_goalie_players(conn: psycopg.Connection) -> set[int]:
+    """Players registered as goalies (their contracts are valued by the goalie model)."""
+    rows = conn.execute("SELECT player_id FROM core.player WHERE position = 'G'").fetchall()
+    return {r["player_id"] for r in rows}
+
+
+def save_goalie_test(
+    conn: psycopg.Connection, season_id: int, test: GoalieTest, details: dict
+) -> None:
+    conn.execute(
+        """INSERT INTO model.goalie_test (season_id, k_mult, n_goalie_seasons, seasons_better,
+                                          seasons_tested, passed, sigma, details)
+           VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+           ON CONFLICT (season_id) DO UPDATE SET k_mult = EXCLUDED.k_mult,
+               n_goalie_seasons = EXCLUDED.n_goalie_seasons,
+               seasons_better = EXCLUDED.seasons_better,
+               seasons_tested = EXCLUDED.seasons_tested, passed = EXCLUDED.passed,
+               sigma = EXCLUDED.sigma, details = EXCLUDED.details, built_at = now()""",
+        (
+            season_id,
+            test.k_mult,
+            test.n,
+            test.better,
+            len(test.seasons),
+            test.passed,
+            test.sigma,
+            Jsonb(details),
+        ),
+    )
+    conn.commit()

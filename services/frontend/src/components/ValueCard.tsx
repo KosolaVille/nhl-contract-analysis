@@ -3,6 +3,9 @@ import type { PlayerValue } from "../api";
 import { factorLabel, money, num, season, signedMoney } from "../format";
 import { CategoryBadge } from "./ValueTable";
 
+/** Display only: a common rule of thumb (the model's GOALS_PER_WIN). */
+const GOALS_PER_WIN = 6;
+
 const NO_VALUE: Record<string, string> = {
   goalie: "Goalie model coming soon.",
   no_history: "Not enough NHL data yet to value this contract.",
@@ -93,6 +96,7 @@ export function ValueCard({ v, view }: { v: PlayerValue; view?: string }) {
     );
   }
   const maxFactor = Math.max(...v.factors.map(([, g]) => Math.abs(g)), 0.1);
+  const goalie = v.position_group === "G";
   return (
     <section className="card value-card">
       <div className="value-head">
@@ -118,7 +122,9 @@ export function ValueCard({ v, view }: { v: PlayerValue; view?: string }) {
       <SeasonView v={v} active={view === "season"} />
       <ToDateView v={v} active={view === "to_date"} />
       <IntervalBar low={Number(v.value_low)} high={Number(v.value_high)} value={Number(v.value)} capHit={Number(v.cap_hit)} />
-      <h3 className="sub">What drives it <span className="muted">(goals above replacement)</span></h3>
+      <h3 className="sub">
+        What drives it <span className="muted">({goalie ? "goals saved above replacement, by shot danger" : "goals above replacement"})</span>
+      </h3>
       <ul className="factors">
         {v.factors.map(([k, g]) => (
           <li key={k}>
@@ -131,7 +137,8 @@ export function ValueCard({ v, view }: { v: PlayerValue; view?: string }) {
         ))}
       </ul>
       <p className="small muted">
-        Projected {num(v.projected_gar, 1)} goals above replacement (90% range {num(v.gar_low, 1)} to {num(v.gar_high, 1)}).
+        Projected {num(v.projected_gar, 1)} goals above replacement (90% range {num(v.gar_low, 1)} to {num(v.gar_high, 1)})
+        {goalie && <>, about {num(Number(v.projected_gar) / GOALS_PER_WIN, 1)} wins</>}.
         Market estimate {money(v.market_estimate)}
         {v.rfa_saving !== null && Number(v.rfa_saving) > 0 && <> · RFA status saved about {money(v.rfa_saving)}</>}
         {v.rfa_saving !== null && Number(v.rfa_saving) < 0 && <> · RFA deals cost about {money(-Number(v.rfa_saving))} more in this fit</>}.{" "}

@@ -1,0 +1,147 @@
+import random
+from datetime import date
+
+import pytest
+from nhl_model.goalies import (
+    DANGERS,
+    GoalieSeason,
+    Shrinkage,
+    backtest,
+    fit_shrinkage,
+    gar_row,
+    project_goalie,
+    replacement_rates,
+)
+from nhl_model.pipeline import run_goalies
+from nhl_model.valuation import Market
+
+SEASONS = [y * 10000 + y + 1 for y in range(2014, 2026)]
+CAPS = {y * 10000 + y + 1: (100e6, 1e6) for y in range(2014, 2031)}
+SHARE = {"low_danger": 0.3, "medium_danger": 0.3, "high_danger": 0.4}
+
+
+def season(pid, sid, team, xg_total, goals_by_danger, toi=180_000.0):
+    xg = {d: xg_total * SHARE[d] for d in DANGERS}
+    return GoalieSeason(pid, sid, team, toi, 50, xg, dict(goals_by_danger))
+
+
+def even(pid, sid, team, xg_total, saved, toi=180_000.0):
+    """Goals allowed = xG - saved, spread like the shots."""
+    return season(
+        pid, sid, team, xg_total, {d: xg_total * SHARE[d] - saved * SHARE[d] for d in DANGERS}, toi
+    )
+
+
+def simulated_league(talent_sd, seed=1):
+    """32 teams x 3 goalies; each goalie's true GSAx per xG is fixed, goals are Poisson."""
+    rng = random.Random(seed)
+    goalies = [(t, g) for t in range(32) for g in range(3)]
+    talent = {(t, g): rng.gauss(0.0, talent_sd) - (0.05 if g == 2 else 0.0) for t, g in goalies}
+    out = {}
+    for sid in SEASONS:
+        rows = []
+        for t, g in goalies:
+            xg_total = (140, 80, 20)[g]
+            goals = {}
+            for d in DANGERS:
+                mu = xg_total * SHARE[d] * (1 - talent[(t, g)])
+                # Normal approximation to Poisson keeps the test fast and deterministic.
+                goals[d] = max(0.0, rng.gauss(mu, mu**0.5))
+            rows.append(
+                season(t * 10 + g + 1, sid, f"T{t}", xg_total, goals, (3000, 1800, 500)[g] * 60.0)
+            )
+        out[sid] = rows
+    return out
+
+
+def test_gar_row_is_gsax_minus_replacement():
+    s = even(1, 20242025, "AAA", 100.0, 10.0)
+    r = gar_row(s, {d: -0.05 for d in DANGERS})
+    assert r.position_group == "G"
+    assert sum(r.components.values()) == pytest.approx(10.0)
+    # A replacement goalie gives up 5 % more than expected: 5 goals on 100 xG.
+    assert r.replacement == pytest.approx(-5.0)
+    assert r.gar == pytest.approx(15.0)
+
+
+def test_replacement_pool_is_goalies_outside_each_teams_top_two():
+    rows = [
+        even(1, 20242025, "AAA", 100.0, 10.0, toi=3000.0),
+        even(2, 20242025, "AAA", 50.0, 0.0, toi=2000.0),
+        even(3, 20242025, "AAA", 20.0, -2.0, toi=500.0),
+    ]
+    rates = replacement_rates({20242025: rows})
+    assert all(v == pytest.approx(-0.1) for v in rates.values())
+
+
+def test_projection_shrinks_toward_league_rate():
+    # The prior is worth as many expected goals as three seasons hold, at every danger.
+    k = {d: 300.0 * SHARE[d] for d in DANGERS}
+    sh = Shrinkage(dict.fromkeys(DANGERS, 0.0), k, dict.fromkeys(DANGERS, 0.0))
+    hist = [even(1, sid, "AAA", 100.0, 10.0) for sid in (20232024, 20242025, 20252026)]
+    p = project_goalie(hist, 20262027, sh, sigma=1.0)
+    # 300 xG of evidence against a 300-xG prior: half of the observed 10 % survives.
+    assert p.gar == pytest.approx(5.0, rel=1e-6)
+    assert p.gar_low < p.gar < p.gar_high
+    assert p.toi_sec == pytest.approx(180_000.0)
+    assert project_goalie([], 20262027, sh, 1.0) is None
+
+
+def test_projection_in_season_uses_this_seasons_shots():
+    sh = Shrinkage(
+        dict.fromkeys(DANGERS, 0.0), dict.fromkeys(DANGERS, 1.0), dict.fromkeys(DANGERS, 0.0)
+    )
+    hist = [even(1, 20252026, "AAA", 100.0, 0.0)]
+    now = even(1, 20262027, "AAA", 50.0, 10.0, toi=90_000.0)
+    p = project_goalie(hist, 20262027, sh, 1.0, now, 0.5)
+    assert p.gar > 0
+    assert p.realized_gar == pytest.approx(10.0)
+    full = project_goalie(hist, 20262027, sh, 1.0)
+    assert (p.gar_high - p.gar) < (full.gar_high - full.gar)  # half the season is known
+
+
+def test_backtest_passes_with_real_talent_and_fails_without():
+    assert backtest(simulated_league(0.04)).passed
+    flat = backtest(simulated_league(0.0))
+    assert not flat.passed or flat.k_mult == max(flat.grid)
+
+
+def test_fit_shrinkage_finds_little_talent_in_noise():
+    noisy = fit_shrinkage(simulated_league(0.0, seed=3))
+    real = fit_shrinkage(simulated_league(0.05, seed=3))
+    for d in DANGERS:
+        assert real.k[d] < noisy.k[d]
+
+
+def contract(pid, cap_hit, status="UFA", start=20252026, length=3, signed=date(2025, 7, 1)):
+    return {
+        "contract_id": pid,
+        "player_id": pid,
+        "signing_date": signed,
+        "start_season": start,
+        "length_years": length,
+        "cap_hit": cap_hit,
+        "signing_status": status,
+    }
+
+
+def test_run_goalies_values_contracts_and_falls_back_to_forward_price():
+    seasons = simulated_league(0.04)
+    starters = [t * 10 + 1 for t in range(32)]
+    contracts = [contract(pid, 5e6) for pid in starters[:5]]
+    contracts.append(contract(999, 2e6))  # a goalie with no seasons: skipped
+    fallback = Market(0.01, 0.0, 100)
+    r = run_goalies(seasons, contracts, set(starters) | {999}, CAPS, 20262027, fallback)
+    assert r.market_source == "forwards"  # 5 deals are too few for a goalie price
+    assert r.skipped == 1
+    assert len(r.valued) == 5
+    c, p, v = r.valued[0]
+    assert p.position_group == "G"
+    assert set(p.components) == set(DANGERS)
+    assert v.value == pytest.approx(max(1e6, 1e6 + 0.01 * 100e6 * p.gar), abs=1)
+    assert v.category in {"Bargain", "Good value", "Fair", "Overpay", "Dead money"}
+    # Whole contract: 2025-26 played, 2026-27 and 2027-28 projected.
+    assert len(r.contract_view) == 5
+    assert all(w.seasons == 3 for _, w, _ in r.contract_view)
+    # Contract so far: 2025-26 was played under it.
+    assert len(r.to_date_view) == 5
