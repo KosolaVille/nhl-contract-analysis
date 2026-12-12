@@ -187,7 +187,7 @@ export function NhlMap() {
             className={selected?.abbrev === abbrev ? "map-team-btn selected" : "map-team-btn"}
             style={{ ["--team" as string]: accentColor(abbrev) }}
             aria-pressed={selected?.abbrev === abbrev}
-            aria-label={byAbbrev.get(abbrev)?.name ?? abbrev}
+            title={byAbbrev.get(abbrev)?.name ?? abbrev}
             onClick={(e) => open(abbrev, e.currentTarget)}
           >
             <TeamLogo abbrev={abbrev} url={byAbbrev.get(abbrev)?.logo_url ?? null} className="map-team-logo" />

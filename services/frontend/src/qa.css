@@ -34,6 +34,8 @@
 /* #2: the value list fits a 390 px phone: team as logo only, long names wrap. */
 @media (max-width: 560px) {
   .contract-table .row-team-abbrev { display: none; }
+  .contract-table .row-team-logo { display: inline-block; }
+  .contract-table .row-team-logo.team-logo-fallback { width: auto; height: auto; margin: 0; font-size: 0.75rem; background: none; border-radius: 0; }
   .contract-table .row-team { gap: 0; }
   .contract-table td.player-col { white-space: normal; }
   .contract-table .row-player { gap: 0.45rem; }
