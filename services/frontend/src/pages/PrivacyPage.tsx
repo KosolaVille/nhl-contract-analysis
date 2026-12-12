@@ -35,11 +35,7 @@ export function PrivacyPage() {
       <h2>Who runs this site</h2>
       <p>
         FairPuck is run by a hockey fan from Finland, who is responsible for this site. Contact:{" "}
-        <a href="mailto:contact@fairpuck.com">contact@fairpuck.com</a>. You can also open an issue on{" "}
-        <a href="https://github.com/KosolaVille/nhl-contract-analysis/issues" target="_blank" rel="noreferrer">
-          GitHub
-        </a>
-        .
+        <a href="mailto:contact@fairpuck.com">contact@fairpuck.com</a>.
       </p>
       <p>
         The little processing there is rests on legitimate interest: keeping the site running and safe. If you
