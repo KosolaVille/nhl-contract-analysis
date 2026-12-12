@@ -15,6 +15,7 @@ const NAV = [
   { to: "/free-agents", label: "Free agents" },
   { to: "/standings", label: "Standings" },
   { to: "/methodology", label: "Methodology" },
+  { to: "/about", label: "About" },
 ];
 
 export function Layout() {
