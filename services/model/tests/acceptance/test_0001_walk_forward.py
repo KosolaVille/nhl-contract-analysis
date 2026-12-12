@@ -46,7 +46,6 @@ def _league() -> GarBySeason:
     }
 
 
-@pytest.mark.xfail(strict=True, raises=ImportError, reason="card 0001: not implemented")
 @pytest.mark.parametrize("season", [TARGET, FUTURE])
 @pytest.mark.parametrize("operation", ["change", "add", "delete"])
 def test_01_target_and_later_rows_do_not_change_fit_or_projection(season, operation):
@@ -68,7 +67,6 @@ def test_01_target_and_later_rows_do_not_change_fit_or_projection(season, operat
     assert walk_forward(changed)(history, TARGET) == pytest.approx(expected)
 
 
-@pytest.mark.xfail(strict=True, raises=ImportError, reason="card 0001: not implemented")
 def test_02_changing_a_counted_prior_pair_changes_the_weight():
     from nhl_model.backtest import reliability_before
 
@@ -78,7 +76,6 @@ def test_02_changing_a_counted_prior_pair_changes_the_weight():
     assert reliability_before(changed, TARGET).weight[OFFENSE] != pytest.approx(original_weight)
 
 
-@pytest.mark.xfail(strict=True, raises=ImportError, reason="card 0001: not implemented")
 def test_03_fit_equals_reliability_on_truncated_seasons():
     from nhl_model.backtest import reliability_before
 
@@ -86,7 +83,6 @@ def test_03_fit_equals_reliability_on_truncated_seasons():
     assert reliability_before(gar, TARGET) == reliability({FIRST: gar[FIRST], SECOND: gar[SECOND]})
 
 
-@pytest.mark.xfail(strict=True, raises=ImportError, reason="card 0001: not implemented")
 def test_04_weight_mean_and_replacement_match_hand_calculation():
     from nhl_model.backtest import reliability_before
 
@@ -101,7 +97,6 @@ def test_04_weight_mean_and_replacement_match_hand_calculation():
     assert fit.replacement["F"] == pytest.approx(1.0)
 
 
-@pytest.mark.xfail(strict=True, raises=ImportError, reason="card 0001: not implemented")
 def test_05_compare_matches_explicit_target_by_target_fits():
     from nhl_model.backtest import walk_forward
 
@@ -117,7 +112,6 @@ def test_05_compare_matches_explicit_target_by_target_fits():
         assert result.seasons[target][1] == pytest.approx(expected)
 
 
-@pytest.mark.xfail(strict=True, raises=ImportError, reason="card 0001: not implemented")
 def test_05_walk_forward_uses_custom_projector_and_caches_fits():
     from nhl_model.backtest import walk_forward
 
@@ -138,7 +132,6 @@ def test_05_walk_forward_uses_custom_projector_and_caches_fits():
     assert fit_inputs == [(FIRST,), (FIRST, SECOND)]
 
 
-@pytest.mark.xfail(strict=True, raises=ImportError, reason="card 0001: not implemented")
 def test_06_empty_fit_uses_only_the_replacement_blend_from_supplied_history():
     from nhl_model.backtest import reliability_before, walk_forward
 
@@ -152,7 +145,6 @@ def test_06_empty_fit_uses_only_the_replacement_blend_from_supplied_history():
     assert walk_forward(gar)(history, FIRST) == pytest.approx(-2.25)
 
 
-@pytest.mark.xfail(strict=True, raises=ImportError, reason="card 0001: not implemented")
 def test_06_one_prior_season_supplies_means_but_no_pair_weights():
     from nhl_model.backtest import reliability_before, walk_forward
 

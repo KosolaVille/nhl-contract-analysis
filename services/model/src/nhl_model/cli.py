@@ -25,8 +25,8 @@ from nhl_model.backtest import (
     reliability,
     reliability_blended,
     season_impact,
-    shrunk_projector,
     toi_prior_projector,
+    walk_forward,
 )
 from nhl_model.evaluate import corr as _eval_corr
 from nhl_model.gar import (
@@ -350,7 +350,7 @@ def _impact_rapm(conn, gar, raw, impact, base) -> None:
         sid: season_gar(with_rapm(rows, season_rapm.get(sid, {})), params)
         for sid, rows in raw.items()
     }
-    cand = measured_with(alt, lambda g: shrunk_projector(reliability(g)))
+    cand = measured_with(alt, walk_forward)
     avg = lambda v: sum(v) / len(v) if v else float("nan")  # noqa: E731
     for label, pos in (("all", None), ("F", "F"), ("D", "D")):
         sub = (
@@ -501,16 +501,17 @@ def main(argv: list[str] | None = None) -> int:
             _run_rapm(conn, season_range(args.from_season, args.to_season), args.lam)
         elif args.cmd == "backtest":
             gar = complete_seasons_only(conn, load_gar(conn))
-            rel = reliability(gar)
-            result = compare(naive_projector, shrunk_projector(rel), gar)
-            for (pos, comp), w in sorted(rel.weight.items()):
+            # Walk-forward (card 0001): each target season is projected with a fit on the
+            # seasons before it. The all-season weights are printed for reference only.
+            shrunk = walk_forward(gar)
+            result = compare(naive_projector, shrunk, gar)
+            for (pos, comp), w in sorted(reliability(gar).weight.items()):
                 print(f"reliability {pos} {comp:<13} {w:.2f}")
             for t, (b, c) in sorted(result.seasons.items()):
                 fmt = lambda v: "   -  " if v is None else f"{v:6.3f}"  # noqa: E731
                 print(f"{t}  naive {fmt(b)}  shrunk {fmt(c)}")
             print(f"wins {result.wins}/{len(result.seasons)}  passed={result.passed}")
             save_backtest(conn, "reliability_shrinkage", "naive", result, asdict(Params()))
-            shrunk = shrunk_projector(rel)
             births = load_birth_dates(conn)
             for name, candidate in candidates(shrunk, gar, births).items():
                 res = compare(shrunk, candidate, gar)
@@ -521,12 +522,12 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"wins {res.wins}/{len(res.seasons)}  passed={res.passed}")
                 save_backtest(conn, name, "reliability_shrinkage", res, {})
             more = {
-                "toi_prior": toi_prior_projector(rel, gar),
-                "reliability_3yr": shrunk_projector(reliability_blended(gar)),
+                "toi_prior": walk_forward(gar, make=lambda rel: toi_prior_projector(rel, gar)),
+                "reliability_3yr": walk_forward(gar, fit=reliability_blended),
             }
             merits = Params(hd_extra=0.5, goals_per_block=0.02, goals_per_dz_start=0.01)
             alt = {sid: season_gar(load_skater_seasons(conn, sid), merits) for sid in sorted(gar)}
-            more["defence_merits"] = measured_with(alt, lambda g: shrunk_projector(reliability(g)))
+            more["defence_merits"] = measured_with(alt, walk_forward)
             for name, candidate in more.items():
                 res = compare(shrunk, candidate, gar)
                 print(f"-- {name} vs reliability_shrinkage")
@@ -547,8 +548,8 @@ def main(argv: list[str] | None = None) -> int:
             gar = complete_seasons_only(conn, load_gar(conn))
             raw = {sid: load_skater_seasons(conn, sid) for sid in sorted(gar)}
             impact = {sid: season_impact(rows) for sid, rows in raw.items()}
-            base = shrunk_projector(reliability(gar))
-            r3 = compare_impact(base, shrunk_projector(reliability_blended(gar)), gar, impact)
+            base = walk_forward(gar)
+            r3 = compare_impact(base, walk_forward(gar, fit=reliability_blended), gar, impact)
             print(f"reliability_3yr  wins {r3.wins}/{len(r3.seasons)}  passed={r3.passed}")
             save_backtest(conn, "reliability_3yr", "reliability_shrinkage(impact)", r3, {})
             grid = [(x, a) for x in (0.0, 0.25, 0.5, 0.8) for a in (0.0, 0.25, 0.5) if x or a]
@@ -559,7 +560,7 @@ def main(argv: list[str] | None = None) -> int:
             for x, a in grid:
                 params = Params(credit_per_ixg=x, goals_per_primary_assist=a)
                 alt = {sid: season_gar(rows, params) for sid, rows in raw.items()}
-                cand = measured_with(alt, lambda g: shrunk_projector(reliability(g)))
+                cand = measured_with(alt, walk_forward)
                 res = compare_impact(base, cand, gar, impact)
                 cs = [c for _, c in res.seasons.values() if c is not None]
                 bs = [b for b, _ in res.seasons.values() if b is not None]
@@ -573,7 +574,7 @@ def main(argv: list[str] | None = None) -> int:
             # Q6 (Ville 2026-12-10): role-based replacement level, the same impact test.
             mean = lambda v: sum(v) / len(v) if v else float("nan")  # noqa: E731
             alt = {sid: with_role_replacement(rows, role_levels(rows)) for sid, rows in gar.items()}
-            cand = measured_with(alt, lambda g: shrunk_projector(reliability(g)))
+            cand = measured_with(alt, walk_forward)
             res = compare_impact(base, cand, gar, impact)
             cs = [c for _, c in res.seasons.values() if c is not None]
             bs = [b for b, _ in res.seasons.values() if b is not None]
@@ -603,7 +604,7 @@ def main(argv: list[str] | None = None) -> int:
             ):
                 params = Params(hd_extra=hd, goals_per_block=blk, goals_per_dz_start=dz)
                 alt = {sid: season_gar(rows, params) for sid, rows in raw.items()}
-                cand = measured_with(alt, lambda g: shrunk_projector(reliability(g)))
+                cand = measured_with(alt, walk_forward)
                 res = compare_impact(base, cand, d_gar, impact)
                 cs = [c for _, c in res.seasons.values() if c is not None]
                 name = f"defence hd={hd} blk={blk} dz={dz}"
@@ -615,7 +616,7 @@ def main(argv: list[str] | None = None) -> int:
             # Q1 (Ville 2026-12-10): a defenceman's shooting and playmaking only add.
             params = Params(d_offence_floor=True)
             alt = {sid: season_gar(rows, params) for sid, rows in raw.items()}
-            cand = measured_with(alt, lambda g: shrunk_projector(reliability(g)))
+            cand = measured_with(alt, walk_forward)
             res = compare_impact(base, cand, d_gar, impact)
             cs = [c for _, c in res.seasons.values() if c is not None]
             print(

@@ -132,6 +132,17 @@ def reliability_blended(gar: GarBySeason) -> Reliability:
     return Reliability(weight=weight, mean=base.mean, replacement=base.replacement)
 
 
+def reliability_before(
+    gar: GarBySeason, target: int, fit: Callable[[GarBySeason], Reliability] = reliability
+) -> Reliability:
+    """The fit as it could have been made before `target`: seasons before it only.
+
+    Weights then come only from season pairs whose both seasons precede the target, and
+    means and replacement only from seasons before it (AGENTS.md: a backtest for t may
+    only use data from before t, fitted parameters included)."""
+    return fit({s: rows for s, rows in gar.items() if s < target})
+
+
 def shrunk_projector(rel: Reliability) -> Projector:
     """Each component's rate pulled toward the position mean by its reliability."""
 
@@ -143,6 +154,25 @@ def shrunk_projector(rel: Reliability) -> Projector:
             w = rel.weight.get((pos, c), 0.0)
             total += w * raw + (1 - w) * rel.mean.get((pos, c), 0.0)
         return total - _blend(history, target, lambda r: r.replacement)
+
+    return project
+
+
+def walk_forward(
+    gar: GarBySeason,
+    fit: Callable[[GarBySeason], Reliability] = reliability,
+    make: Callable[[Reliability], Projector] = shrunk_projector,
+) -> Projector:
+    """A projector that, for target t, projects with make(reliability_before(gar, t, fit)).
+
+    Use it wherever a projection is scored against a past season (backtests, interval
+    widths). The fit is computed at most once per target, as curve_before() in aging.py."""
+    cache: dict[int, Projector] = {}
+
+    def project(history: list[GarRow], target: int) -> float:
+        if target not in cache:
+            cache[target] = make(reliability_before(gar, target, fit))
+        return cache[target](history, target)
 
     return project
 
