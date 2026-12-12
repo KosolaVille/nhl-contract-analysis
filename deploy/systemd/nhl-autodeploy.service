@@ -1,0 +1,10 @@
+[Unit]
+Description=Deploy the tip of main when its CI has passed
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=deploy
+WorkingDirectory=/opt/nhl/nhl-contract-analysis
+ExecStart=/opt/nhl/nhl-contract-analysis/deploy/auto-deploy.sh

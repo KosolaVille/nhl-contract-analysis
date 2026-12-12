@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { matchPath, useLocation } from "react-router-dom";
 import { getCached, type Player, type Team } from "../api";
 
-const SITE = "NHL Contract Analysis";
+const SITE = "FairPuck";
 const STATIC: Record<string, string> = {
   "/teams": "Teams",
   "/cards": "Player cards",
@@ -11,7 +11,7 @@ const STATIC: Record<string, string> = {
   "/methodology": "How the model works",
 };
 
-/** Keeps the browser tab title in step with the page, e.g. "Boston Bruins · NHL Contract Analysis". */
+/** Keeps the browser tab title in step with the page, e.g. "Boston Bruins · FairPuck". */
 export function DocumentTitle() {
   const { pathname: raw } = useLocation();
   const pathname = raw.length > 1 ? raw.replace(/\/+$/, "") : raw;
