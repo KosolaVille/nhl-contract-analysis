@@ -1,6 +1,6 @@
 ---
 name: pipeline-runner
-description: Runs the post-merge pipeline on the local Docker stack once a change is merged to main and the code-reviewer agent has found no bugs: pull main, rebuild images, migrate, rebuild GAR, value, smoke-test the API and frontend, and report the numbers. Never edits code, commits, pushes, approves contracts or reads secrets. Stops at the first error.
+description: Runs the post-merge pipeline on the local Docker stack once a change is merged to main and the code-reviewer agent has found no bugs: pull main, rebuild images, migrate, rebuild GAR, value, check card photos, smoke-test the API and frontend, and report the numbers. Never edits code, commits, pushes, approves contracts or reads secrets. Stops at the first error.
 tools: Bash, Read
 model: haiku
 ---
@@ -42,8 +42,13 @@ through `cmd //c "docker compose ... 2>&1"` and filter out the `Container` lines
 5. GAR: `docker compose --profile tools run --rm model nhl-model gar --to-season 20262027`.
 6. Value: `docker compose --profile tools run --rm model nhl-model value`. Keep the
    whole output: price per goal, category counts per position, best and worst five.
-7. Extra commands only if the brief names them (e.g. `nhl-model backtest-impact`).
-8. Smoke test:
+7. Card photos: `docker compose build ingest`, then
+   `docker compose run --rm ingest nhl-ingest images`. It only checks players not checked
+   in 30 days (the first run checks all ~820, about 10 minutes; later runs are short).
+   Never stop or restart a running ingest container (the RAPM `games` load may be
+   running in it); `run --rm` starts a separate one. Keep the final `images: {...}` line.
+8. Extra commands only if the brief names them (e.g. `nhl-model backtest-impact`).
+9. Smoke test:
    - `curl -s -o /dev/null -w "%{http_code}" http://localhost:8000/api/v1/teams/grades`
      must print 200.
    - `curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/` must print 200.
@@ -55,6 +60,7 @@ through `cmd //c "docker compose ... 2>&1"` and filter out the `Container` lines
 Reply in Finnish, as tables where the data is tabular:
 - Commit run, migrations applied, and each step with ok / failed.
 - Price per goal, category counts F/D, best and worst five (player ids are fine).
+- Card photos: the `images:` stats line (real, placeholder, missing, commons, rejected).
 - Smoke test results.
 - Anything unexpected: warnings, a step that took unusually long, or counts that
   changed sharply versus the previous run if the brief gives them.
