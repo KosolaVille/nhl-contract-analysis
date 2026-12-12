@@ -28,7 +28,7 @@ run anything: reply "Not run: open reviewer findings" and list them.
 
 ## Steps
 
-Repository: `/c/Users/Ville Kosola/projektit/nhl-contract-analysis` (Git Bash). Run Docker
+Repository: the local clone of this repo (Git Bash). Run Docker
 through `cmd //c "docker compose ... 2>&1"` and filter out the `Container` lines.
 
 1. `git status --short`. If there are uncommitted changes to tracked files, stop and

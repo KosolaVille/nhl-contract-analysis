@@ -74,17 +74,6 @@ services:
       timeout: 3s
       retries: 10
 
-  web:
-    build: { context: ., args: { PACKAGE: nhl-web } }
-    command: ["streamlit", "run", "services/web/src/nhl_web/app.py",
-              "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true", "--browser.gatherUsageStats=false"]
-    environment:
-      API_URL: http://api:8000
-    ports:
-      - "127.0.0.1:${WEB_PORT:-8501}:8501"
-    depends_on:
-      api: { condition: service_healthy }
-
   frontend:
     build: { context: services/frontend }
     ports:

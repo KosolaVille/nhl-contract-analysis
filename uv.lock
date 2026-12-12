@@ -19,7 +19,6 @@ members = [
     "nhl-core",
     "nhl-ingest",
     "nhl-model",
-    "nhl-web",
 ]
 
 [[package]]
@@ -688,23 +687,6 @@ requires-dist = [
     { name = "nhl-core", editable = "libs/nhl-core" },
     { name = "numpy", specifier = ">=2.1" },
     { name = "scipy", specifier = ">=1.14" },
-]
-
-[[package]]
-name = "nhl-web"
-version = "0.1.0"
-source = { editable = "services/web" }
-dependencies = [
-    { name = "httpx" },
-    { name = "pandas" },
-    { name = "streamlit" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "httpx", specifier = ">=0.28" },
-    { name = "pandas", specifier = ">=2.2" },
-    { name = "streamlit", specifier = ">=1.40" },
 ]
 
 [[package]]
