@@ -111,3 +111,53 @@ def test_accents_and_descriptions_count_as_naming_the_player():
         )
         is None
     )
+
+
+def test_retry_after_reads_seconds_and_http_dates():
+    from datetime import UTC, datetime
+
+    from nhl_ingest.images import retry_after
+
+    now = datetime(2026, 12, 11, 12, 0, 0, tzinfo=UTC)
+    assert retry_after("7") == 7.0
+    assert retry_after("Fri, 11 Dec 2026 12:00:30 GMT", now=now) == 30.0
+    assert retry_after("soon") == 0.0 and retry_after(None) == 0.0
+
+
+def test_names_must_stand_together():
+    from nhl_ingest.images import names_player
+
+    assert names_player("VincentTrocheck", "Vincent", "Trocheck")
+    assert names_player("Lindholm, Elias (2019)", "Elias", "Lindholm")
+    assert names_player("Mats Zuccarello Aasen", "Mats", "Zuccarello")
+    assert names_player("Jesper Bratt Ølstad", "Jesper", "Bratt")
+    # First and last name from two different people.
+    assert not names_player("Jack Eichel and Sam Hughes", "Jack", "Hughes")
+    assert not names_player("Matt Boldy", "Matthew", "Boldy")  # nicknames are not matched
+
+
+def test_web_source_retries_and_tells_missing_from_failed():
+    import httpx
+    from nhl_ingest.images import WebImageSource
+
+    calls: list[str] = []
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        calls.append(req.url.path)
+        pid = req.url.path.rsplit("/", 1)[-1].split(".")[0]
+        if pid == "1":
+            return httpx.Response(200, headers={"content-type": "image/jpeg"}, content=b"jpg")
+        if pid == "2":
+            return httpx.Response(404)
+        if pid == "3" and calls.count(req.url.path) == 1:
+            return httpx.Response(429, headers={"Retry-After": "0.01"})
+        if pid == "3":
+            return httpx.Response(200, headers={"content-type": "image/jpeg"}, content=b"ok")
+        return httpx.Response(503, headers={"Retry-After": "0.01"})
+
+    src = WebImageSource(http=httpx.Client(transport=httpx.MockTransport(handler)), max_retries=2)
+    assert src.action_shot(1) == b"jpg"
+    assert src.action_shot(2) is None  # NHL has no image: missing
+    assert src.action_shot(3) == b"ok"  # retried after the 429
+    with pytest.raises(httpx.HTTPStatusError):
+        src.action_shot(4)  # still failing after the retries: an error, checked again later

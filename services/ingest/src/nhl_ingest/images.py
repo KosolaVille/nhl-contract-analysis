@@ -21,7 +21,8 @@ import time
 import unicodedata
 from collections import Counter
 from dataclasses import dataclass, field
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
+from email.utils import parsedate_to_datetime
 from typing import Any, Protocol
 
 import httpx
@@ -65,7 +66,7 @@ def sparql_for(player_ids: list[int]) -> str:
 
 
 def parse_wikidata(data: dict[str, Any]) -> dict[int, str]:
-    """SPARQL JSON -> {player_id: Commons file name}. The first image per player wins."""
+    """SPARQL JSON -> {player_id: Commons file name}. With several images, the first by name."""
     out: dict[int, str] = {}
     for b in data.get("results", {}).get("bindings", []):
         try:
@@ -75,7 +76,7 @@ def parse_wikidata(data: dict[str, Any]) -> dict[int, str]:
             continue
         # http://commons.wikimedia.org/wiki/Special:FilePath/Some%20File.jpg
         name = httpx.URL(url).path.rsplit("/", 1)[-1]
-        out.setdefault(pid, name)
+        out[pid] = min(out.get(pid, name), name)  # stable when Wikidata lists several
     return out
 
 
@@ -123,10 +124,24 @@ def free_license(name: str) -> bool:
     return bool(_FREE.match(name.strip()))
 
 
+_LETTERS = str.maketrans(
+    {"ø": "o", "Ø": "O", "ł": "l", "Ł": "L", "đ": "d", "Đ": "D", "æ": "ae", "ß": "ss"}
+)
+
+
 def _norm(text: str) -> str:
-    text = unicodedata.normalize("NFKD", text)
+    text = unicodedata.normalize("NFKD", text.translate(_LETTERS))
     text = "".join(c for c in text if not unicodedata.combining(c))
     return " " + re.sub(r"[^a-z0-9]+", " ", text.lower()).strip() + " "
+
+
+def names_player(text: str, first_name: str, last_name: str) -> bool:
+    """The full name side by side ("Trevor van Riemsdyk", "VincentTrocheck"), so the first and
+    last names of two different people do not add up to a match. Nicknames do not match."""
+    t, first, last = _norm(text), _norm(first_name).strip(), _norm(last_name).strip()
+    if f" {first} {last} " in t or f" {last} {first} " in t:
+        return True
+    return f"{first}{last}".replace(" ", "") in t.replace(" ", "")
 
 
 _SEVERAL = re.compile(r" (and|und|ja|och|vs|versus) | & ", re.I)
@@ -138,9 +153,12 @@ def rejection(photo: CommonsPhoto, first_name: str, last_name: str) -> str | Non
         return "no image URL"
     if not free_license(photo.license):
         return f"licence not free: {photo.license or 'none'}"
-    # Both names, so a brother's photo (Quinn vs Jack Hughes) is not taken for the player.
-    text = _norm(photo.file.rsplit(".", 1)[0]) + _norm(photo.description)
-    if _norm(last_name) not in text or _norm(first_name) not in text:
+    # The full name, so a brother's photo (Quinn vs Jack Hughes) is not taken for the player.
+    title = photo.file.rsplit(".", 1)[0]
+    if not (
+        names_player(title, first_name, last_name)
+        or names_player(photo.description, first_name, last_name)
+    ):
         return "file does not name the player"
     if _SEVERAL.search(f" {photo.file.rsplit('.', 1)[0]} "):
         return "photo shows several players"
@@ -152,6 +170,24 @@ class ImageSource(Protocol):
     def action_shot(self, player_id: int) -> bytes | None: ...
     def wikidata_files(self, player_ids: list[int]) -> dict[int, str]: ...
     def commons_photo(self, file: str) -> CommonsPhoto | None: ...
+
+
+RETRYABLE = {429, 500, 502, 503, 504}
+
+
+def retry_after(value: str | None, now: datetime | None = None) -> float:
+    """Seconds from a Retry-After header: delta-seconds or an HTTP date; 0 if unreadable."""
+    if not value:
+        return 0.0
+    try:
+        return max(0.0, float(value))
+    except ValueError:
+        pass
+    try:
+        when = parsedate_to_datetime(value)
+    except (TypeError, ValueError):
+        return 0.0
+    return max(0.0, (when - (now or datetime.now(UTC))).total_seconds())
 
 
 class WebImageSource:
@@ -171,17 +207,29 @@ class WebImageSource:
             if wait > 0:
                 time.sleep(wait)
             self._last[host] = time.monotonic()
-            resp = self._http.get(url, **kw)
-            if resp.status_code not in (429, 500, 502, 503, 504):
+            last = attempt == self._max_retries - 1
+            try:
+                resp = self._http.get(url, **kw)
+            except httpx.TransportError:
+                if last:
+                    raise
+                time.sleep(5.0 * 2**attempt)
+                continue
+            if resp.status_code not in RETRYABLE or last:
                 return resp
-            delay = float(resp.headers.get("Retry-After", "0") or 0) or 5.0 * 2**attempt
+            delay = retry_after(resp.headers.get("Retry-After")) or 5.0 * 2**attempt
             log.warning("%s from %s, waiting %.0f s", resp.status_code, host, delay)
             time.sleep(min(delay, 120))
-        return resp
+        raise AssertionError("unreachable")
 
     def action_shot(self, player_id: int) -> bytes | None:
+        """The image bytes; None when NHL has no image at all (404 or not an image).
+        Other failures raise, so the player is checked again on the next run."""
         resp = self._get(ACTION_SHOT_URL.format(player_id=player_id), 0.2)
-        if resp.status_code != 200 or not resp.headers.get("content-type", "").startswith("image/"):
+        if resp.status_code == 404:
+            return None
+        resp.raise_for_status()
+        if not resp.headers.get("content-type", "").startswith("image/"):
             return None
         return resp.content
 
@@ -235,8 +283,16 @@ def run_image_check(
     source: ImageSource,
     refresh: bool = False,
     max_age: timedelta = timedelta(days=30),
+    mark_placeholders: tuple[str, ...] = (),
 ) -> ImageResult:
-    """Check photos for current players not checked within max_age (all with refresh)."""
+    """Check photos for current players not checked within max_age (all with refresh).
+    mark_placeholders: SHA-1s to treat as placeholders from now on (a team's arena photo that
+    only one player gets cannot be spotted by repetition)."""
+    for h in mark_placeholders:
+        conn.execute(
+            "INSERT INTO core.action_shot_placeholder (sha1) VALUES (%s) ON CONFLICT DO NOTHING",
+            (h.lower(),),
+        )
     result = ImageResult(run_id=repo.start_run(conn, "player_images", {"refresh": refresh}))
     players = conn.execute(
         """
@@ -259,7 +315,7 @@ def run_image_check(
         except Exception as exc:  # noqa: BLE001
             result.errors.append(f"action shot {p['player_id']}: {exc}")
             errored.add(p["player_id"])
-            body = None
+            continue  # keep what an earlier run found; due again next time
         hashes[p["player_id"]] = sha1(body) if body else None
     result.stats["checked"] = len(todo)
 
@@ -288,6 +344,7 @@ def run_image_check(
             files |= source.wikidata_files(need[i : i + 100])
         except Exception as exc:  # noqa: BLE001
             result.errors.append(f"wikidata batch {i}: {exc}")
+            errored.update(need[i : i + 100])
 
     names = {p["player_id"]: (p["first_name"], p["last_name"]) for p in players}
     for pid in sorted(todo_ids):

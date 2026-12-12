@@ -156,7 +156,7 @@ export function PlayerCard({
           </div>
           <p className="pcard-credit">
             {img?.kind === "commons" && img.credit ? (
-              <>Photo: <a href={img.credit.url} target="_blank" rel="noreferrer" tabIndex={flipped && live ? 0 : -1} onClick={(e) => e.stopPropagation()}>{img.credit.author}</a>, {img.credit.license}, via Wikimedia Commons</>
+              <>Photo: {img.credit.url ? <a href={img.credit.url} target="_blank" rel="noreferrer" tabIndex={flipped && live ? 0 : -1} onClick={(e) => e.stopPropagation()}>{img.credit.author}</a> : img.credit.author}{img.credit.license ? `, ${img.credit.license}` : ""}, via Wikimedia Commons</>
             ) : img?.kind === "action" || img?.kind === "headshot" ? (
               <>Photo: NHL</>
             ) : null}

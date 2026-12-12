@@ -137,3 +137,56 @@ def test_cards_api_serves_the_chosen_photo(db, reader_url_for):
     assert cards[2]["image_kind"] == "commons" and cards[2]["image_license"] == "CC BY-SA 4.0"
     assert cards[2]["image_page_url"] == "https://commons/Arena One 2025.jpg"
     assert cards[3]["image_kind"] is None and cards[3]["image_url"] is None  # headshot
+
+
+class FlakySource(FakeSource):
+    def action_shot(self, player_id: int) -> bytes | None:
+        raise RuntimeError("NHL down")
+
+    def wikidata_files(self, player_ids: list[int]) -> dict[int, str]:
+        raise RuntimeError("Wikidata down")
+
+
+def test_failures_keep_earlier_results_and_are_due_again(make_database):
+    url = make_database()
+    with psycopg.connect(url, row_factory=dict_row) as conn:
+        conn.execute(
+            "INSERT INTO core.team (team_abbrev, name, conference) VALUES ('TOR', 'T', 'E')"
+        )
+        for pid in (1, 2):
+            conn.execute(
+                "INSERT INTO core.player (player_id, first_name, last_name, position, "
+                "current_team_abbrev) VALUES (%s, 'A', 'B', 'C', 'TOR')",
+                (pid,),
+            )
+        run_image_check(conn, FakeSource({1: b"real", 2: None}))
+        r = run_image_check(conn, FlakySource({}), refresh=True)
+        assert r.status == "partial"
+        rows = {
+            x["player_id"]: x
+            for x in conn.execute(
+                "SELECT player_id, action_status, checked_at < now() - interval '29 days' AS due "
+                "FROM core.player_image"
+            )
+        }
+    assert rows[1]["action_status"] == "real"  # an outage does not undo a real shot
+    assert rows[1]["due"] and rows[2]["due"]
+
+
+def test_a_hash_can_be_marked_as_a_placeholder(make_database):
+    url = make_database()
+    with psycopg.connect(url, row_factory=dict_row) as conn:
+        conn.execute(
+            "INSERT INTO core.team (team_abbrev, name, conference) VALUES ('TOR', 'T', 'E')"
+        )
+        conn.execute(
+            "INSERT INTO core.player (player_id, first_name, last_name, position, "
+            "current_team_abbrev) VALUES (1, 'A', 'B', 'C', 'TOR')"
+        )
+        from nhl_ingest.images import sha1
+
+        run_image_check(
+            conn, FakeSource({1: b"lone arena"}), mark_placeholders=(sha1(b"lone arena"),)
+        )
+        st = conn.execute("SELECT action_status FROM core.player_image").fetchone()
+    assert st["action_status"] == "placeholder"

@@ -26,3 +26,5 @@ CREATE TABLE core.player_image (
     commons_rejected  text,          -- why a Commons file found for the player was not used
     checked_at        timestamptz NOT NULL DEFAULT now()
 );
+
+GRANT SELECT ON core.action_shot_placeholder, core.player_image TO nhl_readonly;

@@ -65,6 +65,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     img.add_argument("--refresh", action="store_true", help="Check every current player again")
     img.add_argument("--max-age-days", type=int, default=30)
+    img.add_argument(
+        "--placeholder",
+        action="append",
+        default=[],
+        metavar="SHA1",
+        help="Mark an action-shot hash as an arena placeholder (repeatable)",
+    )
 
     args = parser.parse_args(argv)
     settings = get_settings()
@@ -72,7 +79,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "images":
         with images.WebImageSource() as source, connect(settings.database_url) as conn:
             result = images.run_image_check(
-                conn, source, refresh=args.refresh, max_age=timedelta(days=args.max_age_days)
+                conn,
+                source,
+                refresh=args.refresh,
+                max_age=timedelta(days=args.max_age_days),
+                mark_placeholders=tuple(args.placeholder),
             )
         return 0 if result.status in ("success", "partial") else 1
 

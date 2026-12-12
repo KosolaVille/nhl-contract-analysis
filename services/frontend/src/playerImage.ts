@@ -53,8 +53,13 @@ export function useCardImage(card: ImageFields, enabled = true): CardImage | nul
     let alive = true;
     let p = cache.get(card.player_id);
     if (!p) {
-      p = resolve(card);
-      cache.set(card.player_id, p);
+      const id = card.player_id;
+      p = resolve(card).then((r) => {
+        // A photo that failed to load may be a passing network error: try again next time.
+        if ((card.image_url && r.kind !== card.image_kind) || r.kind === "none") cache.delete(id);
+        return r;
+      });
+      cache.set(id, p);
     }
     p.then((r) => alive && setImg(r));
     return () => {
