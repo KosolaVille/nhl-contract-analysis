@@ -1,0 +1,131 @@
+"""Goalie valuation end to end: MoneyPuck goalie rows -> goalie model -> saved -> API."""
+
+from __future__ import annotations
+
+import random
+from datetime import date
+
+import psycopg
+import pytest
+from fastapi.testclient import TestClient
+from nhl_model.goalies import DANGERS
+from nhl_model.pipeline import run_goalies
+from nhl_model.repository import (
+    load_caps,
+    load_contracts,
+    load_goalie_players,
+    load_goalie_seasons,
+    save_goalie_test,
+    save_values,
+)
+from nhl_model.valuation import Market
+from psycopg.rows import dict_row
+from psycopg.types.json import Jsonb
+
+SHARE = {"low_danger": 0.3, "medium_danger": 0.3, "high_danger": 0.4}
+YEARS = range(2016, 2026)  # complete seasons 2016-17 .. 2025-26
+
+
+def _rows(rng: random.Random):
+    """32 teams x 3 goalies with a fixed talent each; goals near Poisson around xG."""
+    for t in range(32):
+        for g in range(3):
+            pid = 100 + t * 3 + g
+            talent = rng.gauss(0.0, 0.04)
+            for y in YEARS:
+                xg = (140.0, 80.0, 20.0)[g]
+                row = {"pid": pid, "season": y * 10000 + y + 1, "team": f"T{t:02d}"}
+                row["toi"] = (3000, 1800, 500)[g] * 60.0
+                for d in DANGERS:
+                    mu = xg * SHARE[d] * (1 - talent)
+                    row[f"{d}_xg"] = xg * SHARE[d]
+                    row[f"{d}_goals"] = max(0, round(rng.gauss(mu, mu**0.5)))
+                yield row
+
+
+@pytest.fixture(scope="module")
+def client(make_database, reader_url_for):
+    from nhl_core.config import get_settings
+
+    url = make_database()
+    with psycopg.connect(url, row_factory=dict_row) as conn:
+        conn.execute(
+            "INSERT INTO core.team (team_abbrev, name, conference) VALUES ('TOR', 'Toronto', 'Eastern')"
+        )
+        conn.execute(
+            "INSERT INTO core.player (player_id, first_name, last_name, position, "
+            "current_team_abbrev) VALUES (100, 'Test', 'Starter', 'G', 'TOR'), "
+            "(900, 'Test', 'Unseen', 'G', 'TOR')"
+        )
+        for pid in (100, 900):
+            conn.execute(
+                """INSERT INTO contracts.contract (player_id, signing_date, start_season,
+                       length_years, cap_hit, signing_status, approved_by)
+                   VALUES (%s, %s, 20252026, 3, 5000000, 'UFA', 'ville')""",
+                (pid, date(2025, 7, 1)),
+            )
+        conn.cursor().executemany(
+            """INSERT INTO core.moneypuck_goalie_season (player_id, season_id, game_type,
+                   situation, team, games_played, icetime_sec, low_danger_xgoals,
+                   medium_danger_xgoals, high_danger_xgoals, low_danger_goals,
+                   medium_danger_goals, high_danger_goals, data)
+               VALUES (%(pid)s, %(season)s, 2, 'all', %(team)s, 50, %(toi)s,
+                       %(low_danger_xg)s, %(medium_danger_xg)s, %(high_danger_xg)s,
+                       %(low_danger_goals)s, %(medium_danger_goals)s, %(high_danger_goals)s,
+                       %(data)s)""",
+            [r | {"data": Jsonb({})} for r in _rows(random.Random(7))],
+        )
+        seasons = load_goalie_seasons(conn)
+        assert len(seasons) == len(YEARS) and len(seasons[20252026]) == 96
+        g = run_goalies(
+            seasons,
+            load_contracts(conn),
+            load_goalie_players(conn),
+            load_caps(conn),
+            20262027,
+            Market(0.01, 0.0, 100),
+        )
+        assert g.test.passed
+        save_goalie_test(conn, 20262027, g.test, {"n_valued": len(g.valued)})
+        save_values(
+            conn,
+            20262027,
+            g.market,
+            0.0,
+            g.valued,
+            {},
+            None,
+            g.season_view,
+            g.to_date_view,
+            g.contract_view,
+        )
+        conn.commit()
+        pytest.goalie_run = g
+
+    mp = pytest.MonkeyPatch()
+    mp.setenv("READONLY_DATABASE_URL", reader_url_for(url))
+    get_settings.cache_clear()
+    from nhl_api.main import app
+
+    with TestClient(app) as c:
+        yield c
+    mp.undo()
+    get_settings.cache_clear()
+
+
+def test_goalie_value_card(client):
+    v = client.get("/api/v1/players/100/value").json()
+    assert v["status"] == "valued" and v["position_group"] == "G"
+    assert {k for k, _ in v["factors"]} <= set(DANGERS) | {"replacement"}
+    assert v["breakeven"] == []
+    assert {"contract", "to_date"} <= set(v["views"])
+    # A goalie with a contract but no MoneyPuck season is still "goalie" (not valued).
+    assert client.get("/api/v1/players/900/value").json()["status"] == "goalie"
+
+
+def test_goalie_values_list(client):
+    rows = client.get("/api/v1/values", params={"position": "G"}).json()
+    assert [r["player_id"] for r in rows] == [100]
+    assert rows[0]["position_group"] == "G"
+    assert client.get("/api/v1/values", params={"position": "F"}).json() == []
+    assert pytest.goalie_run.skipped == 1

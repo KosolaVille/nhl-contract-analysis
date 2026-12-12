@@ -64,6 +64,9 @@ const FACTOR_LABELS: Record<string, string> = {
   shooting: "Own shot quality",
   playmaking: "Primary assists",
   aging: "Age curve",
+  low_danger: "Low-danger saves",
+  medium_danger: "Medium-danger saves",
+  high_danger: "High-danger saves",
   replacement: "Replacement level",
 };
 

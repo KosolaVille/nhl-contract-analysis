@@ -405,7 +405,7 @@ def contract_values(
     conn: Conn,
     season_id: int | None = None,
     order: str = Query("best", pattern="^(best|worst)$"),
-    position: str | None = Query(None, pattern="^(F|D)$"),
+    position: str | None = Query(None, pattern="^(F|D|G)$"),
     team: str | None = Query(None, pattern="^[A-Za-z]{3}$"),
     category: str | None = Query(None, pattern="^(Bargain|Good value|Fair|Overpay|Dead money)$"),
     signing_status: str | None = Query(None, pattern="^(UFA|RFA|ELC)$"),
@@ -429,7 +429,8 @@ def contract_values(
     )
     sql = f"""
         SELECT v.contract_id, v.player_id, p.first_name, p.last_name, p.position,
-               CASE WHEN p.position = 'D' THEN 'D' ELSE 'F' END AS position_group,
+               CASE p.position WHEN 'D' THEN 'D' WHEN 'G' THEN 'G' ELSE 'F' END
+                 AS position_group,
                trim(p.current_team_abbrev) AS team_abbrev, p.headshot_url,
                c.signing_status, c.start_season, c.length_years,
                (c.start_season / 10000 + c.length_years - 1) * 10000
@@ -444,8 +445,9 @@ def contract_values(
     params: dict = {"season_id": season_id, "limit": limit, "view": view}
     if not include_elc and signing_status != "ELC":
         sql += " AND c.signing_status <> 'ELC'"
-    if position == "D":
-        sql += " AND p.position = 'D'"
+    if position in ("D", "G"):
+        sql += " AND p.position = %(position)s"
+        params["position"] = position
     elif position == "F":
         sql += " AND p.position IN ('C', 'L', 'R')"
     if team:
@@ -470,8 +472,7 @@ def player_value(conn: Conn, player_id: int, season_id: int | None = None):
     if player is None:
         raise HTTPException(404, "player not found")
     season_id = season_id or _model_season(conn, required=False)
-    if player["position"] == "G":
-        return {"player_id": player_id, "season_id": season_id, "status": "goalie"}
+    goalie = player["position"] == "G"
     if season_id is None:
         return {"player_id": player_id, "season_id": None, "status": "no_history"}
     row = conn.execute(
@@ -492,6 +493,9 @@ def player_value(conn: Conn, player_id: int, season_id: int | None = None):
             (player_id, season_id),
         ).fetchone()
         status = "no_history" if has_contract else "no_contract"
+        if goalie:
+            # Goalie values are saved only when the goalie backtest passed.
+            status = "goalie" if has_contract else "no_contract"
         return {"player_id": player_id, "season_id": season_id, "status": status}
     years = conn.execute(
         """
@@ -523,6 +527,7 @@ def player_value(conn: Conn, player_id: int, season_id: int | None = None):
         "games_played": gp["games_played"] if gp and row["realized_gar"] is not None else None,
         **{k: row[k] for k in schemas.PlayerValue.model_fields if k in row},
         "status": "valued",
+        "position_group": "G" if goalie else ("D" if player["position"] == "D" else "F"),
         "market_estimate": row["value"] - saving if saving is not None else row["value"],
         "factors": [tuple(f) for f in row["factors"]],
         "breakeven": years,

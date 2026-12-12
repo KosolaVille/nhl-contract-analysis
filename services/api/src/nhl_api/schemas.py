@@ -266,7 +266,7 @@ class ContractValueRow(BaseModel):
     first_name: str
     last_name: str
     position: str | None
-    position_group: str  # F or D
+    position_group: str  # F, D or G
     team_abbrev: str | None
     headshot_url: str | None = None
     signing_status: str
@@ -355,7 +355,8 @@ class PlayerValue(BaseModel):
 
     player_id: int
     season_id: int | None
-    status: str  # valued | goalie | no_contract | no_history
+    status: str  # valued | goalie (not valued) | no_contract | no_history
+    position_group: str | None = None  # F, D or G when valued
     contract_id: int | None = None
     signing_status: str | None = None
     cap_hit: Decimal | None = None
