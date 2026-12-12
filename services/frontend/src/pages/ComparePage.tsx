@@ -19,7 +19,13 @@ export function ComparePage() {
   const [note, setNote] = useState<string | null>(null);
 
   const key = ids.join(",");
-  const cards = useApi(key ? `cmp:${key}` : null, () => getJson<Card[]>("/cards", { ids: key }));
+  // The answer carries the ids it was asked for: right after a pick, the previous answer is
+  // still in hand for one render and must not be read as "the new player was not found".
+  const res = useApi(key ? `cmp:${key}` : null, () =>
+    getJson<Card[]>("/cards", { ids: key }).then((rows) => ({ key, rows })),
+  );
+  const fresh = res.data?.key === key;
+  const cards = { data: res.data?.rows, loading: res.loading || (key !== "" && !fresh && !res.error), error: res.error };
   // Keep the visitor's order, not the API's. Goalies and skaters never share a table: a mixed
   // link keeps the kind of the first player.
   const picked = useMemo(() => {
@@ -30,14 +36,14 @@ export function ComparePage() {
   // Ids the API did not return (not on a team now, or the other kind of player): drop them
   // from the link so they do not take up a slot.
   useEffect(() => {
-    if (!cards.data || cards.loading) return;
+    if (!fresh || res.loading) return;
     const keep = picked.map((c) => c.player_id);
     if (keep.length !== ids.length) {
       setNote(keep.length ? "Some players could not be compared: only current players, and goalies only with goalies." : "Only players currently on an NHL team can be compared.");
       setIds(keep);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cards.data, cards.loading, key]);
+  }, [res.data, res.loading, key]);
   const rows = useMemo(() => compareRows(picked, scope), [picked, scope]);
 
   const setIds = (next: number[]) => {
