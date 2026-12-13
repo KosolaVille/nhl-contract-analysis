@@ -25,11 +25,8 @@ export function AboutPage() {
 
       <h2>Feedback</h2>
       <p>
-        Spotted an error or have an idea? Open an issue on{" "}
-        <a href="https://github.com/KosolaVille/nhl-contract-analysis/issues" target="_blank" rel="noreferrer">
-          GitHub
-        </a>
-        .
+        Spotted an error or have an idea? Write to{" "}
+        <a href="mailto:contact@fairpuck.com">contact@fairpuck.com</a>.
       </p>
     </article>
   );

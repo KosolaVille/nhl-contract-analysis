@@ -55,10 +55,6 @@ services:
     environment:
       READONLY_DATABASE_URL: postgresql://${READONLY_DB_USER:-nhl_app_reader}:${READONLY_DB_PASSWORD:?set READONLY_DB_PASSWORD in .env}@db:5432/${POSTGRES_DB:-nhl}
 
-  web:
-    # The first Streamlit site, replaced by the React frontend. Not served in production.
-    profiles: ["legacy"]
-
   frontend:
     <<: *logging
     ports: !reset []
