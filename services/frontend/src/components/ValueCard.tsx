@@ -96,10 +96,16 @@ export function ValueCard({ v, view }: { v: PlayerValue; view?: ViewId }) {
       </section>
     );
   }
-  const maxFactor = Math.max(...v.factors.map(([, g]) => Math.abs(g)), 0.1);
   const goalie = v.position_group === "G";
   const picked = view && view !== "projection" ? v.views[view] : undefined;
   const [verdict, ...reasons] = explainValue(v, view);
+  // The bars show the picked view's goals, the same ones the sentences name.
+  const factors = picked?.factors ?? v.factors;
+  const maxFactor = Math.max(...factors.map(([, g]) => Math.abs(g)), 0.1);
+  const period =
+    picked?.view === "season" ? "at this season's pace"
+    : picked?.view === "to_date" ? `total over ${num(picked.seasons, Number(picked.seasons) % 1 ? 1 : 0)} seasons`
+    : `${v.season_id ? season(v.season_id) : "season"} projection`;
   return (
     <section className="card value-card">
       <div className="value-head">
@@ -136,10 +142,10 @@ export function ValueCard({ v, view }: { v: PlayerValue; view?: ViewId }) {
       <ToDateView v={v} active={view === "to_date"} />
       <IntervalBar low={Number(v.value_low)} high={Number(v.value_high)} value={Number(v.value)} capHit={Number(v.cap_hit)} of={v.season_id ? season(v.season_id) : "season"} />
       <h3 className="sub">
-        What drives it <span className="muted">({goalie ? "goals saved above replacement, by shot danger" : "goals above replacement"})</span>
+        What drives it <span className="muted">({goalie ? "goals saved above replacement, by shot danger" : "goals above replacement"}, {period})</span>
       </h3>
       <ul className="factors">
-        {v.factors.map(([k, g]) => (
+        {factors.map(([k, g]) => (
           <li key={k}>
             <span className="factor-name">{factorLabel(k)}</span>
             <span className="factor-bar">
