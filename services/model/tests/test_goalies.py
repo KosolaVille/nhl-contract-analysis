@@ -2,6 +2,7 @@ import random
 from datetime import date
 
 import pytest
+from nhl_model import goalies
 from nhl_model.goalies import (
     DANGERS,
     GoalieSeason,
@@ -184,3 +185,33 @@ def test_run_goalies_values_contracts_and_falls_back_to_forward_price():
     assert all(w.seasons == 3 for _, w, _ in r.contract_view)
     # Contract so far: 2025-26 was played under it.
     assert len(r.to_date_view) == 5
+
+
+def test_run_goalies_widens_every_projected_range_with_workload_error(monkeypatch):
+    seasons = simulated_league(0.04)
+    starters = [t * 10 + 1 for t in range(32)]
+    # Signed from 2026-27 for three years, so this season and later ones are projected.
+    contracts = [contract(pid, 5e6, start=20262027) for pid in starters]
+
+    def run(work_sd):
+        monkeypatch.setattr(goalies, "workload_error", lambda *_: work_sd)
+        return run_goalies(seasons, contracts, set(starters), CAPS, 20262027, Market(0.01, 0, 100))
+
+    narrow, wide = run(0.0), run(60.0)
+    assert [v.value for *_, v in wide.valued] == [v.value for *_, v in narrow.valued]
+    assert [w.valuation.value for _, w, _ in wide.contract_view] == [
+        w.valuation.value for _, w, _ in narrow.contract_view
+    ]
+    a, b = (
+        max(r.valued, key=lambda x: abs(x[1].gar))[1] for r in (narrow, wide)
+    )  # far from replacement, where workload matters most
+    this_year = [((p.gar_high - p.gar) / 1.645) for p in (a, b)]
+    assert this_year[1] > 1.02 * this_year[0]
+    later = []
+    for r in (narrow, wide):
+        w = next(w for c, w, _ in r.contract_view if c["player_id"] == a.player_id)
+        sd = next(
+            (p.gar_high - p.gar) / 1.645 for _, p, _ in r.valued if p.player_id == a.player_id
+        )
+        later.append(3 * w.gar_sd - sd)  # the two seasons after this one
+    assert later[1] > 1.02 * later[0]
