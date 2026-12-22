@@ -172,6 +172,7 @@ def test_api_standings_and_games(client):
 def test_api_ingest_runs(client):
     runs = client.get("/api/v1/ingest/runs").json()
     assert runs and runs[0]["status"] in {"success", "partial"}
+    assert "error" not in runs[0]  # raw error text stays in the logs and the admin app
 
 
 def test_api_team_cap_and_league_contracts(client, database_url):

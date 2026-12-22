@@ -1,0 +1,1223 @@
+{
+ "team": "EXT",
+ "season_id": 20272028,
+ "compiled_at": "2026-12-22",
+ "method": "Extensions already signed that start in 2027-28, all teams in one file. Collected by a Claude agent from team press releases and news reports. Commercial salary cap sites were not used. 'high' = term and value confirmed by at least two different publishers and no inferred detail; otherwise 'medium' with confidence_reason.",
+ "contracts": [
+  {
+   "player_id": 8483482,
+   "player_name": "Tristan Luneau",
+   "signing_team_abbrev": "ANA",
+   "signing_date": "2026-10-01",
+   "start_season": 20272028,
+   "length_years": 6,
+   "cap_hit": 7200000,
+   "total_value": 43200000,
+   "signing_status": "RFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.espn.com/nhl/story/_/id/50078832/ducks-sign-tristan-luneau-432m-extension-14-nhl-games",
+     "title": "Ducks sign Tristan Luneau to $43.2M extension after 14 NHL games",
+     "publisher": "ESPN",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://www.dailyfaceoff.com/news/anaheim-ducks-sign-tristan-luneau-six-year-contract-extension-nhl-ahl-san-diego",
+     "title": "Ducks sign Tristan Luneau to six-year extension",
+     "publisher": "Daily Faceoff",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://sports.yahoo.com/articles/five-2027-nhl-rfas-due-150129698.html",
+     "title": "Five 2027 NHL RFAs Who Will Be Due For Big Raises",
+     "publisher": "Yahoo Sports",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8485512,
+   "player_name": "Tim Washe",
+   "signing_team_abbrev": "ANA",
+   "signing_date": "2026-09-19",
+   "start_season": 20272028,
+   "length_years": 4,
+   "cap_hit": 2250000,
+   "total_value": 9000000,
+   "signing_status": "RFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.prohockeyrumors.com/2026/09/ducks-sign-tim-washe-to-four-year-extension.html",
+     "title": "Ducks Sign Tim Washe To Four-Year Extension",
+     "publisher": "Pro Hockey Rumors",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://sports.yahoo.com/articles/ducks-sign-tim-washe-four-025211681.html",
+     "title": "Ducks Sign Tim Washe to Four-Year Extension",
+     "publisher": "Yahoo Sports",
+     "kind": "news_article"
+    }
+   ],
+   "confidence_reason": "value from one report (Elliotte Friedman); signing status inferred from age and contract history, not stated by a source"
+  },
+  {
+   "player_id": 8482177,
+   "player_name": "Marat Khusnutdinov",
+   "signing_team_abbrev": "BOS",
+   "signing_date": "2026-10-21",
+   "start_season": 20272028,
+   "length_years": 3,
+   "cap_hit": 3950000,
+   "total_value": 11850000,
+   "signing_status": "RFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.yardbarker.com/nhl/articles/bruins_sign_khusnutdinov_to_contract_extension/s1_16448_44457786",
+     "title": "Bruins Sign Khusnutdinov to Contract Extension",
+     "publisher": "Yardbarker",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://www.bostonglobe.com/2026/10/21/sports/bruins-marat-khusnutdinov-contract/",
+     "title": "Bruins sign forward Marat Khusnutdinov to three-year contract extension",
+     "publisher": "The Boston Globe",
+     "kind": "news_article"
+    }
+   ],
+   "confidence_reason": "value read from one publisher; first season follows from the current contract's end; signing status inferred from age and contract history, not stated by a source"
+  },
+  {
+   "player_id": 8483489,
+   "player_name": "Fraser Minten",
+   "signing_team_abbrev": "BOS",
+   "signing_date": "2026-09-08",
+   "start_season": 20272028,
+   "length_years": 7,
+   "cap_hit": 7200000,
+   "total_value": 50400000,
+   "signing_status": "RFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Runs through 2033-34. Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.audacy.com/weei/sports/bruins/bruins-sign-fraser-minten-to-7-year-extension",
+     "title": "Bruins sign Fraser Minten to 7-year extension",
+     "publisher": "WEEI",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://wire.report/article/fraser-minten-signs-seven-year-504-million-extension-2026-09-08",
+     "title": "Fraser Minten signs seven-year, $50.4 million extension",
+     "publisher": "Wire Report",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://sports.yahoo.com/articles/five-2027-nhl-rfas-due-150129698.html",
+     "title": "Five 2027 NHL RFAs Who Will Be Due For Big Raises",
+     "publisher": "Yahoo Sports",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8483500,
+   "player_name": "Noah Ostlund",
+   "signing_team_abbrev": "BUF",
+   "signing_date": "2026-09-14",
+   "start_season": 20272028,
+   "length_years": 8,
+   "cap_hit": 6600000,
+   "total_value": 52800000,
+   "signing_status": "RFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.nhl.com/sabres/news/buffalo-sabres-sign-noah-ostlund-contract-extension",
+     "title": "Sabres sign Ostlund to 8-year contract extension",
+     "publisher": "Buffalo Sabres",
+     "kind": "press_release"
+    },
+    {
+     "url": "https://www.tsn.ca/nhl/article/sabres-sign-ostlund-to-eight-year-deal-with-a-66mil-aav/",
+     "title": "Buffalo Sabres sign Noah Ostlund to eight-year deal with a $6.6mil AAV",
+     "publisher": "TSN",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://sports.yahoo.com/articles/five-2027-nhl-rfas-due-150129698.html",
+     "title": "Five 2027 NHL RFAs Who Will Be Due For Big Raises",
+     "publisher": "Yahoo Sports",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8481806,
+   "player_name": "Louis Crevier",
+   "signing_team_abbrev": "BUF",
+   "signing_date": "2026-10-01",
+   "start_season": 20272028,
+   "length_years": 4,
+   "cap_hit": 4000000,
+   "total_value": 16000000,
+   "signing_status": "RFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Runs through 2030-31. Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.nhl.com/sabres/news/sabres-louis-crevier-contract-extension",
+     "title": "Sabres sign Crevier to 4-year extension",
+     "publisher": "Buffalo Sabres",
+     "kind": "press_release"
+    },
+    {
+     "url": "https://www.prohockeyrumors.com/2026/10/five-key-stories-9-28-26-10-4-26.html",
+     "title": "Five Key Stories: 9/28/26 - 10/4/26",
+     "publisher": "Pro Hockey Rumors",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8484305,
+   "player_name": "Zach Metsa",
+   "signing_team_abbrev": "BUF",
+   "signing_date": "2026-09-04",
+   "start_season": 20272028,
+   "length_years": 1,
+   "cap_hit": 900000,
+   "total_value": 900000,
+   "signing_status": "UFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "One-way contract. Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.dailyfaceoff.com/news/buffalo-sabres-zach-metsa-nhl-contract-one-year-signings-transactions-news",
+     "title": "Sabres sign Zach Metsa to one-year contract extension",
+     "publisher": "Daily Faceoff",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://wire.report/article/sabres-extend-zach-metsa-one-year-at-900000-2026-09-07",
+     "title": "Sabres extend Zach Metsa one year at $900,000",
+     "publisher": "Wire Report",
+     "kind": "news_article"
+    }
+   ],
+   "confidence_reason": "signing status inferred from age and contract history, not stated by a source"
+  },
+  {
+   "player_id": 8473533,
+   "player_name": "Jordan Staal",
+   "signing_team_abbrev": "CAR",
+   "signing_date": "2026-09-16",
+   "start_season": 20272028,
+   "length_years": 1,
+   "cap_hit": 4900000,
+   "total_value": 4900000,
+   "signing_status": "UFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "$900K base salary plus $4M signing bonus; up to $5.1M in performance bonuses are not included (they would count against the cap if earned). Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.nhl.com/news/jordan-staal-signs-1-year-contract-with-carolina-hurricanes",
+     "title": "Staal signs 1-year contract with Hurricanes",
+     "publisher": "NHL.com",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://www.nhl.com/hurricanes/team/contract-tracker",
+     "title": "Hurricanes contract tracker",
+     "publisher": "Carolina Hurricanes",
+     "kind": "press_release"
+    }
+   ],
+   "confidence_reason": "cap hit is base salary plus signing bonus, performance bonuses left out; signing date is the announcement date"
+  },
+  {
+   "player_id": 8481611,
+   "player_name": "Pyotr Kochetkov",
+   "signing_team_abbrev": "CAR",
+   "signing_date": "2026-09-25",
+   "start_season": 20272028,
+   "length_years": 2,
+   "cap_hit": 3950000,
+   "total_value": 7900000,
+   "signing_status": "UFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Salary $3.9M in 2027-28 and $4.0M in 2028-29; the team tracker shows the yearly salary, not the $3.95M average. Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.nhl.com/news/pyotr-kochetkov-signs-two-year-contract-with-carolina-hurricanes",
+     "title": "Kochetkov signs 2-year, $7.9 million contract with Hurricanes",
+     "publisher": "NHL.com",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://www.prohockeyrumors.com/2026/09/hurricanes-sign-pyotr-kochetkov-to-two-year-extension.html",
+     "title": "Hurricanes Sign Pyotr Kochetkov To Two-Year Extension",
+     "publisher": "Pro Hockey Rumors",
+     "kind": "news_article"
+    }
+   ],
+   "confidence_reason": "signing status inferred from age and contract history, not stated by a source"
+  },
+  {
+   "player_id": 8481524,
+   "player_name": "Bowen Byram",
+   "signing_team_abbrev": "CHI",
+   "signing_date": "2026-07-01",
+   "start_season": 20272028,
+   "length_years": 6,
+   "cap_hit": 12500000,
+   "total_value": 75000000,
+   "signing_status": "RFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Runs through 2032-33. Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.nhl.com/blackhawks/news/release-blackhawks-sign-bowen-byram-to-six-year-contract-extension",
+     "title": "RELEASE: Blackhawks Sign Bowen Byram to Six-Year Contract Extension",
+     "publisher": "Chicago Blackhawks",
+     "kind": "press_release"
+    },
+    {
+     "url": "https://www.espn.com/nhl/story/_/id/49236691/sources-blackhawks-sign-bowen-byram-6-year-75m-extension",
+     "title": "Blackhawks sign defenseman Bowen Byram to 6-year, $75M extension",
+     "publisher": "ESPN",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8484197,
+   "player_name": "Oliver Moore",
+   "signing_team_abbrev": "CHI",
+   "signing_date": "2026-09-24",
+   "start_season": 20272028,
+   "length_years": 5,
+   "cap_hit": 4250000,
+   "total_value": 21250000,
+   "signing_status": "RFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Runs through 2031-32. Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.nhl.com/news/oliver-moore-signs-5-year-contract-with-chicago-blackhawks",
+     "title": "Moore signs 5-year contract with Blackhawks",
+     "publisher": "NHL.com",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://www.tsn.ca/nhl/article/report-blackhawks-sign-f-moore-to-five-year-extension-worth-425-million-aav/",
+     "title": "Chicago Blackhawks sign F Moore to five-year extension worth $4.25 million AAV",
+     "publisher": "TSN",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://sports.yahoo.com/articles/five-2027-nhl-rfas-due-150129698.html",
+     "title": "Five 2027 NHL RFAs Who Will Be Due For Big Raises",
+     "publisher": "Yahoo Sports",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8480069,
+   "player_name": "Cale Makar",
+   "signing_team_abbrev": "COL",
+   "signing_date": "2026-08-28",
+   "start_season": 20272028,
+   "length_years": 8,
+   "cap_hit": 20400000,
+   "total_value": 163200000,
+   "signing_status": "UFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Runs through 2034-35. Pro Hockey Rumors mentions a full no-move clause; not confirmed elsewhere. Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.prohockeyrumors.com/2026/08/avalanche-sign-cale-makar-to-an-eight-year-extension.html",
+     "title": "Avalanche Sign Cale Makar To An Eight-Year Extension",
+     "publisher": "Pro Hockey Rumors",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://www.wsls.com/sports/2026/08/28/avs-defenseman-maker-signs-1632m-8-year-extension-making-him-highest-paid-player-in-nhl-history/",
+     "title": "Avs defenseman Cale Makar signs richest deal in NHL history at $163.2 million over 8 years",
+     "publisher": "Associated Press",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8479351,
+   "player_name": "Sam Steel",
+   "signing_team_abbrev": "DAL",
+   "signing_date": "2026-09-21",
+   "start_season": 20272028,
+   "length_years": 4,
+   "cap_hit": 3700000,
+   "total_value": 14800000,
+   "signing_status": "UFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.prohockeyrumors.com/2026/09/stars-sign-sam-steel-to-four-year-deal.html",
+     "title": "Stars Sign Sam Steel To Four-Year Deal",
+     "publisher": "Pro Hockey Rumors",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://statsniper.com/blog/nhl/nhl-contract-extension-rush-2026-eight-year-deals-cba/",
+     "title": "NHL Eight-Year Contract Rush 2026: Inside the New CBA Deadline",
+     "publisher": "StatSniper",
+     "kind": "news_article"
+    }
+   ],
+   "confidence_reason": "second source is a small blog"
+  },
+  {
+   "player_id": 8479193,
+   "player_name": "Casey DeSmith",
+   "signing_team_abbrev": "DAL",
+   "signing_date": "2026-09-30",
+   "start_season": 20272028,
+   "length_years": 2,
+   "cap_hit": 2500000,
+   "total_value": 5000000,
+   "signing_status": "UFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.nhl.com/news/casey-desmith-signs-two-year-contract-will-dallas-stars",
+     "title": "DeSmith signs two-year contract with Stars",
+     "publisher": "NHL.com",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://www.tsn.ca/nhl/article/stars-sign-g-desmith-to-two-year-5m-contract-extension/",
+     "title": "Stars sign G DeSmith to two-year, $5M contract extension",
+     "publisher": "TSN",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8479337,
+   "player_name": "Alex DeBrincat",
+   "signing_team_abbrev": "DET",
+   "signing_date": "2026-10-14",
+   "start_season": 20272028,
+   "length_years": 7,
+   "cap_hit": 13000000,
+   "total_value": 91000000,
+   "signing_status": "UFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": true,
+   "clause_notes": "No-trade clause in years 1-4, limited no-trade clause in years 5-7 (The Athletic, via Sports Illustrated).",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.nhl.com/news/alex-debrincat-signs-7-year-deal-with-detroit",
+     "title": "DeBrincat signs seven-year, $91 million contract with Red Wings",
+     "publisher": "NHL.com",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://www.si.com/nhl/red-wings/onsi/news/breaking-down-alex-debrincat-s-7-year-extension-with-red-wings",
+     "title": "Breaking Down Alex DeBrincat's 7-Year Extension With Red Wings",
+     "publisher": "Sports Illustrated",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8481618,
+   "player_name": "Alex Newhook",
+   "signing_team_abbrev": "MTL",
+   "signing_date": "2026-09-15",
+   "start_season": 20272028,
+   "length_years": 4,
+   "cap_hit": 5550000,
+   "total_value": 22200000,
+   "signing_status": "RFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.nhl.com/news/alex-newhook-signs-four-year-contract-with-montreal-canadiens",
+     "title": "Newhook signs four-year, $22.2 million contract with Canadiens",
+     "publisher": "NHL.com",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://www.nhlpa.com/news/canadiens-sign-forward-newhook-to-four-year-extension-worth-5-55-million-a-season/",
+     "title": "Canadiens sign forward Newhook to four-year extension worth $5.55 million a season",
+     "publisher": "NHLPA",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8484984,
+   "player_name": "Ivan Demidov",
+   "signing_team_abbrev": "MTL",
+   "signing_date": "2026-07-01",
+   "start_season": 20272028,
+   "length_years": 8,
+   "cap_hit": 9125000,
+   "total_value": 73000000,
+   "signing_status": "RFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "$73M in total per his agent and Pierre LeBrun. Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.prohockeyrumors.com/2026/07/canadiens-sign-ivan-demidov-to-eight-year-extension.html",
+     "title": "Canadiens Sign Ivan Demidov To Eight-Year Extension",
+     "publisher": "Pro Hockey Rumors",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://clutchpoints.com/nhl/montreal-canadiens/canadiens-news-montreal-locks-up-ivan-demidov-mammoth-73-million-contract-extension",
+     "title": "Canadiens lock up Ivan Demidov to mammoth $73 million contract extension",
+     "publisher": "ClutchPoints",
+     "kind": "news_article"
+    }
+   ],
+   "confidence_reason": "sources conflict: $73M ($9.125M AAV) per his agent and The Athletic, $9.15M AAV per Habs Eyes on the Prize and the Pro Hockey Rumors day-1 recap"
+  },
+  {
+   "player_id": 8482146,
+   "player_name": "Luke Evangelista",
+   "signing_team_abbrev": "NJD",
+   "signing_date": "2026-09-15",
+   "start_season": 20272028,
+   "length_years": 5,
+   "cap_hit": 7250000,
+   "total_value": 36250000,
+   "signing_status": "RFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.nhl.com/news/luke-evangelista-signs-5-year-contract-with-new-jersey-devils",
+     "title": "Evangelista signs 5-year contract with Devils",
+     "publisher": "NHL.com",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://www.allaboutthejersey.com/devils-news/72913/devils-sign-luke-evangelista-to-5-year-36-25m-7-25m-aav-contract-extension",
+     "title": "Devils Sign Luke Evangelista to 5-Year, $36.25M ($7.25M AAV) Contract Extension",
+     "publisher": "All About The Jersey",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8480002,
+   "player_name": "Nico Hischier",
+   "signing_team_abbrev": "NJD",
+   "signing_date": "2026-07-01",
+   "start_season": 20272028,
+   "length_years": 5,
+   "cap_hit": 11700000,
+   "total_value": 58500000,
+   "signing_status": "UFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.nhl.com/news/nico-hischier-signs-5-year-deal-with-new-jersey-begins-in-2027-2028",
+     "title": "Hischier signs 5-year, $58 million contract with Devils",
+     "publisher": "NHL.com",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://www.leadertelegram.com/sports/nhl/new-jersey-devils-re-sign-captain-nico-hischier-for-58-5-million-over-5-years/article_753b6828-d3db-56f9-86c1-01599faf4580.html",
+     "title": "New Jersey Devils re-sign captain Nico Hischier for $58.5 million over 5 years",
+     "publisher": "Leader-Telegram",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://www.nhl.com/devils/news/hischier-agrees-to-terms-on-contract-extension-release-7-1-26",
+     "title": "Hischier Agrees to Terms on Contract Extension",
+     "publisher": "New Jersey Devils",
+     "kind": "press_release"
+    }
+   ]
+  },
+  {
+   "player_id": 8481789,
+   "player_name": "Tye Kartye",
+   "signing_team_abbrev": "NYR",
+   "signing_date": "2026-12-22",
+   "start_season": 20272028,
+   "length_years": 4,
+   "cap_hit": 4500000,
+   "total_value": 18000000,
+   "signing_status": "RFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Runs through 2030-31. Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.prohockeyrumors.com/2026/12/rangers-sign-tye-kartye-to-multi-year-extension.html",
+     "title": "Rangers Sign Tye Kartye To Multi-Year Extension",
+     "publisher": "Pro Hockey Rumors",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://www.blueshirtbanter.com/rangers-sign-tye-kartye-to-4-year-extension/",
+     "title": "Rangers Sign Tye Kartye to 4-Year Extension",
+     "publisher": "Blueshirt Banter",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8480208,
+   "player_name": "Drake Batherson",
+   "signing_team_abbrev": "OTT",
+   "signing_date": "2026-09-15",
+   "start_season": 20272028,
+   "length_years": 8,
+   "cap_hit": 10750000,
+   "total_value": 86000000,
+   "signing_status": "UFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Runs through 2034-35. Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.nhl.com/senators/news/ottawa-senators-sign-forward-drake-batherson-to-an-eight-year-contract-extension",
+     "title": "Ottawa Senators sign forward Drake Batherson to an eight-year contract extension",
+     "publisher": "Ottawa Senators",
+     "kind": "press_release"
+    },
+    {
+     "url": "https://www.tsn.ca/nhl/article/report-senators-batherson-moving-towards-eight-year-deal-ahead-of-deadline/",
+     "title": "Ottawa Senators extend Drake Batherson on eight-year, $86 million deal",
+     "publisher": "TSN",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8482159,
+   "player_name": "Tyson Foerster",
+   "signing_team_abbrev": "PHI",
+   "signing_date": "2026-07-01",
+   "start_season": 20272028,
+   "length_years": 8,
+   "cap_hit": 7100000,
+   "total_value": 56800000,
+   "signing_status": "RFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.nhl.com/flyers/news/transaction-analysis-flyers-focus-within",
+     "title": "Transaction Analysis: Flyers Focus Within",
+     "publisher": "Philadelphia Flyers",
+     "kind": "press_release"
+    },
+    {
+     "url": "https://www.crossingbroad.com/news/phillies/flyers-extend-dan-vladar-and-tyson-foerster/",
+     "title": "Flyers Extend Dan Vladar and Tyson Foerster",
+     "publisher": "Crossing Broad",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8478435,
+   "player_name": "Dan Vladar",
+   "signing_team_abbrev": "PHI",
+   "signing_date": "2026-07-01",
+   "start_season": 20272028,
+   "length_years": 5,
+   "cap_hit": 5500000,
+   "total_value": 27500000,
+   "signing_status": "UFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.nhl.com/flyers/news/transaction-analysis-flyers-focus-within",
+     "title": "Transaction Analysis: Flyers Focus Within",
+     "publisher": "Philadelphia Flyers",
+     "kind": "press_release"
+    },
+    {
+     "url": "https://www.broadstreethockey.com/post/flyers-re-sign-dan-vladar-to-5-year-27-5-million-deal/",
+     "title": "Flyers re-sign Dan Vladar to 5-year, $27.5 million deal",
+     "publisher": "Broad Street Hockey",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8478438,
+   "player_name": "Tommy Novak",
+   "signing_team_abbrev": "PIT",
+   "signing_date": "2026-07-31",
+   "start_season": 20272028,
+   "length_years": 3,
+   "cap_hit": 4650000,
+   "total_value": 13950000,
+   "signing_status": "UFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.espn.com/nhl/story/_/id/49497557/penguins-sign-veteran-forward-tommy-novak-3-year-extension",
+     "title": "Penguins sign veteran forward Tommy Novak to a 3-year extension",
+     "publisher": "ESPN",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://www.nhl.com/penguins/news/penguins-sign-tommy-novak-to-a-three-year-contract-extension",
+     "title": "Penguins Sign Tommy Novak to a Three-Year Contract Extension",
+     "publisher": "Pittsburgh Penguins",
+     "kind": "press_release"
+    }
+   ]
+  },
+  {
+   "player_id": 8484801,
+   "player_name": "Macklin Celebrini",
+   "signing_team_abbrev": "SJS",
+   "signing_date": "2026-07-29",
+   "start_season": 20272028,
+   "length_years": 5,
+   "cap_hit": 18800000,
+   "total_value": 94000000,
+   "signing_status": "RFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.nhl.com/sharks/news/sharks-sign-forward-macklin-celebrini-to-a-five-year-contract-extension",
+     "title": "Sharks sign forward Macklin Celebrini to a five-year contract extension",
+     "publisher": "San Jose Sharks",
+     "kind": "press_release"
+    },
+    {
+     "url": "https://www.espn.com/nhl/story/_/id/49480184/sharks-sign-macklin-celebrini-five-year-94m-extension",
+     "title": "Sharks sign Macklin Celebrini to five-year, $94M extension",
+     "publisher": "ESPN",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://sports.yahoo.com/articles/five-2027-nhl-rfas-due-150129698.html",
+     "title": "Five 2027 NHL RFAs Who Will Be Due For Big Raises",
+     "publisher": "Yahoo Sports",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8480893,
+   "player_name": "Kirill Marchenko",
+   "signing_team_abbrev": "TOR",
+   "signing_date": "2026-09-28",
+   "start_season": 20272028,
+   "length_years": 6,
+   "cap_hit": 12500000,
+   "total_value": 75000000,
+   "signing_status": "RFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Signed with Toronto right after the trade from Columbus; the team confirmed it on 2026-09-29. Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.nhl.com/news/maple-leafs-acquire-kirill-marchenko-in-trade-with-blue-jackets-for-matthew-knies",
+     "title": "Marchenko traded to Maple Leafs from Blue Jackets, signs six-year deal",
+     "publisher": "NHL.com",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://www.tsn.ca/nhl/article/maple-leafs-working-on-trade-extension-for-blue-jackets-f-marchenko/",
+     "title": "Toronto Maple Leafs acquire Kirill Marchenko from Columbus Blue Jackets in blockbuster, then extend him on six-year, $75M deal",
+     "publisher": "TSN",
+     "kind": "news_article"
+    }
+   ],
+   "confidence_reason": "signing date is the day of the first reports, the team confirmed it a day later"
+  },
+  {
+   "player_id": 8478507,
+   "player_name": "John Marino",
+   "signing_team_abbrev": "UTA",
+   "signing_date": "2026-07-21",
+   "start_season": 20272028,
+   "length_years": 8,
+   "cap_hit": 6750000,
+   "total_value": 54000000,
+   "signing_status": "UFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.nhl.com/news/john-marino-signs-eight-year-contract-with-utah-mammoth",
+     "title": "Marino signs 8-year, $54 million contract with Mammoth",
+     "publisher": "NHL.com",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://www.espn.com/nhl/story/_/id/49418211/mammoth-sign-defenseman-john-marino-8-year-54m-extension",
+     "title": "Mammoth sign defenseman John Marino to 8-year, $54M extension",
+     "publisher": "ESPN",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8483436,
+   "player_name": "Artem Duda",
+   "signing_team_abbrev": "UTA",
+   "signing_date": "2026-10-23",
+   "start_season": 20272028,
+   "length_years": 2,
+   "cap_hit": 925000,
+   "total_value": 1850000,
+   "signing_status": "RFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Two-way in 2027-28 ($900K NHL, $175K minors). Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://thehockeynews.com/nhl/utah/latest-news/mammoth-sign-artem-duda-to-two-year-extension",
+     "title": "Mammoth Sign Artem Duda To Two-Year Extension",
+     "publisher": "The Hockey News",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://www.dailyfaceoff.com/news/utah-mammoth-sign-artem-duda-to-two-year-contract-extension",
+     "title": "Mammoth sign Artem Duda to two-year contract extension",
+     "publisher": "Daily Faceoff",
+     "kind": "news_article"
+    }
+   ],
+   "confidence_reason": "average value from one publisher (The Hockey News); signing status inferred from age and contract history, not stated by a source"
+  },
+  {
+   "player_id": 8484798,
+   "player_name": "Zeev Buium",
+   "signing_team_abbrev": "VAN",
+   "signing_date": "2026-09-04",
+   "start_season": 20272028,
+   "length_years": 8,
+   "cap_hit": 9380000,
+   "total_value": 75040000,
+   "signing_status": "RFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Total reported as just over $75M; total_value is cap hit x 8. Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.dailyfaceoff.com/news/zeev-buium-eight-year-contract-nhl-vancouver-canucks-signings",
+     "title": "Canucks sign Zeev Buium to eight-year extension",
+     "publisher": "Daily Faceoff",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://canucksarmy.com/news/vancouver-canucks-extend-zeev-buium-eight-year-9-38m-aav-contract",
+     "title": "Canucks extend Zeev Buium to an eight-year, $9.38M AAV contract",
+     "publisher": "CanucksArmy",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8475913,
+   "player_name": "Mark Stone",
+   "signing_team_abbrev": "VGK",
+   "signing_date": "2026-09-12",
+   "start_season": 20272028,
+   "length_years": 2,
+   "cap_hit": 9000000,
+   "total_value": 18000000,
+   "signing_status": "UFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Runs through 2028-29. Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.espn.com/nhl/story/_/id/49915341/golden-knights-extend-mark-stone-2-year-18m-deal",
+     "title": "Golden Knights extend Mark Stone with 2-year, $18M deal",
+     "publisher": "ESPN",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://www.washingtontimes.com/news/2026/sep/12/golden-knights-extend-mark-stone-2-year-deal-worth-9m-per-season-2028/",
+     "title": "Golden Knights extend Mark Stone with a 2-year deal worth $9M per season through 2028-29",
+     "publisher": "The Washington Times",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8476448,
+   "player_name": "William Karlsson",
+   "signing_team_abbrev": "VGK",
+   "signing_date": "2026-09-30",
+   "start_season": 20272028,
+   "length_years": 2,
+   "cap_hit": 6750000,
+   "total_value": 13500000,
+   "signing_status": "UFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Starts after his eight-year contract ends in 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.tsn.ca/nhl/article/golden-knights-sign-f-karlsson-to-two-year-135-million-contract-extension/",
+     "title": "Vegas Golden Knights sign William Karlsson to two-year, $13.5 million contract extension",
+     "publisher": "TSN",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://www.dailyfaceoff.com/news/vegas-golden-knights-sign-william-karlsson-two-year-contract-extension-nhl-news",
+     "title": "Golden Knights sign William Karlsson to two-year extension",
+     "publisher": "Daily Faceoff",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8483890,
+   "player_name": "Braeden Bowman",
+   "signing_team_abbrev": "VGK",
+   "signing_date": "2026-09-10",
+   "start_season": 20272028,
+   "length_years": 6,
+   "cap_hit": 3400000,
+   "total_value": 20400000,
+   "signing_status": "RFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Runs through 2032-33. Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.tsn.ca/nhl/article/golden-knights-sign-f-bowman-to-six-year-204m-contract-extension/",
+     "title": "Vegas Golden Knights sign forward Braeden Bowman to six-year, $20.4 million contract extension",
+     "publisher": "TSN",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://www.knightsonice.com/golden-knights-ink-bowman-to-6-year-extension/",
+     "title": "Golden Knights ink Bowman to 6-year extension",
+     "publisher": "Knights On Ice",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://sports.yahoo.com/articles/five-2027-nhl-rfas-due-150129698.html",
+     "title": "Five 2027 NHL RFAs Who Will Be Due For Big Raises",
+     "publisher": "Yahoo Sports",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8480289,
+   "player_name": "Morgan Barron",
+   "signing_team_abbrev": "WPG",
+   "signing_date": "2026-12-21",
+   "start_season": 20272028,
+   "length_years": 7,
+   "cap_hit": 4500000,
+   "total_value": 31500000,
+   "signing_status": "UFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Runs through 2033-34. Daily Faceoff mentions a partial no-trade clause; not confirmed elsewhere. Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.tsn.ca/nhl/article/jets-extending-forward-barron-on-seven-year-315m-deal/",
+     "title": "Winnipeg Jets extending forward Morgan Barron on seven-year, $31.5M deal",
+     "publisher": "TSN",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://dailyfaceoff.com/news/seven-year-term-morgan-barrons-contract-extension-unnecessary-risk-winnipeg-jets-news",
+     "title": "Seven-year term for Morgan Barron's contract an unnecessary risk for Jets",
+     "publisher": "Daily Faceoff",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8484186,
+   "player_name": "Ryan Leonard",
+   "signing_team_abbrev": "WSH",
+   "signing_date": "2026-09-15",
+   "start_season": 20272028,
+   "length_years": 8,
+   "cap_hit": 10500000,
+   "total_value": 84000000,
+   "signing_status": "RFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Runs through 2034-35. Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.nhl.com/news/ryan-leonard-signs-8-year-deal-with-washington",
+     "title": "Leonard signs 8-year, $84 million contract with Capitals",
+     "publisher": "NHL.com",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://www.dailyfaceoff.com/news/ryan-leonard-washington-capitals-eight-year-extension-nhl-contract-news",
+     "title": "Ryan Leonard signs eight-year extension with Capitals",
+     "publisher": "Daily Faceoff",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://sports.yahoo.com/articles/five-2027-nhl-rfas-due-150129698.html",
+     "title": "Five 2027 NHL RFAs Who Will Be Due For Big Raises",
+     "publisher": "Yahoo Sports",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8482088,
+   "player_name": "Justin Sourdif",
+   "signing_team_abbrev": "WSH",
+   "signing_date": "2026-09-15",
+   "start_season": 20272028,
+   "length_years": 8,
+   "cap_hit": 6350000,
+   "total_value": 50800000,
+   "signing_status": "RFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Runs through 2034-35. Reported 2026-09-15, the last day an 8-year term was allowed; the team release is dated 2026-09-16. Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.nhl.com/capitals/news/capitals-re-sign-justin-sourdif",
+     "title": "Capitals Re-Sign Justin Sourdif",
+     "publisher": "Washington Capitals",
+     "kind": "press_release"
+    },
+    {
+     "url": "https://www.tsn.ca/nhl/article/capitals-give-sourdif-eigth-year-508m-contract-extension/",
+     "title": "Capitals give Sourdif eight-year, $50.8M contract extension",
+     "publisher": "TSN",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://russianmachineneverbreaks.com/2026/09/15/justin-sourdif-contract-eight-years-capitals/",
+     "title": "Capitals sign Justin Sourdif to eight-year, $50.8 million contract extension",
+     "publisher": "Russian Machine Never Breaks",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://sports.yahoo.com/articles/five-2027-nhl-rfas-due-150129698.html",
+     "title": "Five 2027 NHL RFAs Who Will Be Due For Big Raises",
+     "publisher": "Yahoo Sports",
+     "kind": "news_article"
+    }
+   ],
+   "confidence_reason": "signing date taken from the first report, a day before the team release"
+  },
+  {
+   "player_id": 8481030,
+   "player_name": "Jack St. Ivany",
+   "signing_team_abbrev": "WSH",
+   "signing_date": "2026-11-23",
+   "start_season": 20272028,
+   "length_years": 2,
+   "cap_hit": 1175000,
+   "total_value": 2350000,
+   "signing_status": "UFA",
+   "re_signed_with_own_team": true,
+   "expiry_status": null,
+   "has_nmc": false,
+   "has_ntc": false,
+   "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.espn.com/nhl/story/_/id/50574271/capitals-re-sign-defenseman-jack-st-ivany-two-year-deal",
+     "title": "Capitals re-sign defenseman Jack St. Ivany to two-year deal",
+     "publisher": "ESPN",
+     "kind": "news_article"
+    },
+    {
+     "url": "https://www.tsn.ca/nhl/article/caps-sign-d-st-ivany-to-two-year-235-million-contract-extension/",
+     "title": "Washington Capitals sign D St. Ivany to two-year, $2.35 million contract extension",
+     "publisher": "TSN",
+     "kind": "news_article"
+    }
+   ],
+   "confidence_reason": "signing status inferred from age and contract history, not stated by a source"
+  }
+ ],
+ "unresolved": [
+  {
+   "player_id": 8480185,
+   "player_name": "Eetu Luostarinen",
+   "reason": "Eight-year extension with Florida signed 2026-07-01, 2027-28 to 2034-35. NHL.com says terms were not disclosed; the $5M AAV in the news traces back to a salary-cap site, so it was not used.",
+   "sources": [
+    {
+     "url": "https://www.nhl.com/news/eetu-luostarinen-signs-8-year-deal-with-florida-panthers",
+     "title": "Luostarinen signs 8-year contract with Panthers",
+     "publisher": "NHL.com",
+     "kind": "news_article"
+    }
+   ]
+  },
+  {
+   "player_id": 8483771,
+   "player_name": "Sandis Vilmanis",
+   "reason": "Two-year extension with Florida signed 2026-07-01, 2027-28 to 2028-29. The $1.85M total is credited to a salary-cap site, so it was not used.",
+   "sources": [
+    {
+     "url": "https://www.dailyfaceoff.com/news/florida-panthers-sign-sandis-vilmanis-two-year-contract-extension-nhl-free-agency",
+     "title": "Panthers re-sign Sandis Vilmanis to two-year extension",
+     "publisher": "Daily Faceoff",
+     "kind": "news_article"
+    }
+   ]
+  }
+ ]
+}

@@ -116,7 +116,6 @@ class IngestRun(BaseModel):
     finished_at: datetime | None
     status: str
     stats: dict
-    error: str | None
 
 
 class Contract(BaseModel):
@@ -132,34 +131,6 @@ class Contract(BaseModel):
     has_nmc: bool
     has_ntc: bool
     status: str
-    approved_by: str
-    approved_at: datetime
-
-
-class WorkItem(BaseModel):
-    work_item_id: int
-    kind: str
-    player_id: int
-    first_name: str
-    last_name: str
-    team_abbrev: str | None
-    details: dict
-    status: str
-    created_at: datetime
-
-
-class ReviewItem(BaseModel):
-    review_item_id: int
-    work_item_id: int | None
-    extraction_id: int | None
-    proposed: dict
-    validation_errors: list[dict]
-    status: str
-    reviewer: str | None
-    reviewed_at: datetime | None
-    decision_note: str | None
-    contract_id: int | None
-    created_at: datetime
 
 
 class SeasonRates(BaseModel):

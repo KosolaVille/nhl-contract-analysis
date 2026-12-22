@@ -1,4 +1,7 @@
-"""Check a collected contract file: uv run python tools/contract-collection/check.py data/contracts/<TEAM>_20262027.json"""
+"""Check a collected contract file: uv run python tools/contract-collection/check.py data/contracts/<TEAM>_20262027.json
+
+EXT_<season>.json holds signed extensions from every team: each must start in that season, and
+the file need not cover any roster."""
 
 import json
 import sys
@@ -12,9 +15,12 @@ BANNED = ("puckpedia", "capwages", "spotrac", "capfriendly")
 path = Path(sys.argv[1])
 doc = json.loads(path.read_text("utf-8"))
 team = doc["team"]
+extensions = team == "EXT"
+rosters = Path(__file__).parent / "rosters"
 roster = {
     int(line.split("|")[0]): line.split("|")[1]
-    for line in (Path(__file__).parent / "rosters" / f"{team}.txt").read_text("utf-8").splitlines()
+    for path_ in (sorted(rosters.glob("*.txt")) if extensions else [rosters / f"{team}.txt"])
+    for line in path_.read_text("utf-8").splitlines()
     if line
 }
 problems, seen = [], set()
@@ -30,7 +36,10 @@ for e in doc["contracts"]:
     if p.player_id in seen:
         problems.append(f"{n}: duplicate")
     seen.add(p.player_id)
-    if not (p.start_season // 10000 <= 2026 < p.start_season // 10000 + p.length_years):
+    if extensions:
+        if p.start_season != doc["season_id"]:
+            problems.append(f"{n}: extension does not start in {doc['season_id']}")
+    elif not (p.start_season // 10000 <= 2026 < p.start_season // 10000 + p.length_years):
         problems.append(f"{n}: contract does not cover 2026-27")
     for f in validate(p, ValidationContext(player_exists=True, season_cap=None)):
         if f.severity == "error":
@@ -52,7 +61,7 @@ for e in doc["contracts"]:
         problems.append(f"{n}: total_value != cap_hit*length")
 covered = seen | {u.get("player_id") for u in doc.get("unresolved", [])}
 for pid, name in roster.items():
-    if pid not in covered:
+    if not extensions and pid not in covered:
         problems.append(f"{name}: missing (add contract or unresolved)")
 print(
     "\n".join(problems)
