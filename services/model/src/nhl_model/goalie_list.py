@@ -266,9 +266,9 @@ def goalie_next_contracts(
     test = gn.test_deals(deals, low_now / cap_now)
     market = gn.goal_price(deals) if test else None
     first = next_season(target)
-    # Under way: project this season and start a year on. Complete: project the next one.
-    start = 1 if under_way else 0
-    ref = target if under_way else first
+    # Target not over yet: project it and start a year on. Complete: project the next season.
+    start = 0 if target in complete else 1
+    ref = target if start else first
     known = study.at(ref)
     if market is None or market.price_pct <= 0 or known is None:
         return GoalieList([], [], len(deals), None, None)
