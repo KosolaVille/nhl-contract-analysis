@@ -16,14 +16,15 @@ from nhl_model import goalie_next as gn
 from nhl_model import goalie_study as gs
 from nhl_model.breakeven import cap_path, next_season
 from nhl_model.features import age_on
-from nhl_model.goalies import GoalieBySeason, GoalieSeason, fit_shrinkage
+from nhl_model.goalies import DANGERS, GoalieBySeason, GoalieSeason, fit_shrinkage
 from nhl_model.next_contract import MAX_TERM, fa_status
 from nhl_model.pipeline import GoalieRun
 from nhl_model.valuation import signing_season
 
 COLUMNS = {"low_danger": "lowDanger", "medium_danger": "mediumDanger", "high_danger": "highDanger"}
 TRUST = (0.5, 0.7)
-FIRST_TEST = 20142015  # six seasons of outcomes before the first fade tested
+FIRST_TEST = 20142015  # targets from 2011-12: three seasons of outcomes before the first test
+K_MULT = 1.0  # the prior as estimated: a multiplier picked by backtest would look ahead
 
 
 def read_history(folder: Path) -> tuple[GoalieBySeason, dict[int, date], dict[int, str]]:
@@ -69,8 +70,10 @@ def _band(b: tuple[int, int]) -> str:
     return f"<{b[1]}" if b[0] == 0 else f"{b[0]}+" if b[1] == 99 else f"{b[0]}-{b[1] - 1}"
 
 
-def print_study(seasons: GoalieBySeason, births: dict[int, date], show=print) -> float:
-    """Complete seasons only. Returns the lasting talent variance."""
+def print_study(
+    seasons: GoalieBySeason, births: dict[int, date], show=print
+) -> tuple[float, float]:
+    """Complete seasons only. Returns the lasting talent variance and xG faced per game."""
 
     def age_of(pid: int, sid: int) -> float | None:
         return age_on(births.get(pid), sid)
@@ -172,7 +175,7 @@ def print_study(seasons: GoalieBySeason, births: dict[int, date], show=print) ->
                 f"  {k} in a row: n={t.n}, top 10 again {t.again / t.n:.0%} (luck {t.chance:.0%}), "
                 f"above average {t.above / t.n:.0%}, under 80 xG or gone {t.absent / t.n:.0%}"
             )
-    return cov.value
+    return cov.value, xg_game
 
 
 def print_next(
@@ -186,6 +189,7 @@ def print_next(
     target: int,
     names: dict[int, str],
     lasting_var: float,
+    xg_game: float,
     show=print,
 ) -> None:
     """seasons: complete ones; current: the season under way (target)."""
@@ -193,9 +197,20 @@ def print_next(
     def age_of(pid: int, sid: int) -> float | None:
         return age_on(births.get(pid), sid)
 
-    mult = run.test.k_mult
+    drift = {
+        sid: sum(r.gsax(d) for r in rs for d in DANGERS) / sum(sum(r.xg.values()) for r in rs)
+        for sid, rs in seasons.items()
+    }
+    show(
+        "\n(league goals prevented % by season, centred away below: "
+        + " ".join(f"{str(s)[2:4]}:{100 * v:+.0f}" for s, v in drift.items())
+        + ")"
+    )
+    seasons = gn.centred(seasons)
+    current = gn.centred({target: current})[target] if current else []
     targets = [s for s in sorted(seasons) if sum(p < s for p in seasons) >= 3]
-    rows = gn.outcomes(seasons, age_of, gn.shrinkage_before(seasons, mult), targets)
+    shrink = gn.shrinkage_before(seasons, K_MULT)
+    rows = gn.outcomes(seasons, age_of, shrink, targets)
     fade = gn.fit_fade(rows)
     team = {sid: gn.team_xg(rs) for sid, rs in seasons.items()}
     recent = [team[s] for s in sorted(team)[-3:]]
@@ -222,7 +237,8 @@ def print_next(
             f" | sd {t.sd:.1f}"
         )
 
-    sh = fit_shrinkage(seasons, mult)
+    sh = fit_shrinkage(seasons, K_MULT)
+    fades: dict[int, gn.Fade] = {}
     every = seasons | ({target: current} if current else {})
     team_all = {sid: gn.team_xg(rs) for sid, rs in every.items()}
     deals = []
@@ -231,18 +247,26 @@ def print_next(
         age = age_of(pid, s)
         if c["signing_status"] not in ("UFA", "RFA") or s not in caps or age is None:
             continue
-        p = gn.level({k: v for k, v in seasons.items() if k < s}, pid, s, sh, team_all)
+        p = gn.level({k: v for k, v in seasons.items() if k < s}, pid, s, shrink(s), team_all)
         if p is None:
             continue
         cap, low = caps[s]
-        years = range(c["length_years"])
-        goals = scale * sum(fade.gar_share(p, age, h) for h in years) / len(years)
+        if s not in fades:
+            fades[s] = gn.fit_fade([o for o in rows if o.target + o.h * 10001 < s])
+        wait = c["start_season"] // 10000 - s // 10000  # signed a year ahead: 1
+        years = range(wait, wait + c["length_years"])
+        goals = scale * sum(fades[s].gar_share(p, age, h) for h in years) / len(years)
         rfa = c["signing_status"] == "RFA"
         pct = float(c["cap_hit"]) / cap
-        deals.append(gn.GoalieDeal(pid, pct, len(years), age, rfa, p, goals, low / cap))
-    market = gn.goal_price(deals)
+        deals.append(gn.GoalieDeal(pid, pct, len(years), age + wait, rfa, p, goals, low / cap))
     cap_now, low_now = caps[target]
     dt = gn.test_deals(deals, low_now / cap_now)
+    market = gn.goal_price(deals) if dt else None
+    if market is None or market.price_pct <= 0:
+        show(
+            f"\nI. {len(deals)} goalie deals with a history: too few, or no positive price per goal: no list"
+        )
+        return
     show(
         f"\nI. Market guess, leave one player out: n={dt.n}, error {dt.mae_fit:.2%} of the cap "
         f"(price per faded goal {dt.mae_price:.2%}, status average {dt.mae_mean:.2%}); "
@@ -257,7 +281,10 @@ def print_next(
     first = next_season(target)
     path = cap_path(caps, first, MAX_TERM)
     cap1, low1 = path[0][1], path[0][2]
-    sds = {(t.role, t.years): t.sd for t in tests}
+    sds = {(t.role, t.years): t.sd_next or t.sd for t in tests}
+    # Under way: project this season and start a year on. Complete: project the next one.
+    start = 1 if current else 0
+    ref = target if start else first
     signed = {c["player_id"]: c for c in contracts if c["start_season"] == first}
     year = target // 10000
     ending = [c for c in contracts if c["start_season"] // 10000 + c["length_years"] - 1 == year]
@@ -267,35 +294,35 @@ def print_next(
     )
     show(
         "  name | status | age 1st yr | cap hit now | share | edge % (raw %) | signal | games 3y+ "
-        "| workload left in 3 y | GAR y1 | worth by term 1-6 | best term: worth | 50 % range | market guess x term | signed"
+        "| workload left in 3 y | GAR y1 | worth by term 1-6 | best term: worth | 50 % range (approx) | market guess x term | signed"
     )
     out = []
     for c in ending:
         pid = c["player_id"]
         born = births.get(pid)
-        p = gn.level(every, pid, target, sh, team_all, progress if current else 0.0)
+        p = gn.level(every, pid, ref, sh, team_all, progress if start else 0.0)
         if p is None:
             out.append((0.0, f"  {names.get(pid, pid)} | no NHL seasons to judge from"))
             continue
-        age = age_of(pid, target)
+        age = age_of(pid, ref)
         july = (date(year + 1, 7, 1) - born).days / 365.25 if born else None
         status = fa_status(c["expiry_status"], july)
-        w = gn.worth(p, age, fade, scale, path, market)
+        w = gn.worth(p, age, fade, scale, path, market, start)
         n = w.best_term
         role = "starter" if p.share >= gn.STARTER_SHARE else "backup"
         sd = sds.get((role, min(n, 5))) or sds.get((role, 1), 0.0)
         half = 0.674 * sd * market.price_pct * cap1
-        pct, term = fit.predict(p, (age or 28) + 1, status == "RFA", low1 / cap1)
+        pct, term = fit.predict(p, (age or 28) + start, status == "RFA", low1 / cap1)
         ext = signed.get(pid)
-        games = p.seen_xg / XG_PER_GAME
+        games = p.seen_xg / xg_game
         out.append(
             (
                 w.aav[n] - pct * cap1,
                 f"  {names.get(pid, pid)} | {status}{'' if c['expiry_status'] else '?'} | "
-                f"{(age or 0) + 1:.1f} | {float(c['cap_hit']) / 1e6:.2f} | {p.share:.2f} | "
+                f"{age + start if age else 0:.1f} | {float(c['cap_hit']) / 1e6:.2f} | {p.share:.2f} | "
                 f"{100 * p.edge:+.1f} ({100 * p.raw_edge:+.1f}) | "
                 f"{gs.reliability(p.seen_xg, lasting_var):.0%} | {games:.0f} | "
-                f"{fade.share_kept(p, age, 3) / (fade.share_kept(p, age, 0) or 1):.0%} | "
+                f"{gn.kept_after(fade, p, age, 3):.0%} | "
                 f"{w.gar[0]:.1f} | "
                 + " ".join(f"{w.aav[k] / 1e6:.1f}" for k in range(1, 7))
                 + f" | {n} y: {w.aav[n] / 1e6:.2f} | "
@@ -306,9 +333,6 @@ def print_next(
         )
     for _, line in sorted(out, key=lambda x: -x[0]):
         show(line)
-
-
-XG_PER_GAME = 2.54  # for turning expected goals into games in the printed list
 
 
 def report(
@@ -330,7 +354,7 @@ def report(
     current = seasons.pop(target, []) if under_way else []
     seasons = {s: r for s, r in sorted(seasons.items()) if s <= target}
     everyone = {**old_births, **births}
-    lasting = print_study(seasons, everyone, show)
+    lasting, xg_game = print_study(seasons, everyone, show)
     mine = [c for c in contracts if c["player_id"] in goalie_ids]
     print_next(
         seasons,
@@ -343,5 +367,6 @@ def report(
         target,
         {**old_names, **names},
         lasting,
+        xg_game,
         show,
     )

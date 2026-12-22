@@ -191,8 +191,8 @@ def _goalie_study(conn, season: int, folder: Path | None) -> None:
     ids, progress = load_goalie_players(conn), season_progress(conn, season)
     # The price per goal as `value` fits it; no fallback price, so say which one was used.
     run = run_goalies(db, contracts, ids, caps, season, Market(0.0, 0.0, 0), progress)
-    if run.market_source != "goalies":
-        print("too few goalie deals to price goals; next contracts not shown reliably")
+    if folder is None:
+        print("no --history: retired goalies' ages are missing, so older ages read too well")
     goalie_report.report(
         db,
         goalie_report.read_history(folder) if folder else ({}, {}, {}),

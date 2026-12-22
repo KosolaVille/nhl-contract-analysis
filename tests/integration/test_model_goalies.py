@@ -151,7 +151,7 @@ def test_goalie_study_reads_only(make_database, monkeypatch, capsys, tmp_path):
         conn.execute(
             """INSERT INTO contracts.contract (player_id, signing_date, start_season,
                    length_years, cap_hit, signing_status, approved_by)
-               SELECT i, date '2024-07-01', 20242025, 3, 1000000 + (i % 7) * 900000,
+               SELECT i, date '2024-07-01', 20242025, 3, (ARRAY[1000000, 6000000, 3000000])[i % 3 + 1],
                       'UFA', 'ville' FROM generate_series(100, 130) i"""
         )
         conn.cursor().executemany(

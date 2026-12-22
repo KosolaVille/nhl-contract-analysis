@@ -22,13 +22,17 @@ YOUNG_TERM years, since those keep their workload longest. The term caps are jud
 calls, set after seeing the fade, not fitted.
 
 Likely: least squares on the signed goalie deals (workload, level, age, RFA), tested by
-leaving each player out.
+leaving each player out. What a deal looked like when signed (level, faded goals) uses only
+seasons before the signing.
+
+Expected goals are first centred season by season (centred), so a season in which the xG
+model ran hot or cold for the whole league does not count for or against a goalie.
 """
 
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from statistics import fmean
 
 import numpy as np
@@ -47,9 +51,12 @@ from nhl_model.valuation import MAX_CONTRACT_SHARE, Market, MarketSample, dollar
 
 STARTER_SHARE = 0.50  # projected share of the team's expected goals faced
 RET_BANDS = ((0, 27), (27, 30), (30, 33), (33, 99))
-MIN_CELL = 12  # goalies projected in a role/age cell; fewer -> the role's all-age figure
+MIN_CELL = (
+    12  # projections (goalie x season) made in a role/age cell; fewer -> the role's all-age figure
+)
 MIN_SHARE = 0.10
 MAX_PROVEN_TERM = 3
+MIN_DEALS = 15  # goalies with a priced deal; fewer -> no prices shown
 YOUNG_AGE = 27  # in the first season of the new deal
 YOUNG_TERM = 5
 MAX_SLOPE = 2.0  # over 1: the projection was shrunk too hard; bounded, since slopes are noisy
@@ -65,6 +72,19 @@ class Level:
     raw_edge: float  # the same without shrinkage
     over_repl: float  # league rate less the replacement rate, on his shot mix
     seen_xg: float  # expected goals faced in the seasons used, unweighted
+
+
+def centred(seasons: GoalieBySeason) -> GoalieBySeason:
+    """Goals allowed scaled so that every season's league allows exactly its expected goals,
+    per danger level."""
+    out: GoalieBySeason = {}
+    for sid, rows in seasons.items():
+        f = {}
+        for d in DANGERS:
+            goals = sum(r.goals[d] for r in rows)
+            f[d] = sum(r.xg[d] for r in rows) / goals if goals else 1.0
+        out[sid] = [replace(r, goals={d: r.goals[d] * f[d] for d in DANGERS}) for r in rows]
+    return out
 
 
 def team_xg(rows: list[GoalieSeason]) -> float:
@@ -208,6 +228,11 @@ class Fade:
         return p.share * self.share_kept(p, age, h) * (slope * p.edge + p.over_repl)
 
 
+def kept_after(fade: Fade, p: Level, age: float | None, years: int) -> float:
+    """Workload left `years` on, against the projected season's own."""
+    return fade.share_kept(p, age, years) / (fade.share_kept(p, age, 0) or 1.0)
+
+
 def fit_fade(rows: list[Outcome], with_push: bool = True) -> Fade:
     sums: dict[tuple, list[float]] = {}
     for o in rows:
@@ -258,13 +283,18 @@ class FadeTest:
     bias_flat: float  # projected less actual
     bias_fade: float
     sd: float  # of the fading projection's error
+    sd_next: float | None  # the same for years 2..n+1: a deal that starts next season
 
 
-def test_fade(rows: list[Outcome], scale: float, first_target: int) -> list[FadeTest]:
-    """The fade for target t is fitted only on outcomes of seasons before t."""
+def test_fade(
+    rows: list[Outcome], scale: float, first_target: int, last_outcome: int = 99999999
+) -> list[FadeTest]:
+    """The fade for target t is fitted only on outcomes of seasons before t. Windows are
+    scored on outcomes up to last_outcome."""
     by: dict[tuple[int, int], dict[int, Outcome]] = {}
     for o in rows:
-        by.setdefault((o.target, o.proj.player_id), {})[o.h] = o
+        if o.target + o.h * 10001 <= last_outcome:
+            by.setdefault((o.target, o.proj.player_id), {})[o.h] = o
     fades = {
         t: [
             fit_fade([o for o in rows if o.target + o.h * 10001 < t], push)
@@ -276,9 +306,12 @@ def test_fade(rows: list[Outcome], scale: float, first_target: int) -> list[Fade
     out = []
     for n in range(1, 6):
         for role in ("starter", "backup"):
-            errs = []
+            errs, later = [], []
             for (t, _), hs in by.items():
-                if t not in fades or any(h not in hs for h in range(n)):
+                # Years nobody had been followed for before t are not tested.
+                if t not in fades or any(
+                    h not in hs or h not in fades[t][1].slope for h in range(n)
+                ):
                     continue
                 o = hs[0]
                 if _role(o.proj.share) != role:
@@ -289,6 +322,10 @@ def test_fade(rows: list[Outcome], scale: float, first_target: int) -> list[Fade
                     fmean(f.gar_share(o.proj, o.age, h) for h in range(n)) for f in fades[t]
                 )
                 errs.append([scale * (x - actual) for x in (flat, plain, fade)])
+                nxt = range(1, n + 1)
+                if all(h in hs and h in fades[t][1].slope for h in nxt):
+                    guess = fmean(fades[t][1].gar_share(o.proj, o.age, h) for h in nxt)
+                    later.append(scale * (guess - fmean(hs[h].gar_share for h in nxt)))
             if len(errs) < 10:
                 continue
             out.append(
@@ -300,6 +337,7 @@ def test_fade(rows: list[Outcome], scale: float, first_target: int) -> list[Fade
                     fmean(e[0] for e in errs),
                     fmean(e[2] for e in errs),
                     float(np.std([e[2] for e in errs])),
+                    float(np.std(later)) if len(later) >= 10 else None,
                 )
             )
     return out
@@ -323,24 +361,26 @@ def worth(
     scale: float,
     path: list[tuple[int, float, float]],
     market: Market,
+    start: int = 1,
 ) -> Worth:
-    """path: the seasons of the new deal, the first one year after the projection's season.
+    """path: the seasons of the new deal. age_now: in the season the projection is for.
 
-    The workload faded to that first season is relative to this season's (h = 0 holds the
-    projection's own miss, already partly known in season, so ratios start from it)."""
-    base = fade.share_kept(p, age_now, 0) or 1.0
-    gar = [scale * fade.gar_share(p, age_now, h) / base for h in range(1, len(path) + 1)]
+    start = 1: that season is under way and the deal begins the year after. The workload is
+    then relative to this season's, whose own miss (h = 0) is already partly known.
+    start = 0: the deal begins in the projected season itself."""
+    base = (fade.share_kept(p, age_now, 0) or 1.0) if start else 1.0
+    gar = [scale * fade.gar_share(p, age_now, h + start) / base for h in range(len(path))]
     value = [dollars(g, cap, low, market) for g, (_, cap, low) in zip(gar, path, strict=True)]
     ceiling = MAX_CONTRACT_SHARE * path[0][1]
     aav = {n: min(fmean(value[:n]), ceiling) for n in range(1, len(path) + 1)}
     shares = [v / cap for v, (_, cap, _) in zip(value, path, strict=True)]
-    first_age = None if age_now is None else age_now + 1
+    first_age = None if age_now is None else age_now + start
     young = first_age is not None and first_age < YOUNG_AGE and p.edge > 0
     longest = min(len(path), YOUNG_TERM if young else MAX_PROVEN_TERM)
     if first_age is not None:
         longest = max(1, min(longest, int(MAX_END_AGE - first_age) + 1))
-    best = 1
-    while best < longest and shares[best] >= LAST_YEAR_SHARE * shares[0]:
+    best = 1  # nothing above replacement: one year at most
+    while gar[0] > 0 and best < longest and shares[best] >= LAST_YEAR_SHARE * shares[0]:
         best += 1
     return Worth(gar, value, aav, best)
 
@@ -353,7 +393,7 @@ class GoalieDeal:
     age: float
     rfa: bool
     level: Level
-    goals: float = 0.0  # faded goals above replacement per year over the deal's term
+    goals: float = 0.0  # faded goals above replacement per year over the deal's seasons
     min_pct: float = 0.0  # league minimum as a share of the cap when signed
 
 
@@ -406,8 +446,10 @@ class DealTest:
     mae_term_mean: float
 
 
-def test_deals(deals: list[GoalieDeal], floor: float) -> DealTest:
+def test_deals(deals: list[GoalieDeal], floor: float) -> DealTest | None:
     """Leave one player out (all his deals)."""
+    if len({d.player_id for d in deals}) < MIN_DEALS:
+        return None
     rows = []
     for d in deals:
         rest = [o for o in deals if o.player_id != d.player_id]

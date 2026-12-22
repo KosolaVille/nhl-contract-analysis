@@ -89,16 +89,35 @@ def test_fade_beats_flat_when_old_goalies_lose_the_job(rows):
     tests = {(t.role, t.years): t for t in gn.test_fade(rows, 160.0, _sid(2014))}
     t = tests[("starter", 4)]
     assert t.mae_fade < t.mae_flat
-    assert abs(t.bias_fade) < abs(t.bias_flat)
+    assert abs(t.bias_fade) < 1.0  # goals a year, on about 110 faced
 
 
-def test_fade_test_uses_no_later_outcomes(league, rows):
-    """Changing the newest season must not move the errors of windows ending before it."""
-    seasons, births = league
-    cut = {s: r for s, r in seasons.items() if s < _sid(2020)}
-    early = gn.outcomes(cut, _age(births), gn.shrinkage_before(cut, 1.0), sorted(cut)[3:])
-    full = [o for o in rows if o.target + o.h * 10001 < _sid(2020)]
-    assert gn.test_fade(early, 160.0, _sid(2014)) == gn.test_fade(full, 160.0, _sid(2014))
+def test_fade_test_uses_no_later_outcomes(rows):
+    """Spoiling the outcomes from 2020 on must not move a test that ends before 2020."""
+    from dataclasses import replace
+
+    def spoil(o):
+        late = o.target + o.h * 10001 >= _sid(2020)
+        return replace(o, share=5.0, edge=-3.0) if late else o
+
+    def season_errors(rs):
+        # Only targets whose fade is fitted before 2020 and only outcomes before 2020.
+        keep = [o for o in rs if o.target < _sid(2019) or o.target + o.h * 10001 >= _sid(2020)]
+        return gn.test_fade(keep, 160.0, _sid(2014), last_outcome=_sid(2019))
+
+    assert season_errors(rows) == season_errors([spoil(o) for o in rows])
+
+
+def test_centred_seasons_have_an_average_league(league):
+    seasons, _ = league
+    for rs in gn.centred(seasons).values():
+        assert sum(r.gsax("high_danger") for r in rs) == pytest.approx(0, abs=1e-6)
+
+
+def test_worthless_goalie_gets_one_year(rows):
+    path = [(_sid(2027 + i), 113.5e6, 850_000.0) for i in range(8)]
+    w = gn.worth(_level(edge=-0.2), 25.0, gn.fit_fade(rows), 160.0, path, Market(0.004, 0, 50))
+    assert w.gar[0] < 0 and w.best_term == 1
 
 
 def _level(share=0.65, edge=0.05):
