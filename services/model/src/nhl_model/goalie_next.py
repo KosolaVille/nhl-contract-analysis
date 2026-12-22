@@ -9,12 +9,17 @@ both fade, by what actually happened to goalies since 2008-09:
 - Workload: the share of a team's shots a goalie faces h years on, per share he was
   projected to face, by role and age. Goalies who are gone count as zero, so losing the job
   is in the number (this is where survivor bias would hide).
+  A better projected goalie keeps more of it than a worse one of the same age and role.
 - Level: the slope of the actual rate h years on against the projected one. 1 = the
   projection holds in full, 0 = it says nothing any more.
 
-Deserved: goals above replacement per year from those two, priced with the goalie price per
-goal of the valuation. Term: the skaters' rule (longest deal whose last year is worth at
-least 75 % of the average, ending by age 37).
+Deserved: goals above replacement per year from those two, priced with what the signed
+goalie deals paid per goal, the goals of those deals faded over their terms the same way.
+Term: the longest deal whose last year is worth at least 75 % of its first (in share of the
+cap), ending by age 37, and at most MAX_PROVEN_TERM years: past that the level a goalie
+shows today says nothing about him. A goalie under YOUNG_AGE projected above average may get
+YOUNG_TERM years, since those keep their workload longest. The term caps are judgement
+calls, set after seeing the fade, not fitted.
 
 Likely: least squares on the signed goalie deals (workload, level, age, RFA), tested by
 leaving each player out.
@@ -38,12 +43,15 @@ from nhl_model.goalies import (
     shrunk_rates,
 )
 from nhl_model.next_contract import LAST_YEAR_SHARE, MAX_END_AGE, MAX_TERM
-from nhl_model.valuation import MAX_CONTRACT_SHARE, Market, dollars
+from nhl_model.valuation import MAX_CONTRACT_SHARE, Market, MarketSample, dollars, fit_market
 
 STARTER_SHARE = 0.50  # projected share of the team's expected goals faced
 RET_BANDS = ((0, 27), (27, 30), (30, 33), (33, 99))
 MIN_CELL = 12  # goalies projected in a role/age cell; fewer -> the role's all-age figure
 MIN_SHARE = 0.10
+MAX_PROVEN_TERM = 3
+YOUNG_AGE = 27  # in the first season of the new deal
+YOUNG_TERM = 5
 MAX_SLOPE = 2.0  # over 1: the projection was shrunk too hard; bounded, since slopes are noisy
 
 
@@ -177,27 +185,38 @@ def _band(age: float | None) -> tuple[int, int] | None:
 class Fade:
     kept: dict[tuple[str, tuple[int, int] | None, int], tuple[float, int]]  # ratio, goalies
     slope: dict[int, float]  # h -> how much of the projected edge is left
+    # h -> relative workload kept per unit of edge above the cell's usual edge
+    push: dict[int, float]
+    usual: dict[tuple[str, tuple[int, int] | None, int], float]  # the cell's mean edge
 
-    def share_kept(self, share: float, age: float | None, h: int) -> float:
+    def _cell(self, share: float, age: float | None, h: int):
         role = _role(share)
-        cell = self.kept.get((role, _band(age), h))
-        if cell is None or cell[1] < MIN_CELL:
-            cell = self.kept.get((role, None, h))
-        return cell[0] if cell else self.share_kept(share, age, h - 1) if h > 0 else 1.0
+        for key in ((role, _band(age), h), (role, None, h)):
+            if key in self.kept and (self.kept[key][1] >= MIN_CELL or key[1] is None):
+                return key
+        return None
+
+    def share_kept(self, p: Level, age: float | None, h: int) -> float:
+        key = self._cell(p.share, age, h)
+        if key is None:
+            return self.share_kept(p, age, h - 1) if h > 0 else 1.0
+        more = 1 + self.push.get(h, 0.0) * (p.edge - self.usual.get(key, 0.0))
+        return self.kept[key][0] * min(max(more, 0.0), 2.0)
 
     def gar_share(self, p: Level, age: float | None, h: int) -> float:
         slope = self.slope.get(h, min(self.slope.values(), default=0.0))
-        return p.share * self.share_kept(p.share, age, h) * (slope * p.edge + p.over_repl)
+        return p.share * self.share_kept(p, age, h) * (slope * p.edge + p.over_repl)
 
 
-def fit_fade(rows: list[Outcome]) -> Fade:
+def fit_fade(rows: list[Outcome], with_push: bool = True) -> Fade:
     sums: dict[tuple, list[float]] = {}
     for o in rows:
         for band in {_band(o.age), None}:
-            s = sums.setdefault((_role(o.proj.share), band, o.h), [0.0, 0.0, 0])
+            s = sums.setdefault((_role(o.proj.share), band, o.h), [0.0, 0.0, 0, 0.0])
             s[0] += o.share
             s[1] += o.proj.share
             s[2] += 1
+            s[3] += o.proj.share * o.proj.edge
     slope, top = {}, MAX_SLOPE
     for h in sorted({o.h for o in rows}):
         got = [(o.share, o.proj.edge, o.edge) for o in rows if o.h == h and o.edge is not None]
@@ -206,7 +225,23 @@ def fit_fade(rows: list[Outcome]) -> Fade:
         # Knowledge about a goalie does not grow with time: never above a year sooner.
         top = min(top, max(0.0, b))
         slope[h] = top
-    return Fade({k: (a / b, n) for k, (a, b, n) in sums.items() if b > 0}, slope)
+    kept = {k: (a / b, n) for k, (a, b, n, _) in sums.items() if b > 0}
+    usual = {k: e / b for k, (_, b, _, e) in sums.items() if b > 0}
+    plain = Fade(kept, slope, {}, usual)
+    if not with_push:
+        return plain
+    push = {}
+    for h in slope:
+        sxy = sxx = 0.0
+        for o in rows:
+            if o.h != h:
+                continue
+            base = o.proj.share * plain.share_kept(o.proj, o.age, h)
+            x = base * (o.proj.edge - usual[plain._cell(o.proj.share, o.age, h)])
+            sxy += x * (o.share - base)
+            sxx += x * x
+        push[h] = sxy / sxx if sxx > 0 else 0.0
+    return Fade(kept, slope, push, usual)
 
 
 @dataclass(frozen=True)
@@ -218,6 +253,7 @@ class FadeTest:
     role: str
     n: int
     mae_flat: float
+    mae_plain: float  # the fade without the edge's effect on workload
     mae_fade: float
     bias_flat: float  # projected less actual
     bias_fade: float
@@ -230,7 +266,10 @@ def test_fade(rows: list[Outcome], scale: float, first_target: int) -> list[Fade
     for o in rows:
         by.setdefault((o.target, o.proj.player_id), {})[o.h] = o
     fades = {
-        t: fit_fade([o for o in rows if o.target + o.h * 10001 < t])
+        t: [
+            fit_fade([o for o in rows if o.target + o.h * 10001 < t], push)
+            for push in (False, True)
+        ]
         for t in sorted({o.target for o in rows})
         if t >= first_target
     }
@@ -246,8 +285,10 @@ def test_fade(rows: list[Outcome], scale: float, first_target: int) -> list[Fade
                     continue
                 actual = fmean(hs[h].gar_share for h in range(n))
                 flat = o.proj.share * (o.proj.edge + o.proj.over_repl)
-                fade = fmean(fades[t].gar_share(o.proj, o.age, h) for h in range(n))
-                errs.append((scale * (flat - actual), scale * (fade - actual)))
+                plain, fade = (
+                    fmean(f.gar_share(o.proj, o.age, h) for h in range(n)) for f in fades[t]
+                )
+                errs.append([scale * (x - actual) for x in (flat, plain, fade)])
             if len(errs) < 10:
                 continue
             out.append(
@@ -255,11 +296,10 @@ def test_fade(rows: list[Outcome], scale: float, first_target: int) -> list[Fade
                     n,
                     role,
                     len(errs),
-                    fmean(abs(a) for a, _ in errs),
-                    fmean(abs(b) for _, b in errs),
-                    fmean(a for a, _ in errs),
-                    fmean(b for _, b in errs),
-                    float(np.std([b for _, b in errs])),
+                    *(fmean(abs(e[i]) for e in errs) for i in range(3)),
+                    fmean(e[0] for e in errs),
+                    fmean(e[2] for e in errs),
+                    float(np.std([e[2] for e in errs])),
                 )
             )
     return out
@@ -288,18 +328,20 @@ def worth(
 
     The workload faded to that first season is relative to this season's (h = 0 holds the
     projection's own miss, already partly known in season, so ratios start from it)."""
-    base = fade.share_kept(p.share, age_now, 0) or 1.0
+    base = fade.share_kept(p, age_now, 0) or 1.0
     gar = [scale * fade.gar_share(p, age_now, h) / base for h in range(1, len(path) + 1)]
     value = [dollars(g, cap, low, market) for g, (_, cap, low) in zip(gar, path, strict=True)]
     ceiling = MAX_CONTRACT_SHARE * path[0][1]
     aav = {n: min(fmean(value[:n]), ceiling) for n in range(1, len(path) + 1)}
     shares = [v / cap for v, (_, cap, _) in zip(value, path, strict=True)]
-    longest = len(path)
-    if age_now is not None:
-        longest = max(1, min(longest, int(MAX_END_AGE - (age_now + 1)) + 1))
-    best = max(
-        n for n in range(1, longest + 1) if shares[n - 1] >= LAST_YEAR_SHARE * fmean(shares[:n])
-    )
+    first_age = None if age_now is None else age_now + 1
+    young = first_age is not None and first_age < YOUNG_AGE and p.edge > 0
+    longest = min(len(path), YOUNG_TERM if young else MAX_PROVEN_TERM)
+    if first_age is not None:
+        longest = max(1, min(longest, int(MAX_END_AGE - first_age) + 1))
+    best = 1
+    while best < longest and shares[best] >= LAST_YEAR_SHARE * shares[0]:
+        best += 1
     return Worth(gar, value, aav, best)
 
 
@@ -311,7 +353,8 @@ class GoalieDeal:
     age: float
     rfa: bool
     level: Level
-    market_pct: float | None = None  # the valuation's price per goal on the deal
+    goals: float = 0.0  # faded goals above replacement per year over the deal's term
+    min_pct: float = 0.0  # league minimum as a share of the cap when signed
 
 
 def _x(p: Level, age: float, rfa: bool) -> list[float]:
@@ -349,11 +392,15 @@ def fit_deals(deals: list[GoalieDeal], ridge: float = 0.5) -> DealFit:
     return DealFit(solve([d.cap_pct for d in deals]), solve([float(d.term) for d in deals]))
 
 
+def goal_price(deals: list[GoalieDeal]) -> Market:
+    return fit_market([MarketSample(d.goals, d.rfa, d.cap_pct - d.min_pct, "G") for d in deals])
+
+
 @dataclass(frozen=True)
 class DealTest:
     n: int
     mae_fit: float  # cap share
-    mae_market: float  # the valuation's price per goal (fitted with the deal: flattered)
+    mae_price: float  # the price per faded goal, given the deal's real term
     mae_mean: float  # everyone gets the average of his status
     mae_term: float
     mae_term_mean: float
@@ -365,11 +412,13 @@ def test_deals(deals: list[GoalieDeal], floor: float) -> DealTest:
     for d in deals:
         rest = [o for o in deals if o.player_id != d.player_id]
         pct, term = fit_deals(rest).predict(d.level, d.age, d.rfa, floor)
+        price = goal_price(rest)
+        by_goal = d.min_pct + price.price_pct * d.goals + price.rfa_discount_pct * d.rfa
         same = [o for o in rest if o.rfa == d.rfa] or rest
         rows.append(
             (
                 abs(pct - d.cap_pct),
-                abs((d.market_pct if d.market_pct is not None else floor) - d.cap_pct),
+                abs(min(max(by_goal, floor), MAX_CONTRACT_SHARE) - d.cap_pct),
                 abs(fmean(o.cap_pct for o in same) - d.cap_pct),
                 abs(term - d.term),
                 abs(fmean(o.term for o in same) - d.term),

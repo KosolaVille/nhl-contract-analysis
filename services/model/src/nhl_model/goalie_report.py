@@ -207,6 +207,10 @@ def print_next(
             cells = [fade.kept.get((role, b, h)) for h in range(7)]
             txt = " ".join(f"{c[0]:4.0%}({c[1]})" if c else "   -" for c in cells)
             show(f"  {role:<8}{_band(b) if b else 'all':>6}  {txt}")
+    show(
+        "  workload kept, extra per +1 % edge: "
+        + " ".join(f"{h}y {v / 100:+.0%}" for h, v in fade.push.items())
+    )
     show("  projected edge left: " + " ".join(f"{h}y {v:.2f}" for h, v in fade.slope.items()))
 
     show(f"\nH. Walk-forward test, average yearly goals over n years (from {FIRST_TEST})")
@@ -214,7 +218,7 @@ def print_next(
     for t in tests:
         show(
             f"  {t.years} y {t.role:<8} n={t.n:<4} error flat {t.mae_flat:5.2f}  fading "
-            f"{t.mae_fade:5.2f} | bias flat {t.bias_flat:+5.2f}  fading {t.bias_fade:+5.2f}"
+            f"{t.mae_plain:5.2f}  + edge {t.mae_fade:5.2f} | bias flat {t.bias_flat:+5.2f}  fading {t.bias_fade:+5.2f}"
             f" | sd {t.sd:.1f}"
         )
 
@@ -231,29 +235,24 @@ def print_next(
         if p is None:
             continue
         cap, low = caps[s]
-        flat = scale * p.share * (p.edge + p.over_repl)
-        price = low / cap + run.market.price_pct * flat
-        price += run.market.rfa_discount_pct if c["signing_status"] == "RFA" else 0.0
-        deals.append(
-            gn.GoalieDeal(
-                pid,
-                float(c["cap_hit"]) / cap,
-                c["length_years"],
-                age,
-                c["signing_status"] == "RFA",
-                p,
-                min(max(price, low / cap), 0.2),
-            )
-        )
+        years = range(c["length_years"])
+        goals = scale * sum(fade.gar_share(p, age, h) for h in years) / len(years)
+        rfa = c["signing_status"] == "RFA"
+        pct = float(c["cap_hit"]) / cap
+        deals.append(gn.GoalieDeal(pid, pct, len(years), age, rfa, p, goals, low / cap))
+    market = gn.goal_price(deals)
     cap_now, low_now = caps[target]
     dt = gn.test_deals(deals, low_now / cap_now)
     show(
         f"\nI. Market guess, leave one player out: n={dt.n}, error {dt.mae_fit:.2%} of the cap "
-        f"(price per goal {dt.mae_market:.2%}, status average {dt.mae_mean:.2%}); "
+        f"(price per faded goal {dt.mae_price:.2%}, status average {dt.mae_mean:.2%}); "
         f"term {dt.mae_term:.2f} y (status average {dt.mae_term_mean:.2f})"
     )
     fit = gn.fit_deals(deals)
-    show(f"  price per goal {run.market.price_pct * cap_now:,.0f} $ ({run.market_source})")
+    show(
+        f"  price per goal, fading counted: {market.price_pct * cap_now:,.0f} $ "
+        f"(the valuation's flat goals: {run.market.price_pct * cap_now:,.0f} $)"
+    )
 
     first = next_season(target)
     path = cap_path(caps, first, MAX_TERM)
@@ -268,7 +267,7 @@ def print_next(
     )
     show(
         "  name | status | age 1st yr | cap hit now | share | edge % (raw %) | signal | games 3y+ "
-        "| GAR y1 | worth by term 1-6 | best term: worth | 50 % range | market guess x term | signed"
+        "| workload left in 3 y | GAR y1 | worth by term 1-6 | best term: worth | 50 % range | market guess x term | signed"
     )
     out = []
     for c in ending:
@@ -281,11 +280,11 @@ def print_next(
         age = age_of(pid, target)
         july = (date(year + 1, 7, 1) - born).days / 365.25 if born else None
         status = fa_status(c["expiry_status"], july)
-        w = gn.worth(p, age, fade, scale, path, run.market)
+        w = gn.worth(p, age, fade, scale, path, market)
         n = w.best_term
         role = "starter" if p.share >= gn.STARTER_SHARE else "backup"
         sd = sds.get((role, min(n, 5))) or sds.get((role, 1), 0.0)
-        half = 0.674 * sd * run.market.price_pct * cap1
+        half = 0.674 * sd * market.price_pct * cap1
         pct, term = fit.predict(p, (age or 28) + 1, status == "RFA", low1 / cap1)
         ext = signed.get(pid)
         games = p.seen_xg / XG_PER_GAME
@@ -295,7 +294,9 @@ def print_next(
                 f"  {names.get(pid, pid)} | {status}{'' if c['expiry_status'] else '?'} | "
                 f"{(age or 0) + 1:.1f} | {float(c['cap_hit']) / 1e6:.2f} | {p.share:.2f} | "
                 f"{100 * p.edge:+.1f} ({100 * p.raw_edge:+.1f}) | "
-                f"{gs.reliability(p.seen_xg, lasting_var):.0%} | {games:.0f} | {w.gar[0]:.1f} | "
+                f"{gs.reliability(p.seen_xg, lasting_var):.0%} | {games:.0f} | "
+                f"{fade.share_kept(p, age, 3) / (fade.share_kept(p, age, 0) or 1):.0%} | "
+                f"{w.gar[0]:.1f} | "
                 + " ".join(f"{w.aav[k] / 1e6:.1f}" for k in range(1, 7))
                 + f" | {n} y: {w.aav[n] / 1e6:.2f} | "
                 f"{max(low1, w.aav[n] - half) / 1e6:.1f}-{(w.aav[n] + half) / 1e6:.1f} | "
@@ -307,7 +308,7 @@ def print_next(
         show(line)
 
 
-XG_PER_GAME = 2.8  # for turning expected goals into games in the printed list
+XG_PER_GAME = 2.54  # for turning expected goals into games in the printed list
 
 
 def report(

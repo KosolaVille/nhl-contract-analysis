@@ -117,6 +117,29 @@ def test_older_goalie_gets_a_shorter_deal_worth_less(rows):
     assert min(old.value) >= 850_000
 
 
+def test_better_goalies_keep_more_work_when_jobs_follow_talent():
+    rng = random.Random(2)
+    obs = []
+    for i in range(600):
+        edge = rng.gauss(0, 0.03)
+        kept = max(0.0, 1 + 10 * edge + rng.gauss(0, 0.2))
+        lv = gn.Level(i, 0.6, edge, edge, 0.03, 200.0)
+        obs.append(gn.Outcome(_sid(2015), 0, 28.0, lv, 0.6 * kept, edge))
+    fade = gn.fit_fade(obs)
+    assert fade.push[0] == pytest.approx(10, abs=1.5)
+    good, bad = (fade.share_kept(gn.Level(1, 0.6, e, e, 0.03, 1), 28.0, 0) for e in (0.03, -0.03))
+    assert good > 1.2 and bad < 0.8
+
+
+def test_term_caps(rows):
+    fade = gn.fit_fade(rows)
+    path = [(_sid(2027 + i), 113.5e6, 850_000.0) for i in range(8)]
+    m = Market(0.004, 0.0, 50)
+    assert gn.worth(_level(), 28.0, fade, 160.0, path, m).best_term <= gn.MAX_PROVEN_TERM
+    assert gn.worth(_level(), 23.0, fade, 160.0, path, m).best_term <= gn.YOUNG_TERM
+    assert gn.worth(_level(edge=-0.01), 23.0, fade, 160.0, path, m).best_term <= 3
+
+
 def test_deal_fit_learns_workload_and_leaves_the_player_out():
     rng = random.Random(1)
     deals = []
