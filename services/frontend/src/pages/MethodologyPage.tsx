@@ -104,8 +104,8 @@ export function MethodologyPage() {
 
       <h3>Goalies on the list</h3>
       <p>
-        Goalies need their own rules, because about nine tenths of the swing in a goalie's results from one season to the next is
-        chance. <em>Deserved</em> starts from his results over this season and the last three, pulled toward the league
+        Goalies need their own rules, because most of the swing in a goalie's results from one season to
+        the next is chance. <em>Deserved</em> starts from his results over this season and the last three, pulled toward the league
         average by how little they predict. From there two things fade year by year, as they have for goalies since
         2008-09: how much he plays (goalies who lost their job count as zero) and how much his level still tells. The
         price per goal comes from signed goalie deals. The model offers a goalie at most three years, or five if he is
@@ -114,8 +114,8 @@ export function MethodologyPage() {
       <p>
         <em>Likely</em> for a goalie is a formula fitted to signed goalie deals: workload, level, age and RFA status. It
         is shown only while it predicts each goalie's deal, from the other goalies' deals, better than the average deal
-        of his status and better than a price per goal. It still misses by about 1.5% of the cap on average, so
-        treat it as a rough guess. The aging of goalies on this list is separate from the contract values elsewhere on
+        of his status and better than a price per goal. It still misses by well over a million dollars a year on
+        average, so treat it as a rough guess. The aging of goalies on this list is separate from the contract values elsewhere on
         the site, which keep a goalie's projection flat.
       </p>
 

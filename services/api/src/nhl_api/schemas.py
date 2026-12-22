@@ -462,7 +462,7 @@ class GoalieBasis(BaseModel):
     """What a goalie's deserved contract stands on (2026-12-22)."""
 
     games: int
-    signal: float  # share of his results that is likely skill, not luck
+    signal: float  # the weight his own results get; the rest goes to the league average
     low: Decimal  # about half of such goalies end up worth between low and high
     high: Decimal
 

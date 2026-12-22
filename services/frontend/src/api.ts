@@ -275,7 +275,7 @@ export interface NextContractRow {
 /** How much a goalie's numbers stand on; about half of such goalies end up between low and high. */
 export interface GoalieBasis {
   games: number;
-  signal: number; // share of his results that is likely skill, not luck
+  signal: number; // the weight his own results get; the rest goes to the league average
   low: string;
   high: string;
 }

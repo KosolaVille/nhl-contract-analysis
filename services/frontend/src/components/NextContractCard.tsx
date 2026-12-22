@@ -48,7 +48,7 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
 
       <div className="next-pair">
         <div className="next-box deserved">
-          <span className="next-label" title="What his projected play is worth, aging curve included, at the price the league pays per goal">Deserved</span>
+          <span className="next-label" title={goalie ? "What his projected play is worth, fading year by year, at the price goalie deals pay per goal" : "What his projected play is worth, aging curve included, at the price the league pays per goal"}>Deserved</span>
           <span className="next-aav">{money(n.deserved_aav)}</span>
           <span className="next-term">× {years(best)}</span>
           <span className="muted small">
@@ -56,7 +56,7 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
           </span>
         </div>
         <div className={`next-box likely ${n.likely_status !== "public" ? "pending" : ""}`}>
-          <span className="next-label" title="What signed players of a similar age, status and production got, scaled to next season's cap">Likely</span>
+          <span className="next-label" title={goalie ? "What signed goalie deals say about his workload, level, age and status, at next season's cap" : "What signed players of a similar age, status and production got, scaled to next season's cap"}>Likely</span>
           {n.likely_aav !== null ? (
             <>
               <span className="next-aav">{money(n.likely_aav)}</span>
@@ -69,7 +69,7 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
             <>
               <span className="next-aav muted">–</span>
               <span className="muted small">
-                {n.likely_status === "none" ? "Too little NHL data to find comparables" : "Comparable-player estimate is still being tested"}
+                {n.likely_status === "none" ? "Too little NHL data to find comparables" : goalie ? "The market guess for goalies is still being tested" : "Comparable-player estimate is still being tested"}
               </span>
             </>
           )}
@@ -84,9 +84,9 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
 
       {goalie && (
         <p className="muted small">
-          Based on {goalie.games} NHL {goalie.games === 1 ? "game" : "games"} over this season and the last three. Only about{" "}
-          {Math.round(goalie.signal * 100)}% of what a goalie shows in that many games is skill that lasts; the rest is
-          luck, so his results count that much. About half of goalies like him end up worth something inside the range above.
+          Based on {goalie.games} NHL {goalie.games === 1 ? "game" : "games"} over this season and the last three. Goalie results
+          are mostly luck over that many games, so his own count {Math.round(goalie.signal * 100)}% and the league average
+          the rest. About half of goalies like him end up worth something inside the range above.
         </p>
       )}
 

@@ -201,3 +201,14 @@ def test_report_runs_with_a_season_under_way(monkeypatch):
     assert f"contract ends after {target} ({len(pids)})" in text
     assert "nan" not in text
     assert fit_shrinkage(db).k  # the run's inputs were not changed
+
+
+def test_only_the_played_part_of_the_season_lifts_the_workload(rows):
+    fade = gn.fit_fade(rows)
+    path = [(_sid(2027 + i), 113.5e6, 850_000.0) for i in range(7)]
+    p, m = _level(), Market(0.004, 0.0, 50)
+    gar = [gn.worth(p, 34.0, fade, 160.0, path, m, 1, a).gar[0] for a in (0.0, 0.5, 1.0)]
+    plain = 160.0 * fade.gar_share(p, 34.0, 1)
+    assert gar[0] == pytest.approx(plain)
+    assert gar[2] == pytest.approx(plain / fade.share_kept(p, 34.0, 0))
+    assert gar[0] < gar[1] < gar[2]

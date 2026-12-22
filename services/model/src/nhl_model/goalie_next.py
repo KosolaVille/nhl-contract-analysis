@@ -83,6 +83,7 @@ class Level:
     raw_edge: float  # the same without shrinkage
     over_repl: float  # league rate less the replacement rate, on his shot mix
     seen_xg: float  # expected goals faced in the seasons used, unweighted
+    signal: float = 0.0  # the weight his own results got: edge = signal * raw_edge
 
 
 def centred(seasons: GoalieBySeason) -> GoalieBySeason:
@@ -142,13 +143,15 @@ def level(
     raw = sum(w * r.gsax(d) for w, r in every for d in DANGERS) / tot
     # Evidence in units of the heaviest season, as in goalies.shrunk_rates.
     evidence = tot / max(w for w, _ in every)
+    signal = reliability(evidence, prior.lasting)
     return Level(
         player_id,
         share,
-        (raw - league) * reliability(evidence, prior.lasting),
+        (raw - league) * signal,
         raw - league,
         league - repl,
         sum(sum(r.xg.values()) for _, r in every),
+        signal,
     )
 
 
@@ -374,14 +377,17 @@ def worth(
     path: list[tuple[int, float, float]],
     market: Market,
     start: int = 1,
+    progress: float = 0.0,
 ) -> Worth:
     """path: the seasons of the new deal. age_now: in the season the projection is for.
 
-    start = 1: that season is under way and the deal begins the year after. The workload is
-    then relative to this season's, whose own miss (h = 0) is already partly known.
+    start = 1: that season is under way and the deal begins the year after. The fade counts
+    from a projection made before the season. The part already played (progress) needs no
+    fading for this season's own miss (h = 0), so that much of it is taken back out.
     start = 0: the deal begins in the projected season itself."""
-    base = (fade.share_kept(p, age_now, 0) or 1.0) if start else 1.0
-    gar = [scale * fade.gar_share(p, age_now, h + start) / base for h in range(len(path))]
+    first_miss = (fade.share_kept(p, age_now, 0) or 1.0) if start else 1.0
+    known = (1 - progress) + progress / first_miss
+    gar = [scale * fade.gar_share(p, age_now, h + start) * known for h in range(len(path))]
     value = [dollars(g, cap, low, market) for g, (_, cap, low) in zip(gar, path, strict=True)]
     ceiling = MAX_CONTRACT_SHARE * path[0][1]
     aav = {n: min(fmean(value[:n]), ceiling) for n in range(1, len(path) + 1)}

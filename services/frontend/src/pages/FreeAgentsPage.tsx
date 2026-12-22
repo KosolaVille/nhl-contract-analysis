@@ -125,12 +125,22 @@ export function FreeAgentsPage() {
           </div>
         )}
         <p className="source">
-          Deserved: projected play along the aging curve, priced at what the league pays per goal above replacement, at the
-          term where the last year still earns its keep. Likely: the ten most similar signed {status} deals by age, points,
-          ice time and playing style, scaled to next season's cap.
-          {!likelyShown && rows.data && rows.data.length > 0 && " The likely column appears once it beats the market model in testing."}{" "}
-          A positive gap means the market likely pays less than the player is worth.
-          {goalies && " Goalies are priced differently, because their results swing far more from season to season: treat their numbers as rough."}{" "}
+          {position !== "G" && (
+            <>
+              {goalies ? "Skaters: deserved" : "Deserved"} is projected play along the aging curve, priced at what the league
+              pays per goal above replacement, at the term where the last year still earns its keep. Likely is the ten most
+              similar signed {status} deals by age, points, ice time and playing style, scaled to next season's cap.{" "}
+            </>
+          )}
+          {goalies && (
+            <>
+              Goalies: deserved lets both workload and level fade year by year, for at most three years, or five for a good
+              goalie under 27. Likely is fitted to signed goalie deals. Goalie results swing far more from season to season,
+              so treat these numbers as rough.{" "}
+            </>
+          )}
+          {!likelyShown && rows.data && rows.data.length > 0 && "The likely column appears once it beats simpler guesses in testing. "}
+          A positive gap means the market likely pays less than the player is worth.{" "}
           <Link to="/methodology#next-contract">How it works</Link>
         </p>
       </section>

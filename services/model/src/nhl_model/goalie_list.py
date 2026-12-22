@@ -22,7 +22,6 @@ from pathlib import Path
 from nhl_model import goalie_next as gn
 from nhl_model.breakeven import cap_path, next_season
 from nhl_model.features import age_on
-from nhl_model.goalie_study import reliability
 from nhl_model.goalies import GoalieBySeason, Shrinkage
 from nhl_model.next_contract import (
     MAX_TERM,
@@ -173,7 +172,7 @@ class GoalieBasis:
     """What a goalie's numbers stand on, shown next to them."""
 
     games: int  # NHL games in the seasons used
-    signal: float  # share of his seen level that is likely skill, not luck
+    signal: float  # the weight his own results get; the rest goes to the league average
     low: float  # about half of such goalies end up worth between low and high
     high: float
 
@@ -292,7 +291,7 @@ def goalie_next_contracts(
         age = age_of(pid, ref)
         july = round((date(year + 1, 7, 1) - born).days / 365.25, 2) if born else None
         status = fa_status(c.get("expiry_status"), july)
-        w = gn.worth(p, age, known.fade, scale, path, market, start)
+        w = gn.worth(p, age, known.fade, scale, path, market, start, a if under_way else 0.0)
         role = "starter" if p.share >= gn.STARTER_SHARE else "backup"
         sd = study.miss.get((role, min(w.best_term, 5))) or study.miss.get((role, 1), 0.0)
         half = Z50 * sd * market.price_pct * cap1
@@ -330,8 +329,6 @@ def goalie_next_contracts(
             for r in rs
             if r.player_id == pid
         )
-        basis = GoalieBasis(
-            games, reliability(p.seen_xg, known.prior.lasting), max(low1, aav - half), aav + half
-        )
+        basis = GoalieBasis(games, p.signal, max(low1, aav - half), aav + half)
         rows.append(GoalieNext(contract, basis, p, w, age))
     return GoalieList(rows, unseen, len(deals), test, market)

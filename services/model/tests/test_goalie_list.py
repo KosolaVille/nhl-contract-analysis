@@ -76,7 +76,8 @@ def test_rows_hold_what_the_list_needs(world):
         assert 1 <= n.deserved.best_term <= gn.YOUNG_TERM
         assert 1 <= n.likely.term <= gl.MAX_TERM and isinstance(n.likely.term, int)
         assert b.low <= n.deserved.aav <= b.high
-        assert b.games > 0 and 0 <= b.signal < 1
+        assert b.games > 0 and 0 < b.signal < 1
+        assert g.level.edge == pytest.approx(b.signal * g.level.raw_edge)
 
 
 def test_a_signed_deal_is_judged_by_what_was_known_then(world):
