@@ -139,7 +139,7 @@ services/admin/       contract review and approval
 libs/nhl-core/        shared settings, DB helpers, migration runner
 db/migrations/        SQL schema
 deploy/               production compose overlay, Caddy, deploy and backup scripts
-data/contracts/       approved contract records with sources, one file per team
+data/contracts/       contract records with sources, one file per team + signed extensions (EXT_*)
 tests/integration/    pipeline and API tests against PostgreSQL
 docs/                 architecture, model, data sources, decisions, runbook
 ```

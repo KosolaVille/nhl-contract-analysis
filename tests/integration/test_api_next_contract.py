@@ -122,7 +122,7 @@ def test_player_card_after_the_test_passes(setup):
     card = client.get("/api/v1/players/10/next-contract").json()
     assert card["likely_status"] == "public"
     assert card["likely_aav"] is not None and card["likely_term"] is not None
-    assert len(card["deserved_by_term"]) == 8
+    assert len(card["deserved_by_term"]) == 7  # the longest term the CBA allows
     assert card["deserved_years"][0]["season_id"] == 20272028
     assert 0 < len(card["comparables"]) <= 5
     assert all(c["player_id"] != 10 for c in card["comparables"])

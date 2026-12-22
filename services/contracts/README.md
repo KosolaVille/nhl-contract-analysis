@@ -28,7 +28,8 @@ into the database.
 - [x] Approval queue: submit, approve (re-validates, records approver and source), reject
       (`nhl_contracts.review`)
 - [x] CLI: `nhl-contracts sync | queue | approve ID --reviewer NAME | reject ID --reviewer NAME`
-- [x] Read endpoints: `GET /api/v1/contracts/work-items`, `GET /api/v1/contracts/review-queue`
+- Work items, the approval queue and approver names are admin data: the public API does not
+  serve them. Use the CLI or the admin app.
 - [ ] LLM extraction (Claude, structured output)
 - [ ] Write API for review decisions (separate from the read-only API) and Streamlit review page
 

@@ -144,7 +144,7 @@ def test_trade_and_expiring_contract_create_work_items(db, conn):
     assert created["contract_expiring"] == 0
 
 
-def test_api_lists_work_items_and_review_queue(db, conn, reader_url_for):
+def test_api_keeps_admin_data_private(db, conn, reader_url_for):
     from fastapi.testclient import TestClient
     from nhl_core.config import get_settings
 
@@ -154,14 +154,14 @@ def test_api_lists_work_items_and_review_queue(db, conn, reader_url_for):
     get_settings.cache_clear()
     from nhl_api.main import app
 
-    rid, _ = review.submit_proposal(conn, proposal(player_id=BOBROVSKY, cap_hit=Decimal("2000000")))
     try:
         with TestClient(app) as client:
-            items = client.get("/api/v1/contracts/work-items", params={"status": "open"}).json()
-            assert {i["kind"] for i in items} >= {"player_without_contract", "player_traded"}
-            queue = client.get("/api/v1/contracts/review-queue").json()
-            assert [q["review_item_id"] for q in queue] == [rid]
-            assert queue[0]["proposed"]["cap_hit"] == "2000000"
+            for path in ("work-items", "review-queue"):
+                assert client.get(f"/api/v1/contracts/{path}").status_code == 404
+            contracts = client.get(f"/api/v1/players/{BLUEGER}/contracts").json()
+            assert contracts
+            for c in contracts:
+                assert not {"approved_by", "approved_at", "reviewer"} & c.keys()
     finally:
         mp.undo()
         get_settings.cache_clear()

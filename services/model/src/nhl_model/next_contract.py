@@ -15,7 +15,7 @@ Likely: what the market will probably pay him. The K signed UFA/RFA deals neares
 per 82, ice time per game, offensive and defensive GAR per 60), each weighted by
 1 / (distance + DIST_EPS). AAV = the weighted cap share scaled to the next season's cap;
 term = the weighted median term. Points are in because the market pays for points more
-than for GAR.
+than for GAR. The term is held to MAX_TERM.
 
 Q7: a leave-one-out test predicts every signed deal from the others (no deal of the same
 player) and compares the error with the market fit (the per-position price per goal with
@@ -32,7 +32,8 @@ from statistics import fmean, pstdev
 from nhl_model.aging import Curve, age_change
 from nhl_model.valuation import MAX_CONTRACT_SHARE, Market, dollars
 
-MAX_TERM = 8  # a team can re-sign its own player for 8 years
+# CBA from 2026-09-16: 7 years with the player's own team, 6 with a new one (was 8 and 7).
+MAX_TERM = 7
 LAST_YEAR_SHARE = 0.75
 MAX_END_AGE = 37  # the suggested term ends by the season he plays at this age (2026-12-11)
 K = 10
@@ -201,14 +202,21 @@ def likely_term(neighbours: list[Neighbour]) -> int:
 
 
 def likely(
-    neighbours: list[Neighbour], cap: float, term_neighbours: list[Neighbour] | None = None
+    neighbours: list[Neighbour],
+    cap: float,
+    term_neighbours: list[Neighbour] | None = None,
+    max_term: int | None = None,
 ) -> Likely | None:
-    """term_neighbours: a separate match for the term (age-weighted), if in use."""
+    """term_neighbours: a separate match for the term (age-weighted), if in use.
+    max_term: the longest deal allowed now; many comparables were signed under older rules.
+    None (the leave-one-out test) leaves the term as the comparables give it."""
     if not neighbours:
         return None
     ws = [n.weight for n in neighbours]
     pct = sum(n.deal.cap_pct * n.weight for n in neighbours) / sum(ws)
     term = likely_term(term_neighbours or neighbours)
+    if max_term is not None:
+        term = min(term, max_term)
     return Likely(pct, pct * cap, term, neighbours)
 
 

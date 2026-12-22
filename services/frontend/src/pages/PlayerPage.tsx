@@ -8,6 +8,7 @@ import { CategoryBadge } from "../components/ValueTable";
 import { accentColor } from "../data/teamInfo";
 import { Empty, PageSkeleton, Status } from "../components/Status";
 import { BreakEvenTable, ValueCard } from "../components/ValueCard";
+import { lastSeason, seasonOn, splitContracts } from "../contracts";
 import { age, money, num, pct, positionName, season, toi } from "../format";
 
 const HERO_LABEL: Record<string, string> = {
@@ -29,7 +30,8 @@ export function PlayerPage() {
 
   if (!player.data) return <PageSkeleton loading={player.loading} error={player.error} />;
   const p = player.data;
-  const current = contracts.data?.[contracts.data.length - 1];
+  const { current, upcoming } = splitContracts(contracts.data ?? [], seasonOn(new Date()));
+  const signed = upcoming ?? current;
   const v = value.data;
   const team = teams.data?.find((t) => t.team_abbrev === p.current_team_abbrev);
   const teamColor = p.current_team_abbrev ? accentColor(p.current_team_abbrev) : "#7fd3ff";
@@ -76,7 +78,7 @@ export function PlayerPage() {
             <dt>Rating</dt>
             <dd>{heroCategory ? <CategoryBadge category={heroCategory} /> : <span className="muted">{v?.status === "goalie" ? "Goalie model soon" : "–"}</span>}</dd>
           </div>
-          <div><dt>Signed through</dt><dd>{current ? season(current.start_season + (current.length_years - 1) * 10001) : "–"}</dd></div>
+          <div><dt>Signed through</dt><dd>{signed ? season(lastSeason(signed)) : "–"}</dd></div>
         </dl>
       </header>
 
@@ -86,14 +88,24 @@ export function PlayerPage() {
           {current ? (
             <dl className="kv">
               <dt>Cap hit</dt><dd className="big">{money(current.cap_hit)}</dd>
-              <dt>Term</dt><dd>{current.length_years} {current.length_years === 1 ? "year" : "years"}, {season(current.start_season)} → {season(current.start_season + (current.length_years - 1) * 10001)}</dd>
+              <dt>Term</dt><dd>{current.length_years} {current.length_years === 1 ? "year" : "years"}, {season(current.start_season)} → {season(lastSeason(current))}</dd>
               <dt>% of cap at signing</dt><dd>{current.cap_hit_pct ? `${Number(current.cap_hit_pct).toFixed(2)}%` : "–"}</dd>
               <dt>Signed as</dt><dd>{current.signing_status}{current.signing_team_abbrev ? ` with ${current.signing_team_abbrev}` : ""}</dd>
               <dt>Expires as</dt><dd>{current.expiry_status ?? "–"}</dd>
               <dt>Clauses</dt><dd>{[current.has_nmc && "NMC", current.has_ntc && "NTC"].filter(Boolean).join(", ") || "None recorded"}</dd>
             </dl>
           ) : (
-            <p className="muted">No approved contract yet.</p>
+            <p className="muted">{upcoming ? "No approved contract for this season yet." : "No approved contract yet."}</p>
+          )}
+          {upcoming && (
+            <>
+              <h3 className="next-sub">Extension signed</h3>
+              <dl className="kv">
+                <dt>Cap hit</dt><dd className="big">{money(upcoming.cap_hit)}</dd>
+                <dt>Term</dt><dd>{upcoming.length_years} {upcoming.length_years === 1 ? "year" : "years"}, {season(upcoming.start_season)} → {season(lastSeason(upcoming))}</dd>
+                <dt>Signed as</dt><dd>{upcoming.signing_status}{upcoming.signing_team_abbrev ? ` with ${upcoming.signing_team_abbrev}` : ""}</dd>
+              </dl>
+            </>
           )}
         </section>
         {value.data ? <ValueCard v={value.data} view={viewId} /> : (
