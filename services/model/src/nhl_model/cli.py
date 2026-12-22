@@ -213,6 +213,7 @@ def _value_goalies(conn, args, caps, progress, r):
     )
     for sid, n, m, b in t.seasons:
         print(f"  {sid}: n={n:<3} SSE model {m:8.1f}  league rate {b:8.1f}")
+    print(f"  range: save rate sigma {t.sigma}, workload sd {t.work_sd} xG faced")
     print(
         "  prior K (xG faced): "
         + ", ".join(f"{d} {k:.0f}" for d, k in g.shrinkage.k.items())
@@ -244,6 +245,7 @@ def _value_goalies(conn, args, caps, progress, r):
             "seasons": t.seasons,
             "grid": {str(k): v for k, v in t.grid.items()},
             "k": g.shrinkage.k,
+            "work_sd": t.work_sd,
             "mean": g.shrinkage.mean,
             "replacement": g.shrinkage.replacement,
             "market_source": g.market_source,

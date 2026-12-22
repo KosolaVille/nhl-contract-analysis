@@ -9,8 +9,7 @@ for each target season, with the production functions.
 - interval_coverage:
     rate   goals saved on the shots he actually faced: what the width was fitted on.
            Goalies with MIN_XG_FIT expected goals faced in the target season.
-    total  season GAR. The workload is a projection too, and the width does not include
-           its error, so this can come out lower than `rate`.
+    total  season GAR, the range the site is built on: save rate and workload error.
     shown  the same in dollars, where a value never goes under the league minimum.
 - price_test: each UFA/RFA goalie deal is priced with a market fitted on goalie deals of
   earlier signing seasons, against the median earlier goalie deal of the same status.
@@ -108,13 +107,15 @@ def _weighted_corr(rows: list[tuple[float, float, float]]) -> float | None:
     return sxy / sqrt(sxx * syy) if sxx and syy else None
 
 
-def _fit_before(seasons: GoalieBySeason, target: int) -> tuple[Shrinkage, float] | None:
-    """Shrinkage and width as production would have fitted them before target."""
+def _fit_before(seasons: GoalieBySeason, target: int) -> tuple[Shrinkage, float, float] | None:
+    """Shrinkage, sigma and work_sd as production would have fitted them before target."""
     before = {s: rows for s, rows in seasons.items() if s < target}
     if len(before) < MIN_EARLIER_SEASONS:
         return None
     test = backtest(before)
-    return (fit_shrinkage(before, test.k_mult), test.sigma) if test.n else None
+    if not test.n:
+        return None
+    return fit_shrinkage(before, test.k_mult), test.sigma, test.work_sd
 
 
 def _histories(seasons: GoalieBySeason, target: int) -> dict[int, list[GoalieSeason]]:
@@ -139,11 +140,11 @@ def interval_coverage(seasons: GoalieBySeason) -> GoalieIntervalTest:
         fit = _fit_before(seasons, target)
         if fit is None:
             continue
-        sh, sigma = fit
+        sh, sigma, work_sd = fit
         histories = _histories(seasons, target)
         for r in seasons[target]:
             h = histories.get(r.player_id)
-            p = project_goalie(h, target, sh, sigma) if h else None
+            p = project_goalie(h, target, sh, sigma, work_sd=work_sd) if h else None
             if p is None or p.toi_sec < MIN_FIT_TOI_SEC:
                 continue
             role = "starter" if p.toi_sec >= STARTER_TOI_SEC else "backup"
@@ -226,7 +227,7 @@ def price_test(
         histories = _histories(seasons, s)
         for c in signed:
             h = histories.get(c["player_id"])
-            p = project_goalie(h, s, *fit) if h else None
+            p = project_goalie(h, s, *fit[:2]) if h else None
             if p is None or p.toi_sec < MIN_FIT_TOI_SEC:
                 unprojected += 1
                 continue

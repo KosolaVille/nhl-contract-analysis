@@ -33,7 +33,7 @@ from nhl_model.gar import (
     with_role_replacement,
 )
 from nhl_model.goalies import MIN_FIT_TOI_SEC as GOALIE_MIN_FIT_TOI_SEC
-from nhl_model.goalies import GoalieBySeason, GoalieTest, Shrinkage, project_goalie
+from nhl_model.goalies import GoalieBySeason, GoalieTest, Shrinkage, project_goalie, season_sd
 from nhl_model.goalies import backtest as goalie_backtest
 from nhl_model.goalies import fit_shrinkage as fit_goalie_shrinkage
 from nhl_model.goalies import gar_by_season as goalie_gar_rows
@@ -651,7 +651,9 @@ def run_goalies(
             if r.player_id == player_id
         ]
         now = now_rows.get(player_id) if season == target else None
-        return project_goalie(hist, season, sh, test.sigma, now, a if now else 0.0)
+        return project_goalie(
+            hist, season, sh, test.sigma, now, a if now else 0.0, work_sd=test.work_sd
+        )
 
     mine = [c for c in contracts if c["player_id"] in goalie_ids]
     samples = []
@@ -717,8 +719,10 @@ def run_goalies(
         if t is not None:
             to_date_view.append((c, t, to_date_valuation(t, float(c["cap_hit"]), minimum)))
         left = first + c["length_years"] - year
-        # A full later season: sd of GSAx is sigma * sqrt(xG faced).
-        full_sd = test.sigma * sqrt(xg_per_hour * p.toi_sec / 3600)
+        # A full later season.
+        full_sd = season_sd(
+            p.gar_full or p.gar, xg_per_hour * p.toi_sec / 3600, test.sigma, test.work_sd
+        )
         future = []
         for sid, cap_y, min_y in cap_path(caps, target, left):
             if target in complete and sid == target:

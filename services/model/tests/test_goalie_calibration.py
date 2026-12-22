@@ -4,7 +4,7 @@ import random
 from datetime import date
 
 import pytest
-from nhl_model import goalie_calibration
+from nhl_model import goalie_calibration, goalies
 from nhl_model.goalie_calibration import interval_coverage, price_test, report
 from nhl_model.goalies import DANGERS, GoalieSeason, backtest, project_goalie
 
@@ -81,7 +81,7 @@ def test_a_range_that_is_too_narrow_is_caught():
     assert t.by_season[20212022].within90 > 0.8
 
 
-def test_workload_error_shows_in_the_total_only():
+def test_workload_error_is_in_the_range(monkeypatch):
     # Good goalies against a poor replacement level: more shots mean more GAR.
     seasons = league(noise=0.3, work_sd=0.5)
     for s in seasons:
@@ -89,8 +89,11 @@ def test_workload_error_shows_in_the_total_only():
             row(r.player_id, s, sum(r.xg.values()), -0.5) if r.player_id % 10 == 3 else r
             for r in seasons[s]
         ]
+    assert interval_coverage(seasons).total["all"].within90 > 0.87
+    # Without it the total fails while the rate, on the shots he faced, still holds.
+    monkeypatch.setattr(goalies, "workload_error", lambda *_: 0.0)
     t = interval_coverage(seasons)
-    assert t.total["starter"].within90 < t.rate["starter"].within90 - 0.1
+    assert t.total["all"].within90 < 0.8 < t.rate["all"].within90
 
 
 def test_misses_are_split_into_under_and_over():
@@ -106,9 +109,9 @@ def test_a_season_is_judged_without_seeing_it_or_later_ones(monkeypatch):
     def fits(seasons):
         seen = {}
 
-        def spy(h, target, sh, sigma):
-            seen[target] = (sh, sigma)
-            return project_goalie(h, target, sh, sigma)
+        def spy(h, target, sh, sigma, work_sd):
+            seen[target] = (sh, sigma, work_sd)
+            return project_goalie(h, target, sh, sigma, work_sd=work_sd)
 
         monkeypatch.setattr(goalie_calibration, "project_goalie", spy)
         return interval_coverage(seasons), seen
@@ -197,7 +200,7 @@ def paid_for_projection(seasons):
 
     def pay(pid, s):
         h = goalie_calibration._histories(seasons, s)[pid]
-        p = project_goalie(h, s, *goalie_calibration._fit_before(seasons, s))
+        p = project_goalie(h, s, *goalie_calibration._fit_before(seasons, s)[:2])
         return 0.8e6 + 0.001 * 90e6 * max(p.gar, 0.0)
 
     return pay
