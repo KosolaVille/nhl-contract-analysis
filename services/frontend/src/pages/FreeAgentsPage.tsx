@@ -106,7 +106,7 @@ export function FreeAgentsPage() {
                         <span>{r.first_name} {r.last_name}</span>
                       </Link>
                       {r.nhl_games !== null && r.nhl_games < FEW_GAMES && (
-                        <span className="tag" title="Very little NHL data behind this goalie's numbers">
+                        <span className="tag few-games" title="Very little NHL data behind this goalie's numbers">
                           {r.nhl_games} NHL {r.nhl_games === 1 ? "game" : "games"}
                         </span>
                       )}
