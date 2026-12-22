@@ -1,6 +1,7 @@
 """nhl-model features --from-season 20182019 --to-season 20262027
 nhl-model gar --from-season 20152016 --to-season 20262027  (current season so far included)
 nhl-model backtest
+nhl-model calibrate  (do the 90 % ranges hold; does the market fit price unseen deals)
 nhl-model value --season 20262027 --with aging_curve,trend"""
 
 from __future__ import annotations
@@ -28,6 +29,8 @@ from nhl_model.backtest import (
     toi_prior_projector,
     walk_forward,
 )
+from nhl_model.calibration import interval_coverage, price_test
+from nhl_model.calibration import report as calibration_report
 from nhl_model.evaluate import corr as _eval_corr
 from nhl_model.gar import (
     DEPTH_RANKS,
@@ -410,6 +413,10 @@ def main(argv: list[str] | None = None) -> int:
         "backtest-impact",
         help="GAR definitions (individual offence grid) vs next season's actual on-ice impact",
     )
+    sub.add_parser(
+        "calibrate",
+        help="Do the 90 %% ranges hold, and how close are prices for deals not seen (read-only)",
+    )
     ev = sub.add_parser("eval", help="Score the saved valuation: eye test, correlations")
     ev.add_argument("--season", type=int, default=20262027)
     ev.add_argument(
@@ -627,6 +634,14 @@ def main(argv: list[str] | None = None) -> int:
                 conn, "d_offence_floor", "reliability_shrinkage(impact,D)", res, asdict(params)
             )
             _impact_rapm(conn, gar, raw, impact, base)
+        elif args.cmd == "calibrate":
+            gar, caps = complete_seasons_only(conn, load_gar(conn)), load_caps(conn)
+            prices = price_test(gar, load_contracts(conn), caps)
+            print(
+                calibration_report(
+                    interval_coverage(gar), prices, caps[max(caps)][0] if caps else None
+                )
+            )
         elif args.cmd == "eval":
             _run_eval(conn, args.season, {"source": "eval"}, save=args.save)
         elif args.cmd == "value":
