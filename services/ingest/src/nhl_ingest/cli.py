@@ -14,6 +14,11 @@ from nhl_ingest.client import NhlApiClient
 from nhl_ingest.pipeline import run_ingest
 
 
+def exit_code(status: str, strict: bool = False) -> int:
+    """0 for a usable run. A partial run is usable unless the caller asked for strict."""
+    return 0 if status == "success" or (status == "partial" and not strict) else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     parser = argparse.ArgumentParser(
@@ -32,11 +37,13 @@ def main(argv: list[str] | None = None) -> int:
     backfill.add_argument("--from-season", type=int, default=20152016)
     backfill.add_argument("--to-season", type=int, required=True, help="e.g. 20262027")
     backfill.add_argument("--playoffs", action="store_true")
+    backfill.add_argument("--strict", action="store_true", help="Exit 1 also on a partial run")
 
     mp = sub.add_parser("moneypuck", help="Import MoneyPuck season summaries (credit MoneyPuck).")
     mp.add_argument("--from-season", type=int, default=20152016)
     mp.add_argument("--to-season", type=int, required=True)
     mp.add_argument("--playoffs", action="store_true")
+    mp.add_argument("--strict", action="store_true", help="Exit 1 also on a partial run")
 
     gm = sub.add_parser(
         "games", help="Load NHL shift charts and play-by-play per game (for RAPM; resumable)."
@@ -99,7 +106,7 @@ def main(argv: list[str] | None = None) -> int:
             connect(settings.database_url) as conn,
         ):
             result = run_stats_backfill(conn, client, seasons, 3 if args.playoffs else 2)
-        return 0 if result.status in ("success", "partial") else 1
+        return exit_code(result.status, strict=args.strict)
 
     if args.command == "games":
         seasons = reports.season_ids(args.from_season, args.to_season)
@@ -157,7 +164,7 @@ def main(argv: list[str] | None = None) -> int:
             connect(settings.database_url) as conn,
         ):
             result = run_moneypuck_import(conn, client, years, playoffs=args.playoffs)
-        return 0 if result.status in ("success", "partial") else 1
+        return exit_code(result.status, strict=args.strict)
 
     teams = (
         [t.strip().upper() for t in args.teams.split(",") if t.strip()]

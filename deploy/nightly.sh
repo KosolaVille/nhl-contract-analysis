@@ -18,10 +18,10 @@ deploy/backup.sh
 "${COMPOSE[@]}" run --rm ingest nhl-ingest run
 "${COMPOSE[@]}" run --rm ingest nhl-ingest images
 # The model reads the season reports and MoneyPuck, not the player pages that `run` fetches.
-# If either source is down the script stops here: the site keeps yesterday's values rather
-# than showing values built from inputs of different ages.
-"${COMPOSE[@]}" run --rm ingest nhl-ingest backfill --from-season "$SEASON" --to-season "$SEASON"
-"${COMPOSE[@]}" run --rm ingest nhl-ingest moneypuck --from-season "$SEASON" --to-season "$SEASON"
+# If any part of either source fails (--strict) the script stops here: the site keeps
+# yesterday's values rather than showing values built from inputs of different ages.
+"${COMPOSE[@]}" run --rm ingest nhl-ingest backfill --from-season "$SEASON" --to-season "$SEASON" --strict
+"${COMPOSE[@]}" run --rm ingest nhl-ingest moneypuck --from-season "$SEASON" --to-season "$SEASON" --strict
 "${COMPOSE[@]}" run --rm model nhl-model gar --to-season "$SEASON"
 "${COMPOSE[@]}" run --rm model nhl-model value --season "$SEASON"
 echo "=== nightly done $(date -u +%FT%TZ)"
