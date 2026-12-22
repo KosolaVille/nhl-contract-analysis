@@ -15,14 +15,15 @@ this module checks two other promises, with the seasons before the target only (
            every result at or below replacement reads as the minimum. The price per goal
            does not matter here (the maximum contract, which few reach, is left out).
 - price_test: each UFA/RFA deal is priced with a market fitted only on deals signed in
-  earlier seasons, then compared with what he signed for. The baseline is the median earlier
+  earlier seasons, then compared with what he signed for. An RFA's price includes the RFA
+  term, because the question is what he signs for; the value on the site leaves it out. The baseline is the median earlier
   deal of the same position and status, which knows nothing about the player.
 
 Not tested: the in-season ranges, which narrow as the season is played (no part-season
 history is stored), the "Whole contract" range over several seasons, and goalies.
 
 Known bias: the database holds contracts still in force, so the early signing seasons are
-mostly long deals; and a player who did not play at all in the target season is left out.
+mostly long deals; players projected under 300 minutes are left out; and a player who did not play at all in the target season is left out.
 """
 
 from __future__ import annotations
@@ -33,6 +34,7 @@ from statistics import fmean, median
 
 from nhl_model.backtest import (
     MIN_TOI_SEC,
+    TARGET_SEASONS,
     GarBySeason,
     projection_rmse,
     reliability_before,
@@ -51,7 +53,10 @@ from nhl_model.valuation import (
 
 MIN_FIT_TOI_SEC = 18_000  # as in pipeline: 300 projected minutes
 MIN_EARLIER_DEALS = 30  # per position, before a price is worth testing
+MIN_EARLIER_SEASONS = 3  # complete seasons before a signing, so the projection has weights
 POSITIONS = ("F", "D")
+# About 70 and 56 games: season totals fall short of a projection for 82.
+SHORT_SEASONS = frozenset({20192020, 20202021})
 
 
 @dataclass(frozen=True)
@@ -69,6 +74,8 @@ class IntervalTest:
     total: dict[str, Coverage]
     shown: dict[str, Coverage]
     by_season: dict[int, Coverage]  # total, all positions
+    shown_by_season: dict[int, Coverage]
+    shown_full: Coverage | None  # in dollars, SHORT_SEASONS left out
 
 
 @dataclass(frozen=True)
@@ -88,6 +95,7 @@ class PriceTest:
     overall: PriceScore | None  # None when no signing season has enough earlier deals
     by_group: dict[str, PriceScore]  # "F UFA", "D RFA", ...
     by_season: dict[int, PriceScore]
+    undated: int = 0  # deals left out: without a signing date, what was known is unknown
 
 
 def _histories(gar: GarBySeason, target: int) -> dict[int, list[GarRow]]:
@@ -117,9 +125,10 @@ def _coverage(hits: list[Hit]) -> Coverage:
 def interval_coverage(gar: GarBySeason) -> IntervalTest:
     """Share of actual results inside the ranges the model would have shown at the time.
 
-    The first season with a fitted reliability is the third one, and its errors are needed
-    before a width exists, so testing starts from the fourth season in the data."""
+    The width comes from the errors of TARGET_SEASONS, as in production, so testing starts
+    from the season after the first of them. A season needs two before it for weights."""
     seasons = sorted(gar)
+    can_width = [s for s in seasons[2:] if s in TARGET_SEASONS]
     past = walk_forward(gar)
     by_pos = {
         pos: {s: [r for r in rows if r.position_group == pos] for s, rows in gar.items()}
@@ -129,12 +138,15 @@ def interval_coverage(gar: GarBySeason) -> IntervalTest:
     total: dict[str, list[Hit]] = defaultdict(list)
     shown: dict[str, list[Hit]] = defaultdict(list)
     by_season: dict[int, list[Hit]] = {}
-    for i, target in enumerate(seasons[3:], start=3):
-        width_seasons = seasons[2:i]
+    shown_by_season: dict[int, list[Hit]] = {}
+    for target in seasons:
+        width_seasons = [s for s in can_width if s < target]
+        if not width_seasons:
+            continue
         sigma = {p: projection_rmse(past, by_pos[p], width_seasons) for p in POSITIONS}
         rel = reliability_before(gar, target)
         histories = _histories(gar, target)
-        season_hits = []
+        season_hits, season_shown = [], []
         for r in gar[target]:
             h = histories.get(r.player_id)
             p = project(h, target, rel, sigma.get(r.position_group, 0.0)) if h else None
@@ -143,7 +155,8 @@ def interval_coverage(gar: GarBySeason) -> IntervalTest:
                 continue
             hit = _hit(p, r.gar)
             total[r.position_group].append(hit)
-            shown[r.position_group].append(_hit(p, r.gar, floor=0.0))
+            season_shown.append(_hit(p, r.gar, floor=0.0))
+            shown[r.position_group].append(season_shown[-1])
             season_hits.append(hit)
             if r.toi_all_sec >= MIN_TOI_SEC:
                 hours = p.toi_sec / 3600
@@ -151,18 +164,22 @@ def interval_coverage(gar: GarBySeason) -> IntervalTest:
                 rate[r.position_group].append(_hit(p, r.gar_per_60 * hours))
         if season_hits:
             by_season[target] = season_hits
+            shown_by_season[target] = season_shown
 
     def summary(hits: dict[str, list[Hit]]) -> dict[str, Coverage]:
         out = {pos: _coverage(hits[pos]) for pos in POSITIONS if hits.get(pos)}
         everyone = [h for pos in POSITIONS for h in hits.get(pos, [])]
         return out | ({"all": _coverage(everyone)} if everyone else {})
 
+    full = [h for s, hits in shown_by_season.items() if s not in SHORT_SEASONS for h in hits]
     return IntervalTest(
         seasons=sorted(by_season),
         rate=summary(rate),
         total=summary(total),
         shown=summary(shown),
         by_season={s: _coverage(h) for s, h in sorted(by_season.items())},
+        shown_by_season={s: _coverage(h) for s, h in sorted(shown_by_season.items())},
+        shown_full=_coverage(full) if full else None,
     )
 
 
@@ -184,11 +201,16 @@ def price_test(
     gar: complete seasons only. One price per goal for F and D each, as in production."""
     deals: dict[int, list[tuple[MarketSample, float]]] = defaultdict(list)  # with the min share
     by_signing: dict[int, list[dict]] = defaultdict(list)
+    undated = 0
     for c in contracts:
-        if c["signing_status"] in ("UFA", "RFA"):
+        if c["signing_status"] not in ("UFA", "RFA"):
+            continue
+        if c["signing_date"] is None:
+            undated += 1
+        else:
             by_signing[signing_season(c["signing_date"], c["start_season"])].append(c)
     for s, signed in by_signing.items():
-        if s not in caps:
+        if s not in caps or sum(1 for t in gar if t < s) < MIN_EARLIER_SEASONS:
             continue
         cap, minimum = caps[s]
         rel = reliability_before(gar, s)
@@ -235,6 +257,7 @@ def price_test(
         by_season={
             s: _score([r for (k, _), rs in rows.items() if k == s for r in rs]) for s in seasons
         },
+        undated=undated,
     )
 
 
@@ -262,9 +285,27 @@ def report(intervals: IntervalTest, prices: PriceTest, cap: float | None = None)
                 f"90 % range held {c.within90:6.1%} "
                 f"(under {c.below90:.1%}, over {1 - c.within90 - c.below90:.1%})"
             )
+    if intervals.shown_full:
+        c = intervals.shown_full
+        lines.append(
+            f"   in dollars, without the shortened seasons: n={c.n} "
+            f"90 % range held {c.within90:6.1%} "
+            f"(under {c.below90:.1%}, over {1 - c.within90 - c.below90:.1%})"
+        )
     for s, c in intervals.by_season.items():
-        lines.append(f"     {_name(s)}  n={c.n:<4} 90 % range held {c.within90:6.1%}")
-    lines.append("-- prices: deals priced from earlier signing seasons only")
+        lines.append(
+            f"     {_name(s)}  n={c.n:<4} 90 % range held: season GAR {c.within90:6.1%}   "
+            f"in dollars {intervals.shown_by_season[s].within90:6.1%}"
+        )
+    lines += [
+        "   Tested: the range for one coming season. Not tested: the narrower range during a",
+        "   season, the whole-contract range, goalies, players projected under 300 minutes.",
+    ]
+    lines += [
+        "-- prices: deals priced from earlier signing seasons only",
+        "   Only contracts still in force are on file, so old signings are mostly long deals.",
+        f"   Left out: {prices.undated} deals without a signing date.",
+    ]
     if prices.overall is None:
         lines.append(f"   not enough earlier deals ({MIN_EARLIER_DEALS} per position needed)")
         return "\n".join(lines)

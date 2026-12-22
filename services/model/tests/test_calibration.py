@@ -4,8 +4,10 @@ import random
 from datetime import date
 
 import pytest
-from nhl_model.calibration import interval_coverage, price_test, report
+from nhl_model import calibration
+from nhl_model.calibration import SHORT_SEASONS, interval_coverage, price_test, report
 from nhl_model.gar import COMPONENTS, GarRow
+from nhl_model.valuation import project
 
 SEASONS = [y * 10000 + y + 1 for y in range(2015, 2026)]
 CAPS = {s: (90e6, 0.8e6) for s in [*SEASONS, 20262027]}
@@ -56,8 +58,9 @@ def deals(gar, price: float = 0.006, first: int = 2019, status: str = "UFA"):
 
 def test_ranges_hold_when_the_noise_is_steady():
     t = interval_coverage(league())
-    assert t.seasons == SEASONS[3:]
-    assert t.rate["all"].n == 200 * 8
+    # Widths come from 2018-19 on, as in production, so the first test is 2019-20.
+    assert t.seasons == SEASONS[4:]
+    assert t.rate["all"].n == 200 * 7
     assert t.rate["all"].within90 == pytest.approx(0.90, abs=0.03)
     assert t.rate["all"].within50 == pytest.approx(0.50, abs=0.05)
     # Same ice time every season: the total says the same as the rate.
@@ -102,6 +105,35 @@ def test_coverage_of_a_season_does_not_depend_on_later_seasons():
     assert cut.by_season == {s: c for s, c in full.by_season.items() if s <= 20202021}
 
 
+def test_the_width_for_a_season_does_not_see_its_results(monkeypatch):
+    def widths(gar):
+        seen = {}
+
+        def spy(h, target, rel, sigma, *a, **k):
+            seen[target, h[-1].position_group] = sigma
+            return project(h, target, rel, sigma, *a, **k)
+
+        monkeypatch.setattr(calibration, "project", spy)
+        interval_coverage(gar)
+        return seen
+
+    gar = league()
+    wild = gar | {
+        20232024: [_row(r.player_id, 20232024, r.gar * 9, r.position_group) for r in gar[20232024]]
+    }
+    a, b = widths(gar), widths(wild)
+    assert {k: v for k, v in a.items() if k[0] <= 20232024} == {
+        k: v for k, v in b.items() if k[0] <= 20232024
+    }
+    assert a[20242025, "F"] != b[20242025, "F"]
+
+
+def test_shortened_seasons_are_left_out_of_the_full_season_figure():
+    t = interval_coverage(league())
+    n = sum(c.n for s, c in t.shown_by_season.items() if s not in SHORT_SEASONS)
+    assert t.shown_full.n == n == t.shown["all"].n - 400
+
+
 def test_too_few_seasons_gives_an_empty_test_and_a_readable_report():
     gar = {s: rows for s, rows in league().items() if s <= 20172018}
     t = interval_coverage(gar)
@@ -138,6 +170,53 @@ def test_a_deal_is_priced_from_earlier_signings_only():
     drop = lambda t: {s: x for s, x in t.by_season.items() if s != 20252026}  # noqa: E731
     assert drop(before) == drop(after)
     assert before.by_season[20252026] != after.by_season[20252026]
+
+
+def test_prices_do_not_see_play_from_the_signing_season_on():
+    gar = league()
+    contracts = deals(gar)  # pay is fixed here, only later play changes below
+    s = 20242025
+    later = {
+        t: [_row(r.player_id, t, -r.gar * 5, r.position_group) for r in rows] if t >= s else rows
+        for t, rows in gar.items()
+    }
+    a, b = price_test(gar, contracts, CAPS), price_test(later, contracts, CAPS)
+    assert {t: x for t, x in a.by_season.items() if t <= s} == {
+        t: x for t, x in b.by_season.items() if t <= s
+    }
+    assert a.by_season[20252026] != b.by_season[20252026]
+
+
+def test_the_model_price_includes_what_rfas_sign_for_less():
+    gar = league(noise=0.1)
+    contracts = [
+        c | {"signing_status": "RFA", "cap_hit": c["cap_hit"] - 0.02 * 90e6} if i % 2 else c
+        for i, c in enumerate(deals(gar, price=0.01))
+        if c["cap_hit"] > 0.8e6 + 0.021 * 90e6
+    ]
+    t = price_test(gar, contracts, CAPS)
+    assert t.by_group["F RFA"].mae < 0.005 and t.by_group["F UFA"].mae < 0.005
+
+
+def test_the_baseline_compares_rfas_with_rfas():
+    gar = league()
+    contracts = [
+        c | ({"signing_status": "RFA", "cap_hit": 2e6} if i % 2 else {"cap_hit": 5e6})
+        for i, c in enumerate(deals(gar))
+    ]
+    t = price_test(gar, contracts, CAPS)
+    assert {"F RFA", "F UFA", "D RFA", "D UFA"} == set(t.by_group)
+    assert all(x.mae_baseline == pytest.approx(0) for x in t.by_group.values())
+
+
+def test_undated_deals_are_left_out_and_counted():
+    gar = league()
+    contracts = deals(gar)
+    undated = [c | {"signing_date": None} for c in contracts[:5]]
+    assert price_test(gar, undated + contracts[5:], CAPS).undated == 5
+    assert price_test(gar, contracts + undated, CAPS).overall == (
+        price_test(gar, contracts, CAPS).overall
+    )
 
 
 def test_entry_level_deals_and_unknown_caps_are_left_out():
