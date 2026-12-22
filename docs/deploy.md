@@ -21,7 +21,7 @@ visitor ── HTTPS ── Cloudflare (DNS, cache, DDoS, Access for admin.) ─
 | `deploy/check-env.sh` | Refuses missing or `change-me` secrets and missing certificates |
 | `deploy/deploy.sh` | Build, migrate, start, smoke test; rolls the code back on failure |
 | `deploy/backup.sh` | `pg_dump` to `/var/backups/nhl`, keeps 14 |
-| `deploy/nightly.sh` + `deploy/systemd/` | Nightly backup, ingest and model run at 04:00 Finnish time |
+| `deploy/nightly.sh` + `deploy/systemd/` | Nightly backup, ingest (NHL, season reports, MoneyPuck) and model run at 04:00 Finnish time |
 | `deploy/server-setup.sh` | One-time server setup (Docker, firewall, SSH keys only, auto updates) |
 | `deploy/auto-deploy.sh` + `nhl-autodeploy.timer` | Every 5 min: deploys a new commit on `main` once all its GitHub checks are green; a failed commit is not retried |
 

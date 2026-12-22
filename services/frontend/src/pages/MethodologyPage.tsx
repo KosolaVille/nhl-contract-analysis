@@ -84,15 +84,16 @@ export function MethodologyPage() {
         For every skater whose contract ends this season the model gives two numbers. <em>Deserved</em> is what his
         play is worth: the full-season projection moved along the age curve for each year of a new deal, priced at
         the league's price per goal at next season's cap (official, then +5% a year), with no RFA discount. The model
-        works out the average annual value for every term from one to eight years (never above the maximum contract,
-        20% of the first season's cap) and suggests the longest term whose last year is still worth at least three
-        quarters of the average, measured as a share of each season's cap, and that ends by the season he plays at 37.
+        works out the average annual value for every term from one to seven years, the longest a team can re-sign its
+        own player for since September 2026 (six with a new team), never above the maximum contract (20% of the first
+        season's cap). It suggests the longest term whose last year is still worth at least three quarters of the
+        average, measured as a share of each season's cap, and that ends by the season he plays at 37.
       </p>
       <p>
         <em>Likely</em> is what the market will probably pay. It takes the ten signed UFA or RFA deals (matching his
         status and position) closest to him in age at signing, points per 82 games, ice time per game, and offensive
         and defensive GAR per 60 over the three seasons before the deal. Closer deals count more. Their share of the cap
-        is scaled to next season's cap, and the term is their weighted median. Points are part of the match because
+        is scaled to next season's cap, and the term is their weighted median, at most seven years. Points are part of the match because
         teams pay for points more than for GAR. The difference between the two is what the market is likely to over- or
         underpay; for an RFA a positive difference is the RFA discount.
       </p>

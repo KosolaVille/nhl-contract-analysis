@@ -575,7 +575,7 @@ def _next_contracts(
                 if test.term_by_age
                 else None
             )
-            lk = likely(nb, new_cap, by_age)
+            lk = likely(nb, new_cap, by_age, max_term=MAX_TERM)
         ext = extended.get(pid)
         out.append(
             NextContract(

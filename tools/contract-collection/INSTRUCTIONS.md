@@ -17,7 +17,10 @@ Follow the exact JSON format of tools/contract-collection/example_MIN.json (read
 ## The contract to record
 The player's contract that covers the 2026-27 season (season_id 20262027), i.e. the one
 in force now. If a player signed an extension that starts in 2027-28 or later, record
-the CURRENT (2026-27) contract only, and mention the extension in clause_notes.
+the CURRENT (2026-27) contract in the team file, and add the extension as its own record in
+data/contracts/EXT_<first season>.json (e.g. EXT_20272028.json; same format and rules, all teams
+in one file). An extension left only in clause_notes never reaches the site: the player stays on
+the free-agent list and next season's cap space reads too high.
 For a player acquired by trade, record the original contract with the original
 signing_team_abbrev, and put the trade and any retained salary in clause_notes.
 

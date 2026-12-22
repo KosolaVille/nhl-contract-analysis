@@ -4,6 +4,7 @@ import pytest
 from nhl_model.gar import COMPONENTS, GarRow
 from nhl_model.next_contract import (
     LAST_YEAR_SHARE,
+    MAX_TERM,
     Deal,
     Platform,
     SeasonLine,
@@ -21,7 +22,7 @@ from nhl_model.pipeline import run
 from nhl_model.valuation import Market
 
 MARKET = Market(price_pct=0.01, rfa_discount_pct=-0.01, n=100)
-PATH = [(20272028 + k * 10001, 100e6, 1e6) for k in range(8)]
+PATH = [(20272028 + k * 10001, 100e6, 1e6) for k in range(MAX_TERM)]
 
 
 def deal(cid, pid, age, ppg, pct, term=3, status="UFA", pos="F"):
@@ -66,7 +67,7 @@ def test_deserved_flat_player_takes_the_longest_term():
     )
     # 1 M$ minimum + 1 % of 100 M$ per goal x 10 goals = 11 M$ every year.
     assert d.years[0].value == pytest.approx(11e6)
-    assert d.best_term == 8
+    assert d.best_term == MAX_TERM == 7
     assert d.aav == pytest.approx(11e6)
 
 
@@ -85,7 +86,7 @@ def test_deserved_declining_player_stops_before_the_dead_years():
     )
     assert d.years[0].gar == pytest.approx(5.0)
     assert d.years[1].gar == pytest.approx(0.0)
-    assert d.best_term < 8
+    assert d.best_term < MAX_TERM
     last = d.years[d.best_term - 1].value
     assert last >= LAST_YEAR_SHARE * d.aav_by_term[d.best_term]
     nxt = d.best_term + 1
@@ -115,6 +116,14 @@ def test_likely_weights_nearer_deals_more_and_scales_to_the_new_cap():
     assert lk.aav == pytest.approx(lk.cap_pct * 113.5e6)
     assert lk.term == 5
     assert likely([], 1.0) is None
+
+
+def test_likely_term_is_held_to_the_current_cba_limit():
+    # Comparables signed for 8 years under the old rules.
+    deals = [deal(i, i, 27, 60, 0.10, term=8) for i in (1, 2, 3)]
+    nb = nearest(deals, "F", "UFA", 27, Platform(200, 60, 18.0, 0.5, 0.1), scales(deals))
+    assert likely(nb, 113.5e6).term == 8
+    assert likely(nb, 113.5e6, max_term=MAX_TERM).term == 7
 
 
 def test_weighted_median():
@@ -204,7 +213,7 @@ def test_run_predicts_next_contracts_for_expiring_deals():
 
 
 def test_deserved_aav_never_exceeds_the_max_contract_of_the_first_season():
-    growing = [(20272028 + k * 10001, 100e6 * 1.05**k, 1e6) for k in range(8)]
+    growing = [(20272028 + k * 10001, 100e6 * 1.05**k, 1e6) for k in range(MAX_TERM)]
     d = deserved(
         gar=40.0,
         toi_sec=72_000,
@@ -233,7 +242,7 @@ def test_deserved_term_ends_by_the_max_end_age():
 
     assert flat(33).best_term == 4  # ages 34, 35, 36, 37
     assert flat(38).best_term == 1  # a one-year deal is always possible
-    assert flat(25).best_term == 8
+    assert flat(25).best_term == MAX_TERM
 
 
 def test_loo_prefers_the_age_weighted_term_when_term_follows_age():

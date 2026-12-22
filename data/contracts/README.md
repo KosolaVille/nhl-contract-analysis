@@ -4,6 +4,9 @@ Agent-collected contract records, one file per team and season (`MIN_20262027.js
 Each record is a proposal: `nhl-contracts import <file>` puts it in the approval queue,
 and only an approver turns it into a contract (docs/decisions/0003).
 
+`EXT_<season>.json` holds extensions already signed that start in that season, for all teams.
+A player can then have two records: the contract in force and the extension after it.
+
 ## How they are collected
 
 - Sources: team press releases (NHL.com team sites), NHL.com, and news outlets
