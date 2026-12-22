@@ -7,6 +7,7 @@ import { money, num, signedMoney } from "../format";
 type FaStatus = "UFA" | "RFA";
 type Order = "deserved" | "likely" | "gap" | "overpay";
 const SIZES = [25, 50, 100];
+const FEW_GAMES = 50; // a goalie with fewer: the list says so next to his name
 const ORDERS: { id: Order; label: string }[] = [
   { id: "deserved", label: "Deserved AAV" },
   { id: "likely", label: "Likely AAV" },
@@ -20,7 +21,7 @@ export function FreeAgentsPage() {
   const status: FaStatus = params.get("status") === "RFA" ? "RFA" : "UFA";
   const order = (ORDERS.find((o) => o.id === params.get("order"))?.id ?? "deserved") as Order;
   const size = SIZES.includes(Number(params.get("top"))) ? Number(params.get("top")) : 25;
-  const position = ["F", "D"].includes(params.get("pos") ?? "") ? (params.get("pos") as string) : "";
+  const position = ["F", "D", "G"].includes(params.get("pos") ?? "") ? (params.get("pos") as string) : "";
   const set = (key: string, value: string, fallback: string) =>
     setParams(
       (prev) => {
@@ -38,13 +39,15 @@ export function FreeAgentsPage() {
   const year = model.data ? Math.floor(model.data.season_id / 10000) + 1 : null;
   const likelyShown = rows.data?.some((r) => r.likely_aav !== null) ?? false;
 
+  const goalies = rows.data?.some((r) => r.position_group === "G") ?? false;
+
   return (
     <>
       <header className="page-head">
         <p className="eyebrow">Next contracts</p>
         <h1>Free agents{year ? ` ${year}` : ""}</h1>
         <p className="muted">
-          Every skater whose contract ends this season: the deal his play deserves, and the deal players like him have
+          Every player whose contract ends this season: the deal his play deserves, and the deal players like him have
           signed. Players who have already extended are left out.
         </p>
       </header>
@@ -68,9 +71,10 @@ export function FreeAgentsPage() {
               {SIZES.map((n) => <option key={n} value={n}>Top {n}</option>)}
             </select>
             <select value={position} onChange={(e) => set("pos", e.target.value, "")} aria-label="Position">
-              <option value="">All skaters</option>
+              <option value="">All positions</option>
               <option value="F">Forwards</option>
               <option value="D">Defense</option>
+              <option value="G">Goalies</option>
             </select>
           </div>
         </div>
@@ -101,6 +105,11 @@ export function FreeAgentsPage() {
                         <Avatar url={r.headshot_url} first={r.first_name} last={r.last_name} />
                         <span>{r.first_name} {r.last_name}</span>
                       </Link>
+                      {r.nhl_games !== null && r.nhl_games < FEW_GAMES && (
+                        <span className="tag" title="Very little NHL data behind this goalie's numbers">
+                          {r.nhl_games} NHL {r.nhl_games === 1 ? "game" : "games"}
+                        </span>
+                      )}
                     </td>
                     <td className="hide-sm">{r.position}</td>
                     <td><TeamCellLink abbrev={r.team_abbrev} /></td>
@@ -120,7 +129,9 @@ export function FreeAgentsPage() {
           term where the last year still earns its keep. Likely: the ten most similar signed {status} deals by age, points,
           ice time and playing style, scaled to next season's cap.
           {!likelyShown && rows.data && rows.data.length > 0 && " The likely column appears once it beats the market model in testing."}{" "}
-          A positive gap means the market likely pays less than the player is worth. <Link to="/methodology#next-contract">How it works</Link>
+          A positive gap means the market likely pays less than the player is worth.
+          {goalies && " Goalies are priced differently, because their results swing far more from season to season: treat their numbers as rough."}{" "}
+          <Link to="/methodology#next-contract">How it works</Link>
         </p>
       </section>
     </>

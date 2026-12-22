@@ -53,7 +53,13 @@ docker compose --profile tools run --rm -v /path/to/history:/history:ro model nh
 `goalie-study` only reads and prints: goalies by age, season-to-season swing, how much data a
 verdict needs, and next contracts for goalies. `/history` holds MoneyPuck's older
 `goalies.csv` files as `mp_goalies_YYYY.csv` (2008-2014) and `births.csv` (player_id, name,
-birth_date) for retired goalies.
+birth_date) for retired goalies. It never writes the database.
+
+`nhl-model value` puts goalies on the upcoming free agents list with the fade in
+`services/model/src/nhl_model/goalie_fade.json`, because the database lacks those older seasons and
+birth dates. Refit it once a year, when a season is complete, with
+`goalie-study --history /history --save-fade /history/goalie_fade.json`, and commit the file. Until
+then the latest fit in the file is used.
 
 Details: [model-gar.md](model-gar.md).
 

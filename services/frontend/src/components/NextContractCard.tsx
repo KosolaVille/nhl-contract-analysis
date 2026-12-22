@@ -28,6 +28,7 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
   const best = n.deserved_term;
   const maxAav = Math.max(...n.deserved_by_term.map((t) => Number(t.aav)), 1);
   const gap = n.gap === null ? null : Number(n.gap);
+  const goalie = n.goalie_basis;
   return (
     <section className="card next-contract">
       <div className="card-head">
@@ -50,7 +51,9 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
           <span className="next-label" title="What his projected play is worth, aging curve included, at the price the league pays per goal">Deserved</span>
           <span className="next-aav">{money(n.deserved_aav)}</span>
           <span className="next-term">× {years(best)}</span>
-          <span className="muted small">Projected play, aging curve, no RFA discount</span>
+          <span className="muted small">
+            {goalie ? `Roughly ${money(goalie.low)} to ${money(goalie.high)}` : "Projected play, aging curve, no RFA discount"}
+          </span>
         </div>
         <div className={`next-box likely ${n.likely_status !== "public" ? "pending" : ""}`}>
           <span className="next-label" title="What signed players of a similar age, status and production got, scaled to next season's cap">Likely</span>
@@ -58,7 +61,9 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
             <>
               <span className="next-aav">{money(n.likely_aav)}</span>
               <span className="next-term">× {years(n.likely_term)}</span>
-              <span className="muted small">From the {n.n_comparables} most similar signed deals</span>
+              <span className="muted small">
+                {goalie ? "From signed goalie deals: workload, level and age" : `From the ${n.n_comparables} most similar signed deals`}
+              </span>
             </>
           ) : (
             <>
@@ -77,6 +82,14 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
         </p>
       )}
 
+      {goalie && (
+        <p className="muted small">
+          Based on {goalie.games} NHL {goalie.games === 1 ? "game" : "games"} over this season and the last three. Only about{" "}
+          {Math.round(goalie.signal * 100)}% of what a goalie shows in that many games is skill that lasts; the rest is
+          luck, so his results count that much. About half of goalies like him end up worth something inside the range above.
+        </p>
+      )}
+
       <h3 className="next-sub">Deserved AAV by term</h3>
       <ol className="term-bars" aria-label="Deserved average annual value for each contract length">
         {n.deserved_by_term.map((t) => (
@@ -88,7 +101,9 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
         ))}
       </ol>
       <p className="muted small">
-        Highlighted: the longest term whose last year is still worth at least three quarters of the average (as a share of the cap), ending by age 37.
+        {goalie
+          ? "Highlighted: the longest term the model would offer. Goalies get at most three years, or five if they are under 27 and better than average, because a goalie's level today says little about him after that."
+          : "Highlighted: the longest term whose last year is still worth at least three quarters of the average (as a share of the cap), ending by age 37."}
       </p>
 
       {n.comparables.length > 0 && (

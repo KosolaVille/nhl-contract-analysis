@@ -545,17 +545,20 @@ def player_value(conn: Conn, player_id: int, season_id: int | None = None):
     }
 
 
+# Likely, for the positions whose likely contract is shown; hidden ones sort last.
+SHOWN_LIKELY = "CASE WHEN n.position_group = ANY(%(shown)s) THEN n.likely_aav END"
 NEXT_ORDER = {
     "deserved": "n.deserved_aav DESC",
-    "likely": "n.likely_aav DESC NULLS LAST",
-    "gap": "(n.deserved_aav - n.likely_aav) DESC NULLS LAST",
-    "overpay": "(n.deserved_aav - n.likely_aav) ASC NULLS LAST",
+    "likely": f"{SHOWN_LIKELY} DESC NULLS LAST",
+    "gap": f"(n.deserved_aav - {SHOWN_LIKELY}) DESC NULLS LAST",
+    "overpay": f"(n.deserved_aav - {SHOWN_LIKELY}) ASC NULLS LAST",
 }
 NEXT_COLS = """
     n.player_id, p.first_name, p.last_name, p.position, n.position_group,
     trim(p.current_team_abbrev) AS team_abbrev, p.headshot_url, n.fa_status, n.age,
     c.cap_hit AS current_cap_hit, n.deserved_aav, n.deserved_term, n.likely_aav,
-    n.likely_term, n.likely_cap_pct, n.extension IS NOT NULL AS extended
+    n.likely_term, n.likely_cap_pct, n.extension IS NOT NULL AS extended,
+    (n.goalie_basis ->> 'games')::int AS nhl_games
 """
 
 
@@ -563,6 +566,17 @@ def _next_test(conn: psycopg.Connection, season_id: int) -> dict | None:
     return conn.execute(
         "SELECT * FROM model.next_contract_test WHERE season_id = %s", (season_id,)
     ).fetchone()
+
+
+def _likely_shown(conn: psycopg.Connection, season_id: int) -> set[str]:
+    """Position groups whose likely contract passed its test. Goalies have their own."""
+    test = _next_test(conn, season_id)
+    goalies = conn.execute(
+        "SELECT passed FROM model.next_contract_goalie_test WHERE season_id = %s", (season_id,)
+    ).fetchone()
+    return ({"F", "D"} if test and test["passed"] else set()) | (
+        {"G"} if goalies and goalies["passed"] else set()
+    )
 
 
 def _next_season_id(conn: psycopg.Connection, season_id: int | None) -> int | None:
@@ -587,19 +601,18 @@ def next_contracts(
     conn: Conn,
     season_id: int | None = None,
     status: str | None = Query(None, pattern="^(RFA|UFA)$"),
-    position: str | None = Query(None, pattern="^(F|D)$"),
+    position: str | None = Query(None, pattern="^(F|D|G)$"),
     order: str = Query("deserved", pattern="^(deserved|likely|gap|overpay)$"),
     limit: int = Query(25, ge=1, le=200),
     experimental: bool = False,
 ):
     """Upcoming RFAs and UFAs: the contract each deserves and the one he will likely get.
     Players already extended are left out (Q8). The likely contract is shown only after
-    the comparables beat the market fit in the leave-one-out test, unless experimental."""
+    it beats simpler guesses in the leave-one-out test, unless experimental."""
     season_id = _next_season_id(conn, season_id)
     if season_id is None:
         return []
-    test = _next_test(conn, season_id)
-    show = experimental or bool(test and test["passed"])
+    shown = {"F", "D", "G"} if experimental else _likely_shown(conn, season_id)
     sql = f"""
         SELECT {NEXT_COLS}
           FROM model.next_contract n
@@ -607,17 +620,18 @@ def next_contracts(
           JOIN contracts.contract c USING (contract_id)
          WHERE n.season_id = %(season_id)s AND n.extension IS NULL
     """
-    params: dict = {"season_id": season_id, "limit": limit}
+    params: dict = {"season_id": season_id, "limit": limit, "shown": sorted(shown)}
     if status:
         sql += " AND n.fa_status = %(status)s"
         params["status"] = status
     if position:
         sql += " AND n.position_group = %(position)s"
         params["position"] = position
-    if order in ("likely", "gap", "overpay") and not show:
+    if not shown:
         order = "deserved"
-    sql += f" ORDER BY {NEXT_ORDER[order]}, n.player_id LIMIT %(limit)s"
-    return [_likely(r, show) for r in conn.execute(sql, params).fetchall()]
+    sql += f" ORDER BY {NEXT_ORDER[order]}, n.deserved_aav DESC, n.player_id LIMIT %(limit)s"
+    rows = conn.execute(sql, params).fetchall()
+    return [_likely(r, r["position_group"] in shown) for r in rows]
 
 
 @router.get("/next-contracts/test", response_model=schemas.NextContractTest | None, tags=["model"])
@@ -644,7 +658,7 @@ def player_next_contract(
     row = conn.execute(
         f"""
         SELECT {NEXT_COLS}, n.season_id, n.deserved_by_term, n.deserved_years, n.comparables,
-               n.n_comparables, n.extension
+               n.n_comparables, n.extension, n.goalie_basis
           FROM model.next_contract n
           JOIN core.player p USING (player_id)
           JOIN contracts.contract c USING (contract_id)
@@ -654,8 +668,7 @@ def player_next_contract(
     ).fetchone()
     if row is None:
         return None
-    test = _next_test(conn, season_id)
-    passed = bool(test and test["passed"])
+    passed = row["position_group"] in _likely_shown(conn, season_id)
     out = _likely(row, passed or experimental)
     if row["likely_aav"] is None:
         out["likely_status"] = "none"

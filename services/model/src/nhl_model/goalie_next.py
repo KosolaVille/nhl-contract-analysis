@@ -1,7 +1,8 @@
 """Next contract for goalies: who, how much, how long. Pure functions, experimental.
 
-Printed by `nhl-model goalie-study` only; nothing is saved and the site's values do not
-change (Ville, 2026-12-22: no model changes without his OK).
+Used for the upcoming free agents list (goalie_list.py) and printed by `nhl-model
+goalie-study`. The saved contract values do not use it (Ville, 2026-12-22: goalies on the
+list yes, no other model changes without his OK).
 
 The saved goalie projection is flat: the same level and the same workload every year. Here
 both fade, by what actually happened to goalies since 2008-09:
@@ -173,7 +174,7 @@ def outcomes(
     age_of: Callable[[int, int], float | None],
     prior_for: Callable[[int], Prior],
     targets: list[int],
-    horizon: int = MAX_TERM,
+    horizon: int = MAX_TERM + 1,  # the longest deal, starting a year on
 ) -> list[Outcome]:
     team = {sid: team_xg(rows) for sid, rows in seasons.items()}
     by = {(r.player_id, sid): r for sid, rows in seasons.items() for r in rows}
@@ -455,6 +456,11 @@ class DealTest:
     mae_mean: float  # everyone gets the average of his status
     mae_term: float
     mae_term_mean: float
+
+    @property
+    def passed(self) -> bool:
+        """The market guess is worth showing: closer than both simpler guesses."""
+        return self.mae_fit < min(self.mae_price, self.mae_mean)
 
 
 def test_deals(deals: list[GoalieDeal], floor: float) -> DealTest | None:

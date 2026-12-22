@@ -270,6 +270,14 @@ export interface NextContractRow {
   likely_term: number | null;
   gap: string | null; // deserved - likely
   extended: boolean;
+  nhl_games: number | null; // goalies only: games the numbers stand on
+}
+/** How much a goalie's numbers stand on; about half of such goalies end up between low and high. */
+export interface GoalieBasis {
+  games: number;
+  signal: number; // share of his results that is likely skill, not luck
+  low: string;
+  high: string;
 }
 export interface NextContractComparable {
   player_id: number;
@@ -295,6 +303,7 @@ export interface PlayerNextContract extends NextContractRow {
   comparables: NextContractComparable[];
   n_comparables: number;
   extension: { contract_id: number; cap_hit: string; term: number; cap_pct: number } | null;
+  goalie_basis: GoalieBasis | null;
 }
 
 /** Regular-season NHL totals: skaters fill the skater fields, goalies the goalie fields. */

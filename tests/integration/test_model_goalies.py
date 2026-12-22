@@ -12,11 +12,13 @@ from fastapi.testclient import TestClient
 from nhl_model.goalies import DANGERS
 from nhl_model.pipeline import run_goalies
 from nhl_model.repository import (
+    load_birth_dates,
     load_caps,
     load_contracts,
     load_goalie_players,
     load_goalie_seasons,
     save_goalie_test,
+    save_next_contracts,
     save_values,
 )
 from nhl_model.valuation import Market
@@ -132,12 +134,8 @@ def test_goalie_values_list(client):
     assert pytest.goalie_run.skipped == 1
 
 
-def test_goalie_study_reads_only(make_database, monkeypatch, capsys, tmp_path):
-    """The command prints the study from the database plus files, and writes nothing."""
-    from nhl_core.config import get_settings
-    from nhl_model import cli, goalie_study
-
-    monkeypatch.setattr(goalie_study, "N_BOOT", 50)
+def _goalie_database(make_database) -> str:
+    """96 goalies with ten seasons; 31 of them on deals that end after 2026-27."""
     url = make_database()
     with psycopg.connect(url) as conn:
         conn.execute(
@@ -165,6 +163,16 @@ def test_goalie_study_reads_only(make_database, monkeypatch, capsys, tmp_path):
                        '{}')""",
             list(_rows(random.Random(7), 0.08)),
         )
+    return url
+
+
+def test_goalie_study_reads_only(make_database, monkeypatch, capsys, tmp_path):
+    """The command prints the study from the database plus files, and writes nothing."""
+    from nhl_core.config import get_settings
+    from nhl_model import cli, goalie_list, goalie_study
+
+    monkeypatch.setattr(goalie_study, "N_BOOT", 50)
+    url = _goalie_database(make_database)
     head = "playerId,season,name,team,situation,games_played,icetime," + ",".join(
         f"{d}Danger{k}" for k in ("xGoals", "Goals") for d in ("low", "medium", "high")
     )
@@ -176,11 +184,77 @@ def test_goalie_study_reads_only(make_database, monkeypatch, capsys, tmp_path):
     monkeypatch.setenv("DATABASE_URL", url)
     get_settings.cache_clear()
     monkeypatch.setattr(sys, "argv", ["nhl-model"])
-    cli.main(["goalie-study", "--history", str(tmp_path)])
+    fade = tmp_path / "fade.json"
+    cli.main(["goalie-study", "--history", str(tmp_path), "--save-fade", str(fade)])
     get_settings.cache_clear()
     out = capsys.readouterr().out
     assert "20142015..20252026, 65 goalies, age unknown 0" in out
     assert "contract ends after 20262027 (31)" in out
+    assert max(goalie_list.load_study(fade).before) == 20262027
     with psycopg.connect(url) as conn:
         assert conn.execute("SELECT count(*) FROM model.goalie_test").fetchone()[0] == 0
         assert conn.execute("SELECT count(*) FROM model.contract_value").fetchone()[0] == 0
+
+
+def test_goalies_on_the_free_agents_list(make_database, reader_url_for, monkeypatch, tmp_path):
+    """The model's goalie rows are saved with the skaters' and served by the API."""
+    from nhl_core.config import get_settings
+    from nhl_model import cli, goalie_list, goalie_next
+    from nhl_model.features import age_on
+
+    url = _goalie_database(make_database)
+    with psycopg.connect(url, row_factory=dict_row) as conn:
+        conn.execute(
+            """INSERT INTO contracts.contract (player_id, signing_date, start_season,
+                   length_years, cap_hit, signing_status, approved_by)
+               VALUES (103, '2026-10-01', 20272028, 4, 4000000, 'UFA', 'ville')"""
+        )
+        births = load_birth_dates(conn)
+        study, _, _ = goalie_list.fit_study(
+            goalie_next.centred(load_goalie_seasons(conn)),
+            lambda pid, sid: age_on(births.get(pid), sid),
+        )
+        path = tmp_path / "fade.json"
+        path.write_text(goalie_list.dump_study(study))
+        saved = goalie_list.load_study(path)
+        monkeypatch.setattr(goalie_list, "load_study", lambda: saved)
+        got = cli._goalie_next(conn, 20262027, load_caps(conn), None)
+        assert got.test.passed
+        assert save_next_contracts(conn, 20262027, [], None, got) == 31
+
+    monkeypatch.setenv("READONLY_DATABASE_URL", reader_url_for(url))
+    get_settings.cache_clear()
+    from nhl_api.main import app
+
+    with TestClient(app) as c:
+
+        def rows(**params):
+            return c.get("/api/v1/next-contracts", params={"limit": 100, **params}).json()
+
+        goalies = rows(position="G", order="likely")
+        assert len(goalies) == 30 and 103 not in {r["player_id"] for r in goalies}
+        assert all(r["position"] == "G" and r["nhl_games"] == 150 for r in goalies)
+        likely = [float(r["likely_aav"]) for r in goalies]
+        assert likely == sorted(likely, reverse=True)
+        assert rows(position="F") == []
+
+        card = c.get("/api/v1/players/100/next-contract").json()
+        assert card["likely_status"] == "public" and card["comparables"] == []
+        b = card["goalie_basis"]
+        assert float(b["low"]) <= float(card["deserved_aav"]) <= float(b["high"])
+        assert c.get("/api/v1/players/103/next-contract").json()["extended"]
+
+        # A failed test hides the market guess, and only that.
+        with psycopg.connect(url) as conn:
+            conn.execute("UPDATE model.next_contract_goalie_test SET passed = false")
+        hidden = rows(position="G", order="gap")
+        assert len(hidden) == 30 and all(r["likely_aav"] is None for r in hidden)
+        assert rows(position="G", experimental=True)[0]["likely_aav"] is not None
+
+        # A run without goalies takes them, and their test, off the list.
+        with psycopg.connect(url, row_factory=dict_row) as conn:
+            save_next_contracts(conn, 20262027, [], None)
+            gone = conn.execute("SELECT count(*) AS n FROM model.next_contract_goalie_test")
+            assert gone.fetchone()["n"] == 0
+        assert rows() == []
+    get_settings.cache_clear()
