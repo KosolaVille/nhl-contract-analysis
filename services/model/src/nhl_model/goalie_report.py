@@ -16,7 +16,7 @@ from nhl_model import goalie_next as gn
 from nhl_model import goalie_study as gs
 from nhl_model.breakeven import cap_path, next_season
 from nhl_model.features import age_on
-from nhl_model.goalies import DANGERS, GoalieBySeason, GoalieSeason, fit_shrinkage
+from nhl_model.goalies import DANGERS, GoalieBySeason, GoalieSeason
 from nhl_model.next_contract import MAX_TERM, fa_status
 from nhl_model.pipeline import GoalieRun
 from nhl_model.valuation import signing_season
@@ -24,7 +24,6 @@ from nhl_model.valuation import signing_season
 COLUMNS = {"low_danger": "lowDanger", "medium_danger": "mediumDanger", "high_danger": "highDanger"}
 TRUST = (0.5, 0.7)
 FIRST_TEST = 20142015  # targets from 2011-12: three seasons of outcomes before the first test
-K_MULT = 1.0  # the prior as estimated: a multiplier picked by backtest would look ahead
 
 
 def read_history(folder: Path) -> tuple[GoalieBySeason, dict[int, date], dict[int, str]]:
@@ -209,8 +208,8 @@ def print_next(
     seasons = gn.centred(seasons)
     current = gn.centred({target: current})[target] if current else []
     targets = [s for s in sorted(seasons) if sum(p < s for p in seasons) >= 3]
-    shrink = gn.shrinkage_before(seasons, K_MULT)
-    rows = gn.outcomes(seasons, age_of, shrink, targets)
+    prior_before = gn.prior_before(seasons)
+    rows = gn.outcomes(seasons, age_of, prior_before, targets)
     fade = gn.fit_fade(rows)
     team = {sid: gn.team_xg(rs) for sid, rs in seasons.items()}
     recent = [team[s] for s in sorted(team)[-3:]]
@@ -237,7 +236,7 @@ def print_next(
             f" | sd {t.sd:.1f}"
         )
 
-    sh = fit_shrinkage(seasons, K_MULT)
+    prior = gn.make_prior(seasons)
     fades: dict[int, gn.Fade] = {}
     every = seasons | ({target: current} if current else {})
     team_all = {sid: gn.team_xg(rs) for sid, rs in every.items()}
@@ -247,7 +246,7 @@ def print_next(
         age = age_of(pid, s)
         if c["signing_status"] not in ("UFA", "RFA") or s not in caps or age is None:
             continue
-        p = gn.level({k: v for k, v in seasons.items() if k < s}, pid, s, shrink(s), team_all)
+        p = gn.level({k: v for k, v in seasons.items() if k < s}, pid, s, prior_before(s), team_all)
         if p is None:
             continue
         cap, low = caps[s]
@@ -300,7 +299,7 @@ def print_next(
     for c in ending:
         pid = c["player_id"]
         born = births.get(pid)
-        p = gn.level(every, pid, ref, sh, team_all, progress if start else 0.0)
+        p = gn.level(every, pid, ref, prior, team_all, progress if start else 0.0)
         if p is None:
             out.append((0.0, f"  {names.get(pid, pid)} | no NHL seasons to judge from"))
             continue

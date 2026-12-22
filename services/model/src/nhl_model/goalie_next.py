@@ -25,6 +25,10 @@ Likely: least squares on the signed goalie deals (workload, level, age, RFA), te
 leaving each player out. What a deal looked like when signed (level, faded goals) uses only
 seasons before the signing.
 
+The level is shrunk toward the league by the study's own measure of lasting talent (the
+covariance of a goalie's consecutive seasons), on all shots together. The saved valuation
+shrinks each danger level by itself, which on centred seasons left almost nothing of it.
+
 Expected goals are first centred season by season (centred), so a season in which the xG
 model ran hot or cold for the whole league does not count for or against a goalie.
 """
@@ -38,13 +42,13 @@ from statistics import fmean
 import numpy as np
 
 from nhl_model.features import SEASON_WEIGHTS, previous_seasons
+from nhl_model.goalie_study import covariance, lines, pairs, reliability
 from nhl_model.goalies import (
     DANGERS,
     GoalieBySeason,
     GoalieSeason,
     Shrinkage,
     fit_shrinkage,
-    shrunk_rates,
 )
 from nhl_model.next_contract import LAST_YEAR_SHARE, MAX_END_AGE, MAX_TERM
 from nhl_model.valuation import MAX_CONTRACT_SHARE, Market, MarketSample, dollars, fit_market
@@ -60,6 +64,12 @@ MIN_DEALS = 15  # goalies with a priced deal; fewer -> no prices shown
 YOUNG_AGE = 27  # in the first season of the new deal
 YOUNG_TERM = 5
 MAX_SLOPE = 2.0  # over 1: the projection was shrunk too hard; bounded, since slopes are noisy
+
+
+@dataclass(frozen=True)
+class Prior:
+    sh: Shrinkage  # league and replacement rates
+    lasting: float  # variance of the talent that carries over to the next season
 
 
 @dataclass(frozen=True)
@@ -97,12 +107,12 @@ def level(
     seasons: GoalieBySeason,
     player_id: int,
     target: int,
-    sh: Shrinkage,
+    prior: Prior,
     team: dict[int, float],
     progress: float = 0.0,
 ) -> Level | None:
     """progress > 0: target is under way and its rows count like a fourth season."""
-    used, cur = [], None
+    used, cur, sh = [], None, prior.sh
     for w, sid in zip(SEASON_WEIGHTS, previous_seasons(target), strict=True):
         for r in seasons.get(sid, []):
             if r.player_id == player_id and r.toi_sec > 0:
@@ -126,14 +136,15 @@ def level(
         # team[target] holds the part-season's expected goals, so this is a share already.
         now = sum(cur.xg.values()) / team[target]
         share = now if not used else (1 - progress) * share + progress * now
-    rates = shrunk_rates(used, sh, cur, now_w)
     league = sum(sh.mean[d] * mix[d] for d in DANGERS) / tot
     repl = sum(sh.replacement[d] * mix[d] for d in DANGERS) / tot
     raw = sum(w * r.gsax(d) for w, r in every for d in DANGERS) / tot
+    # Evidence in units of the heaviest season, as in goalies.shrunk_rates.
+    evidence = tot / max(w for w, _ in every)
     return Level(
         player_id,
         share,
-        sum(rates[d] * mix[d] for d in DANGERS) / tot - league,
+        (raw - league) * reliability(evidence, prior.lasting),
         raw - league,
         league - repl,
         sum(sum(r.xg.values()) for _, r in every),
@@ -160,7 +171,7 @@ class Outcome:
 def outcomes(
     seasons: GoalieBySeason,
     age_of: Callable[[int, int], float | None],
-    sh_for: Callable[[int], Shrinkage],
+    prior_for: Callable[[int], Prior],
     targets: list[int],
     horizon: int = MAX_TERM,
 ) -> list[Outcome]:
@@ -173,13 +184,13 @@ def outcomes(
     last = max(seasons)
     out = []
     for t in targets:
-        sh = sh_for(t)
+        prior = prior_for(t)
         pids = {r.player_id for sid in previous_seasons(t) for r in seasons.get(sid, [])}
         for pid in sorted(pids):
             # Last played two or three years ago = already out; not a goalie to sign.
             if (pid, previous_seasons(t)[0]) not in by:
                 continue
-            p = level(seasons, pid, t, sh, team)
+            p = level(seasons, pid, t, prior, team)
             if p is None or p.share < MIN_SHARE:
                 continue
             for h in range(horizon):
@@ -472,12 +483,18 @@ def test_deals(deals: list[GoalieDeal], floor: float) -> DealTest | None:
 test_deals.__test__ = False
 
 
-def shrinkage_before(seasons: GoalieBySeason, k_mult: float) -> Callable[[int], Shrinkage]:
-    cache: dict[int, Shrinkage] = {}
+def make_prior(seasons: GoalieBySeason) -> Prior:
+    pairs_ = pairs(lines(seasons, lambda pid, sid: None))
+    return Prior(fit_shrinkage(seasons), max(covariance(pairs_) or 0.0, 0.0))
 
-    def get(target: int) -> Shrinkage:
+
+def prior_before(seasons: GoalieBySeason) -> Callable[[int], Prior]:
+    """The prior as it stood before a season: fitted on earlier seasons only."""
+    cache: dict[int, Prior] = {}
+
+    def get(target: int) -> Prior:
         if target not in cache:
-            cache[target] = fit_shrinkage({s: r for s, r in seasons.items() if s < target}, k_mult)
+            cache[target] = make_prior({s: r for s, r in seasons.items() if s < target})
         return cache[target]
 
     return get

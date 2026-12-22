@@ -65,9 +65,7 @@ def _age(births):
 @pytest.fixture(scope="module")
 def rows(league):
     seasons, births = league
-    return gn.outcomes(
-        seasons, _age(births), gn.shrinkage_before(seasons, 1.0), sorted(seasons)[3:]
-    )
+    return gn.outcomes(seasons, _age(births), gn.prior_before(seasons), sorted(seasons)[3:])
 
 
 def test_gone_goalies_count_as_zero_workload(rows):
