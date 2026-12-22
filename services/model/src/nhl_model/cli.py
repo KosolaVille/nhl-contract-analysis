@@ -11,11 +11,12 @@ import os
 import subprocess
 import sys
 from dataclasses import asdict
+from pathlib import Path
 
 from nhl_core.config import get_settings
 from nhl_core.db import connect
 
-from nhl_model import rapm
+from nhl_model import goalie_report, rapm
 from nhl_model.aging import candidates
 from nhl_model.backtest import (
     compare,
@@ -69,6 +70,7 @@ from nhl_model.repository import (
     save_values,
     season_progress,
 )
+from nhl_model.valuation import Market
 
 # Defencemen Ville watches when the D price is compared (2026-12-10).
 WATCH_D = (
@@ -179,6 +181,30 @@ def _run_eval(conn, season: int, params: dict, save: bool = True) -> None:
     print(report(now, last_eval(conn, season, baseline=True)))
     if save:
         save_eval(conn, season, now, params, _git_sha())
+
+
+def _goalie_study(conn, season: int, folder: Path | None) -> None:
+    db, contracts, caps = load_goalie_seasons(conn), load_contracts(conn), load_caps(conn)
+    if not db:
+        print("no MoneyPuck goalie rows")
+        return
+    ids, progress = load_goalie_players(conn), season_progress(conn, season)
+    # The price per goal as `value` fits it; no fallback price, so say which one was used.
+    run = run_goalies(db, contracts, ids, caps, season, Market(0.0, 0.0, 0), progress)
+    if run.market_source != "goalies":
+        print("too few goalie deals to price goals; next contracts not shown reliably")
+    goalie_report.report(
+        db,
+        goalie_report.read_history(folder) if folder else ({}, {}, {}),
+        load_birth_dates(conn),
+        load_names(conn, sorted(ids)),
+        run,
+        contracts,
+        ids,
+        caps,
+        season,
+        progress,
+    )
 
 
 def _value_goalies(conn, args, caps, progress, r):
@@ -410,6 +436,12 @@ def main(argv: list[str] | None = None) -> int:
         "backtest-impact",
         help="GAR definitions (individual offence grid) vs next season's actual on-ice impact",
     )
+    gst = sub.add_parser(
+        "goalie-study",
+        help="Goalies by age, swing, data needed and next contracts (read-only, prints)",
+    )
+    gst.add_argument("--season", type=int, default=20262027)
+    gst.add_argument("--history", type=Path, help="folder with mp_goalies_YYYY.csv and births.csv")
     ev = sub.add_parser("eval", help="Score the saved valuation: eye test, correlations")
     ev.add_argument("--season", type=int, default=20262027)
     ev.add_argument(
@@ -627,6 +659,10 @@ def main(argv: list[str] | None = None) -> int:
                 conn, "d_offence_floor", "reliability_shrinkage(impact,D)", res, asdict(params)
             )
             _impact_rapm(conn, gar, raw, impact, base)
+        elif args.cmd == "goalie-study":
+            conn.execute("SET default_transaction_read_only = on")
+            conn.commit()
+            _goalie_study(conn, args.season, args.history)
         elif args.cmd == "eval":
             _run_eval(conn, args.season, {"source": "eval"}, save=args.save)
         elif args.cmd == "value":
