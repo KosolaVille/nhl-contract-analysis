@@ -15,7 +15,8 @@ for each target season, with the production functions.
 - price_test: each UFA/RFA goalie deal is priced with a market fitted on goalie deals of
   earlier signing seasons, against the median earlier goalie deal of the same status.
   Production uses the forwards' price when there are fewer than MIN_GOALIE_MARKET goalie
-  deals or the fit is not positive; those deals are left out here and counted.
+  deals or the fit is not positive; those deals are left out here and counted. An RFA's
+  price includes the RFA term (what he signs for); the value on the site leaves it out.
 
 Not tested: the ranges during a season and the whole-contract range. Goalies projected
 under 300 minutes, and goalies who did not play at all in the target season, are left out.
@@ -40,7 +41,6 @@ from nhl_model.calibration import (
     _name,
     _score,
 )
-from nhl_model.evaluate import corr
 from nhl_model.features import previous_seasons
 from nhl_model.goalies import (
     DANGERS,
@@ -81,7 +81,8 @@ class GoalieIntervalTest:
     shown_full: Coverage | None  # in dollars, SHORT_SEASONS left out
     half_width: dict[str, float]  # mean distance from the projection to the range end, goals
     bias: dict[str, float]  # mean of (projected - actual) season GAR
-    skill: float | None  # correlation of projected and actual save rate over expected
+    skill: float | None  # correlation of projected and actual save rate over expected,
+    # weighted by shots faced: a two-game rate is nearly all chance
 
 
 @dataclass(frozen=True)
@@ -90,7 +91,21 @@ class GoaliePriceTest:
     by_status: dict[str, PriceScore]
     by_season: dict[int, PriceScore]
     undated: int = 0
-    unpriced: int = 0  # no usable goalie price from earlier deals
+    unprojected: int = 0  # no cap, under three earlier seasons or under 300 minutes projected
+    unpriced: int = 0  # no usable goalie price, or no earlier deal of the same status
+
+
+def _weighted_corr(rows: list[tuple[float, float, float]]) -> float | None:
+    """rows: (x, y, weight)."""
+    total = sum(w for *_, w in rows)
+    if len(rows) < 3 or not total:
+        return None
+    mx = sum(w * x for x, _, w in rows) / total
+    my = sum(w * y for _, y, w in rows) / total
+    sxy = sum(w * (x - mx) * (y - my) for x, y, w in rows)
+    sxx = sum(w * (x - mx) ** 2 for x, _, w in rows)
+    syy = sum(w * (y - my) ** 2 for _, y, w in rows)
+    return sxy / sqrt(sxx * syy) if sxx and syy else None
 
 
 def _fit_before(seasons: GoalieBySeason, target: int) -> tuple[Shrinkage, float] | None:
@@ -119,7 +134,7 @@ def interval_coverage(seasons: GoalieBySeason) -> GoalieIntervalTest:
     errors: dict[str, list[float]] = defaultdict(list)
     by_season: dict[int, list[Hit]] = defaultdict(list)
     shown_by_season: dict[int, list[Hit]] = defaultdict(list)
-    save_rates: list[tuple[float, float]] = []  # (projected, actual), per xG faced
+    save_rates: list[tuple[float, float, float]] = []  # (projected, actual, xG faced)
     for target in sorted(seasons):
         fit = _fit_before(seasons, target)
         if fit is None:
@@ -158,6 +173,7 @@ def interval_coverage(seasons: GoalieBySeason) -> GoalieIntervalTest:
                 (
                     sum(rates[d] * r.xg[d] for d in DANGERS) / faced,
                     sum(r.gsax(d) for d in DANGERS) / faced,
+                    faced,
                 )
             )
 
@@ -179,7 +195,7 @@ def interval_coverage(seasons: GoalieBySeason) -> GoalieIntervalTest:
         shown_full=_coverage(full) if full else None,
         half_width={k: fmean(v) for k, v in merge(widths).items()},
         bias={k: fmean(v) for k, v in merge(errors).items()},
-        skill=corr(save_rates),
+        skill=_weighted_corr(save_rates),
     )
 
 
@@ -191,7 +207,7 @@ def price_test(
 ) -> GoaliePriceTest:
     """Price every UFA/RFA goalie deal with what was known before its signing season."""
     by_signing: dict[int, list[dict]] = defaultdict(list)
-    undated = 0
+    undated = unprojected = 0
     for c in contracts:
         if c["player_id"] not in goalie_ids or c["signing_status"] not in ("UFA", "RFA"):
             continue
@@ -204,6 +220,7 @@ def price_test(
     for s, signed in by_signing.items():
         fit = _fit_before(seasons, s) if s in caps else None
         if fit is None:
+            unprojected += len(signed)
             continue
         cap, minimum = caps[s]
         histories = _histories(seasons, s)
@@ -211,6 +228,7 @@ def price_test(
             h = histories.get(c["player_id"])
             p = project_goalie(h, s, *fit) if h else None
             if p is None or p.toi_sec < MIN_FIT_TOI_SEC:
+                unprojected += 1
                 continue
             y = (float(c["cap_hit"]) - minimum) / cap
             deals[s].append(
@@ -245,6 +263,7 @@ def price_test(
         by_status=scores(1),
         by_season=scores(0),
         undated=undated,
+        unprojected=unprojected,
         unpriced=unpriced,
     )
 
@@ -290,11 +309,14 @@ def report(intervals: GoalieIntervalTest, prices: GoaliePriceTest, cap: float | 
     if intervals.skill is not None:
         lines.append(f"   projected vs actual save rate over expected: r = {intervals.skill:.2f}")
     lines += [
-        f"   Starter = projected for {STARTER_TOI_SEC // 3600} full games or more. Not tested: the",
-        "   ranges during a season, the whole-contract range, goalies projected under 300 minutes.",
+        f"   Starter = projected for {STARTER_TOI_SEC // 3600} full games or more. Left out: goalies who",
+        "   did not play at all that season (injury, lost job), so the ranges look a little better",
+        "   than they are. Not tested: the ranges during a season and the whole-contract range.",
         "-- goalie prices: deals priced from earlier signing seasons only",
-        f"   Left out: {prices.undated} deals without a signing date, {prices.unpriced} without a",
-        f"   usable goalie price ({MIN_GOALIE_MARKET} earlier goalie deals and a positive fit).",
+        "   Only contracts still in force are on file, so old signings are mostly long deals.",
+        "   RFA prices include the RFA discount; the value on the site does not.",
+        f"   Left out: {prices.undated} deals without a signing date, {prices.unprojected} without a",
+        f"   projection, {prices.unpriced} without enough earlier goalie deals to compare with.",
     ]
     if prices.overall is None:
         lines.append("   not enough earlier goalie deals")

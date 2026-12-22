@@ -6,7 +6,7 @@ from datetime import date
 import pytest
 from nhl_model import goalie_calibration
 from nhl_model.goalie_calibration import interval_coverage, price_test, report
-from nhl_model.goalies import DANGERS, GoalieSeason, project_goalie
+from nhl_model.goalies import DANGERS, GoalieSeason, backtest, project_goalie
 
 SEASONS = [y * 10000 + y + 1 for y in range(2012, 2026)]
 CAPS = {s: (90e6, 0.8e6) for s in [*SEASONS, 20262027]}
@@ -170,6 +170,74 @@ def test_a_deal_is_priced_from_earlier_signings_and_seasons_only():
         b = price_test(play, pay, set(STARTERS), CAPS).by_season
         assert {t: x for t, x in a.items() if t <= s} == {t: x for t, x in b.items() if t <= s}
         assert a[20242025] != b[20242025]
+
+
+def test_rfas_are_priced_and_compared_as_rfas():
+    seasons = league(talent_sd=0.3)
+    contracts = [
+        c | ({"signing_status": "RFA", "cap_hit": 2e6} if i % 2 else {"cap_hit": 8e6})
+        for i, c in enumerate(deals(seasons, lambda pid, s: 0))
+    ]
+    t = price_test(seasons, contracts, set(STARTERS), CAPS)
+    assert set(t.by_status) == {"RFA", "UFA"}
+    assert all(x.mae_baseline == pytest.approx(0) for x in t.by_status.values())
+    # Pay follows play, RFAs 2 % of the cap less: only a model with the RFA term fits both.
+    pay = paid_for_projection(seasons)
+    contracts = [
+        c | ({"signing_status": "RFA", "cap_hit": c["cap_hit"] - 1.8e6} if i % 2 else {})
+        for i, c in enumerate(deals(seasons, pay))
+        if c["cap_hit"] > 0.8e6 + 1.9e6
+    ]
+    t = price_test(seasons, contracts, set(STARTERS), CAPS)
+    assert t.by_status["RFA"].mae < 0.002 and t.by_status["UFA"].mae < 0.002
+
+
+def paid_for_projection(seasons):
+    """0.1 % of the cap per goal the model projects, so the fit can be exact."""
+
+    def pay(pid, s):
+        h = goalie_calibration._histories(seasons, s)[pid]
+        p = project_goalie(h, s, *goalie_calibration._fit_before(seasons, s))
+        return 0.8e6 + 0.001 * 90e6 * max(p.gar, 0.0)
+
+    return pay
+
+
+def test_an_extension_belongs_to_the_season_it_was_signed_in():
+    seasons = league()
+    contracts = deals(seasons, paid_for_play(seasons))
+    early = contracts[-1] | {"signing_date": date(2024, 9, 1)}  # starts in 2025-26
+    a = price_test(seasons, contracts, set(STARTERS), CAPS)
+    b = price_test(seasons, [*contracts[:-1], early], set(STARTERS), CAPS)
+    assert b.by_season[20242025].n == a.by_season[20242025].n + 1
+    assert b.by_season[20252026].n == a.by_season[20252026].n - 1
+
+
+def test_deals_without_enough_to_go_on_are_left_out_and_counted():
+    seasons = league()
+    contracts = deals(seasons, paid_for_play(seasons))
+    few = set(STARTERS[:4])  # 4 a season: the first four seasons have under 15 earlier deals
+    t = price_test(seasons, contracts, few, CAPS)
+    assert t.unpriced == 16 and t.overall.n == 4 * (len(SEASONS) - 5) - 16
+    # A goalie projected under 300 minutes is not priced.
+    for s in seasons:
+        seasons[s] = [*seasons[s], row(999, s, 5, 0.0, toi=9_000.0)]
+    small = contracts[-1] | {"player_id": 999}
+    u = price_test(seasons, [*contracts, small], few | {999}, CAPS)
+    assert u.unprojected == t.unprojected + 1 and u.overall.n == t.overall.n
+
+
+def test_the_prior_multiplier_comes_from_the_backtest(monkeypatch):
+    seasons = league()
+    used = []
+    real = goalie_calibration.fit_shrinkage
+    monkeypatch.setattr(
+        goalie_calibration, "fit_shrinkage", lambda b, m: used.append((max(b), m)) or real(b, m)
+    )
+    interval_coverage(seasons)
+    before = {s: rows for s, rows in seasons.items() if s < SEASONS[-1]}
+    assert used[-1] == (SEASONS[-2], backtest(before).k_mult)
+    assert used[-1][1] != 1.0  # the default would not pass for it
 
 
 def test_only_dated_goalie_deals_are_priced():
