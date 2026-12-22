@@ -44,6 +44,11 @@ describe("explainValue: verdict", () => {
     expect(explainValue(player({ category, value, surplus }), "projection")[0]).toMatch(expected);
   });
 
+  it("gives dead money its value when that is clearly above the minimum salary", () => {
+    const v = player({ category: "Dead money", value: "1420000", surplus: "-4580000" });
+    expect(explainValue(v, "projection")[0]).toContain("worth about $1.4M, $4.6M less than");
+  });
+
   it("says which way a fair contract leans when the gap is real", () => {
     expect(text(player({ surplus: "-1500000" }), "projection")).toContain("a fair contract, leaning expensive");
     expect(text(player({ surplus: "1500000", value: "7500000" }), "projection")).toContain("a fair contract, leaning good");
@@ -61,7 +66,7 @@ describe("explainValue: the picked view", () => {
   });
 
   it("uses that view's own numbers", () => {
-    expect(explainValue(v, "contract")[0]).toBe("This is a great contract for the team. Over its 3 seasons, his play is worth about $9M a season, $3M more than his $6M cap hit.");
+    expect(explainValue(v, "contract")[0]).toBe("This is a great contract for the team. Over the 3 seasons counted, his play is worth about $9M a season, $3M more than his $6M cap hit.");
     expect(explainValue(v, "projection")[0]).toMatch(/^For 2026-27, this is a fair contract/);
     expect(explainValue(v, "season")[0]).toMatch(/^On this season's play alone, this is a bad contract.*At this pace, .*\$2M/);
     expect(explainValue(v, "to_date")[0]).toMatch(/^So far this has been a good contract.*In the 2.4 seasons played, his play was worth about \$8M a season/);
@@ -83,6 +88,15 @@ describe("explainValue: reasons", () => {
     expect(explainValue(player({ views: { to_date: viewOf("to_date", over) } }), "to_date")[1]).toBe("His value comes mainly from passing.");
   });
 
+  it("starts from what holds back a player with no value", () => {
+    const v = player({ category: "Dead money", projected_gar: "-3", factors: [["high_danger", -22], ["replacement", 8], ["low_danger", -12]], position_group: "G" });
+    expect(explainValue(v, "projection")[1]).toBe("His work on the hardest shots and his work on easy shots pull him down most; a regular workload helps, but not enough.");
+  });
+
+  it("says that the whole-contract reasons are this season's", () => {
+    expect(explainValue(player({ views: { contract: viewOf("contract") } }), "contract")[1]).toMatch(/^The 2026-27 forecast comes mainly from/);
+  });
+
   it("skips the sentence when nothing stands out", () => {
     expect(explainValue(player({ factors: [["puck", 0.1]] }), "projection")).toHaveLength(3);
   });
@@ -90,11 +104,20 @@ describe("explainValue: reasons", () => {
 
 describe("explainValue: how sure", () => {
   it("is clear when the whole range is on one side of the cap hit", () => {
-    expect(text(player({ value_low: "7000000", value_high: "9000000" }), "projection")).toContain("even the low end of the likely (90%) range, $7M to $9M, is above his cap hit");
-    expect(text(player({ value_low: "1000000", value_high: "5000000" }), "projection")).toContain("even the high end of the likely (90%) range, $1M to $5M, is below his cap hit");
+    expect(text(player({ category: "Bargain", value_low: "7000000", value_high: "9000000" }), "projection")).toContain("even the low end of the likely (90%) range, $7M to $9M, is above his cap hit");
+    expect(text(player({ category: "Overpay", value_low: "1000000", value_high: "5000000" }), "projection")).toContain("even the high end of the likely (90%) range, $1M to $5M, is below his cap hit");
   });
   it("is uncertain when the cap hit is inside the range", () => {
     expect(text(player(), "projection")).toContain("uncertain: the likely (90%) range, $2.6M to $7.4M, includes his cap hit");
+  });
+  it("explains why a clear gap can still be rated fair", () => {
+    const below = text(player({ value_low: "850000", value_high: "3700000", value: "850000", surplus: "-5150000" }), "projection");
+    expect(below).toContain("is all below his cap hit, but the gap is not among the widest at his position");
+    expect(below).not.toContain("fairly clear");
+    expect(text(player({ value_low: "6500000", value_high: "8500000" }), "projection")).toContain("too small to rate higher than fair");
+  });
+  it("does not print a range with one number twice", () => {
+    expect(text(player({ category: "Overpay", value_low: "850000", value_high: "850000" }), "projection")).toContain("stays at about $850K");
   });
   it("gives no range for games already played", () => {
     expect(text(player({ views: { to_date: viewOf("to_date") } }), "to_date")).toContain("only at games already played");
@@ -105,8 +128,17 @@ describe("explainValue: what it takes", () => {
   it("reads one season for the season views and the seasons left for the contract views", () => {
     const v = player({ views: { contract: viewOf("contract"), season: viewOf("season") } });
     expect(text(v, "projection")).toContain("this season, he needs the overall impact of a typical 50-point player; the forecast has him below that, at the level of 40 points");
-    expect(text(v, "season")).toContain("typical 50-point player");
-    expect(text(v, "contract")).toContain("over the 2 seasons left, this one included, he needs the overall impact of a typical 48-point player; the forecast has him below that, at the level of 41 points");
+    expect(text(v, "season")).toContain("typical 50-point player; his current pace has him below that, at the level of 40 points");
+    expect(text(v, "contract")).toContain("Looking only at the 2 seasons left, this one included, to be worth his cap hit, he needs the overall impact of a typical 48-point player; the forecast has him below that, at the level of 41 points");
+  });
+  it("reads the season's own pace from the table's line, not the forecast", () => {
+    // 10 goals = 40 points and 20 goals = 50 points, so a pace of 25 goals = 55.
+    const v = player({ views: { season: viewOf("season", { gar: "25", category: "Good value", surplus: "2500000", value: "8500000" }) } });
+    expect(text(v, "season")).toContain("above that, at the level of 55 points");
+  });
+  it("sets no target for a minimum deal, which no value can fall under", () => {
+    const v = player({ value: "850000", surplus: "75000", cap_hit: "775000", breakeven: [year(20262027, 19, 14)] });
+    expect(explainValue(v, "projection")).toHaveLength(3);
   });
   it("says so when he is above it or right there", () => {
     expect(text(player({ breakeven: [year(20262027, 30, 45)] }), "projection")).toContain("above that, at the level of 45 points");
@@ -118,14 +150,18 @@ describe("explainValue: what it takes", () => {
 
   it("counts goals saved for goalies, from the slope of the shown range", () => {
     // 6 goals up the range are worth $2.4M, so the missing $1M is 2.5 goals.
-    expect(text(goalie(), "projection")).toMatch(/needs to save about [23] more goals this season than the model expects/);
-    expect(text(goalie({ value: "8000000", surplus: "2000000", value_low: "5600000", value_high: "10400000" }), "projection")).toContain("could save about 5 fewer goals this season");
+    expect(text(goalie(), "projection")).toMatch(/needs to save about [23] more goals than the forecast expects/);
+    expect(text(goalie({ value: "8000000", surplus: "2000000", value_low: "5600000", value_high: "10400000" }), "projection")).toContain("could save about 5 fewer goals than the forecast expects");
     expect(text(goalie(), "projection")).toContain("a regular workload and his work on the hardest shots, while his work on easy shots pulls it down");
   });
   it("counts from zero for a goalie whose value sits at the minimum salary", () => {
     // Value stays at $1M until -4 reaches 0, then $0.5M a goal: 4 + 10 goals to $6M.
     const v = goalie({ projected_gar: "-4", gar_low: "-12", gar_high: "4", value: "1000000", value_low: "1000000", value_high: "3000000", surplus: "-5000000", category: "Dead money" });
     expect(text(v, "projection")).toContain("about 14 more goals");
+  });
+  it("counts from this season for a goalie, since played seasons cannot change", () => {
+    const v = goalie({ views: { contract: viewOf("contract", { value: "1000000", surplus: "-5000000", seasons: "6.00" }) } });
+    expect(text(v, "contract")).toMatch(/Looking only at this season, to be worth his cap hit, he needs to save about [23] more goals/);
   });
   it("leaves the sentence out when the range cannot give a slope", () => {
     const v = goalie({ projected_gar: "-9", gar_low: "-14", gar_high: "-1", value: "850000", value_low: "850000", value_high: "850000", surplus: "-5150000" });
