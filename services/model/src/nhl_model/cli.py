@@ -40,6 +40,9 @@ from nhl_model.gar import (
     with_rapm,
     with_role_replacement,
 )
+from nhl_model.goalie_calibration import interval_coverage as goalie_interval_coverage
+from nhl_model.goalie_calibration import price_test as goalie_price_test
+from nhl_model.goalie_calibration import report as goalie_calibration_report
 from nhl_model.pipeline import run as run_valuation
 from nhl_model.pipeline import run_goalies
 from nhl_model.repository import (
@@ -638,10 +641,15 @@ def main(argv: list[str] | None = None) -> int:
             conn.read_only = True  # the database refuses any write from here on
             rows, caps = load_gar(conn), load_caps(conn)
             gar = complete_seasons_only(conn, rows)
-            prices = price_test(gar, load_contracts(conn), caps)
+            contracts = load_contracts(conn)
+            prices = price_test(gar, contracts, caps)
             # Dollars at the cap of the newest season with rows; caps also holds later ones.
             cap = caps.get(max(rows, default=0))
-            print(calibration_report(interval_coverage(gar), prices, cap[0] if cap else None))
+            cap = cap[0] if cap else None
+            print(calibration_report(interval_coverage(gar), prices, cap))
+            goalies = complete_seasons_only(conn, load_goalie_seasons(conn))
+            goalie_prices = goalie_price_test(goalies, contracts, load_goalie_players(conn), caps)
+            print(goalie_calibration_report(goalie_interval_coverage(goalies), goalie_prices, cap))
         elif args.cmd == "eval":
             _run_eval(conn, args.season, {"source": "eval"}, save=args.save)
         elif args.cmd == "value":
