@@ -27,12 +27,12 @@ SHARE = {"low_danger": 0.3, "medium_danger": 0.3, "high_danger": 0.4}
 YEARS = range(2016, 2026)  # complete seasons 2016-17 .. 2025-26
 
 
-def _rows(rng: random.Random):
+def _rows(rng: random.Random, starter_edge: float = 0.0):
     """32 teams x 3 goalies with a fixed talent each; goals near Poisson around xG."""
     for t in range(32):
         for g in range(3):
             pid = 100 + t * 3 + g
-            talent = rng.gauss(0.0, 0.04)
+            talent = rng.gauss(0.0, 0.04) + (starter_edge if g == 0 else 0.0)
             for y in YEARS:
                 xg = (140.0, 80.0, 20.0)[g]
                 row = {"pid": pid, "season": y * 10000 + y + 1, "team": f"T{t:02d}"}
@@ -163,7 +163,7 @@ def test_goalie_study_reads_only(make_database, monkeypatch, capsys, tmp_path):
                        %(low_danger_xg)s, %(medium_danger_xg)s, %(high_danger_xg)s,
                        %(low_danger_goals)s, %(medium_danger_goals)s, %(high_danger_goals)s,
                        '{}')""",
-            list(_rows(random.Random(7))),
+            list(_rows(random.Random(7), 0.08)),
         )
     head = "playerId,season,name,team,situation,games_played,icetime," + ",".join(
         f"{d}Danger{k}" for k in ("xGoals", "Goals") for d in ("low", "medium", "high")
