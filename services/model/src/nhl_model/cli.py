@@ -635,13 +635,13 @@ def main(argv: list[str] | None = None) -> int:
             )
             _impact_rapm(conn, gar, raw, impact, base)
         elif args.cmd == "calibrate":
-            gar, caps = complete_seasons_only(conn, load_gar(conn)), load_caps(conn)
+            conn.read_only = True  # the database refuses any write from here on
+            rows, caps = load_gar(conn), load_caps(conn)
+            gar = complete_seasons_only(conn, rows)
             prices = price_test(gar, load_contracts(conn), caps)
-            print(
-                calibration_report(
-                    interval_coverage(gar), prices, caps[max(caps)][0] if caps else None
-                )
-            )
+            # Dollars at the cap of the newest season with rows; caps also holds later ones.
+            cap = caps.get(max(rows, default=0))
+            print(calibration_report(interval_coverage(gar), prices, cap[0] if cap else None))
         elif args.cmd == "eval":
             _run_eval(conn, args.season, {"source": "eval"}, save=args.save)
         elif args.cmd == "value":

@@ -34,7 +34,7 @@ def league(noise: float = 2.0, late_noise: float | None = None, toi_noise: float
 
 
 def deals(gar, price: float = 0.006, first: int = 2019, status: str = "UFA"):
-    """Every season 40 players sign for exactly price x their last season's GAR."""
+    """Every season 60 players sign for exactly price x their last season's GAR."""
     out = []
     for i, y in enumerate(range(first, 2026)):
         s = y * 10000 + y + 1
@@ -73,6 +73,26 @@ def test_a_range_that_is_too_narrow_is_caught():
 def test_ice_time_error_shows_in_the_total_only():
     t = interval_coverage(league(noise=0.5, toi_noise=5.0))
     assert t.total["all"].within90 < t.rate["all"].within90 - 0.05
+
+
+def test_misses_are_split_into_under_and_over():
+    gar = league()
+    # Everyone collapses in the last season: every miss is under the range.
+    gar[20252026] = [_row(r.player_id, 20252026, -50.0, r.position_group) for r in gar[20252026]]
+    last = interval_coverage(gar).by_season[20252026]
+    assert last.within90 == 0 and last.below90 == 1
+    steady = interval_coverage(league()).total["all"]
+    assert steady.below90 == pytest.approx((1 - steady.within90) / 2, abs=0.02)
+
+
+def test_dollars_read_results_under_replacement_as_the_minimum():
+    gar = league()
+    # A bad player who turns out even worse: outside in GAR, still the minimum in dollars.
+    for s in SEASONS:
+        gar[s] = [_row(p, s, -5.0 if s < 20252026 else -40.0) for p in range(200)]
+    t = interval_coverage(gar)
+    assert t.by_season[20252026].within90 == 0
+    assert t.shown["all"].within90 == 1.0
 
 
 def test_coverage_of_a_season_does_not_depend_on_later_seasons():

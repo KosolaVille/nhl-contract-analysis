@@ -11,9 +11,15 @@ this module checks two other promises, with the seasons before the target only (
            fitted on.
     total  season GAR, the scale the site prices. Ice time is a projection too, and the
            width does not include its error, so this can come out lower than `rate`.
+    shown  the same in dollars: the site never shows a value under the league minimum, so
+           every result at or below replacement reads as the minimum. The price per goal
+           does not matter here (the maximum contract, which few reach, is left out).
 - price_test: each UFA/RFA deal is priced with a market fitted only on deals signed in
   earlier seasons, then compared with what he signed for. The baseline is the median earlier
   deal of the same position and status, which knows nothing about the player.
+
+Not tested: the in-season ranges, which narrow as the season is played (no part-season
+history is stored), the "Whole contract" range over several seasons, and goalies.
 
 Known bias: the database holds contracts still in force, so the early signing seasons are
 mostly long deals; and a player who did not play at all in the target season is left out.
@@ -37,6 +43,7 @@ from nhl_model.gar import GarRow
 from nhl_model.valuation import (
     MAX_CONTRACT_SHARE,
     MarketSample,
+    Projection,
     fit_market,
     project,
     signing_season,
@@ -52,6 +59,7 @@ class Coverage:
     n: int
     within50: float  # share of actual results inside the 50 % range
     within90: float
+    below90: float  # share of actual results under the 90 % range; the rest missed above
 
 
 @dataclass(frozen=True)
@@ -59,6 +67,7 @@ class IntervalTest:
     seasons: list[int]
     rate: dict[str, Coverage]  # "F", "D", "all"
     total: dict[str, Coverage]
+    shown: dict[str, Coverage]
     by_season: dict[int, Coverage]  # total, all positions
 
 
@@ -89,8 +98,20 @@ def _histories(gar: GarBySeason, target: int) -> dict[int, list[GarRow]]:
     return out
 
 
-def _coverage(hits: list[tuple[bool, bool]]) -> Coverage:
-    return Coverage(len(hits), fmean(h[0] for h in hits), fmean(h[1] for h in hits))
+Hit = tuple[bool, bool, bool]  # inside the 50 % range, inside the 90 %, under the 90 %
+
+
+def _hit(p: Projection, actual: float, floor: float | None = None) -> Hit:
+    """floor: results and range ends under it read as the floor."""
+    x, lo, hi, lo50, hi50 = (
+        v if floor is None else max(v, floor)
+        for v in (actual, p.gar_low, p.gar_high, p.gar_low50, p.gar_high50)
+    )
+    return lo50 <= x <= hi50, lo <= x <= hi, x < lo
+
+
+def _coverage(hits: list[Hit]) -> Coverage:
+    return Coverage(len(hits), *(fmean(h[i] for h in hits) for i in range(3)))
 
 
 def interval_coverage(gar: GarBySeason) -> IntervalTest:
@@ -104,9 +125,10 @@ def interval_coverage(gar: GarBySeason) -> IntervalTest:
         pos: {s: [r for r in rows if r.position_group == pos] for s, rows in gar.items()}
         for pos in POSITIONS
     }
-    rate: dict[str, list[tuple[bool, bool]]] = defaultdict(list)
-    total: dict[str, list[tuple[bool, bool]]] = defaultdict(list)
-    by_season: dict[int, list[tuple[bool, bool]]] = {}
+    rate: dict[str, list[Hit]] = defaultdict(list)
+    total: dict[str, list[Hit]] = defaultdict(list)
+    shown: dict[str, list[Hit]] = defaultdict(list)
+    by_season: dict[int, list[Hit]] = {}
     for i, target in enumerate(seasons[3:], start=3):
         width_seasons = seasons[2:i]
         sigma = {p: projection_rmse(past, by_pos[p], width_seasons) for p in POSITIONS}
@@ -119,19 +141,18 @@ def interval_coverage(gar: GarBySeason) -> IntervalTest:
             # A player who changed position has a width fitted on the other group: skipped.
             if p is None or p.position_group != r.position_group or p.toi_sec < MIN_FIT_TOI_SEC:
                 continue
-            hit = (p.gar_low50 <= r.gar <= p.gar_high50, p.gar_low <= r.gar <= p.gar_high)
+            hit = _hit(p, r.gar)
             total[r.position_group].append(hit)
+            shown[r.position_group].append(_hit(p, r.gar, floor=0.0))
             season_hits.append(hit)
             if r.toi_all_sec >= MIN_TOI_SEC:
                 hours = p.toi_sec / 3600
-                x = r.gar_per_60 * hours  # his rate over the projected ice time
-                rate[r.position_group].append(
-                    (p.gar_low50 <= x <= p.gar_high50, p.gar_low <= x <= p.gar_high)
-                )
+                # His rate over the projected ice time.
+                rate[r.position_group].append(_hit(p, r.gar_per_60 * hours))
         if season_hits:
             by_season[target] = season_hits
 
-    def summary(hits: dict[str, list[tuple[bool, bool]]]) -> dict[str, Coverage]:
+    def summary(hits: dict[str, list[Hit]]) -> dict[str, Coverage]:
         out = {pos: _coverage(hits[pos]) for pos in POSITIONS if hits.get(pos)}
         everyone = [h for pos in POSITIONS for h in hits.get(pos, [])]
         return out | ({"all": _coverage(everyone)} if everyone else {})
@@ -140,6 +161,7 @@ def interval_coverage(gar: GarBySeason) -> IntervalTest:
         seasons=sorted(by_season),
         rate=summary(rate),
         total=summary(total),
+        shown=summary(shown),
         by_season={s: _coverage(h) for s, h in sorted(by_season.items())},
     )
 
@@ -229,11 +251,16 @@ def report(intervals: IntervalTest, prices: PriceTest, cap: float | None = None)
     lines = ["-- ranges: share of actual results inside the range shown at the time"]
     if not intervals.seasons:
         lines.append("   not enough complete seasons (four or more needed)")
-    for label, part in (("GAR per 60", intervals.rate), ("season GAR", intervals.total)):
+    for label, part in (
+        ("GAR per 60", intervals.rate),
+        ("season GAR", intervals.total),
+        ("in dollars", intervals.shown),
+    ):
         for pos, c in part.items():
             lines.append(
                 f"   {label} {pos:<3} n={c.n:<5} 50 % range held {c.within50:6.1%}   "
-                f"90 % range held {c.within90:6.1%}"
+                f"90 % range held {c.within90:6.1%} "
+                f"(under {c.below90:.1%}, over {1 - c.within90 - c.below90:.1%})"
             )
     for s, c in intervals.by_season.items():
         lines.append(f"     {_name(s)}  n={c.n:<4} 90 % range held {c.within90:6.1%}")
