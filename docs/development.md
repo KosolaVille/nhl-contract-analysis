@@ -47,6 +47,7 @@ See [decisions/0003](decisions/0003-human-approval-for-contracts.md).
 docker compose --profile tools run --rm model nhl-model gar --to-season 20262027
 docker compose --profile tools run --rm model nhl-model value --season 20262027
 docker compose --profile tools run --rm model nhl-model backtest
+docker compose --profile tools run --rm model nhl-model calibrate   # read-only: do the 90 % ranges hold
 ```
 
 Details: [model-gar.md](model-gar.md).
