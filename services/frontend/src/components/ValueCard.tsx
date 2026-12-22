@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import type { PlayerValue } from "../api";
+import { explainValue, type ViewId } from "../explain";
 import { factorLabel, money, num, season, signedMoney } from "../format";
 import { CategoryBadge } from "./ValueTable";
 
@@ -13,7 +14,7 @@ const NO_VALUE: Record<string, string> = {
 };
 
 /** 90 % interval of the model value, with the cap hit marked on the same scale. */
-function IntervalBar({ low, high, value, capHit }: { low: number; high: number; value: number; capHit: number }) {
+function IntervalBar({ low, high, value, capHit, of }: { low: number; high: number; value: number; capHit: number; of: string }) {
   const lo = Math.min(low, capHit);
   const hi = Math.max(high, capHit);
   const pad = Math.max((hi - lo) * 0.18, 250_000);
@@ -30,7 +31,7 @@ function IntervalBar({ low, high, value, capHit }: { low: number; high: number; 
       </div>
       <span className="interval-label" style={{ left: at(low) }}>{money(low)}</span>
       <span className="interval-label end" style={{ left: at(high) }}>{money(high)}</span>
-      <span className="interval-caption">90% range of the model value</span>
+      <span className="interval-caption">90% range of the {of} projection</span>
     </div>
   );
 }
@@ -86,7 +87,7 @@ function ContractView({ v, active }: { v: PlayerValue; active?: boolean }) {
   );
 }
 
-export function ValueCard({ v, view }: { v: PlayerValue; view?: string }) {
+export function ValueCard({ v, view }: { v: PlayerValue; view?: ViewId }) {
   if (v.status !== "valued") {
     return (
       <section className="card">
@@ -97,15 +98,22 @@ export function ValueCard({ v, view }: { v: PlayerValue; view?: string }) {
   }
   const maxFactor = Math.max(...v.factors.map(([, g]) => Math.abs(g)), 0.1);
   const goalie = v.position_group === "G";
+  const picked = view && view !== "projection" ? v.views[view] : undefined;
+  const [verdict, ...reasons] = explainValue(v, view);
   return (
     <section className="card value-card">
       <div className="value-head">
         <h2>Contract value {v.season_id ? season(v.season_id) : ""}</h2>
-        <span className="cat-big"><CategoryBadge category={v.category} /></span>
+        <span className="cat-big"><CategoryBadge category={picked?.category ?? v.category} /></span>
       </div>
+      {verdict && (
+        <p className="explain">
+          <strong>{verdict}</strong> {reasons.join(" ")}
+        </p>
+      )}
       <p className="value-line">
         <span className="so-far-label">{v.season_id ? season(v.season_id) : "This season"} projection</span>{" "}
-        Value <strong>{money(v.value)}</strong> vs cap hit <strong>{money(v.cap_hit)}</strong>
+        <CategoryBadge category={v.category} /> value <strong>{money(v.value)}</strong> vs cap hit <strong>{money(v.cap_hit)}</strong>
         <span className={Number(v.surplus) >= 0 ? "pos" : "neg"}> ({signedMoney(v.surplus)})</span>
       </p>
       {v.realized_gar !== null && (
@@ -126,7 +134,7 @@ export function ValueCard({ v, view }: { v: PlayerValue; view?: string }) {
       <ContractView v={v} active={view === "contract"} />
       <SeasonView v={v} active={view === "season"} />
       <ToDateView v={v} active={view === "to_date"} />
-      <IntervalBar low={Number(v.value_low)} high={Number(v.value_high)} value={Number(v.value)} capHit={Number(v.cap_hit)} />
+      <IntervalBar low={Number(v.value_low)} high={Number(v.value_high)} value={Number(v.value)} capHit={Number(v.cap_hit)} of={v.season_id ? season(v.season_id) : "season"} />
       <h3 className="sub">
         What drives it <span className="muted">({goalie ? "goals saved above replacement, by shot danger" : "goals above replacement"})</span>
       </h3>
