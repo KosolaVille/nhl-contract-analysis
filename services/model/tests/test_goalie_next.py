@@ -212,3 +212,13 @@ def test_only_the_played_part_of_the_season_lifts_the_workload(rows):
     assert gar[0] == pytest.approx(plain)
     assert gar[2] == pytest.approx(plain / fade.share_kept(p, 34.0, 0))
     assert gar[0] < gar[1] < gar[2]
+
+
+def test_less_work_now_never_means_more_work_later():
+    kept = {("backup", None, h): (1.5, 50) for h in range(3)}
+    kept |= {("starter", None, h): (0.96, 50) for h in range(3)}
+    fade = gn.Fade(kept, {0: 1.0}, {}, {})
+    later = [s * fade.share_kept(_level(share=s), 24.0, 1) for s in (0.1, 0.2, 0.3, 0.45, 0.5, 0.6)]
+    assert later == sorted(later)
+    assert later[1] == pytest.approx(0.3)  # a small share still grows in full
+    assert later[3] == pytest.approx(0.48)

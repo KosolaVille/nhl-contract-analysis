@@ -235,8 +235,14 @@ class Fade:
         key = self._cell(p.share, age, h)
         if key is None:
             return self.share_kept(p, age, h - 1) if h > 0 else 1.0
+        kept = self.kept[key][0]
+        # Young backups gain work, mostly from small shares. A busy one is not projected past
+        # a goalie of his age who already has the job.
+        job = self._cell(STARTER_SHARE, age, h)
+        if key[0] == "backup" and job is not None:
+            kept = min(kept, STARTER_SHARE * self.kept[job][0] / p.share)
         more = 1 + self.push.get(h, 0.0) * (p.edge - self.usual.get(key, 0.0))
-        return self.kept[key][0] * min(max(more, 0.0), 2.0)
+        return kept * min(max(more, 0.0), 2.0)
 
     def gar_share(self, p: Level, age: float | None, h: int) -> float:
         slope = self.slope.get(h, min(self.slope.values(), default=0.0))
