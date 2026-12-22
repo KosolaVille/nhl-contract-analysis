@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import random
+import sys
 from datetime import date
 
 import psycopg
@@ -26,12 +27,12 @@ SHARE = {"low_danger": 0.3, "medium_danger": 0.3, "high_danger": 0.4}
 YEARS = range(2016, 2026)  # complete seasons 2016-17 .. 2025-26
 
 
-def _rows(rng: random.Random):
+def _rows(rng: random.Random, starter_edge: float = 0.0):
     """32 teams x 3 goalies with a fixed talent each; goals near Poisson around xG."""
     for t in range(32):
         for g in range(3):
             pid = 100 + t * 3 + g
-            talent = rng.gauss(0.0, 0.04)
+            talent = rng.gauss(0.0, 0.04) + (starter_edge if g == 0 else 0.0)
             for y in YEARS:
                 xg = (140.0, 80.0, 20.0)[g]
                 row = {"pid": pid, "season": y * 10000 + y + 1, "team": f"T{t:02d}"}
@@ -129,3 +130,57 @@ def test_goalie_values_list(client):
     assert rows[0]["position_group"] == "G"
     assert client.get("/api/v1/values", params={"position": "F"}).json() == []
     assert pytest.goalie_run.skipped == 1
+
+
+def test_goalie_study_reads_only(make_database, monkeypatch, capsys, tmp_path):
+    """The command prints the study from the database plus files, and writes nothing."""
+    from nhl_core.config import get_settings
+    from nhl_model import cli, goalie_study
+
+    monkeypatch.setattr(goalie_study, "N_BOOT", 50)
+    url = make_database()
+    with psycopg.connect(url) as conn:
+        conn.execute(
+            "INSERT INTO core.team (team_abbrev, name, conference) VALUES ('TOR', 'Toronto', 'Eastern')"
+        )
+        conn.execute(
+            "INSERT INTO core.player (player_id, first_name, last_name, position, birth_date, "
+            "current_team_abbrev) SELECT i, 'Test', 'G' || i, 'G', "
+            "date '1990-01-01' + (i % 12) * 365, 'TOR' FROM generate_series(100, 195) i"
+        )
+        conn.execute(
+            """INSERT INTO contracts.contract (player_id, signing_date, start_season,
+                   length_years, cap_hit, signing_status, approved_by)
+               SELECT i, date '2024-07-01', 20242025, 3, (ARRAY[1000000, 6000000, 3000000])[i % 3 + 1],
+                      'UFA', 'ville' FROM generate_series(100, 130) i"""
+        )
+        conn.cursor().executemany(
+            """INSERT INTO core.moneypuck_goalie_season (player_id, season_id, game_type,
+                   situation, team, games_played, icetime_sec, low_danger_xgoals,
+                   medium_danger_xgoals, high_danger_xgoals, low_danger_goals,
+                   medium_danger_goals, high_danger_goals, data)
+               VALUES (%(pid)s, %(season)s, 2, 'all', %(team)s, 50, %(toi)s,
+                       %(low_danger_xg)s, %(medium_danger_xg)s, %(high_danger_xg)s,
+                       %(low_danger_goals)s, %(medium_danger_goals)s, %(high_danger_goals)s,
+                       '{}')""",
+            list(_rows(random.Random(7), 0.08)),
+        )
+    head = "playerId,season,name,team,situation,games_played,icetime," + ",".join(
+        f"{d}Danger{k}" for k in ("xGoals", "Goals") for d in ("low", "medium", "high")
+    )
+    old = [head, "7,2014,Old Goalie,TOR,all,60,200000,40,40,60,35,40,58"]
+    old.append("7,2014,Old Goalie,TOR,5on5,60,150000,30,30,45,25,30,48")
+    (tmp_path / "mp_goalies_2014.csv").write_text("\n".join(old))
+    (tmp_path / "births.csv").write_text("player_id,name,birth_date\n7,Old Goalie,1980-02-03\n")
+
+    monkeypatch.setenv("DATABASE_URL", url)
+    get_settings.cache_clear()
+    monkeypatch.setattr(sys, "argv", ["nhl-model"])
+    cli.main(["goalie-study", "--history", str(tmp_path)])
+    get_settings.cache_clear()
+    out = capsys.readouterr().out
+    assert "20142015..20252026, 65 goalies, age unknown 0" in out
+    assert "contract ends after 20262027 (31)" in out
+    with psycopg.connect(url) as conn:
+        assert conn.execute("SELECT count(*) FROM model.goalie_test").fetchone()[0] == 0
+        assert conn.execute("SELECT count(*) FROM model.contract_value").fetchone()[0] == 0

@@ -47,7 +47,13 @@ See [decisions/0003](decisions/0003-human-approval-for-contracts.md).
 docker compose --profile tools run --rm model nhl-model gar --to-season 20262027
 docker compose --profile tools run --rm model nhl-model value --season 20262027
 docker compose --profile tools run --rm model nhl-model backtest
+docker compose --profile tools run --rm -v /path/to/history:/history:ro model nhl-model goalie-study --history /history
 ```
+
+`goalie-study` only reads and prints: goalies by age, season-to-season swing, how much data a
+verdict needs, and next contracts for goalies. `/history` holds MoneyPuck's older
+`goalies.csv` files as `mp_goalies_YYYY.csv` (2008-2014) and `births.csv` (player_id, name,
+birth_date) for retired goalies.
 
 Details: [model-gar.md](model-gar.md).
 
