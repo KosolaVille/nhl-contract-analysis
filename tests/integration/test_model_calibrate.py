@@ -59,6 +59,7 @@ def test_calibrate_reads_only_and_uses_the_current_cap(make_database, monkeypatc
     with psycopg.connect(url, row_factory=dict_row) as conn:
         assert _counts(conn) == before
     assert "90 % range held" in out
+    assert "not enough complete goalie seasons" in out  # the goalie part runs too
     # 2026-27 is the newest season with rows: its cap, not the published 2027-28 one.
     line = next(x for x in out.splitlines() if "model error" in x)
     share, dollars = float(line.split("%")[0].split()[-1]), float(line.split("(")[1].split()[0])

@@ -20,7 +20,8 @@ this module checks two other promises, with the seasons before the target only (
   deal of the same position and status, which knows nothing about the player.
 
 Not tested: the in-season ranges, which narrow as the season is played (no part-season
-history is stored), the "Whole contract" range over several seasons, and goalies.
+history is stored) and the "Whole contract" range over several seasons. Goalies have their
+own model and test: goalie_calibration.py.
 
 Known bias: the database holds contracts still in force, so the early signing seasons are
 mostly long deals; players projected under 300 minutes are left out; and a player who did not play at all in the target season is left out.
@@ -299,7 +300,7 @@ def report(intervals: IntervalTest, prices: PriceTest, cap: float | None = None)
         )
     lines += [
         "   Tested: the range for one coming season. Not tested: the narrower range during a",
-        "   season, the whole-contract range, goalies, players projected under 300 minutes.",
+        "   season, the whole-contract range, players projected under 300 minutes.",
     ]
     lines += [
         "-- prices: deals priced from earlier signing seasons only",

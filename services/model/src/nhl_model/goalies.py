@@ -14,6 +14,11 @@ expected) split by shot danger, strongly shrunk, shown in goals (GAR) with wins 
   league rate with a prior worth K expected goals faced. K comes from the spread of
   observed rates beyond what chance explains (method of moments), times a multiplier the
   backtest picks. Workload (expected goals faced) follows the same season weights.
+- Range: the save rate's error and the workload's (Ville 2026-12-22). A season's GAR is his
+  rate over replacement times the shots he faces, and how much a goalie plays is hard to
+  foresee: on past seasons the workload missed by about 45 expected goals (some 17 games)
+  for backups and starters alike, so its error is one number for everyone. The projection
+  itself, and so the value, does not depend on it.
 - The backtest predicts each complete season's GSAx from the three before (on the shots
   actually faced, so it tests the rate, not the workload) against the league rate alone.
   It passes, as the skater logics do, when the model is closer in at least 5 of 8 seasons.
@@ -185,6 +190,24 @@ def shrunk_rates(
     return out
 
 
+def projected_workload(used: list[tuple[float, GoalieSeason]]) -> dict[str, float]:
+    """Expected goals he will face in a full season, per danger: the season-weighted mean."""
+    wsum = sum(w for w, _ in used)
+    return {d: sum(w * r.xg[d] for w, r in used) / wsum if used else 0.0 for d in DANGERS}
+
+
+def season_sd(gar: float, xg: float, sigma: float, work_sd: float, left: float = 1.0) -> float:
+    """Standard error of a season's GAR projected as gar on xg expected goals faced.
+
+    sigma: sd of GSAx per sqrt(expected goal faced). work_sd: sd of the expected goals faced
+    around the projection; each one is worth gar / xg, his rate over replacement.
+    left: share of the season still to play. The chance in the shots to come scales as its
+    root; the workload to come can miss in proportion to the games left."""
+    if xg <= 0:
+        return 0.0
+    return sqrt(sigma**2 * xg * left + (gar / xg * work_sd * left) ** 2)
+
+
 def project_goalie(
     history: list[GoalieSeason],
     target: int,
@@ -192,9 +215,10 @@ def project_goalie(
     sigma: float,
     current: GoalieSeason | None = None,
     progress: float = 0.0,
+    work_sd: float = 0.0,
 ) -> Projection | None:
-    """Full-season projection for target. sigma: sd of GSAx per sqrt(expected goal faced),
-    from the backtest; a season's GAR has sd sigma * sqrt(xG faced).
+    """Full-season projection for target. sigma and work_sd: the save rate's and the
+    workload's error, from the backtest (see season_sd).
 
     In season, this season's shots count in the rate like a fourth season, weighing as
     the latest (SEASON_WEIGHTS[0]) times the share played; the workload moves toward this
@@ -204,7 +228,7 @@ def project_goalie(
     if not used and a == 0.0:
         return None
     wsum = sum(w for w, _ in used)
-    xg = {d: sum(w * r.xg[d] for w, r in used) / wsum if used else 0.0 for d in DANGERS}
+    xg = projected_workload(used)
     toi = sum(w * r.toi_sec for w, r in used) / wsum if used else 0.0
     if a > 0.0:
         for d in DANGERS:
@@ -216,8 +240,7 @@ def project_goalie(
     comps = {d: rates[d] * xg[d] for d in DANGERS}
     repl = sum(sh.replacement[d] * xg[d] for d in DANGERS)
     gar = sum(comps.values()) - repl
-    # sigma is per sqrt(expected goal faced): the unplayed share's sd scales as a root.
-    spread = sigma * sqrt(sum(xg.values()) * (1 - a))
+    spread = season_sd(gar, sum(xg.values()), sigma, work_sd, 1 - a)
     realized = realized_comps = None
     if a > 0.0:
         row = gar_row(current, sh.replacement)
@@ -250,6 +273,7 @@ class GoalieTest:
     passed: bool
     sigma: float  # sd of GSAx per sqrt(expected goal faced), model residuals
     grid: dict[float, int]  # k_mult -> seasons better
+    work_sd: float = 0.0  # sd of the expected goals faced around the projected workload
 
     @property
     def n(self) -> int:
@@ -278,6 +302,26 @@ def _season_errors(seasons: GoalieBySeason, sh: Shrinkage, target: int):
         scaled += (actual - pred) ** 2 / xg_total
         n += 1
     return n, sse_m, sse_b, scaled
+
+
+def workload_error(seasons: GoalieBySeason, targets: list[int]) -> float:
+    """Root mean square of (expected goals faced - projected), over the goalies of the target
+    seasons projected for MIN_FIT_TOI_SEC or more. A goalie who did not play at all is not
+    in it."""
+    sq = []
+    for target in targets:
+        history: dict[int, list[GoalieSeason]] = {}
+        for sid in previous_seasons(target):
+            for r in seasons.get(sid, []):
+                history.setdefault(r.player_id, []).append(r)
+        for r in seasons.get(target, []):
+            used = _used(history.get(r.player_id, []), target)
+            if not used:
+                continue
+            toi = sum(w * x.toi_sec for w, x in used) / sum(w for w, _ in used)
+            if toi >= MIN_FIT_TOI_SEC:
+                sq.append((sum(r.xg.values()) - sum(projected_workload(used).values())) ** 2)
+    return sqrt(sum(sq) / len(sq)) if sq else 0.0
 
 
 def backtest(seasons: GoalieBySeason) -> GoalieTest:
@@ -313,4 +357,5 @@ def backtest(seasons: GoalieBySeason) -> GoalieTest:
     best = min(K_MULTS, key=lambda m: (early_error(m), -m))
     rows, sigma = by_mult[best]
     better = grid[best]
-    return GoalieTest(best, rows, better, better >= PASS_SEASONS, round(sigma, 4), grid)
+    work_sd = round(workload_error(seasons, targets), 2)
+    return GoalieTest(best, rows, better, better >= PASS_SEASONS, round(sigma, 4), grid, work_sd)
