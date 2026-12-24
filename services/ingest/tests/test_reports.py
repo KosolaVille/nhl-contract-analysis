@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 from nhl_ingest import reports
 
@@ -12,10 +13,17 @@ def load(name):
 
 def test_report_endpoint_pages_sorted_by_player():
     path = reports.report_endpoint("skater", "summary", 20152016, start=200)
-    assert path == (
-        "/stats/rest/en/skater/summary?limit=100&start=200&sort=playerId"
-        "&cayenneExp=seasonId=20152016%20and%20gameTypeId=2"
-    )
+    url = urlsplit(path)
+    assert url.path == "/stats/rest/en/skater/summary"
+    # The API refuses the request if any of these is missing or in another form.
+    assert parse_qs(url.query) == {
+        "isAggregate": ["false"],
+        "isGame": ["false"],
+        "sort": ['[{"property":"playerId","direction":"ASC"}]'],
+        "start": ["200"],
+        "limit": ["100"],
+        "cayenneExp": ["gameTypeId=2 and seasonId<=20152016 and seasonId>=20152016"],
+    }
 
 
 def test_season_ids_span_inclusive():

@@ -43,7 +43,9 @@ Records come in through the contract data service (`services/contracts`), each w
 | `goalie/summary` | `core.nhl_goalie_season` | Save %, shots against, games started |
 
 Pages hold at most 100 rows; the client pages with `start=` and `sort=playerId`.
-Filter: `cayenneExp=seasonId=YYYYYYYY and gameTypeId=2`. Rows are aggregated over all
+Filter: `cayenneExp=gameTypeId=2 and seasonId<=YYYYYYYY and seasonId>=YYYYYYYY`, with
+`isAggregate=false`, `isGame=false` and a JSON `sort`. The API is undocumented; since about
+2026-12-17 it answers 400 "Unsupported request" to the older `seasonId=YYYYYYYY` form. Rows are aggregated over all
 teams a player played for in the season (`team_abbrevs` lists them).
 
 ## MoneyPuck

@@ -24,11 +24,16 @@ GOALIE_REPORTS = ("summary",)
 def report_endpoint(
     kind: str, report: str, season_id: int, game_type: int = 2, start: int = 0
 ) -> str:
-    """Path for one page of a stats REST report. Sorted by playerId so paging is stable."""
-    exp = quote(f"seasonId={season_id} and gameTypeId={game_type}", safe="=")
+    """Path for one page of a stats REST report. Sorted by playerId so paging is stable.
+
+    Since about 2026-12-17 the API answers 400 "Unsupported request" to anything but this
+    form: game type first, the season as a range (upper bound first), a JSON sort, and
+    isAggregate and isGame given."""
+    exp = quote(f"gameTypeId={game_type} and seasonId<={season_id} and seasonId>={season_id}")
+    sort = quote('[{"property":"playerId","direction":"ASC"}]')
     return (
-        f"/stats/rest/en/{kind}/{report}"
-        f"?limit={STATS_PAGE_SIZE}&start={start}&sort=playerId&cayenneExp={exp}"
+        f"/stats/rest/en/{kind}/{report}?isAggregate=false&isGame=false"
+        f"&sort={sort}&start={start}&limit={STATS_PAGE_SIZE}&cayenneExp={exp}"
     )
 
 
