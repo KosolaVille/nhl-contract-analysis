@@ -135,6 +135,11 @@ def client(db, reader_url_for):
             " replacement, gar) VALUES (%s, %s, 30000, '{}', 3, 0, 3)",
             (_forward(1), SEASON),
         )
+        conn.execute(
+            "INSERT INTO core.skater_season_stats (player_id, season_id, game_type, league,"
+            " sequence, games_played, toi_per_game_sec) VALUES (%s, %s, 2, 'NHL', 1, 30, 1000)",
+            (_forward(1), SEASON),
+        )
         ids = "".join(str(_forward(i)) for i in (1, 2, 3))
         conn.execute(
             "INSERT INTO core.moneypuck_line (season_id, game_type, team, line_id, situation,"
@@ -189,6 +194,7 @@ def test_players_without_a_contract_or_a_page_are_shown_honestly(client):
     latest = client.get("/api/v1/teams/TOR/lineup").json()["latest"]
     people = {p["player_id"] - 9000200: p for u in latest["forwards"] for p in u["players"]}
     assert people[1]["value_estimated"] and float(people[1]["value"]) == 2_000_000
+    assert not people[0]["has_page"] and people[1]["has_page"]
     assert people[0]["value"] is None and people[0]["last_name"] == "Player0"
     assert latest["unvalued"] == 1
     assert float(latest["skater_value"]) == 17 * 2_000_000 + MIN_SALARY

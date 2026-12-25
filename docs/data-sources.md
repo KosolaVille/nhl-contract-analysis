@@ -126,6 +126,10 @@ are dropped. Same terms as above: non-commercial, credit MoneyPuck.
   newest two per team are asked for again; the API falls back to the team's earlier charts.
 - MoneyPuck `lines.csv` of the season → `core.moneypuck_line`: time together and xG share.
 
+These charts land in the tables RAPM reads. `nhl-model rapm` for the current season therefore
+needs a full `nhl-ingest games --retry` first: otherwise it would fit on each team's latest games
+only, and skip charts the NHL published late.
+
 A failure in any of these does not fail `run`. The lines, the best lineup and the value estimate
 for players without a contract on file are worked out in `services/api/src/nhl_api/lineups.py`.
 

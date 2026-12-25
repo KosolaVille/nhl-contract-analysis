@@ -157,6 +157,8 @@ def played_lines(
     skaters: Sequence[Skater], together: Mapping[Pair, float]
 ) -> tuple[list[list[tuple[str, int]]], list[list[tuple[str, int]]]]:
     """(forward lines, defence pairs) of a played game, most used first. Rank = ice time."""
+    # In order of ice time, so players without shared time are grouped with their equals.
+    skaters = sorted(skaters, key=lambda s: -s.rank)
     by_id = {s.player_id: s for s in skaters}
 
     def groups(ids: list[int], size: int) -> list[list[Skater]]:

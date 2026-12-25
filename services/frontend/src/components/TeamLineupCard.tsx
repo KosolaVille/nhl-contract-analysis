@@ -57,7 +57,7 @@ export function TeamLineupCard({ abbrev }: { abbrev: string }) {
           <LineupBoard lineup={shown} marked={shown === best ? missing : undefined} goalieLabels={shown === best ? ["First", "Second"] : undefined} />
           {note && <p className="source">{note}</p>}
           <p className="source">
-            Totals are the model value of the 18 skaters over a full season, goalies left out. A player can be missing because of an injury, a suspension, rest or the coach's choice; the NHL data does not say which.{" "}
+            Totals are the model value of the 18 skaters over a full season, goalies left out. A player can be missing because of an injury, a suspension, rest or the coach's choice, or because he joined after the game; the NHL data does not say which.{" "}
             {shown === best && "The best lineup goes by value alone and does not know who plays well together. "}
             {estimated && "~ marks a rough estimate for a player whose contract is not on file. "}
             Time together and expected goals share (xG) at five-on-five this season: <a href="https://moneypuck.com" target="_blank" rel="noreferrer">MoneyPuck</a>.

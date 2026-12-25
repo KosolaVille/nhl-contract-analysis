@@ -1,5 +1,5 @@
--- Who played in each finished game (NHL boxscore): the lineups on the team pages and the
--- game forecasts read it. Loaded by `nhl-ingest boxscores`, a whole game at a time.
+-- Who played in each finished game (NHL boxscore): read by the lineups on the team
+-- pages. Loaded by `nhl-ingest boxscores`, a whole game at a time.
 CREATE TABLE core.game_player (
     game_id        bigint   NOT NULL REFERENCES core.game (game_id) ON DELETE CASCADE,
     team_abbrev    char(3)  NOT NULL REFERENCES core.team (team_abbrev),

@@ -74,6 +74,22 @@ def test_played_lines_are_ordered_by_ice_time_with_the_odd_ones_last():
     assert [[p for _, p in g] for g in got] == [[34, 35], [32, 33], [30, 31]]
 
 
+def test_without_shared_time_the_lines_go_by_ice_time():
+    toi = [600, 1200, 700, 1300, 650, 1250, 900, 800, 1100, 750, 1000, 950]
+    fwd = [Skater(i, "LCR"[i % 3], rank=t) for i, t in enumerate(toi)]
+    dee = [Skater(20 + i, "D", rank=t) for i, t in enumerate([900, 1500, 1000, 1400, 800, 1300])]
+    lines, pairs = lu.played_lines([*fwd, *dee], {})
+    got = [sorted((toi[p] for _, p in line), reverse=True) for line in lines]
+    assert got == [[1300, 1250, 1200], [1100, 1000, 950], [900, 800, 750], [700, 650, 600]]
+    assert [{p for _, p in g} for g in pairs] == [{21, 23}, {25, 22}, {20, 24}]
+
+
+def test_estimate_uses_last_season_when_he_has_not_played():
+    assert lu.estimated_gar(None, (20.0, 90_000.0), 1200.0) > 5
+    assert lu.estimated_gar(None, None, 1200.0) is None
+    assert lu.value_at(5.0, [(4.9, 5e6), (5.2, 6e6), (5.0, 4e6), (20.0, 15e6)]) == 5.5e6
+
+
 def full_team():
     wings = [Skater(i, "LR"[i % 2], draws=0.5, rank=100 - i) for i in range(10)]
     centres = [Skater(20 + i, "C", draws=12.0, rank=50 - i) for i in range(5)]

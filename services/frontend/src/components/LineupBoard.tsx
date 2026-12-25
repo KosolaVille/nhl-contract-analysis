@@ -69,5 +69,6 @@ function Tile({ player: p, name, label, marked, onSelect }: { player: LineupPlay
     </>
   );
   if (onSelect) return <button type="button" className={className} onClick={() => onSelect(p)}>{body}</button>;
+  if (!p.has_page) return <div className={className}>{body}</div>;
   return <Link className={className} to={`/players/${p.player_id}`}>{body}</Link>;
 }
