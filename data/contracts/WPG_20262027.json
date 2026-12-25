@@ -443,33 +443,269 @@
         }
       ],
       "confidence_reason": "signing date approximate (February 2025)"
-    }
-  ],
-  "unresolved": [
-    {
-      "player_id": 8482076,
-      "player_name": "Nico Daws",
-      "reason": "Acquired from New Jersey 2026-10-23; reported $1.1M cap hit through 2027-28, signing details not found.",
-      "sources": []
     },
     {
-      "player_id": 8480289,
-      "player_name": "Morgan Barron",
-      "reason": "Current contract terms not found in public news reports.",
-      "sources": []
+      "player_id": 8482765,
+      "player_name": "Isak Rosen",
+      "signing_team_abbrev": "WPG",
+      "signing_date": "2026-06-24",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 925000,
+      "total_value": 1850000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/jets/news/jets-sign-forward-isak-rosen-to-a-two-year-contract-extension",
+          "title": "Jets sign forward Isak Rosén to a two-year contract extension",
+          "publisher": "Winnipeg Jets (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://thehockeywriters.com/winnipeg-jets-isak-rosen-two-year-contract/",
+          "title": "Winnipeg Jets Re-Sign Isak Rosen to 2-Year Contract Extension Worth $925,000 Annually",
+          "publisher": "The Hockey Writers",
+          "kind": "news_article"
+        }
+      ]
     },
     {
-      "player_id": 8477938,
-      "player_name": "Haydn Fleury",
-      "reason": "Current contract terms not found in public news reports.",
-      "sources": []
+      "player_id": 8481043,
+      "player_name": "Cole Koepke",
+      "signing_team_abbrev": "WPG",
+      "signing_date": "2026-04-18",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1450000,
+      "total_value": 2900000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/jets/news/koepke-signs-two-year-contract-extension-with-jets",
+          "title": "Koepke signs two-year contract extension with Jets",
+          "publisher": "Winnipeg Jets (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://x.com/TSN_Sports/status/2045612340100333803",
+          "title": "Cole Koepke has signed a two-year extension with the Winnipeg Jets carrying a $1.45M AAV, per @reporterchris",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
     },
     {
       "player_id": 8481567,
       "player_name": "Henry Thrun",
-      "reason": "Current contract terms not found in public news reports.",
-      "sources": []
+      "signing_team_abbrev": "WPG",
+      "signing_date": "2026-07-02",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-way contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Value from the team release only; signing and expiry status inferred (not qualified by his former team, age 25).",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/jets/news/jets-sign-defenceman-henry-thrun-to-a-one-year-contract",
+          "title": "Jets sign defenceman Henry Thrun to a one-year contract",
+          "publisher": "Winnipeg Jets (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
     },
+    {
+      "player_id": 8486025,
+      "player_name": "Viggo Björck",
+      "signing_team_abbrev": "WPG",
+      "signing_date": "2026-07-13",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 1075000,
+      "total_value": 3225000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": null,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Value from the team release only.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/jets/news/jets-sign-forward-viggo-bjorck-to-a-three-year-entry-level-contract",
+          "title": "Jets sign forward Viggo Björck to a three-year, entry-level contract",
+          "publisher": "Winnipeg Jets (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8483510,
+      "player_name": "Elias Salomonsson",
+      "signing_team_abbrev": "WPG",
+      "signing_date": "2022-07-15",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 950000,
+      "total_value": 2850000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": null,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed at 17; slid in 2022-23 and 2023-24. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Start season inferred from the entry-level slide rule and games played (fewer than 10 NHL games in the earlier seasons); the source gives the value at signing, and the cap hit after a slide can be slightly lower.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/jets/news/jets-sign-defenceman-elias-salomonsson-to-a-three-year-elc-335006918",
+          "title": "Jets sign defenceman Elias Salomonsson to a three-year ELC",
+          "publisher": "Winnipeg Jets (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8483711,
+      "player_name": "Domenic DiVincentiis",
+      "signing_team_abbrev": "WPG",
+      "signing_date": "2023-07-05",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 858333,
+      "total_value": 2574999,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": null,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed at 19; slid in 2023-24. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Start season inferred from the entry-level slide rule and games played (fewer than 10 NHL games in the earlier seasons); the source gives the value at signing, and the cap hit after a slide can be slightly lower.",
+      "sources": [
+        {
+          "url": "https://globalnews.ca/news/9812037/winnipeg-jets-domenic-divincentiis-signs-entry-level-deal/",
+          "title": "Goalie DiVincentiis signs entry-level deal with Jets",
+          "publisher": "Global News",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8477938,
+      "player_name": "Haydn Fleury",
+      "signing_team_abbrev": "WPG",
+      "signing_date": "2025-06-28",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 950000,
+      "total_value": 1900000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Both sources are NHL.com sites; seasons inferred from the signing date.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/jets/news/jets-sign-defenceman-haydn-fleury-to-two-year-contract-extension",
+          "title": "Jets sign defenceman Haydn Fleury to two-year contract extension",
+          "publisher": "Winnipeg Jets (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nhl.com/news/haydn-fleury-signs-2-year-contract-with-winnipeg-jets",
+          "title": "Fleury signs 2-year, $1.9 million contract to remain with Jets",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480289,
+      "player_name": "Morgan Barron",
+      "signing_team_abbrev": "WPG",
+      "signing_date": "2025-07-14",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1850000,
+      "total_value": 3700000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/winnipeg-jets-sign-rfa-morgan-barron-to-two-year-deal-avoiding-arbitration-1.2335385",
+          "title": "Winnipeg Jets sign RFA Morgan Barron to two-year deal, avoiding arbitration",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://thehockeywriters.com/winnipeg-jets-re-sign-morgan-barron-two-year-contract/",
+          "title": "Winnipeg Jets Re-Sign Mogan Barron to 2-Year Deal With $1.85 Million AAV",
+          "publisher": "The Hockey Writers",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482076,
+      "player_name": "Nico Daws",
+      "signing_team_abbrev": "NJD",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1100000,
+      "total_value": 2200000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with New Jersey; acquired by Winnipeg on 2026-10-23. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/nhl-free-agency-nico-daws-two-years-new-jersey-devils",
+          "title": "Devils re-sign goaltender Nico Daws to two-year contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49235590/nhl-free-agency-tracker-2026-contracts-teams-analysis-updates",
+          "title": "Live NHL free agency tracker: Contract details for all the latest signings",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
     {
       "player_id": 8482459,
       "player_name": "Tyrel Bauer",
@@ -477,32 +713,8 @@
       "sources": []
     },
     {
-      "player_id": 8481043,
-      "player_name": "Cole Koepke",
-      "reason": "Current contract terms not found in public news reports.",
-      "sources": []
-    },
-    {
-      "player_id": 8482765,
-      "player_name": "Isak Rosen",
-      "reason": "Current contract terms not found in public news reports.",
-      "sources": []
-    },
-    {
       "player_id": 8484242,
       "player_name": "Brayden Yager",
-      "reason": "Entry-level contract terms not found.",
-      "sources": []
-    },
-    {
-      "player_id": 8483510,
-      "player_name": "Elias Salomonsson",
-      "reason": "Entry-level contract terms not found.",
-      "sources": []
-    },
-    {
-      "player_id": 8486025,
-      "player_name": "Viggo BjÃ¶rck",
       "reason": "Entry-level contract terms not found.",
       "sources": []
     }

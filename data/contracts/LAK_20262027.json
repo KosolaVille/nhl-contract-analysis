@@ -809,6 +809,32 @@
           "kind": "news_article"
         }
       ]
+    },
+    {
+      "player_id": 8484857,
+      "player_name": "Carter George",
+      "signing_team_abbrev": "LAK",
+      "signing_date": "2024-07-25",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 875000,
+      "total_value": 2625000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": null,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Slid in 2024-25 and 2025-26; the source says the deal takes effect in his age-20 season. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Start season inferred from the entry-level slide rule and games played (fewer than 10 NHL games in the earlier seasons); the source gives the value at signing, and the cap hit after a slide can be slightly lower.",
+      "sources": [
+        {
+          "url": "https://lakingsinsider.com/2024/07/25/kings-sign-goaltender-carter-george-to-three-year-entry-level-contract-aav-875000/",
+          "title": "Kings sign goaltender Carter George to three-year, entry-level contract (AAV: $875,000)",
+          "publisher": "LA Kings Insider",
+          "kind": "news_article"
+        }
+      ]
     }
   ],
   "unresolved": []

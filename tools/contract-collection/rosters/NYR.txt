@@ -29,3 +29,5 @@
 8482193|Dylan Garand|G
 8476914|Joonas Korpisalo|G
 8478048|Igor Shesterkin|G
+8476459|Mika Zibanejad|C
+8481743|Marc Del Gaizo|D

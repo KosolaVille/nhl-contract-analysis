@@ -708,6 +708,32 @@
         }
       ],
       "confidence_reason": "AAV stated only by NHL.com; theScore rounds the total to $16.1M and National Hockey Post reports $16.07M (dated 2026-07-14)"
+    },
+    {
+      "player_id": 8484984,
+      "player_name": "Ivan Demidov",
+      "signing_team_abbrev": "MTL",
+      "signing_date": null,
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 940833,
+      "total_value": 2822499,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": null,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed in April 2025. Extension from 2027-28 is recorded separately. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Value read from one publisher; the exact signing date (April 2025) is not confirmed.",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49237836/canadiens-ink-standout-rookie-ivan-demidov-8-year-extension",
+          "title": "Canadiens ink standout rookie Ivan Demidov to 8-year extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
     }
   ],
   "unresolved": [
@@ -721,25 +747,6 @@
           "title": "Three-year, entry-level contract for Owen Beck",
           "publisher": "Montreal Canadiens (NHL.com)",
           "kind": "press_release"
-        }
-      ]
-    },
-    {
-      "player_id": 8484984,
-      "player_name": "Ivan Demidov",
-      "reason": "Three-year entry-level contract (2024-25 to 2026-27) signed April 2025 (Canadiens); cap hit could not be found in a permitted source (available figures come only from pages crediting salary-cap databases). An eight-year extension signed 2026-07-01 (reported AAV $9.15M by Habs Eyes on the Prize; agent tweet $9.125M) begins in 2027-28.",
-      "sources": [
-        {
-          "url": "https://www.nhl.com/canadiens/news/three-year-entry-level-contract-for-ivan-demidov",
-          "title": "Three-year, entry-level contract for Ivan Demidov",
-          "publisher": "Montreal Canadiens (NHL.com)",
-          "kind": "press_release"
-        },
-        {
-          "url": "https://www.habseyesontheprize.com/ivan-demidov-signs-eight-year-contract-extension-with-montreal-canadiens-nhl-salary-cap-cit-aav-term-percentage/",
-          "title": "Ivan Demidov signs eight-year contract extension with Montreal Canadiens",
-          "publisher": "Habs Eyes on the Prize",
-          "kind": "news_article"
         }
       ]
     },

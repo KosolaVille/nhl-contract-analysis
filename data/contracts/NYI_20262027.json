@@ -778,6 +778,38 @@
         }
       ],
       "confidence_reason": "term and value confirmed by two publishers (Daily Faceoff: $3M AAV; Lighthouse Hockey: $21M total), but signing and expiry status inferred"
+    },
+    {
+      "player_id": 8481237,
+      "player_name": "Kyle MacLean",
+      "signing_team_abbrev": "NYI",
+      "signing_date": "2024-06-19",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 775000,
+      "total_value": 2325000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Value from one publisher, whose total ($2.35M) does not quite match the yearly figure.",
+      "sources": [
+        {
+          "url": "https://nyihockeynow.com/islanders-re-sign-kyle-maclean-three-year-deal-nhl-news/",
+          "title": "Islanders Re-Sign MacLean to Three-Year Deal",
+          "publisher": "NYI Hockey Now",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/islanders/news/islanders-sign-maclean",
+          "title": "Islanders Sign MacLean",
+          "publisher": "New York Islanders (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
     }
   ],
   "unresolved": [
@@ -844,6 +876,18 @@
           "kind": "news_article"
         }
       ]
+    },
+    {
+      "player_id": 8486136,
+      "player_name": "Joshua Kotai",
+      "reason": "Two-year entry-level contract signed 2026-03-24. No permitted source found gives the cap hit.",
+      "sources": []
+    },
+    {
+      "player_id": 8483441,
+      "player_name": "Quinn Finley",
+      "reason": "Two-year entry-level contract from 2026-27. No permitted source found gives the cap hit.",
+      "sources": []
     }
   ]
 }

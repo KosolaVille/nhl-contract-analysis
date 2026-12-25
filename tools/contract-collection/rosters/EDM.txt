@@ -26,3 +26,4 @@
 8475883|Frederik Andersen|G
 8477465|Tristan Jarry|G
 8482221|Devon Levi|G
+8483512|Matt Savoie|C

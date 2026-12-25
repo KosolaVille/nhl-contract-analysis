@@ -22,3 +22,4 @@
 8476885|Jacob Trouba|D
 8482137|Yaroslav Askarov|G
 8477968|Alex Nedeljkovic|G
+8477480|Eric Comrie|G

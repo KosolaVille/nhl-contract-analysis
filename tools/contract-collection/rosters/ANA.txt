@@ -21,3 +21,5 @@
 8484859|Stian Solberg|D
 8480843|Lukas Dostal|G
 8478024|Ville Husso|G
+8484238|Anton Wahlberg|C
+8484201|Nico Myatovic|L

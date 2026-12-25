@@ -24,3 +24,5 @@
 8485468|Trey Taylor|D
 8479193|Casey DeSmith|G
 8479979|Jake Oettinger|G
+8486130|Dylan Hryckowian|R
+8483514|Matthew Seminoff|R

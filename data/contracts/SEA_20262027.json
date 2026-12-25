@@ -690,18 +690,66 @@
           "kind": "news_article"
         }
       ]
-    }
-  ],
-  "unresolved": [
+    },
     {
-      "player_id": 8484800,
-      "player_name": "Berkly Catton",
-      "reason": "Three-year entry-level contract signed July 2024 (max $975K cap hit before slide, Pro Hockey Rumors); the contract slid one year, and the post-slide cap hit was found only via a salary-cap site, so it was not used.",
+      "player_id": 8479372,
+      "player_name": "Josh Mahura",
+      "signing_team_abbrev": "SEA",
+      "signing_date": "2025-05-30",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 907500,
+      "total_value": 1815000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-way contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Both sources are NHL.com sites.",
       "sources": [
         {
-          "url": "https://www.prohockeyrumors.com/2024/07/kraken-sign-berkly-catton-to-entry-level-deal.html",
-          "title": "Kraken Sign Berkly Catton To Entry-Level Deal",
-          "publisher": "Pro Hockey Rumors",
+          "url": "https://www.nhl.com/kraken/news/seattle-kraken-sign-josh-mahura-to-two-year-contract-extension-pr",
+          "title": "Seattle Kraken Sign Josh Mahura to Two-Year Contract Extension",
+          "publisher": "Seattle Kraken (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.nhl.com/news/seattle-kraken-sign-josh-mahura-to-two-year-contract",
+          "title": "Mahura signs 2-year, $1.815 million contract to stay with Kraken",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480876,
+      "player_name": "Curtis Douglas",
+      "signing_team_abbrev": "SEA",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1250000,
+      "total_value": 2500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/seattle-kraken-curtis-douglas-two-year-contract-nhl-free-agency",
+          "title": "Kraken sign forward Curtis Douglas to two-year deal",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49235590/nhl-free-agency-tracker-2026-contracts-teams-analysis-updates",
+          "title": "Live NHL free agency tracker: Contract details for all the latest signings",
+          "publisher": "ESPN",
           "kind": "news_article"
         }
       ]
@@ -709,16 +757,63 @@
     {
       "player_id": 8483442,
       "player_name": "Jagger Firkus",
-      "reason": "Entry-level contract with Seattle (Kraken release); start season and cap hit not found in permitted sources within the search budget.",
+      "signing_team_abbrev": "SEA",
+      "signing_date": "2023-04-27",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 950000,
+      "total_value": 2850000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": null,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Slid in 2023-24. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Start season inferred from the entry-level slide rule and games played (fewer than 10 NHL games in the earlier seasons); the source gives the value at signing, and the cap hit after a slide can be slightly lower.",
       "sources": [
         {
-          "url": "https://www.nhl.com/kraken/news/seattle-kraken-agree-to-terms-with-jagger-firkus-on-entry-level-contra-343978418",
-          "title": "Seattle Kraken Agree to Terms With Jagger Firkus on Entry-Level Contract",
-          "publisher": "Seattle Kraken (NHL.com)",
-          "kind": "press_release"
+          "url": "https://www.prohockeyrumors.com/2023/04/seattle-kraken-sign-jagger-firkus.html",
+          "title": "Seattle Kraken Sign Jagger Firkus",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
         }
       ]
     },
+    {
+      "player_id": 8484800,
+      "player_name": "Berkly Catton",
+      "signing_team_abbrev": "SEA",
+      "signing_date": "2024-07-05",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 975000,
+      "total_value": 2925000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": null,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Slid in 2024-25. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Start season inferred from the entry-level slide rule and games played (fewer than 10 NHL games in the earlier seasons); the source gives the value at signing, and the cap hit after a slide can be slightly lower.",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/seattle-kraken-sign-berkly-catton-to-entry-level-contract",
+          "title": "Seattle Kraken sign Berkly Catton to entry-level contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://x.com/SeattleKraken/status/1809270211528519726",
+          "title": "The #SeaKraken have agreed to terms with 2024 first-round draft pick Berkly Catton to a three-year, entry-level contract (975k AAV)",
+          "publisher": "Seattle Kraken",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
     {
       "player_id": 8483668,
       "player_name": "Nikke Kokko",
@@ -726,35 +821,9 @@
       "sources": []
     },
     {
-      "player_id": 8480876,
-      "player_name": "Curtis Douglas",
-      "reason": "Contract covering 2026-27 not found in permitted sources within the search budget.",
-      "sources": [
-        {
-          "url": "https://www.prohockeyrumors.com/players/curtis-douglas",
-          "title": "Curtis Douglas",
-          "publisher": "Pro Hockey Rumors",
-          "kind": "news_article"
-        }
-      ]
-    },
-    {
-      "player_id": 8479372,
-      "player_name": "Josh Mahura",
-      "reason": "Only his 2024-25 one-year, $775K deal (signed 2024-07-03) was found; the contract covering 2026-27 was not found in permitted sources.",
-      "sources": [
-        {
-          "url": "https://www.fox13seattle.com/sports/seattle-kraken-adding-defenseman-josh-mahura",
-          "title": "Kraken adding defenseman Josh Mahura on one-year deal",
-          "publisher": "FOX 13 Seattle",
-          "kind": "news_article"
-        }
-      ]
-    },
-    {
       "player_id": 8484241,
       "player_name": "Matthew Wood",
-      "reason": "Acquired from Nashville on 2026-11-01 for Shane Wright (TSN); his entry-level contract with Nashville (term, start season, cap hit) was not verified in permitted sources.",
+      "reason": "Three-year entry-level contract from 2024-25 (signed with Nashville). No permitted source found gives the cap hit.",
       "sources": [
         {
           "url": "https://www.tsn.ca/nhl/article/predators-acquire-f-wright-from-kraken-for-f-wood/",

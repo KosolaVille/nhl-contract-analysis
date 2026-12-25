@@ -846,6 +846,37 @@
         }
       ],
       "confidence_reason": "value from one publisher (The Hockey News, $850K NHL / $125K AHL, unattributed); signing date not stated (reported 2026-08-19); start season, signing and expiry status inferred"
+    },
+    {
+      "player_id": 8476459,
+      "player_name": "Mika Zibanejad",
+      "signing_team_abbrev": "NYR",
+      "signing_date": "2021-10-10",
+      "start_season": 20222023,
+      "length_years": 8,
+      "cap_hit": 8500000,
+      "total_value": 68000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/32373339/new-york-rangers-center-mika-zibanejad-agree-8-year-68-million-deal",
+          "title": "New York Rangers, center Mika Zibanejad agree to eight-year, $68 million contract",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbc.ca/sports/hockey/nhl/mika-zibanejad-nhl-roundup-signings-1.6206912",
+          "title": "Rangers strike 8-year, $68M US contract with 'premier' centre Zibanejad",
+          "publisher": "CBC Sports",
+          "kind": "news_article"
+        }
+      ]
     }
   ],
   "unresolved": [
@@ -976,6 +1007,12 @@
           "kind": "news_article"
         }
       ]
+    },
+    {
+      "player_id": 8481743,
+      "player_name": "Marc Del Gaizo",
+      "reason": "Two-year contract signed 2026-07-01. No permitted source found gives the cap hit.",
+      "sources": []
     }
   ]
 }

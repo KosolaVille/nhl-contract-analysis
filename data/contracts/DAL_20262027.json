@@ -898,6 +898,18 @@
           "kind": "news_article"
         }
       ]
+    },
+    {
+      "player_id": 8486130,
+      "player_name": "Dylan Hryckowian",
+      "reason": "Two-year entry-level contract signed 2026-03-20. No permitted source found gives the cap hit.",
+      "sources": []
+    },
+    {
+      "player_id": 8483514,
+      "player_name": "Matthew Seminoff",
+      "reason": "Entry-level contract. No permitted source found gives the cap hit; the only figures are credited to salary-cap databases.",
+      "sources": []
     }
   ]
 }
