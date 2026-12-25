@@ -47,27 +47,35 @@ def test_the_starts_that_cover_the_most_games_are_chosen():
 
 def test_one_call_in_the_morning_and_one_before_the_games():
     starts = [at(27, 0), at(27, 0, 30)]
-    assert not odds.is_due(at(26, 8, 55), starts, [])
-    assert odds.is_due(at(26, 9), starts, [])
-    morning = [at(26, 9)]
+    assert not odds.is_due(at(26, 8, 55), starts, {})
+    assert odds.is_due(at(26, 9), starts, {})
+    morning = {at(26, 9): True}
     assert not odds.is_due(at(26, 9, 5), starts, morning)
     assert not odds.is_due(at(26, 23, 45), starts, morning)
     assert odds.is_due(at(26, 23, 50), starts, morning)
-    assert not odds.is_due(at(26, 23, 55), starts, [*morning, at(26, 23, 50)])
+    assert not odds.is_due(at(26, 23, 55), starts, morning | {at(26, 23, 50): True})
     assert not odds.is_due(at(27, 0), starts, morning)  # started
-    assert not odds.is_due(at(26, 9), [], [])  # no games
-    assert not odds.is_due(at(26, 16), starts, [])  # too late for the morning call
+    assert not odds.is_due(at(26, 9), [], {})  # no games
+    assert not odds.is_due(at(26, 16), starts, {})  # too late for the morning call
 
 
-def test_never_more_than_five_calls_a_day():
+@pytest.mark.parametrize("ok, asked", [(True, 5), (False, 5)])
+def test_never_more_than_five_calls_a_day(ok, asked):
     starts = [at(26, 18) + timedelta(hours=h) for h in range(10)]
-    fetched, now = [], at(26, 9)
+    calls, now = {}, at(26, 9)
     while now < at(27, 9):
-        if odds.is_due(now, starts, fetched):
-            fetched.append(now)
+        if odds.is_due(now, starts, calls):
+            calls[now] = ok
         now += timedelta(minutes=5)
-    assert len(fetched) == 5
-    assert len(fetched) * odds.CREDITS_PER_CALL * 31 <= 500
+    assert len(calls) == asked
+    assert len(calls) * odds.CREDITS_PER_CALL * 31 <= 500
+
+
+def test_extra_calls_by_hand_use_up_the_day():
+    starts = [at(27, 0)]
+    calls = {at(26, 10, m): True for m in range(4)}
+    assert odds.is_due(at(26, 23, 50), starts, calls)
+    assert not odds.is_due(at(26, 23, 50), starts, calls | {at(26, 11): True})
 
 
 def client(handler):

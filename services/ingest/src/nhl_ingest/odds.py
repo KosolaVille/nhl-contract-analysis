@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import logging
 import unicodedata
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, time, timedelta
 from typing import Any
@@ -27,6 +27,7 @@ CREDITS_PER_CALL = len(MARKETS)
 
 MORNING = time(9, 0)  # UTC, after deploy/morning.sh has made the day's forecasts
 MORNING_ENDS = time(15, 0)
+MORNING_TRIES = 2  # a second one if the first failed; both count toward the day's calls
 CLOSINGS = 4  # calls just before games, a day
 LEAD = timedelta(minutes=10)
 COVERS = timedelta(minutes=35)  # later starts the same call still counts for
@@ -80,7 +81,7 @@ def _quote(book: str, key: str, outcomes: Sequence[dict], home: str, away: str) 
         pa, pb = (0.0, 0.0) if key == "h2h" else (float(a["point"]), float(b["point"]))
     except (KeyError, TypeError, ValueError):
         return None
-    if min(prices) <= 1 or (pa != pb if key == "totals" else pa != -pb):
+    if min(prices) < 1.01 or (pa != pb if key == "totals" else pa != -pb):
         return None
     return Quote(book, MARKETS[key], pa, *prices)
 
@@ -125,19 +126,20 @@ def closing_times(starts: Iterable[datetime]) -> list[datetime]:
     return sorted(chosen)
 
 
-def is_due(now: datetime, starts: Sequence[datetime], fetched: Iterable[datetime]) -> bool:
-    """`starts`: the games of the betting day. `fetched`: earlier calls."""
+def is_due(now: datetime, starts: Sequence[datetime], calls: Mapping[datetime, bool]) -> bool:
+    """`starts`: the games of the betting day. `calls`: earlier ones, and whether they worked."""
     if not starts:
         return False
     opened = day_start(now)
-    today = [f for f in fetched if f >= opened]
+    today = {at: ok for at, ok in calls.items() if at >= opened}
     if len(today) > CLOSINGS:
         return False
     if any(t - LEAD <= now < t and not any(f >= t - LEAD for f in today)
            for t in closing_times(starts)):  # fmt: skip
         return True
     morning_ends = datetime.combine(opened.date(), MORNING_ENDS, UTC)
-    return not today and now < morning_ends and now < max(starts)
+    tried = len(today) >= MORNING_TRIES or any(today.values())
+    return not tried and now < morning_ends and now < max(starts)
 
 
 # ------------------------------------------------------------------ the call
@@ -154,7 +156,7 @@ class OddsClient:
         self._http = http or httpx.Client(base_url=base_url, timeout=30.0)
 
     def upcoming(self) -> tuple[list[dict[str, Any]], int | None]:
-        """The answer and the credits left. Not retried: a repeat could cost credits twice."""
+        """The answer and the credits left. Not retried here: `is_due` counts every call."""
         problem = None
         try:
             r = self._http.get(
@@ -203,7 +205,7 @@ def _starts(conn: psycopg.Connection, now: datetime) -> list[datetime]:
 def save_events(
     conn: psycopg.Connection, events: Iterable[Event], at: datetime, credits_left: int | None
 ) -> int:
-    """Odds of games that have not started. Returns the number of games matched."""
+    """Odds of games that have not started, from the call at `at`. Returns the games matched."""
     matched = {}
     for e in events:
         if e.start <= at:
@@ -221,8 +223,8 @@ def save_events(
         if row is not None:
             matched[row["game_id"]] = e
     conn.execute(
-        "INSERT INTO core.odds_fetch (fetched_at, games, credits_left) VALUES (%s, %s, %s)",
-        (at, len(matched), credits_left),
+        "UPDATE core.odds_fetch SET ok = true, games = %s, credits_left = %s WHERE fetched_at = %s",
+        (len(matched), credits_left, at),
     )
     with conn.cursor() as cur:
         cur.executemany(
@@ -243,14 +245,17 @@ def run_odds(
 ) -> bool:
     """Ask for the odds if it is time. True when new odds were saved."""
     now = now or datetime.now(UTC)
-    fetched = [
-        r["fetched_at"]
+    calls = {
+        r["fetched_at"]: r["ok"]
         for r in conn.execute(
-            "SELECT fetched_at FROM core.odds_fetch WHERE fetched_at >= %s", (day_start(now),)
+            "SELECT fetched_at, ok FROM core.odds_fetch WHERE fetched_at >= %s", (day_start(now),)
         ).fetchall()
-    ]
-    if not force and not is_due(now, _starts(conn, now), fetched):
+    }
+    if not force and not is_due(now, _starts(conn, now), calls):
         return False
+    # Saved first: if anything below fails, the call still counts toward the day's limit.
+    conn.execute("INSERT INTO core.odds_fetch (fetched_at) VALUES (%s)", (now,))
+    conn.commit()
     payload, left = client.upcoming()
     games = save_events(conn, parse_odds(payload), now, left)
     log.info("odds: %d games in the answer, %d matched, credits left %s", len(payload), games, left)

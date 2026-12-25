@@ -90,6 +90,16 @@ def test_a_bet_is_decided_once_and_settled(url, reader_url_for):
                 b["bet"] is not None for k, b in bets(conn).items() if k != "winner"),
         }  # fmt: skip
         first = bets(conn)
+        model = paper_bets.load_model()
+        for kind, p, line in (
+            ("puck_line", model.puck_line(0.6, -1.5), -1.5),
+            ("total", model.total(6.4, 6.5)[0], 6.5),
+        ):
+            b = first[kind]
+            assert (float(b["point"]), float(b["p_model"])) == (line, pytest.approx(p, abs=1e-4))
+            gain = {"a": p * float(b["price_a"]) - 1, "b": (1 - p) * float(b["price_b"]) - 1}
+            best = max(gain, key=gain.get)
+            assert b["bet"] == (best if gain[best] >= 0.03 else None)
         w = first["winner"]
         assert (w["bet"], float(w["price_a"]), float(w["p_model"])) == ("a", 2.2, 0.6)
         assert float(w["edge"]) == pytest.approx(0.32)
@@ -121,11 +131,54 @@ def test_a_bet_is_decided_once_and_settled(url, reader_url_for):
         assert len(bets(conn)) == 3
 
 
+def test_only_the_morning_odds_and_the_games_of_the_day(url):
+    with connect(url) as conn:
+        add_game(conn, 2026020700, START + timedelta(hours=17))  # the day after
+        # Closing odds: no morning call, so no bets. The night call sees the next day's game too.
+        for now in (START - 10 * MIN, START + timedelta(hours=2)):
+            odds.run_odds(conn, FakeOdds(), now, force=True)
+            assert paper_bets.run(conn, SEASON, now + MIN)["markets"] == 0
+        conn.execute("DELETE FROM core.odds_fetch")
+        odds.run_odds(conn, FakeOdds(), MORNING)
+        conn.execute(
+            """INSERT INTO core.game_odds SELECT 2026020700, fetched_at, book, market, point,
+                   price_a, price_b FROM core.game_odds WHERE game_id = 2026020500"""
+        )
+        assert paper_bets.run(conn, SEASON, MORNING + MIN)["markets"] == 3
+        assert bets(conn, 2026020700) == {}
+
+
+def test_a_failed_call_counts_and_is_tried_once_more(url):
+    class Broken:
+        calls = 0
+
+        def upcoming(self):
+            self.calls += 1
+            return [{"home_team": "Toronto Maple Leafs", "away_team": "Boston Bruins"}], 1
+
+    source = Broken()
+    with connect(url) as conn:
+        for i in range(12):
+            try:
+                odds.run_odds(conn, source, MORNING + 5 * i * MIN)
+            except KeyError:
+                conn.rollback()
+        assert source.calls == 2
+        rows = conn.execute("SELECT ok FROM core.odds_fetch").fetchall()
+        assert [r["ok"] for r in rows] == [False, False]
+
+
 def test_no_bets_on_old_odds_an_old_forecast_or_a_started_game(url):
     with connect(url) as conn:
         odds.run_odds(conn, FakeOdds(), MORNING)
         assert paper_bets.run(conn, SEASON, MORNING + 60 * MIN)["markets"] == 0
-        assert paper_bets.run(conn, SEASON, START + MIN)["markets"] == 0
+        conn.execute(
+            "UPDATE core.game SET start_time_utc = %s WHERE game_id = 2026020500", (MORNING,)
+        )
+        assert paper_bets.run(conn, SEASON, MORNING + MIN)["markets"] == 0  # started
+        conn.execute(
+            "UPDATE core.game SET start_time_utc = %s WHERE game_id = 2026020500", (START,)
+        )
         conn.execute("UPDATE model.game_forecast SET built_at = %s", (MORNING - 21 * 60 * MIN,))
         assert paper_bets.run(conn, SEASON, MORNING + MIN)["markets"] == 0
         # made before this column existed: no total, the other two as usual
@@ -147,6 +200,13 @@ def test_a_postponed_game_returns_the_bets(url):
         w = bets(conn)["winner"]
         assert (w["outcome"], w["profit"], w["p_close"]) == ("void", 0, None)
         assert paper_bets.summary(conn, SEASON) == []
+
+
+def test_a_late_result_leaves_the_bets_open(url):
+    with connect(url) as conn:
+        odds.run_odds(conn, FakeOdds(), MORNING)
+        paper_bets.run(conn, SEASON, MORNING + MIN)
+        assert paper_bets.run(conn, SEASON, START + timedelta(days=9))["settled"] == 0
 
 
 def test_too_few_books_is_no_market(url):

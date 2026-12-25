@@ -8,14 +8,14 @@ placed**, and nothing in the code can place one. Not on the site yet.
 Written down before the first bet, so that they cannot be fitted to the results.
 
 - Three markets: winner (overtime and shootout included), puck line (±1.5) and total goals.
-- Decided once, at 09:00 UTC, from the morning's forecast and the odds of that moment. Never
-  changed afterwards.
+- Decided once, at 09:00 UTC, from the morning's forecast and the odds of that moment, for the
+  games before the next 09:00. Never changed afterwards. No odds or forecast that morning = no bets.
 - The line is the one most books offer, from at least three books. The market's chance is the
   middle one of the books, each with its margin removed in proportion.
 - One unit on a side whose expected return is at least 3% at the middle price. At most one bet a
   market.
-- The return is counted at the middle price. The best price of the day is kept beside it: it
-  needs an account at every book.
+- The return is counted at the middle price. The best price of that moment is kept
+  beside it: it needs an account at every book.
 - Every market looked at is saved in `model.paper_bet`, bet or not. Another limit than 3% can be
   tried later on the same rows, but that is then a fit and not a test.
 - A game moved by more than 36 hours returns its bets.
@@ -62,7 +62,7 @@ Log loss, lower is better.
 
 `deploy/odds.sh`, called every five minutes by `auto-deploy.sh`. `nhl-ingest odds` asks once in the
 morning and just before the four start times that cover the most games: 5 calls x 3 credits x 31
-days = 465 of the 500 free monthly credits. Without `ODDS_API_KEY` nothing happens.
+days = 465 of the 500 free monthly credits. A failed call counts as one of the five. Without `ODDS_API_KEY` nothing happens.
 `deploy/morning.sh` settles the bets.
 
 Player bets (shots, saves) are left for later: they are asked game by game and would use up the

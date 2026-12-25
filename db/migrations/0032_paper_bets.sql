@@ -1,10 +1,12 @@
 -- Paper bets (Ville 2026-12-26: "emme lyö oikeasti vetoa, seuraamme vain olisiko malli
 -- voitollinen"). No real bets are placed. docs/paper-bets.md has the rules.
 
--- One row per call to The Odds API: the free plan has 500 credits a month.
+-- One row per call to The Odds API, written before the call: the free plan has 500 credits a
+-- month, and a call that failed may have cost some.
 CREATE TABLE core.odds_fetch (
     fetched_at    timestamptz PRIMARY KEY,
-    games         smallint    NOT NULL,          -- games in the answer matched to ours
+    ok            boolean     NOT NULL DEFAULT false,         -- the answer was saved
+    games         smallint    NOT NULL DEFAULT 0,             -- matched to ours
     credits_left  integer                        -- as the API reports it
 );
 
@@ -37,7 +39,7 @@ CREATE TABLE model.paper_bet (
     p_push        numeric(5, 4) NOT NULL DEFAULT 0,
     price_a       numeric(8, 3) NOT NULL,        -- the middle price of the books
     price_b       numeric(8, 3) NOT NULL,
-    best_a        numeric(8, 3) NOT NULL,        -- the highest price of the books
+    best_a        numeric(8, 3) NOT NULL,        -- the highest price at that moment
     best_b        numeric(8, 3) NOT NULL,
     bet           text          CHECK (bet IN ('a', 'b')),    -- NULL = no bet
     edge          numeric(6, 4) NOT NULL,        -- expected return of the better side

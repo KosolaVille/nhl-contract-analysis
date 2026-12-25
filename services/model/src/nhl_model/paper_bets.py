@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import logging
 from collections import defaultdict
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime, time, timedelta
 from importlib import resources
 from math import log as ln
 from math import sqrt
@@ -28,12 +28,13 @@ from nhl_model.bet_model import (
 log = logging.getLogger("nhl.model.bets")
 
 KINDS = ("winner", "puck_line", "total")
-AHEAD = timedelta(hours=20)  # a betting day, not the day after
-FORECAST_AGE = timedelta(hours=20)  # made this morning
+# The betting day of nhl_ingest.odds: from the morning call to the next one.
+MORNING = time(9, 0)
+MORNING_LASTS = timedelta(hours=6)
+FORECAST_AGE = timedelta(hours=7)  # before the morning call: made the same day
 ODDS_AGE = timedelta(minutes=30)
 CLOSING = timedelta(minutes=45)  # odds this close to the start are the closing odds
 MOVED = timedelta(hours=36)  # a game played this much later returns the bets
-GIVE_UP = timedelta(days=3)
 
 
 def load_model() -> BetModel:
@@ -73,23 +74,35 @@ def _chance(
 
 
 def decide(conn: psycopg.Connection, model: BetModel, now: datetime) -> tuple[int, int]:
-    """(markets looked at, bets)."""
+    """(markets looked at, bets). Only from the morning's odds, the first of the betting day, and
+    only the games of that day: the calls just before games are for the closing odds."""
+    opened = datetime.combine(now.date(), MORNING, UTC)
+    first = conn.execute(
+        """SELECT min(fetched_at) AS at FROM core.odds_fetch
+            WHERE ok AND fetched_at >= %s AND fetched_at <= %s""",
+        (opened, now),
+    ).fetchone()["at"]
+    if first is None or first >= opened + MORNING_LASTS or now - first > ODDS_AGE:
+        return 0, 0
     games = conn.execute(
         """SELECT g.game_id, g.season_id, g.start_time_utc AS start_at, f.home_win,
-                  (f.detail->>'goals')::float AS goals, o.fetched_at,
+                  (f.detail->>'goals')::float AS goals,
                   ARRAY(SELECT b.market FROM model.paper_bet b WHERE b.game_id = g.game_id) AS done
              FROM core.game g
              JOIN model.game_forecast f USING (game_id)
-             JOIN LATERAL (SELECT max(x.fetched_at) AS fetched_at FROM core.game_odds x
-                            WHERE x.game_id = g.game_id) o ON o.fetched_at > %(odds)s
-            WHERE g.game_type = 2 AND g.start_time_utc > %(now)s AND g.start_time_utc < %(ahead)s
-              AND f.built_at > %(built)s AND o.fetched_at > f.built_at
+            WHERE g.game_type = 2 AND g.start_time_utc > %(now)s AND g.start_time_utc < %(ends)s
+              AND f.built_at > %(built)s AND f.built_at < %(first)s
             ORDER BY g.game_id""",
-        {"now": now, "ahead": now + AHEAD, "built": now - FORECAST_AGE, "odds": now - ODDS_AGE},
+        {
+            "now": now,
+            "ends": opened + timedelta(days=1),
+            "built": opened - FORECAST_AGE,
+            "first": first,
+        },
     ).fetchall()
     seen = bets = 0
     for g in games:
-        quotes = _quotes(conn, g["game_id"], g["fetched_at"])
+        quotes = _quotes(conn, g["game_id"], first)
         for kind in KINDS:
             m = None if kind in g["done"] else market(quotes[kind])
             chance = m and _chance(model, kind, m.point, float(g["home_win"]), g["goals"])
@@ -102,7 +115,7 @@ def decide(conn: psycopg.Connection, model: BetModel, now: datetime) -> tuple[in
                        start_at, point, books, p_model, p_market, p_push, price_a, price_b,
                        best_a, best_b, bet, edge)
                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
-                (g["game_id"], kind, g["season_id"], now, g["fetched_at"], g["start_at"], m.point,
+                (g["game_id"], kind, g["season_id"], now, first, g["start_at"], m.point,
                  m.books, round(p, 4), round(m.p, 4), round(push, 4), m.price_a, m.price_b,
                  m.best_a, m.best_b, bet, round(edge, 4)),
             )  # fmt: skip
@@ -145,10 +158,10 @@ def settle(conn: psycopg.Connection, model: BetModel, now: datetime) -> int:
     ).fetchall():
         start = r["start_time_utc"]
         moved = start is not None and abs(start - r["start_at"]) > MOVED
-        if not r["final"] and not moved and now < r["start_at"] + GIVE_UP:
-            continue
+        if not r["final"] and not moved:
+            continue  # a result may be late; a cancelled game stays open
         kind, point = r["market"], float(r["point"])
-        if r["final"] and not moved:
+        if not moved:
             result = outcome(kind, point, r["home_score"], r["away_score"])
             close = _closing(conn, model, r["game_id"], start, kind, point)
         else:
