@@ -89,6 +89,13 @@ export function MethodologyPage() {
         defenseman does; points are left out of the price.
       </p>
       <p>
+        The very best players get a <strong>superstar premium</strong> on top. Free agents who stand far above both their own
+        position and the whole league have been paid more than a straight price per goal explains, because one lineup spot
+        can hold only one player. The premium starts at one and a half standard deviations above both groups, grows from there
+        at the rate signed stars were paid, and never goes past the best star in those deals. It is full up to age 32
+        and gone at 34. Everyone below that line keeps exactly the number he would have without it.
+      </p>
+      <p>
         The average annual value is worked out for every term from one to seven years, the longest a team can re-sign its
         own player for since September 2026 (six with a new team), never above the maximum contract (20% of the first
         season's cap). The model suggests the longest term whose last year is still worth at least three quarters of the

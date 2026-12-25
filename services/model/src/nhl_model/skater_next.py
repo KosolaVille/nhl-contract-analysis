@@ -19,6 +19,9 @@ Deserved: what his play and his job are worth.
 - Price: least squares of the signed deals on that GAR and on the ice time coaches give him
   at even strength and short-handed. The job is in it because GAR misses most of a
   defenceman's defending. Points are not in it: that is what tells it apart from Likely.
+- Star premium (Ville, 2026-12-25): the price above is a straight line, and free agents at
+  the very top got more than that. It is a second step on top of the finished price, so
+  nobody below STAR_FROM moves. See fit_star.
 - Length: the longest whose last year is worth LAST_YEAR_SHARE of the average, within
   next_contract.longest_term.
 
@@ -59,6 +62,11 @@ MIN_FIT_DEALS = 150  # fewer: the first version is used
 MIN_POSITION_DEALS = 50
 MIN_TRAIN = 80  # walk-forward: deals needed before the first prediction
 TEST_FROM = 20242025
+STAR_FROM = 1.5  # standard deviations above both his position and the whole league
+STAR_YEARS = 3  # his standing is his forecast over this many seasons
+STAR_FADE = (32.0, 34.0)  # full premium up to the first age, none from the second
+MIN_STAR_TERM = 3  # shorter deals say little: McDavid's two years were a favour
+MIN_STAR_DEALS = 8  # fewer above STAR_FROM: no premium
 
 
 @dataclass(frozen=True)
@@ -181,6 +189,7 @@ class Signed:
     contract_id: int
     player_id: int
     signed: date
+    season: int  # the season of the signing
     rfa: bool
     term: int
     share: float  # cap hit / cap of the deal's first season
@@ -409,20 +418,105 @@ def fit_worth(deals: Iterable[Signed], f: Forecast) -> Worth | None:
     return Worth(*(float(v) for v in b))
 
 
+@dataclass(frozen=True)
+class League:
+    """Every skater of a season: his position and his forecast over STAR_YEARS."""
+
+    profiles: list[Profile]
+    gar: list[float]
+
+
+def league(s: Sheets, f: Forecast, season: int) -> League:
+    """Those who played in the season before `season`, as seen at its start."""
+    last = _before(season, 1)
+    got = [profile(s, pid, season) for pid, sid in s.lines if sid == last]
+    ps = [p for p in got if p is not None and f[p.defence]]
+    return League(ps, [fmean(forecast(f, p, STAR_YEARS)) for p in ps])
+
+
+def standing(p: Profile, gar: float, lg: League, worth: dict[float, Worth]) -> float:
+    """How far above the others he is, in standard deviations: the smaller of his GAR
+    against his position and his price against every skater."""
+
+    def above(x: float, others: list[float]) -> float:
+        sd = float(np.std(others))
+        return (x - fmean(others)) / sd if sd > 0 else 0.0
+
+    same = [g for q, g in zip(lg.profiles, lg.gar, strict=True) if q.defence == p.defence]
+    prices = [
+        worth[q.defence].share(g, q, 0.0)
+        for q, g in zip(lg.profiles, lg.gar, strict=True)
+        if q.defence in worth
+    ]
+    if len(same) < 2 or p.defence not in worth:
+        return 0.0
+    return min(above(gar, same), above(worth[p.defence].share(gar, p, 0.0), prices))
+
+
+@dataclass(frozen=True)
+class Star:
+    """Share of the cap added per standard deviation above STAR_FROM."""
+
+    per_sd: float
+    top: float  # the best standing among the deals it is fitted on; no premium beyond it
+    n: int
+
+    def share(self, z: float, age: float) -> float:
+        full, none = STAR_FADE
+        fade = min(max((none - age) / (none - full), 0.0), 1.0)
+        return self.per_sd * max(min(z, self.top) - STAR_FROM, 0.0) * fade
+
+
+def fit_star(
+    deals: Iterable[Signed], f: Forecast, worth: dict[float, Worth], leagues: dict[int, League]
+) -> Star | None:
+    """What free agents in their prime got above the straight-line price, by standing.
+    leagues: by the season of the signing. RFA deals are left out: the team's rights hold
+    their price down."""
+    x, y = [], []
+    for d in deals:
+        p = d.profile
+        if d.rfa or d.term < MIN_STAR_TERM or p.age > STAR_FADE[0] or p.defence not in worth:
+            continue
+        z = standing(p, fmean(forecast(f, p, STAR_YEARS)), leagues[d.season], worth)
+        if z > STAR_FROM:
+            gar = fmean(forecast(f, p, min(d.term, OLD_CBA_TERM)))
+            x.append(z)
+            y.append(d.share - worth[p.defence].share(gar, p, d.floor))
+    if len(x) < MIN_STAR_DEALS:
+        return None
+    over = np.array(x) - STAR_FROM
+    return Star(max(float(over @ np.array(y) / (over @ over)), 0.0), max(x), len(x))
+
+
 def deserved(
-    p: Profile, f: Forecast, worth: Worth, path: list[tuple[int, float, float]]
+    p: Profile,
+    f: Forecast,
+    worth: Worth,
+    path: list[tuple[int, float, float]],
+    star: float = 0.0,
 ) -> Deserved:
-    """path: (season, cap, minimum) for the seasons of the new deal."""
+    """path: (season, cap, minimum) for the seasons of the new deal. star: his premium as a
+    share of the cap (Star.share)."""
     gar = forecast(f, p, len(path))
-    shares = [worth.share(g, p, low / cap) for g, (_, cap, low) in zip(gar, path, strict=True)]
+    plain = [worth.share(g, p, low / cap) for g, (_, cap, low) in zip(gar, path, strict=True)]
+    # A share of the first season's cap, as it was fitted: it does not grow with the cap.
+    first_cap = path[0][1]
+    shares = [
+        min(v + star * first_cap / cap, MAX_CONTRACT_SHARE)
+        for v, (_, cap, _) in zip(plain, path, strict=True)
+    ]
     years = [
         DeservedYear(sid, cap, g, v * cap)
         for (sid, cap, _), g, v in zip(path, gar, shares, strict=True)
     ]
-    ceiling = MAX_CONTRACT_SHARE * path[0][1]
+    ceiling = MAX_CONTRACT_SHARE * first_cap
     aav = {n: min(fmean(y.value for y in years[:n]), ceiling) for n in range(1, len(path) + 1)}
     longest = longest_term(shares[0], path[0][2] / path[0][1], p.age, len(path))
     best = max(
         n for n in range(1, longest + 1) if shares[n - 1] >= LAST_YEAR_SHARE * fmean(shares[:n])
     )
-    return Deserved(years, aav, best)
+    without = min(
+        fmean(v * cap for v, (_, cap, _) in zip(plain[:best], path, strict=False)), ceiling
+    )
+    return Deserved(years, aav, best, star=aav[best] - without if star > 0 else 0.0)

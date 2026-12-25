@@ -828,9 +828,10 @@ def save_next_contracts(
                    (player_id, season_id, contract_id, position_group, fa_status, age,
                     deserved_aav, deserved_term, deserved_by_term, deserved_years,
                     likely_aav, likely_term, likely_cap_pct, comparables, n_comparables,
-                    extension, goalie_basis, likely_by_term, likely_low, likely_high)
+                    extension, goalie_basis, likely_by_term, likely_low, likely_high,
+                    deserved_star)
                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s,
-                       %s, %s, %s)""",
+                       %s, %s, %s, %s)""",
             [
                 (
                     n.player_id,
@@ -915,6 +916,7 @@ def save_next_contracts(
                     else None,
                     round(n.likely.low) if n.likely and n.likely.low is not None else None,
                     round(n.likely.high) if n.likely and n.likely.high is not None else None,
+                    round(n.deserved.star),
                 )
                 for n in rows
             ],
@@ -1050,11 +1052,11 @@ def save_forecast(
                    (run_id, player_id, contract_id, position_group, fa_status, deserved_aav,
                     deserved_term, deserved_by_term, deserved_years, likely_aav, likely_term,
                     likely_cap_pct, goalie_basis, extended, likely_by_term, likely_low,
-                    likely_high)
+                    likely_high, deserved_star)
                SELECT %s, player_id, contract_id, position_group, fa_status, deserved_aav,
                       deserved_term, deserved_by_term, deserved_years, likely_aav, likely_term,
                       likely_cap_pct, goalie_basis, extension IS NOT NULL, likely_by_term,
-                      likely_low, likely_high
+                      likely_low, likely_high, deserved_star
                  FROM model.next_contract WHERE season_id = %s""",
             (run_id, season_id),
         ).rowcount

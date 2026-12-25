@@ -87,6 +87,7 @@ def setup(make_database, reader_url_for):
         rows = [
             replace(
                 n,
+                deserved=replace(n.deserved, star=3e6),
                 likely=replace(n.likely, aav_by_term={1: 1.0e6, 2: 1.5e6}, low=1.2e6, high=1.8e6),
             )
             if n.player_id == 4
@@ -157,8 +158,10 @@ def test_likely_by_length_and_its_range(setup):
     _set_passed(url, True)
     card = client.get("/api/v1/players/4/next-contract").json()
     assert [(t["term"], float(t["aav"])) for t in card["likely_by_term"]] == [(1, 1e6), (2, 1.5e6)]
+    assert float(card["deserved_star"]) == 3e6
     assert (float(card["likely_low"]), float(card["likely_high"])) == (1.2e6, 1.8e6)
     first = client.get("/api/v1/players/10/next-contract").json()
+    assert float(first["deserved_star"]) == 0
     assert first["likely_by_term"] == [] and first["likely_low"] is None
     _set_passed(url, False)
     card = client.get("/api/v1/players/4/next-contract").json()

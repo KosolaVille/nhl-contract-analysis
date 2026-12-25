@@ -6,6 +6,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field, replace
 from datetime import date
 from math import sqrt
+from statistics import fmean
 
 from nhl_model import skater_next
 from nhl_model.aging import OLD_AGE, TREND_WEIGHT, age_change, aging_curve, trend
@@ -662,6 +663,7 @@ def _second_version(
                 contract_id=c["contract_id"],
                 player_id=c["player_id"],
                 signed=c["signing_date"] or date(s // 10000, 7, 1),
+                season=s,
                 rfa=c["signing_status"] == "RFA",
                 term=c["length_years"],
                 share=float(c["cap_hit"]) / cap,
@@ -694,13 +696,21 @@ def _second_version(
         return first, walk
     ahead = skater_next.fit_forecast(sheets, next_season(last_full))
 
-    def worth(pos: float, leave_out: int | None = None) -> skater_next.Worth | None:
-        mine = [d for d in signed if d.profile.defence == pos and d.player_id != leave_out]
-        return skater_next.fit_worth(mine, ahead) if ahead[pos] else None
+    def price(on: list[Signed]) -> tuple[dict[float, skater_next.Worth], skater_next.Star | None]:
+        """Each position's price and the star premium."""
+        got = {
+            pos: skater_next.fit_worth([d for d in on if d.profile.defence == pos], ahead)
+            for pos, fits in ahead.items()
+            if fits
+        }
+        worth = {pos: w for pos, w in got.items() if w is not None}
+        return worth, skater_next.fit_star(on, ahead, worth, leagues)
 
-    prices = {pos: worth(pos) for pos in ahead}
-    fit = skater_next.fit_likely(signed)
     first_new, new_cap, minimum = path[0]
+    seasons = {d.season for d in signed} | {first_new}
+    leagues = {sid: skater_next.league(sheets, ahead, sid) for sid in seasons}
+    prices = price(signed)
+    fit = skater_next.fit_likely(signed)
     out = []
     for n in first:
         p = skater_next.profile(sheets, n.player_id, first_new)
@@ -708,10 +718,10 @@ def _second_version(
             out.append(n)
             continue
         # His own signed extension must not help to predict itself (Q8).
-        own, price = fit, prices[p.defence]
+        own, (worth, star) = fit, prices
         if n.extension:
-            price = worth(p.defence, n.player_id)
-            own = skater_next.fit_likely([d for d in signed if d.player_id != n.player_id])
+            others = [d for d in signed if d.player_id != n.player_id]
+            own, (worth, star) = skater_next.fit_likely(others), price(others)
         rfa = n.status == "RFA"
         shares = {
             t: own.share(p, rfa, t, minimum / new_cap, own.newest) for t in range(1, len(path) + 1)
@@ -728,7 +738,14 @@ def _second_version(
             low=min(max(aav * walk.low, limits[0]), aav),
             high=max(min(aav * walk.high, limits[1]), aav),
         )
-        d = skater_next.deserved(p, ahead, price, path) if price else n.deserved
+        d = n.deserved
+        if p.defence in worth:
+            extra = 0.0
+            if star:
+                level = fmean(skater_next.forecast(ahead, p, skater_next.STAR_YEARS))
+                z = skater_next.standing(p, level, leagues[first_new], worth)
+                extra = star.share(z, p.age)
+            d = skater_next.deserved(p, ahead, worth[p.defence], path, extra)
         out.append(replace(n, deserved=d, likely=lk))
     return out, walk
 

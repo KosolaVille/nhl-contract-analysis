@@ -343,6 +343,15 @@ def _report_next_contracts(conn, season: int, r, goalies: goalie_list.GoalieList
                 f"{sum(map(abs, miss)) / len(miss) / 1e6:.2f} M$, bias {sum(miss) / len(miss) / 1e6:+.2f} M$"
             )
     names = load_names(conn, [x.player_id for x in r.next_contracts])
+    stars = [x for x in r.next_contracts if x.deserved.star > 0]
+    if stars:
+        print(
+            "  star premium in Deserved: "
+            + ", ".join(
+                f"{names.get(x.player_id, x.player_id)} {x.deserved.star / 1e6:+.1f} M$"
+                for x in sorted(stars, key=lambda x: -x.deserved.star)
+            )
+        )
     top = sorted(r.next_contracts, key=lambda x: -x.deserved.aav)[:10]
     for x in top:
         lk = f"likely {x.likely.aav / 1e6:5.2f} M$ x {x.likely.term}" if x.likely else "likely -"

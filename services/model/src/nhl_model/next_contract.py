@@ -251,6 +251,7 @@ class Deserved:
     years: list[DeservedYear]  # MAX_TERM seasons from the first of the new deal
     aav_by_term: dict[int, float]  # term -> AAV
     best_term: int
+    star: float = 0.0  # the superstar premium in the AAV at best_term (skater_next.Star)
 
     @property
     def aav(self) -> float:

@@ -1,5 +1,6 @@
 """Second version of the skaters' next contract (Ville, 2026-12-25)."""
 
+from dataclasses import replace
 from datetime import date
 from random import Random
 
@@ -57,7 +58,7 @@ def signed_deals(s, level, rnd):
         term = rnd.randint(1, 8)
         p = sn.profile(s, pid, sid)
         share = 0.01 + 0.10 * v * (0.6 + 0.4 * term / 8) * rnd.uniform(0.95, 1.05)
-        out.append(sn.Signed(pid, pid, day, pid % 4 == 0, term, share, 0.008, 100e6, p))
+        out.append(sn.Signed(pid, pid, day, sid, pid % 4 == 0, term, share, 0.008, 100e6, p))
     return out
 
 
@@ -157,6 +158,64 @@ def test_deserved_length_by_size_age_and_replacement_level():
     assert _worth([-3] * 5, young).best_term == 1  # was "1.0 M$ x 7"
     assert _worth([25, 5, 5, 5, 5], young).best_term == 1
     assert max(_worth([90] * 5, young).aav_by_term.values()) == pytest.approx(0.2 * 113.5e6)
+
+
+def star_league():
+    """300 ordinary forwards and 12 free agents far above them, paid 3 % of the cap more."""
+    base = sn.profile(league()[0], 1, 20272028)
+    fits = [sn.Ridge(sn.np.zeros(9), sn.np.ones(9), sn.np.eye(9)[0], 0.0)] * 5
+    ahead = {0.0: fits, 1.0: []}
+    worth = {0.0: sn.Worth(0.003, 0.0, 0.0, 0.0)}
+
+    def player(gar, age=27.0):
+        return sn.Profile(**{**base.__dict__, "gar60": gar / base.toi / 82 * 60, "age": age})
+
+    ordinary = [player(5 + 4 * (i % 11 - 5) / 5) for i in range(300)]
+    stars = [player(20 + i / 4) for i in range(12)]
+    people = ordinary + stars
+    lg = sn.League(people, [sn.fmean(sn.forecast(ahead, p, 3)) for p in people])
+
+    def deal(i, p, extra, **kw):
+        share = 0.008 + 0.003 * sn.fmean(sn.forecast(ahead, p, 3)) + extra
+        d = sn.Signed(i, i, date(2026, 7, 1), 20262027, False, 7, share, 0.008, 100e6, p)
+        return replace(d, **kw)
+
+    deals = [deal(i, p, 0.03 if i >= 300 else 0.0) for i, p in enumerate(people)]
+    return ahead, worth, lg, deals, player, deal
+
+
+def test_star_premium_is_for_stars_only():
+    ahead, worth, lg, deals, player, _ = star_league()
+    star = sn.fit_star(deals, ahead, worth, {20262027: lg})
+    assert star.n == 12 and star.per_sd > 0
+
+    def extra(p):
+        z = sn.standing(p, sn.fmean(sn.forecast(ahead, p, 3)), lg, worth)
+        return star.share(z, p.age)
+
+    assert extra(player(5)) == extra(player(9)) == 0
+    assert 0 < extra(player(20)) < extra(player(22.75))
+    assert extra(player(60)) == extra(player(22.75))  # not beyond the best star signed
+    assert extra(player(22, age=33)) == pytest.approx(extra(player(22)) / 2)
+    assert extra(player(22, age=34)) == 0
+    # Nobody without a premium moves at all.
+    p = player(9)
+    plain = sn.deserved(p, ahead, worth[0.0], PATH)
+    assert sn.deserved(p, ahead, worth[0.0], PATH, extra(p)) == plain and plain.star == 0
+    p = player(22)
+    got, plain = (sn.deserved(p, ahead, worth[0.0], PATH, x) for x in (extra(p), 0.0))
+    assert got.star == pytest.approx(got.aav - plain.aav_by_term[got.best_term])
+    assert got.star == pytest.approx(extra(p) * 113.5e6)
+
+
+def test_star_premium_needs_free_agent_stars():
+    ahead, worth, lg, deals, *_ = star_league()
+    fit = lambda ds: sn.fit_star(ds, ahead, worth, {20262027: lg})  # noqa: E731
+    assert fit([replace(d, rfa=True) for d in deals]) is None
+    assert fit([replace(d, term=2) for d in deals]) is None
+    assert fit(deals[:307]) is None
+    # Stars paid below the line do not turn into a penalty.
+    assert fit([replace(d, share=0.01) for d in deals]).per_sd == 0
 
 
 def test_longest_term():

@@ -490,6 +490,7 @@ class PlayerNextContract(NextContractRow):
     likely_status: str  # public | experimental | none
     likely_cap_pct: float | None = None
     rfa_discount: Decimal | None = None  # RFA only: deserved - likely
+    deserved_star: Decimal = Decimal(0)  # superstar premium within deserved_aav
     deserved_by_term: list[NextContractTerm] = []
     likely_by_term: list[NextContractTerm] = []  # empty for goalies
     deserved_years: list[NextContractYear] = []

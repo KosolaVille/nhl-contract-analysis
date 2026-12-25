@@ -679,6 +679,7 @@ def player_next_contract(
         f"""
         SELECT {NEXT_COLS}, n.season_id, n.deserved_by_term, n.deserved_years, n.comparables,
                n.n_comparables, n.extension, n.goalie_basis,
+               coalesce(n.deserved_star, 0) AS deserved_star,
                coalesce(n.likely_by_term, '[]') AS likely_by_term
           FROM model.next_contract n
           JOIN core.player p USING (player_id)

@@ -44,6 +44,7 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
   const best = n.deserved_term;
   const gap = n.gap === null ? null : Number(n.gap);
   const goalie = n.goalie_basis;
+  const star = Number(n.deserved_star);
   const priced = n.likely_by_term.length > 0; // second version (2026-12-25)
   return (
     <section className="card next-contract">
@@ -70,6 +71,7 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
           <span className="muted small">
             {goalie ? `Roughly ${money(goalie.low)} to ${money(goalie.high)}` : "Projected play and ice time, no RFA discount"}
           </span>
+          {star > 0 && <span className="muted small">Includes a superstar premium of {money(star)}</span>}
         </div>
         <div className={`next-box likely ${n.likely_status !== "public" ? "pending" : ""}`}>
           <span className="next-label" title={goalie ? "What signed goalie deals say about his workload, level, age and status, at next season's cap" : "What signed deals say a player of his age, status, role and production gets, at next season's cap"}>Likely</span>

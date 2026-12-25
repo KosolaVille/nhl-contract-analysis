@@ -310,6 +310,7 @@ export interface PlayerNextContract extends NextContractRow {
   likely_status: "public" | "experimental" | "none";
   likely_cap_pct: number | null;
   rfa_discount: string | null;
+  deserved_star: string; // superstar premium within deserved_aav, "0" for almost everyone
   deserved_by_term: { term: number; aav: string }[];
   likely_by_term: { term: number; aav: string }[]; // empty for goalies
   deserved_years: { season_id: number; cap: string; gar: number; value: string }[];

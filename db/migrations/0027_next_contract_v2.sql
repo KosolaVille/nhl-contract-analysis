@@ -4,12 +4,14 @@
 ALTER TABLE model.next_contract
     ADD COLUMN likely_by_term jsonb,            -- [{term, aav}]
     ADD COLUMN likely_low     numeric(14, 0),
-    ADD COLUMN likely_high    numeric(14, 0);
+    ADD COLUMN likely_high    numeric(14, 0),
+    ADD COLUMN deserved_star  numeric(14, 0);   -- superstar premium within deserved_aav
 
 ALTER TABLE model.forecast_next_contract
     ADD COLUMN likely_by_term jsonb,
     ADD COLUMN likely_low     numeric(14, 0),
-    ADD COLUMN likely_high    numeric(14, 0);
+    ADD COLUMN likely_high    numeric(14, 0),
+    ADD COLUMN deserved_star  numeric(14, 0);
 
 -- Every deal since 2024-25 predicted from earlier deals only, in dollars:
 -- {n, mae, mae_known_term, mae_first, bias, mae_term, passed}. NULL: not run.

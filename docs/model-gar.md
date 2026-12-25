@@ -148,6 +148,10 @@ first version is used. Goalies are not affected.
 - Deserved: GAR forecast directly for each season ahead, priced with ice time (even strength
   above a fringe role, and short-handed) by position. Ice time does not improve the GAR
   forecast; it is in the price because GAR misses most of a defenceman's defending.
+- Star premium: a second step after the price, so nobody below the line moves. Standing = the
+  smaller of GAR against the position and price against all skaters, in standard deviations.
+  Fitted on UFA deals of 3+ years signed by age 32 above 1.5; capped at the best standing in
+  them; fades out at 34. Without 8 such deals there is none. `deserved_star` is its size.
 - Length limits by size, age 37 and one year at the minimum: `next_contract.longest_term`.
 - Test new ideas with the walk-forward test, never leave-one-out: the latter hides that the
   first version cannot follow a rising market. The version was picked on the same deals the
