@@ -69,6 +69,7 @@ def test_playoff_share_follows_the_wild_card_format():
                 "B1": ("B", 52),
                 "B2": ("B", 47),
                 "B3": ("B", 40),  # third in a weak division: in, with fewer points than A6
+                "B4": ("B", 39),  # one point behind B3, far from a wild card
             }
         )
     )
@@ -77,6 +78,7 @@ def test_playoff_share_follows_the_wild_card_format():
     assert 0.5 < share["A5"] < 0.7
     assert 0.3 < share["A6"] < 0.5
     assert share["B3"] == 0.5
+    assert share["B4"] == pytest.approx(0.4)
 
 
 def test_playoff_share_without_a_full_league():

@@ -47,7 +47,7 @@ function Candidate({ p, teams }: { p: TradeCandidate; teams?: Team[] }) {
             <dt>Linked to</dt>
             <dd className="tb-linked">
               {p.linked.map((t) => (
-                <Link key={t} to={`/teams/${t}`} title={name(t)?.name ?? t} aria-label={name(t)?.name ?? t}>
+                <Link key={t} to={`/teams/${t}`} title={name(t)?.name ?? t} aria-label={`${t}, ${name(t)?.name ?? t}`}>
                   <TeamLogo abbrev={t} url={name(t)?.logo_url ?? null} className="row-team-logo" onDark />
                   {t}
                 </Link>
@@ -119,8 +119,8 @@ export function TradeBoardPage() {
           <p className="eyebrow">Trade deadline{board.data ? ` · ${shortDate(board.data.deadline)}, ${board.data.deadline.slice(0, 4)}` : ""}</p>
           <h1>Trade board</h1>
           <p className="muted">
-            Players the press expects could move before the deadline, with what each one is worth and how often
-            players in the same situation have been traded in earlier years. The reports are rumours.
+            Players the press expects could move before the deadline, with what each one is worth and an
+            estimate of the chance of a trade, based on earlier years. The reports are rumours.
           </p>
         </div>
         {board.data && (
@@ -147,7 +147,7 @@ export function TradeBoardPage() {
             <input type="checkbox" checked={rentals} onChange={(e) => set("rentals", e.target.checked ? "1" : "")} />
             Rentals only
           </label>
-          {board.data && <span className="muted tb-n">{rows.length} {rows.length === 1 ? "player" : "players"}</span>}
+          {board.data && <span className="muted tb-n" aria-live="polite">{rows.length} {rows.length === 1 ? "player" : "players"}</span>}
         </div>
         {team && board.data && <p className="muted small">{teamName(team)}: its own players and the ones linked to it.</p>}
         <Status loading={board.loading} error={board.error} lines={6} />
@@ -168,13 +168,14 @@ export function TradeBoardPage() {
           sells less often. Today's standings decide where each team falls.
         </p>
         <p>
-          What the reports say then moves the number up or down: up when a team is shopping the player, down when
-          he has only been named, and far down when the team or the player says no. The size of that step is our own
+          What the reports say then moves the number: up when a team is shopping the player (“being shopped”), not at
+          all when it is taking calls (“team listening”), down when its stance is unclear (“named in reports”), and far
+          down when the team or the player says no (“not for sale”). The size of that step is our own
           judgement, because the old boards do not record it. The result is rounded to 5%.
         </p>
         <p>
-          <strong>Worth</strong> is the model's value for this season, the same as on the player pages (<Link to="/methodology">how it works</Link>).{" "}
-          <strong>Linked to</strong> lists teams the press has named as interested or as a good fit. A price is shown only
+          <strong>Worth</strong> is the model's value for this season, the {board.data ? season(board.data.season_id) : "season"} projection on the player pages (<Link to="/methodology">how it works</Link>).{" "}
+          A <strong>rental</strong> is a player whose contract ends this season. <strong>Linked to</strong> lists teams the press has named as interested or as a good fit. A price is shown only
           when one has been reported.
         </p>
       </section>

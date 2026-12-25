@@ -81,6 +81,11 @@ def client(make_database, reader_url_for):
                VALUES (1, 20262027, 2, %s, %s, 'T', %s, 5, 5, %s)""",
             [("NHL", 1, 20, 12), ("NHL", 2, 10, 3), ("AHL", 3, 5, 9)],
         )
+        conn.execute(
+            """INSERT INTO core.goalie_season_stats (player_id, season_id, game_type, league,
+                   sequence, team_name, games_played, shots_against, goals_against)
+               VALUES (5, 20262027, 2, 'NHL', 1, 'T', 10, 300, 30)"""
+        )
     mp = pytest.MonkeyPatch()
     mp.setenv("READONLY_DATABASE_URL", reader_url_for(url))
     mp.setattr(trade_board, "load_board", lambda: BOARD)
@@ -110,6 +115,7 @@ def test_trade_board(client):
     assert [p["player_id"] for p in data["players"]] == [1, 5, 2]
     assert rental["likelihood"] > by_id[2]["likelihood"]
     assert by_id[5]["cap_hit"] is None and by_id[5]["pending_ufa"] is False
+    assert (by_id[5]["games_played"], float(by_id[5]["save_pct"])) == (10, 0.9)
 
 
 def test_traded_and_extended_players_leave_the_board(client):

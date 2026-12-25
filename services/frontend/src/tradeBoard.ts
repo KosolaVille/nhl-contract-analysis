@@ -3,7 +3,7 @@ import type { TradeCandidate } from "./api";
 export const STANCE: Record<TradeCandidate["stance"], { label: string; title: string }> = {
   shopping: { label: "Being shopped", title: "His team is reported to be trying to trade him" },
   listening: { label: "Team listening", title: "His team is reported to take calls or be open to a trade" },
-  mentioned: { label: "Named in reports", title: "The press has named him, but his team's stance is not known" },
+  mentioned: { label: "Named in reports", title: "The press has named him, but his team is undecided or its stance is unclear" },
   resisting: { label: "Not for sale", title: "The team or the player is reported to say no" },
 };
 
