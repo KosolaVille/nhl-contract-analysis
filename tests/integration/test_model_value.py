@@ -143,9 +143,9 @@ def test_eval_round_trip_uses_registry_then_season_report_position(make_database
 
         # The baseline is the newest run of the model as shipped, not a later candidate.
         assert last_eval(conn, 20262027, baseline=True) is None
-        base = {"logics": [], "price_by_position": True, "d_price_mult": 1.0}
+        base = {"logics": [], "price_by_position": True, "price_job": True, "d_price_mult": 1.0}
         save_eval(conn, 20262027, {**metrics, "eye_hits": 6}, base, "b1")
-        cand = {"logics": ["aging_curve"], "price_by_position": True, "d_price_mult": 1.0}
+        cand = {**base, "logics": ["aging_curve"]}
         save_eval(conn, 20262027, {**metrics, "eye_hits": 5}, cand, "c1")
         assert last_eval(conn, 20262027)["eye_hits"] == 5
         assert last_eval(conn, 20262027, baseline=True)["eye_hits"] == 6

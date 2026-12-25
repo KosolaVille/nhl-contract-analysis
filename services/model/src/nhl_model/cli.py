@@ -78,6 +78,7 @@ from nhl_model.repository import (
     save_values,
     season_progress,
 )
+from nhl_model.role import jobs_of
 from nhl_model.valuation import Market
 
 # Defencemen Ville watches when the D price is compared (2026-12-10).
@@ -539,6 +540,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     v.set_defaults(price_by_position=True)
     v.add_argument(
+        "--gar-only",
+        dest="price_job",
+        action="store_false",
+        help="price defencemen on GAR alone, without their minutes (before 2026-12-25)",
+    )
+    v.add_argument(
         "--d-price-mult",
         type=float,
         default=1.0,
@@ -735,11 +742,27 @@ def main(argv: list[str] | None = None) -> int:
             rows, caps = load_gar(conn), load_caps(conn)
             gar = complete_seasons_only(conn, rows)
             contracts = load_contracts(conn)
-            prices = price_test(gar, contracts, caps)
+            facts, newest = load_skater_facts(conn), max(gar, default=0)
+            jobs = jobs_of(facts.box)
+            prices = price_test(gar, contracts, caps, jobs)
+            # What a defenceman's minutes pay against his GAR, fitted as `value` does.
+            market_d = None
+            if newest in caps:
+                fitted = run_valuation(
+                    gar, contracts, caps, newest, price_by_position=True, facts=facts
+                )
+                market_d = fitted.market_by_position["D"]
             # Dollars at the cap of the newest season with rows; caps also holds later ones.
             cap = caps.get(max(rows, default=0))
             cap = cap[0] if cap else None
-            print(calibration_report(interval_coverage(gar), prices, cap))
+            print(
+                calibration_report(
+                    interval_coverage(gar, jobs, market_d),
+                    prices,
+                    cap,
+                    price_test(gar, contracts, caps),
+                )
+            )
             goalies = complete_seasons_only(conn, load_goalie_seasons(conn))
             goalie_prices = goalie_price_test(goalies, contracts, load_goalie_players(conn), caps)
             print(goalie_calibration_report(goalie_interval_coverage(goalies), goalie_prices, cap))
@@ -765,6 +788,7 @@ def main(argv: list[str] | None = None) -> int:
                 progress=progress,
                 box=load_box(conn),
                 facts=load_skater_facts(conn),
+                price_job=args.price_job,
             )
             n_now = sum(1 for _, p, _ in r.valued if p.realized_gar is not None)
             print(f"valued with this season so far: {n_now} contracts")
@@ -811,6 +835,11 @@ def main(argv: list[str] | None = None) -> int:
             for pos, m in r.market_by_position.items():
                 base = f", base {m.base_pct * cap:,.0f} $" if m.base_pct else ""
                 print(f"  {pos}: price per goal {m.price_pct * cap:,.0f} ${base} (n={m.n})")
+                if m.ev_pct or m.sh_pct:
+                    print(
+                        f"     and per hour beyond a fringe role {m.ev_pct * cap:,.0f} $, "
+                        f"per hour short-handed {m.sh_pct * cap:,.0f} $"
+                    )
             counts: dict[tuple[str, str], int] = {}
             for _, p, val in r.valued:
                 key = (p.position_group, val.category)
@@ -838,6 +867,7 @@ def main(argv: list[str] | None = None) -> int:
                 "d_price_mult": args.d_price_mult,
                 "logics": sorted(logics),
                 "price_by_position": args.price_by_position,
+                "price_job": args.price_job and args.price_by_position,
                 "gar_params": load_gar_params(conn),
             }
             markets = (

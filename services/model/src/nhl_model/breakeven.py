@@ -177,8 +177,10 @@ def break_even(
     stat_map: StatMap,
     comps: list[Comparable],
     later_gar: float | None = None,
+    role_pct: dict[int, float] | None = None,
 ) -> BreakEven:
-    """later_gar: full-season projection for the years after the first, when the first
+    """role_pct: season -> share of the cap a defenceman's job is worth (role.py); it lowers
+    the GAR he needs. later_gar: full-season projection for the years after the first, when the first
     year's projected_gar mixes in GAR already earned this season."""
     hours = toi_sec / 3600
     first = remaining[0][0]
@@ -191,7 +193,9 @@ def break_even(
             )
         base = projected_gar if season == first or later_gar is None else later_gar
         expected = base + shift * hours
-        need = breakeven_gar(cap_hit, cap, minimum, price_pct, base_pct)
+        need = breakeven_gar(
+            cap_hit, cap, minimum, price_pct, base_pct + (role_pct or {}).get(season, 0.0)
+        )
         years.append(
             Year(
                 season_id=season,

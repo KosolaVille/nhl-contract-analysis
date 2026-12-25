@@ -23,6 +23,7 @@ const FACTOR_WORDS: Record<string, string> = {
   hd_defense: "defending close to the net",
   blocks: "shot blocking",
   usage: "tough minutes",
+  role: "the minutes his coach trusts him with",
   shooting: "creating his own shots",
   playmaking: "passing",
   aging: "his age",
@@ -129,7 +130,9 @@ function drivers(n: Numbers, goalie: boolean, seasonName: string): string | null
   const lifts = base >= min ? [goalie ? "a regular workload" : "regular ice time", ...up] : up;
   const pull = down.length > 1 ? "pull" : "pulls";
   if (!lifts.length && !down.length) return null;
-  if (n.goals <= 0 || n.category === "Dead money") {
+  // A defenceman under replacement in goals can still be worth his minutes.
+  const minutes = n.factors.find(([k]) => k === "role")?.[1] ?? 0;
+  if (n.goals + minutes / (n.view === "to_date" ? n.seasons : 1) <= 0 || n.category === "Dead money") {
     // Nothing to explain where value comes from: start from what holds him back.
     if (!down.length) return `${capital(list(lifts))} ${lifts.length > 1 ? "help" : "helps"}, but not enough.`;
     return `${capital(list(down))} ${pull} him down most${lifts.length ? `; ${list(lifts)} ${lifts.length > 1 ? "help" : "helps"}, but not enough` : ""}.`;
@@ -170,7 +173,7 @@ function pacePoints(y: BreakEvenYear, goals: number): number | null {
 }
 
 /** Skaters: the break-even table, as the point totals that typically come with that level. */
-function skaterTarget(n: Numbers, years: BreakEvenYear[]): string | null {
+function skaterTarget(n: Numbers, years: BreakEvenYear[], defence: boolean): string | null {
   const now = n.view === "projection" || n.view === "season";
   const used = (now ? years.slice(0, 1) : years).filter((y) => y.required.points !== undefined && y.expected.points !== undefined);
   // No value is under the minimum salary, so a minimum deal has no level to reach.
@@ -179,7 +182,8 @@ function skaterTarget(n: Numbers, years: BreakEvenYear[]): string | null {
   const pace = n.view === "season";
   const level = pace ? pacePoints(used[0], n.goals) : mean(used.map((y) => y.expected.points));
   const [need, has] = [Math.round(needed), level === null ? null : Math.round(level)];
-  const target = `${looking(n, used.length)}${now ? "To be worth his cap hit this season" : "to be worth his cap hit"}, he needs the overall impact of a typical ${need}-point player`;
+  const target = `${looking(n, used.length)}${now ? "To be worth his cap hit this season" : "to be worth his cap hit"}, he needs the overall impact of a typical ${need}-point player${defence ? " in the minutes he plays" : ""}`;
+  if (need <= 0) return null; // his minutes alone are worth the cap hit
   if (has === null) return `${target}.`;
   const who = pace ? "his current pace" : "the forecast";
   if (need === has) return `${target}, which is right where ${who} has him.`;
@@ -226,6 +230,6 @@ export function explainValue(v: PlayerValue, view: ViewId = "contract"): string[
     verdict(n, seasonName),
     drivers(n, goalie, seasonName),
     certainty(n),
-    goalie ? goalieTarget(v, n) : skaterTarget(n, v.breakeven),
+    goalie ? goalieTarget(v, n) : skaterTarget(n, v.breakeven, v.position_group === "D"),
   ].filter((s): s is string => s !== null);
 }

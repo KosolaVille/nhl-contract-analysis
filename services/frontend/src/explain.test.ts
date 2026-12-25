@@ -190,3 +190,21 @@ describe("explainValue: every category, view and position", () => {
     expect(explainValue(player({ status: "no_history" }))).toEqual([]);
   });
 });
+
+describe("explainValue: a defenceman's minutes", () => {
+  // Under replacement in goals, but worth his minutes (2026-12-25).
+  const v = player({
+    position_group: "D", projected_gar: "-1.4", value: "5300000", surplus: "-700000",
+    factors: [["role", 12.4], ["replacement", 4.9], ["penalties", -2.5], ["playmaking", -2.2]],
+  });
+
+  it("says that his value comes from them", () => {
+    expect(text(v, "projection")).toContain("His value comes mainly from regular ice time and the minutes his coach trusts him with, while");
+    expect(text(v, "projection")).not.toContain("not enough");
+  });
+
+  it("ties the point target to them", () => {
+    expect(text(v, "projection")).toContain("a typical 50-point player in the minutes he plays;");
+    expect(text(player(), "projection")).toContain("a typical 50-point player;");
+  });
+});

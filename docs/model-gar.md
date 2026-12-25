@@ -97,6 +97,30 @@ and defence separately (D about 1.9x F); `--shared-price` brings back the one pr
 before, and `--d-price-mult` only applies with it. The run prints both prices and the
 category counts by position either way.
 
+## Defencemen's minutes in the price (Ville 2026-12-25)
+
+`role.py`. For defencemen the market fit has two more terms, hours a season at even strength
+beyond 14 minutes a game (`ev_pct`) and short-handed (`sh_pct`):
+`(cap hit - minimum) / cap = price x GAR + ev x hours + sh x hours + rfa x is_RFA`.
+All four views, the categories and break-even use it; `--gar-only` prices as before. GAR
+itself is unchanged: the job is the factor `role`, given in goals the league pays the same for.
+
+- Why: GAR misses most of a defenceman's defending. Measured with the export of 2026-12-25,
+  a D's projected GAR even has a slightly negative correlation with next season's 5v5 RAPM
+  against (r about 0.1), while short-handed time points the right way (t = 3.4).
+- `nhl-model calibrate`, deals priced from earlier signing seasons only: D UFA error 1.86 % ->
+  1.33 % of the cap (n=82), D RFA 1.67 % -> 1.43 % (n=51). Forwards gained little, so they
+  keep GAR alone. Prior RAPM on top of the minutes added nothing (1.42 -> 1.41 M$).
+- What it is not: a measure of defending. Even-strength time follows offence and the
+  coach's trust, and it did not help to predict next season's RAPM once GAR is known.
+- Range: the job is forecast with its own error (`job_error`). Without it the 90 % range held
+  73 % of the time for D since 2020-21; with it 88 % (2019-20 on).
+- Dead money: GAR and job together at or below zero.
+- Later seasons: the job ages by the same delta method as GAR.
+- Next contracts are not touched: Deserved has its own price with ice time, and the market
+  fit that Likely must beat stays on GAR alone.
+- The eval baseline has a new key (`price_job`), so the first run has nothing to compare with.
+
 # Break-even (Q27, Q28) and two refinements
 
 `nhl-model value` now also writes, for every valued contract and each remaining season,

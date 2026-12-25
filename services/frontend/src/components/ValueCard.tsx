@@ -144,7 +144,7 @@ export function ValueCard({ v, view }: { v: PlayerValue; view?: ViewId }) {
       <ToDateView v={v} active={view === "to_date"} />
       <IntervalBar low={Number(v.value_low)} high={Number(v.value_high)} value={Number(v.value)} capHit={Number(v.cap_hit)} of={v.season_id ? season(v.season_id) : "season"} />
       <h3 className="sub">
-        What drives it <span className="muted">({goalie ? "goals saved above replacement, by shot danger" : "goals above replacement"}, {period})</span>
+        What drives it <span className="muted">({goalie ? "goals saved above replacement, by shot danger" : factors.some(([k]) => k === "role") ? "goals above replacement; his minutes count as the goals they are paid like" : "goals above replacement"}, {period})</span>
       </h3>
       <ul className="factors">
         {factors.map(([k, g]) => (
@@ -171,7 +171,7 @@ export function ValueCard({ v, view }: { v: PlayerValue; view?: ViewId }) {
 
 export function BreakEvenTable({ v }: { v: PlayerValue }) {
   if (v.status !== "valued" || v.breakeven.length === 0) return null;
-  const stat = (r: Record<string, number>, k: string, d = 0) => (r[k] === undefined ? "–" : Number(r[k]).toFixed(d));
+  const stat = (r: Record<string, number>, k: string, d = 0) => (r[k] === undefined ? "–" : Math.max(0, Number(r[k])).toFixed(d));
   return (
     <section className="card">
       <div className="card-head">
