@@ -374,6 +374,61 @@ export interface TradeBoard {
   settled: SettledCandidate[];
 }
 
+/** A signed deal and what the model would have said, knowing only deals signed in earlier months. */
+export interface TestedDeal {
+  player_id: number;
+  first_name: string;
+  last_name: string;
+  position: string | null;
+  current_team_abbrev: string | null;
+  headshot_url: string | null;
+  contract_id: number;
+  position_group: string;
+  fa_status: string;
+  signed: string;
+  term: number;
+  cap_hit: string;
+  /** Cap hit, plus most of the performance bonuses when the deal has them. */
+  paid: string;
+  predicted: string;
+  predicted_term: number;
+  predicted_known_term: string;
+  simple_guess: string;
+}
+export interface RangeTest {
+  player_type: "skater" | "goalie";
+  tested_season: number;
+  n: number;
+  within50: number;
+  within90: number;
+  below90: number;
+}
+export interface PublishedForecast {
+  player_id: number;
+  first_name: string;
+  last_name: string;
+  position: string | null;
+  current_team_abbrev: string | null;
+  headshot_url: string | null;
+  contract_id: number;
+  forecast_on: string;
+  signed: string;
+  term: number;
+  cap_hit: string;
+  likely_aav: string;
+  likely_term: number | null;
+}
+export interface Accuracy {
+  season_id: number;
+  built_at: string;
+  in_use: boolean;
+  deals: TestedDeal[];
+  ranges: RangeTest[];
+  goalies: { n_deals: number; mae_guess: number; mae_status: number; cap: string } | null;
+  published_since: string | null;
+  published: PublishedForecast[];
+}
+
 /** Regular-season NHL totals: skaters fill the skater fields, goalies the goalie fields. */
 export interface CardStats {
   games_played: number | null;

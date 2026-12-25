@@ -1,0 +1,62 @@
+/* "How accurate is the model?" (Ville 2026-12-25). The scatter reuses the .pv- chart styles. */
+.acc-more { --c: #c98500; }
+.acc-less { --c: #3b9cf0; }
+.acc-close { --c: var(--cat-fair); }
+.acc-lead { max-width: 70ch; }
+.card > .acc-lead { margin-top: 0; }
+.acc-band { fill: rgb(127 211 255 / 0.09); }
+.acc-warning { border-color: color-mix(in srgb, var(--warn) 50%, transparent); }
+
+.acc-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; margin-bottom: 1.4rem; }
+.acc-tile { padding: 1rem 1.1rem; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--border); box-shadow: var(--shadow-1); }
+.acc-tile strong { display: block; margin: 0.2rem 0 0.3rem; font: 700 2.2rem/1.05 var(--display); }
+.acc-tile p { margin: 0; font-size: 0.88rem; line-height: 1.45; color: var(--muted); }
+
+.acc-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin: 0.7rem 0 0; padding: 0; font-size: 0.88rem; color: var(--muted); }
+.acc-legend li { display: inline-flex; align-items: center; gap: 0.45rem; }
+
+.acc-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 2.2rem; }
+.acc-two h3, .acc-bars + h3 { display: flex; align-items: center; gap: 0.5rem; margin: 0.2rem 0 0.5rem; }
+
+.acc-misses { list-style: none; margin: 0; padding: 0; }
+.acc-misses li { display: flex; align-items: center; gap: 0.7rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+.acc-misses li:last-child { border-bottom: 0; }
+.acc-misses .row-avatar { width: 36px; height: 36px; flex: none; }
+.acc-who { flex: 1; min-width: 0; display: grid; line-height: 1.35; }
+.acc-who a { color: var(--text); font-weight: 600; }
+.acc-who a:hover { color: var(--ice); }
+.acc-who .muted, .acc-deal .muted { font-size: 0.8rem; }
+.acc-deal { display: grid; text-align: right; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.acc-miss { width: 4.2rem; text-align: right; font: 700 1.2rem/1 var(--display); font-variant-numeric: tabular-nums; }
+
+.acc-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+.acc-bars li { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1rem; align-items: baseline; }
+.acc-track { grid-column: 1 / -1; grid-row: 2; height: 8px; border-radius: 4px; background: rgb(255 255 255 / 0.06); }
+.acc-track > span { display: block; height: 100%; border-radius: 4px; background: var(--ice); }
+.acc-num { font-variant-numeric: tabular-nums; }
+
+.acc-held { margin: 0 0 0.8rem; }
+.acc-held strong { font: 700 1.7rem/1 var(--display); }
+.acc-cols { list-style: none; display: flex; gap: 0.5rem; margin: 0 0 0.6rem; padding: 0; }
+.acc-cols li { flex: 1; min-width: 0; max-width: 4.5rem; display: grid; gap: 0.3rem; text-align: center; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+.acc-col { position: relative; height: 130px; display: flex; align-items: flex-end; justify-content: center; }
+.acc-col > span { width: min(100%, 24px); border-radius: 4px 4px 0 0; background: var(--ice); opacity: 0.8; }
+/* The 90% line, across the gaps between the columns too. */
+.acc-col::after { content: ""; position: absolute; left: -0.25rem; right: -0.25rem; bottom: 90%; border-top: 2px dashed var(--text); }
+.acc-col-s { color: var(--muted); white-space: nowrap; }
+
+@media (min-width: 761px) { .topbar nav a.menu-only { display: none; } }
+@media (max-width: 900px) {
+  .acc-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .acc-two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .acc-tiles { gap: 0.6rem; }
+  .acc-tile { padding: 0.8rem; }
+  .acc-tile strong { font-size: 1.7rem; }
+  .acc-tile p { font-size: 0.82rem; }
+  .acc-misses .row-avatar, .acc-num .hide-phone { display: none; }
+  .acc-miss { width: 3.4rem; }
+  .acc-cols { gap: 0.25rem; }
+  .acc-col-s { font-size: 0.66rem; }
+}

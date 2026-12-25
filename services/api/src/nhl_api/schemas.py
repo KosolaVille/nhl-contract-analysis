@@ -563,3 +563,62 @@ class PlayerNextContract(NextContractRow):
     n_comparables: int = 0
     extension: NextContractExtension | None = None
     goalie_basis: GoalieBasis | None = None
+
+
+class PredictedDeal(PlayerSummary):
+    """A signed deal and what the model would have said, knowing only earlier deals."""
+
+    contract_id: int
+    position_group: str
+    fa_status: str  # RFA | UFA
+    signed: date
+    term: int
+    cap_hit: Decimal
+    paid: Decimal  # what the prediction is judged on: cap hit + bonuses counted as pay
+    predicted: Decimal
+    predicted_term: int
+    predicted_known_term: Decimal  # given the length he really signed for
+    simple_guess: Decimal  # average of the ten most similar earlier deals
+
+
+class RangeTest(BaseModel):
+    """How often players' seasons landed inside the range shown before them, in dollars."""
+
+    player_type: str  # skater | goalie
+    tested_season: int
+    n: int
+    within50: float
+    within90: float
+    below90: float
+
+
+class GoalieDealTest(BaseModel):
+    """Leave-one-out error of the goalies' likely contract, share of the cap."""
+
+    n_deals: int
+    mae_guess: float
+    mae_status: float  # the average RFA or UFA goalie deal
+    cap: Decimal  # of the valued season, to read the shares as dollars
+
+
+class PublishedForecast(PlayerSummary):
+    """A likely contract the site showed before the player signed, and what he signed for."""
+
+    contract_id: int
+    forecast_on: date
+    signed: date
+    term: int
+    cap_hit: Decimal
+    likely_aav: Decimal
+    likely_term: int | None
+
+
+class Accuracy(BaseModel):
+    season_id: int
+    built_at: datetime
+    in_use: bool  # False: the test was lost, so the site shows the simple guess instead
+    deals: list[PredictedDeal] = []
+    ranges: list[RangeTest] = []
+    goalies: GoalieDealTest | None = None
+    published_since: date | None = None  # the first saved forecast
+    published: list[PublishedForecast] = []

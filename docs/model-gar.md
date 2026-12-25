@@ -207,6 +207,18 @@ first version is used. Goalies are not affected.
   first version cannot follow a rising market. The version was picked on the same deals the
   test uses, so expect a slightly larger error on new ones.
 
+# Accuracy page (Ville 2026-12-25)
+
+`/accuracy` on the site, `GET /api/v1/accuracy`. Every `nhl-model value` run replaces two tables:
+
+- `model.deal_test`: the walk-forward test above, deal by deal. `paid` and `predicted` include
+  the counted share of performance bonuses; `simple_guess` is the first version's prediction.
+- `model.range_test`: `calibrate`'s coverage in dollars per past season, skaters and goalies.
+
+The page also lists forecasts from `forecast_next_contract` against contracts signed later: the
+newest baseline run before the signing day, reported talks included. Rows need a new contract
+record with its signing date, so a prediction shows up once the contract is approved.
+
 # 5v5 RAPM (Ville 2026-12-10)
 
     uv run nhl-model rapm --from-season 20152016 --to-season 20262027

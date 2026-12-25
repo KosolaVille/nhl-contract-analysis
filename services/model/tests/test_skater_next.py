@@ -183,6 +183,10 @@ def test_walk_forward_uses_only_earlier_deals():
     assert seen and all(seen) and w.n == len(seen)
     assert w.passed and w.mae < w.mae_first
     assert w.low <= 1 <= w.high
+    # The deals behind the averages, for the accuracy page.
+    assert len(w.deals) == w.n and {x.deal for x in w.deals} <= set(deals)
+    miss = [abs(x.predicted - x.deal.pay) * x.deal.cap for x in w.deals]
+    assert sum(miss) / w.n == pytest.approx(w.mae)
     assert sn.walk_forward(deals[:20], first) is None
 
 

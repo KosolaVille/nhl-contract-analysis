@@ -705,6 +705,72 @@ def player_next_contract(
     return out
 
 
+# The newest forecast saved before the day each player signed. A deal already known when the
+# forecast was made is no forecast; candidate runs (`value --with`) were never on the site.
+PUBLISHED_SQL = f"""
+    SELECT {PLAYER_SUMMARY_COLS}, c.contract_id, f.run_at::date AS forecast_on,
+           c.signing_date AS signed, c.length_years AS term, c.cap_hit, f.likely_aav, f.likely_term
+      FROM contracts.contract c
+      JOIN core.player p USING (player_id)
+      JOIN LATERAL (
+            SELECT r.run_at, n.likely_aav, n.likely_term
+              FROM model.forecast_next_contract n
+              JOIN model.forecast_run r USING (run_id)
+             WHERE n.player_id = c.player_id
+               AND n.contract_id <> c.contract_id
+               AND r.run_at::date < c.signing_date
+               AND c.start_season > r.season_id
+               AND coalesce(r.params -> 'logics', '[]') = '[]'
+               AND NOT n.extended AND n.likely_aav IS NOT NULL
+             ORDER BY r.run_at DESC LIMIT 1) f ON true
+     WHERE c.status <> 'voided' AND c.signing_status IN ('RFA', 'UFA')
+     ORDER BY c.signing_date DESC, c.contract_id
+"""
+
+
+@router.get("/accuracy", response_model=schemas.Accuracy | None, tags=["model"])
+def accuracy(conn: Conn):
+    """How close the model has been: signed deals predicted from earlier ones, past ranges
+    against what happened, and forecasts shown before a player signed (Ville, 2026-12-25)."""
+    season_id = _next_season_id(conn, None)
+    test = _next_test(conn, season_id) if season_id else None
+    if test is None:
+        return None
+    deals = conn.execute(
+        f"""
+        SELECT {PLAYER_SUMMARY_COLS}, t.*, c.cap_hit
+          FROM model.deal_test t
+          JOIN core.player p USING (player_id)
+          JOIN contracts.contract c USING (contract_id)
+         WHERE t.season_id = %s ORDER BY t.signed, t.contract_id
+        """,
+        (season_id,),
+    ).fetchall()
+    ranges = conn.execute(
+        """SELECT * FROM model.range_test WHERE season_id = %s
+            ORDER BY player_type DESC, tested_season""",
+        (season_id,),
+    ).fetchall()
+    goalies = conn.execute(
+        """SELECT t.n_deals, t.mae_guess, t.mae_status, s.salary_cap_upper AS cap
+             FROM model.next_contract_goalie_test t
+             JOIN core.season s USING (season_id)
+            WHERE t.season_id = %s AND t.passed AND s.salary_cap_upper IS NOT NULL""",
+        (season_id,),
+    ).fetchone()
+    since = conn.execute("SELECT min(run_at)::date AS d FROM model.forecast_run").fetchone()["d"]
+    return {
+        "season_id": season_id,
+        "built_at": test["built_at"],
+        "in_use": bool((test["walk_forward"] or {}).get("passed")),
+        "deals": deals,
+        "ranges": ranges,
+        "goalies": goalies,
+        "published_since": since,
+        "published": conn.execute(PUBLISHED_SQL).fetchall(),
+    }
+
+
 TRADE_BOARD_SQL = f"""
     WITH sk AS (
         SELECT player_id, sum(games_played)::int AS games_played, sum(points)::int AS points
