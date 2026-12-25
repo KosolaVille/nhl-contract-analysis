@@ -81,7 +81,7 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
                 {goalie
                   ? "From signed goalie deals: workload, level and age"
                   : n.likely_low !== null && n.likely_high !== null
-                    ? `In testing, half of deals landed between ${money(n.likely_low)} and ${money(n.likely_high)}`
+                    ? `Roughly ${money(n.likely_low)} to ${money(n.likely_high)}`
                     : `From the ${n.n_comparables} most similar signed deals`}
               </span>
             </>

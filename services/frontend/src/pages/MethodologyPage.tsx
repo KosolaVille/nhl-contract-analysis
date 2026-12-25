@@ -105,7 +105,7 @@ export function MethodologyPage() {
       <p>
         The likely number is tested the way it is used: every deal signed since the summer of 2024 is predicted only from
         deals signed in earlier months. If that does not beat the average of the ten most similar deals, both numbers
-        fall back to the older, simpler version, and the likely number is hidden if even the similar deals lose to a plain market price. The typical miss is about a million dollars a year, and stars are the hardest, because few deals of
+        fall back to the older, simpler version, and the likely number is hidden if even the similar deals lose to a plain market price. The rough range on the player page is where half of the tested deals landed. The typical miss is about a million dollars a year, and stars are the hardest, because few deals of
         their size exist. The similar deals on the player page are there for context.
       </p>
 
