@@ -17,8 +17,8 @@ for each target season, with the production functions.
   deals or the fit is not positive; those deals are left out here and counted. An RFA's
   price includes the RFA term (what he signs for); the value on the site leaves it out.
 
-Not tested: the ranges during a season and the whole-contract range. Goalies projected
-under 300 minutes, and goalies who did not play at all in the target season, are left out.
+Not tested: the ranges during a season and the whole-contract range. Goalies who
+averaged under 300 minutes before, and goalies who did not play at all in the target season, are left out.
 The database holds contracts still in force, so old signings are mostly long deals.
 """
 
@@ -40,19 +40,21 @@ from nhl_model.calibration import (
     _name,
     _score,
 )
-from nhl_model.features import previous_seasons
 from nhl_model.goalies import (
     DANGERS,
     MIN_FIT_TOI_SEC,
     MIN_XG_FIT,
     GoalieBySeason,
-    GoalieSeason,
     Shrinkage,
+    Workload,
+    _histories,
     _used,
     backtest,
     fit_shrinkage,
+    fit_workload,
     gar_row,
     project_goalie,
+    recent_toi,
     shrunk_rates,
 )
 from nhl_model.pipeline import MIN_GOALIE_MARKET
@@ -66,7 +68,7 @@ from nhl_model.valuation import (
 )
 
 STARTER_TOI_SEC = 144_000  # 40 full games
-ROLES = ("starter", "backup")  # by projected ice time
+ROLES = ("starter", "backup")  # by average ice time in the seasons before (recent_toi)
 
 
 @dataclass(frozen=True)
@@ -82,6 +84,9 @@ class GoalieIntervalTest:
     bias: dict[str, float]  # mean of (projected - actual) season GAR
     skill: float | None  # correlation of projected and actual save rate over expected,
     # weighted by shots faced: a two-game rate is nearly all chance
+    hours_bias: dict[str, float]  # mean of (projected - actual) ice time in hours, about
+    # full games; SHORT_SEASONS left out, since the projection is for 82 games
+    hours_miss: dict[str, float]  # mean absolute error of the same
 
 
 @dataclass(frozen=True)
@@ -90,7 +95,7 @@ class GoaliePriceTest:
     by_status: dict[str, PriceScore]
     by_season: dict[int, PriceScore]
     undated: int = 0
-    unprojected: int = 0  # no cap, under three earlier seasons or under 300 minutes projected
+    unprojected: int = 0  # no cap, under three earlier seasons or under 300 minutes before
     unpriced: int = 0  # no usable goalie price, or no earlier deal of the same status
 
 
@@ -107,23 +112,18 @@ def _weighted_corr(rows: list[tuple[float, float, float]]) -> float | None:
     return sxy / sqrt(sxx * syy) if sxx and syy else None
 
 
-def _fit_before(seasons: GoalieBySeason, target: int) -> tuple[Shrinkage, float, float] | None:
-    """Shrinkage, sigma and work_sd as production would have fitted them before target."""
+def _fit_before(
+    seasons: GoalieBySeason, target: int
+) -> tuple[Shrinkage, float, float, Workload | None] | None:
+    """Shrinkage, sigma, work_sd and workload as production would have fitted them before
+    target."""
     before = {s: rows for s, rows in seasons.items() if s < target}
     if len(before) < MIN_EARLIER_SEASONS:
         return None
     test = backtest(before)
     if not test.n:
         return None
-    return fit_shrinkage(before, test.k_mult), test.sigma, test.work_sd
-
-
-def _histories(seasons: GoalieBySeason, target: int) -> dict[int, list[GoalieSeason]]:
-    out: dict[int, list[GoalieSeason]] = defaultdict(list)
-    for sid in previous_seasons(target):
-        for r in seasons.get(sid, []):
-            out[r.player_id].append(r)
-    return out
+    return fit_shrinkage(before, test.k_mult), test.sigma, test.work_sd, fit_workload(before)
 
 
 def interval_coverage(seasons: GoalieBySeason) -> GoalieIntervalTest:
@@ -135,19 +135,22 @@ def interval_coverage(seasons: GoalieBySeason) -> GoalieIntervalTest:
     errors: dict[str, list[float]] = defaultdict(list)
     by_season: dict[int, list[Hit]] = defaultdict(list)
     shown_by_season: dict[int, list[Hit]] = defaultdict(list)
+    hours: dict[str, list[float]] = defaultdict(list)
     save_rates: list[tuple[float, float, float]] = []  # (projected, actual, xG faced)
     for target in sorted(seasons):
         fit = _fit_before(seasons, target)
         if fit is None:
             continue
-        sh, sigma, work_sd = fit
+        sh, sigma, work_sd, work = fit
         histories = _histories(seasons, target)
         for r in seasons[target]:
             h = histories.get(r.player_id)
-            p = project_goalie(h, target, sh, sigma, work_sd=work_sd) if h else None
-            if p is None or p.toi_sec < MIN_FIT_TOI_SEC:
+            p = project_goalie(h, target, sh, sigma, work_sd=work_sd, work=work) if h else None
+            if p is None or (seen := recent_toi(h, target)) < MIN_FIT_TOI_SEC:
                 continue
-            role = "starter" if p.toi_sec >= STARTER_TOI_SEC else "backup"
+            role = "starter" if seen >= STARTER_TOI_SEC else "backup"
+            if target not in SHORT_SEASONS:
+                hours[role].append((p.toi_sec - r.toi_sec) / 3600)
             gar = gar_row(r, sh.replacement).gar
             hit, in_dollars = _hit(p, gar), _hit(p, gar, floor=0.0)
             total[role].append(hit)
@@ -197,6 +200,8 @@ def interval_coverage(seasons: GoalieBySeason) -> GoalieIntervalTest:
         half_width={k: fmean(v) for k, v in merge(widths).items()},
         bias={k: fmean(v) for k, v in merge(errors).items()},
         skill=_weighted_corr(save_rates),
+        hours_bias={k: fmean(v) for k, v in merge(hours).items()},
+        hours_miss={k: fmean(abs(x) for x in v) for k, v in merge(hours).items()},
     )
 
 
@@ -227,8 +232,8 @@ def price_test(
         histories = _histories(seasons, s)
         for c in signed:
             h = histories.get(c["player_id"])
-            p = project_goalie(h, s, *fit[:2]) if h else None
-            if p is None or p.toi_sec < MIN_FIT_TOI_SEC:
+            p = project_goalie(h, s, *fit[:2], work=fit[3]) if h else None
+            if p is None or recent_toi(h, s) < MIN_FIT_TOI_SEC:
                 unprojected += 1
                 continue
             y = (float(c["cap_hit"]) - minimum) / cap
@@ -307,10 +312,16 @@ def report(intervals: GoalieIntervalTest, prices: GoaliePriceTest, cap: float | 
             f"   {role:<7} 90 % range is the projection +/- {w:.1f} goals on average; "
             f"projected minus actual {intervals.bias[role]:+.1f}"
         )
+        if role in intervals.hours_bias:
+            lines.append(
+                f"   {role:<7} workload, without the shortened seasons: projected minus actual "
+                f"{intervals.hours_bias[role]:+.1f} full games, average miss "
+                f"{intervals.hours_miss[role]:.1f}"
+            )
     if intervals.skill is not None:
         lines.append(f"   projected vs actual save rate over expected: r = {intervals.skill:.2f}")
     lines += [
-        f"   Starter = projected for {STARTER_TOI_SEC // 3600} full games or more. Left out: goalies who",
+        f"   Starter = averaged {STARTER_TOI_SEC // 3600} full games or more before. Left out: goalies who",
         "   did not play at all that season (injury, lost job), so the ranges look a little better",
         "   than they are. Not tested: the ranges during a season and the whole-contract range.",
         "-- goalie prices: deals priced from earlier signing seasons only",

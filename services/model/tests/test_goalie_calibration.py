@@ -109,9 +109,9 @@ def test_a_season_is_judged_without_seeing_it_or_later_ones(monkeypatch):
     def fits(seasons):
         seen = {}
 
-        def spy(h, target, sh, sigma, work_sd):
-            seen[target] = (sh, sigma, work_sd)
-            return project_goalie(h, target, sh, sigma, work_sd=work_sd)
+        def spy(h, target, sh, sigma, work_sd, work):
+            seen[target] = (sh, sigma, work_sd, work)
+            return project_goalie(h, target, sh, sigma, work_sd=work_sd, work=work)
 
         monkeypatch.setattr(goalie_calibration, "project_goalie", spy)
         return interval_coverage(seasons), seen
@@ -200,7 +200,9 @@ def paid_for_projection(seasons):
 
     def pay(pid, s):
         h = goalie_calibration._histories(seasons, s)[pid]
-        p = project_goalie(h, s, *goalie_calibration._fit_before(seasons, s)[:2])
+        p = project_goalie(
+            h, s, *(fit := goalie_calibration._fit_before(seasons, s))[:2], work=fit[3]
+        )
         return 0.8e6 + 0.001 * 90e6 * max(p.gar, 0.0)
 
     return pay

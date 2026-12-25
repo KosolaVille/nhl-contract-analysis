@@ -13,12 +13,15 @@ expected) split by shot danger, strongly shrunk, shown in goals (GAR) with wins 
   before, the latest weighing most and each by the shots it holds, shrunk toward the
   league rate with a prior worth K expected goals faced. K comes from the spread of
   observed rates beyond what chance explains (method of moments), times a multiplier the
-  backtest picks. Workload (expected goals faced) follows the same season weights.
+  backtest picks.
+- Workload: the share of an average team's expected goals faced, fitted on what goalies
+  went on to face after their last three seasons (Workload). A plain average of past seasons
+  gave starters too much and backups too little: busy goalies lose work, others gain it.
 - Range: the save rate's error and the workload's (Ville 2026-12-22). A season's GAR is his
   rate over replacement times the shots he faces, and how much a goalie plays is hard to
-  foresee: on past seasons the workload missed by about 45 expected goals (some 17 games)
-  for backups and starters alike, so its error is one number for everyone. The projection
-  itself, and so the value, does not depend on it.
+  foresee: past seasons missed by much the same for backups and starters, so its error is
+  one number for everyone (workload_error). The projection itself, and so the value, does
+  not depend on it.
 - The backtest predicts each complete season's GSAx from the three before (on the shots
   actually faced, so it tests the rate, not the workload) against the league rate alone.
   It passes, as the skater logics do, when the model is closer in at least 5 of 8 seasons.
@@ -31,6 +34,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from math import sqrt
+
+import numpy as np
 
 from nhl_model.backtest import GarBySeason
 from nhl_model.features import SEASON_WEIGHTS, previous_seasons
@@ -51,6 +56,8 @@ PASS_SEASONS = 5
 GOALS_PER_WIN = 6.0
 # A projection needs at least this much expected ice time to enter the market fit.
 MIN_FIT_TOI_SEC = 18_000
+# Goalie seasons to learn from before the workload is fitted; one complete season has 80-120.
+MIN_WORKLOAD_ROWS = 60
 
 
 @dataclass(frozen=True)
@@ -191,9 +198,104 @@ def shrunk_rates(
 
 
 def projected_workload(used: list[tuple[float, GoalieSeason]]) -> dict[str, float]:
-    """Expected goals he will face in a full season, per danger: the season-weighted mean."""
+    """Season-weighted mean of the expected goals he faced, per danger."""
     wsum = sum(w for w, _ in used)
     return {d: sum(w * r.xg[d] for w, r in used) / wsum if used else 0.0 for d in DANGERS}
+
+
+def recent_toi(
+    history: list[GoalieSeason],
+    target: int,
+    current: GoalieSeason | None = None,
+    progress: float = 0.0,
+) -> float:
+    """Season-weighted mean of his ice time, moved toward this season's pace: how much there
+    is to judge him by, whatever he is projected to play."""
+    used = _used(history, target)
+    toi = sum(w * r.toi_sec for w, r in used) / sum(w for w, _ in used) if used else 0.0
+    if current is None or progress <= 0 or current.toi_sec <= 0:
+        return toi
+    a = min(progress, 1.0)
+    pace = current.toi_sec / a
+    return (1 - a) * toi + a * pace if used else pace
+
+
+@dataclass(frozen=True)
+class Workload:
+    """Next season's share of an average team's expected goals faced:
+    coef[0] + coef[1..3] * his share one, two and three seasons before (0 = did not play).
+
+    Shares, not expected goals, so shortened seasons and league-wide changes in shot quality
+    do not read as changes in his role."""
+
+    coef: tuple[float, ...]
+    team_xg: dict[int, float]  # season -> expected goals an average team faced
+    team_toi: dict[int, float]
+
+    def share(self, used: list[tuple[float, GoalieSeason]], target: int) -> float:
+        by = {r.season_id: sum(r.xg.values()) / self.team_xg[r.season_id] for _, r in used}
+        past = (by.get(sid, 0.0) for sid in previous_seasons(target))
+        x = self.coef[0] + sum(c * v for c, v in zip(self.coef[1:], past, strict=True))
+        return min(max(x, 0.0), 1.0)
+
+    def full_season(self, target: int) -> tuple[float, float]:
+        """Expected goals and seconds an average team faces in a full season: the latest
+        season's rate over the longest of the three before, since one may be shortened."""
+        known = [sid for sid in previous_seasons(target) if sid in self.team_xg]
+        toi = max(self.team_toi[sid] for sid in known)
+        return self.team_xg[known[0]] / self.team_toi[known[0]] * toi, toi
+
+    def project(
+        self, used: list[tuple[float, GoalieSeason]], target: int
+    ) -> tuple[dict[str, float], float]:
+        """(expected goals faced per danger on his own mix of shots, ice time)."""
+        share = self.share(used, target)
+        team_xg, team_toi = self.full_season(target)
+        mix = projected_workload(used)
+        total = sum(mix.values())
+        scale = share * team_xg / total if total else 0.0
+        return {d: v * scale for d, v in mix.items()}, share * team_toi
+
+
+def _histories(seasons: GoalieBySeason, target: int) -> dict[int, list[GoalieSeason]]:
+    out: dict[int, list[GoalieSeason]] = {}
+    for sid in previous_seasons(target):
+        for r in seasons.get(sid, []):
+            out.setdefault(r.player_id, []).append(r)
+    return out
+
+
+def fit_workload(seasons: GoalieBySeason) -> Workload | None:
+    """Least squares over every season that has the three before it on file; None when there
+    are too few. seasons: complete seasons only.
+
+    Goalies who did not play at all in a season are left out of it: nearly all of them had
+    retired or left the league, while the goalies valued are under contract."""
+    team_xg, team_toi = {}, {}
+    for sid, rows in seasons.items():
+        teams = len({r.team for r in rows})
+        xg = sum(sum(r.xg.values()) for r in rows)
+        if xg > 0:
+            team_xg[sid] = xg / teams
+            team_toi[sid] = sum(r.toi_sec for r in rows) / teams
+    x, y = [], []
+    for target in sorted(team_xg):
+        before = previous_seasons(target)
+        if any(sid not in team_xg for sid in before):
+            continue
+        histories = _histories(seasons, target)
+        for r in seasons[target]:
+            by = {h.season_id: h for h in histories.get(r.player_id, []) if h.toi_sec > 0}
+            if not by:
+                continue
+            x.append(
+                [1.0] + [sum(by[s].xg.values()) / team_xg[s] if s in by else 0.0 for s in before]
+            )
+            y.append(sum(r.xg.values()) / team_xg[target])
+    if len(x) < MIN_WORKLOAD_ROWS:
+        return None
+    coef, *_ = np.linalg.lstsq(np.array(x), np.array(y), rcond=None)
+    return Workload(tuple(float(c) for c in coef), team_xg, team_toi)
 
 
 def season_sd(gar: float, xg: float, sigma: float, work_sd: float, left: float = 1.0) -> float:
@@ -216,9 +318,11 @@ def project_goalie(
     current: GoalieSeason | None = None,
     progress: float = 0.0,
     work_sd: float = 0.0,
+    work: Workload | None = None,
 ) -> Projection | None:
     """Full-season projection for target. sigma and work_sd: the save rate's and the
-    workload's error, from the backtest (see season_sd).
+    workload's error, from the backtest (see season_sd). work: the fitted workload; without
+    it he is projected for the season-weighted mean of what he faced.
 
     In season, this season's shots count in the rate like a fourth season, weighing as
     the latest (SEASON_WEIGHTS[0]) times the share played; the workload moves toward this
@@ -227,9 +331,10 @@ def project_goalie(
     a = min(max(progress, 0.0), 1.0) if current is not None and current.toi_sec > 0 else 0.0
     if not used and a == 0.0:
         return None
-    wsum = sum(w for w, _ in used)
-    xg = projected_workload(used)
-    toi = sum(w * r.toi_sec for w, r in used) / wsum if used else 0.0
+    if work is not None and used:
+        xg, toi = work.project(used, target)
+    else:
+        xg, toi = projected_workload(used), recent_toi(history, target)
     if a > 0.0:
         for d in DANGERS:
             pace = current.xg[d] / a
@@ -282,10 +387,7 @@ class GoalieTest:
 
 def _season_errors(seasons: GoalieBySeason, sh: Shrinkage, target: int):
     """(n, sse_model, sse_league, sum of e^2/xg) for one held-out season."""
-    history: dict[int, list[GoalieSeason]] = {}
-    for sid in previous_seasons(target):
-        for r in seasons.get(sid, []):
-            history.setdefault(r.player_id, []).append(r)
+    history = _histories(seasons, target)
     n = 0
     sse_m = sse_b = scaled = 0.0
     for r in seasons.get(target, []):
@@ -306,21 +408,22 @@ def _season_errors(seasons: GoalieBySeason, sh: Shrinkage, target: int):
 
 def workload_error(seasons: GoalieBySeason, targets: list[int]) -> float:
     """Root mean square of (expected goals faced - projected), over the goalies of the target
-    seasons projected for MIN_FIT_TOI_SEC or more. A goalie who did not play at all is not
-    in it."""
-    sq = []
+    seasons with MIN_FIT_TOI_SEC or more behind them. Each season is projected with the
+    workload fitted on the seasons before it; seasons too early for a fit count only when
+    none has one. A goalie who did not play at all is not in it."""
+    fitted, plain = [], []
     for target in targets:
-        history: dict[int, list[GoalieSeason]] = {}
-        for sid in previous_seasons(target):
-            for r in seasons.get(sid, []):
-                history.setdefault(r.player_id, []).append(r)
+        work = fit_workload({sid: rows for sid, rows in seasons.items() if sid < target})
+        histories = _histories(seasons, target)
         for r in seasons.get(target, []):
-            used = _used(history.get(r.player_id, []), target)
-            if not used:
+            h = histories.get(r.player_id, [])
+            used = _used(h, target)
+            if not used or recent_toi(h, target) < MIN_FIT_TOI_SEC:
                 continue
-            toi = sum(w * x.toi_sec for w, x in used) / sum(w for w, _ in used)
-            if toi >= MIN_FIT_TOI_SEC:
-                sq.append((sum(r.xg.values()) - sum(projected_workload(used).values())) ** 2)
+            xg = work.project(used, target)[0] if work else projected_workload(used)
+            miss = sum(r.xg.values()) - sum(xg.values())
+            (fitted if work else plain).append(miss**2)
+    sq = fitted or plain
     return sqrt(sum(sq) / len(sq)) if sq else 0.0
 
 
