@@ -456,6 +456,9 @@ class NextContractRow(BaseModel):
     likely_aav: Decimal | None = None  # None while the comparables have not passed Q7
     likely_term: int | None = None
     gap: Decimal | None = None  # deserved - likely
+    # Half of such deals end up between these (2026-12-25); None for goalies.
+    likely_low: Decimal | None = None
+    likely_high: Decimal | None = None
     extended: bool = False
     nhl_games: int | None = None  # goalies: games the numbers stand on
 
@@ -488,6 +491,7 @@ class PlayerNextContract(NextContractRow):
     likely_cap_pct: float | None = None
     rfa_discount: Decimal | None = None  # RFA only: deserved - likely
     deserved_by_term: list[NextContractTerm] = []
+    likely_by_term: list[NextContractTerm] = []  # empty for goalies
     deserved_years: list[NextContractYear] = []
     comparables: list[NextContractComparable] = []
     n_comparables: int = 0

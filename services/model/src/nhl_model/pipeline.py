@@ -7,6 +7,7 @@ from dataclasses import dataclass, field, replace
 from datetime import date
 from math import sqrt
 
+from nhl_model import skater_next
 from nhl_model.aging import OLD_AGE, TREND_WEIGHT, age_change, aging_curve, trend
 from nhl_model.backtest import (
     GarBySeason,
@@ -43,6 +44,7 @@ from nhl_model.next_contract import (
     TERM_AGE_WEIGHT,
     Deal,
     Extension,
+    Likely,
     LooTest,
     NextContract,
     SeasonLine,
@@ -54,6 +56,13 @@ from nhl_model.next_contract import (
     platform,
     scales,
     split,
+)
+from nhl_model.skater_next import (
+    Sheets,
+    Signed,
+    SkaterFacts,
+    WalkForward,
+    season_share,
 )
 from nhl_model.valuation import (
     MAX_CONTRACT_SHARE,
@@ -108,6 +117,8 @@ class Run:
     # the leave-one-out test of the comparables against the market fit (Q7).
     next_contracts: list[NextContract] = field(default_factory=list)
     next_test: LooTest | None = None
+    # The second version's test (skater_next.py); in use only when it passed.
+    next_walk: WalkForward | None = None
 
 
 def _history(gar: GarBySeason, target: int) -> dict[int, list[GarRow]]:
@@ -131,6 +142,7 @@ def run(
     relative_category: bool = True,
     progress: float | None = None,
     box: dict[tuple[int, int], tuple[int, float, float]] | None = None,
+    facts: SkaterFacts | None = None,
 ) -> Run:
     """logics: accepted optional logics, from {"aging_curve", "aging_33plus", "trend",
     "old_toi_pace", "role_replacement", "season_noise", "position_base"}.
@@ -141,7 +153,10 @@ def run(
 
     box: (player_id, season_id) -> (games, points, toi_sec) from the regular season box
     score. With it, the run also predicts the next contract of every skater whose
-    contract ends after the target season (next_contracts, next_test)."""
+    contract ends after the target season (next_contracts, next_test).
+
+    facts: with them the next contracts come from the second version (skater_next.py), if
+    it predicts signed deals better than the first (next_walk)."""
     birth_dates = birth_dates or {}
     current: dict[int, GarRow] = {}
     under_way = progress is not None and 0 < progress < 1 and target in gar
@@ -395,8 +410,9 @@ def run(
 
     next_contracts: list[NextContract] = []
     next_test = None
+    next_walk = None
     if box is not None:
-        next_contracts, next_test = _next_contracts(
+        next_contracts, next_test, next_walk = _next_contracts(
             gar_all=gar,
             current=current,
             box=box,
@@ -411,6 +427,8 @@ def run(
             curve=full_curve,
             market_for=_market_for,
             with_base="position_base" in logics,
+            facts=facts,
+            progress=progress,
         )
 
     return Run(
@@ -428,6 +446,7 @@ def run(
         noise,
         next_contracts,
         next_test,
+        next_walk,
     )
 
 
@@ -453,7 +472,9 @@ def _next_contracts(
     curve,
     market_for,
     with_base: bool,
-) -> tuple[list[NextContract], LooTest]:
+    facts: SkaterFacts | None,
+    progress: float | None,
+) -> tuple[list[NextContract], LooTest, WalkForward | None]:
     """Deserved and likely next contract for skaters whose contract ends after target."""
     split_by_key = {
         (r.player_id, r.season_id): split(r.components) for rows in gar_all.values() for r in rows
@@ -596,7 +617,119 @@ def _next_contracts(
                 else None,
             )
         )
-    return out, test
+    walk = None
+    if facts is not None:
+        rows = {(r.player_id, sid): r for sid, rs in gar_all.items() for r in rs}
+        rows |= {(pid, target): r for pid, r in current.items()}
+        sheets = Sheets(
+            lines={k: replace(b, gar=rows[k].gar) for k, b in facts.box.items() if k in rows},
+            career=facts.career,
+            births=birth_dates,
+            height_cm=facts.height_cm,
+            centres=facts.centres,
+            defence={r.player_id for r in rows.values() if r.position_group == "D"},
+            season=target,
+            progress=progress if progress and current else 1.0,
+        )
+        last_full = max(gar_all, default=target)
+        out, walk = _second_version(out, deals, contracts, caps, path, sheets, last_full)
+    return out, test, walk
+
+
+def _second_version(
+    first: list[NextContract],
+    deals: list[Deal],
+    contracts: list[dict],
+    caps: dict[int, tuple[float, float]],
+    path: list[tuple[int, float, float]],
+    sheets: Sheets,
+    last_full: int,
+) -> tuple[list[NextContract], WalkForward | None]:
+    """The first version's predictions with Deserved and Likely from skater_next.py, for
+    everyone with enough games; unchanged if it does not beat the first version."""
+    by_id = {d.contract_id: d for d in deals}
+    signed = []
+    for c in contracts:
+        if c["contract_id"] not in by_id:
+            continue
+        s = signing_season(c["signing_date"], c["start_season"])
+        p = skater_next.profile(sheets, c["player_id"], s, season_share(c["signing_date"]))
+        if p is None:
+            continue
+        cap = caps.get(c["start_season"], caps[s])[0]
+        signed.append(
+            Signed(
+                contract_id=c["contract_id"],
+                player_id=c["player_id"],
+                signed=c["signing_date"] or date(s // 10000, 7, 1),
+                rfa=c["signing_status"] == "RFA",
+                term=c["length_years"],
+                share=float(c["cap_hit"]) / cap,
+                floor=caps[s][1] / caps[s][0],
+                cap=cap,
+                profile=p,
+            )
+        )
+    if len(signed) < skater_next.MIN_FIT_DEALS:
+        return first, None
+
+    def nearest_deals(d: Signed, past: list[Signed]) -> float | None:
+        pool, me = [by_id[x.contract_id] for x in past], by_id[d.contract_id]
+        got = likely(
+            nearest(
+                pool,
+                me.position_group,
+                me.status,
+                me.age,
+                me.platform,
+                scales(pool),
+                exclude_player=me.player_id,
+            ),
+            1.0,
+        )
+        return got.cap_pct if got else None
+
+    walk = skater_next.walk_forward(signed, nearest_deals)
+    if walk is None or not walk.passed:
+        return first, walk
+    ahead = skater_next.fit_forecast(sheets, next_season(last_full))
+    worth = {
+        pos: skater_next.fit_worth([d for d in signed if d.profile.defence == pos], ahead)
+        for pos, fits in ahead.items()
+        if fits
+    }
+    fit = skater_next.fit_likely(signed)
+    first_new, new_cap, minimum = path[0]
+    out = []
+    for n in first:
+        p = skater_next.profile(sheets, n.player_id, first_new)
+        if p is None:
+            out.append(n)
+            continue
+        # His own signed extension must not help to predict itself (Q8).
+        own = fit
+        if n.extension:
+            own = skater_next.fit_likely([d for d in signed if d.player_id != n.player_id])
+        rfa = n.status == "RFA"
+        shares = {
+            t: own.share(p, rfa, t, minimum / new_cap, own.newest) for t in range(1, len(path) + 1)
+        }
+        term = own.years(p, rfa, len(path))
+        aav = shares[term] * new_cap
+        limits = (minimum, MAX_CONTRACT_SHARE * new_cap)
+        lk = Likely(
+            cap_pct=shares[term],
+            aav=aav,
+            term=term,
+            neighbours=n.likely.neighbours if n.likely else [],
+            aav_by_term={t: s * new_cap for t, s in shares.items()},
+            low=min(max(aav * walk.low, limits[0]), aav),
+            high=max(min(aav * walk.high, limits[1]), aav),
+        )
+        price = worth.get(p.defence)
+        d = skater_next.deserved(p, ahead, price, path) if price else n.deserved
+        out.append(replace(n, deserved=d, likely=lk))
+    return out, walk
 
 
 @dataclass(frozen=True)

@@ -62,6 +62,7 @@ from nhl_model.repository import (
     load_goalie_seasons,
     load_names,
     load_rapm,
+    load_skater_facts,
     load_skater_seasons,
     load_stat_samples,
     load_valued_rows,
@@ -310,7 +311,7 @@ def _goalie_next(conn, season: int, caps, progress) -> goalie_list.GoalieList | 
 
 def _report_next_contracts(conn, season: int, r, goalies: goalie_list.GoalieList | None) -> None:
     """Save and print the upcoming RFA/UFA predictions and their Q7 test."""
-    n = save_next_contracts(conn, season, r.next_contracts, r.next_test, goalies)
+    n = save_next_contracts(conn, season, r.next_contracts, r.next_test, goalies, r.next_walk)
     t = r.next_test
     n_g = len(goalies.rows) if goalies else 0
     ext = sum(1 for x in r.next_contracts if x.extension)
@@ -327,6 +328,20 @@ def _report_next_contracts(conn, season: int, r, goalies: goalie_list.GoalieList
         )
         for g, (k, a, b) in sorted(t.by_group.items()):
             print(f"    {g:<6} n={k:<4} comparables {a:.2%}  market {b:.2%}")
+    if w := r.next_walk:
+        print(
+            f"  second version, deals predicted from earlier ones only (n={w.n}): error "
+            f"{w.mae / 1e6:.2f} M$ vs {w.mae_first / 1e6:.2f} M$ for the first version "
+            f"({w.mae_known_term / 1e6:.2f} M$ given the real length), bias {w.bias / 1e6:+.2f} M$, "
+            f"length off by {w.mae_term:.1f} y -> {'in use' if w.passed else 'not in use'}"
+        )
+        done = [x for x in r.next_contracts if x.extension and x.likely]
+        if done:
+            miss = [x.likely.aav - x.extension.cap_hit for x in done]
+            print(
+                f"  against {len(done)} signed extensions: error "
+                f"{sum(map(abs, miss)) / len(miss) / 1e6:.2f} M$, bias {sum(miss) / len(miss) / 1e6:+.2f} M$"
+            )
     names = load_names(conn, [x.player_id for x in r.next_contracts])
     top = sorted(r.next_contracts, key=lambda x: -x.deserved.aav)[:10]
     for x in top:
@@ -740,6 +755,7 @@ def main(argv: list[str] | None = None) -> int:
                 stat_samples=load_stat_samples(conn),
                 progress=progress,
                 box=load_box(conn),
+                facts=load_skater_facts(conn),
             )
             n_now = sum(1 for _, p, _ in r.valued if p.realized_gar is not None)
             print(f"valued with this season so far: {n_now} contracts")

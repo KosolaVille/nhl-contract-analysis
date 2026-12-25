@@ -23,12 +23,28 @@ export function gapText(gap: number, status: string): string {
   return `The market is likely to pay him about ${money(-gap)} a season more than he is worth.`;
 }
 
-/** Player page: the deal he deserves next to the one comparable players got (Q2-Q6, Q8). */
+/** Average annual value for each contract length, with the suggested length highlighted. */
+function TermBars({ terms, best, label }: { terms: { term: number; aav: string }[]; best: number | null; label: string }) {
+  const max = Math.max(...terms.map((t) => Number(t.aav)), 1);
+  return (
+    <ol className="term-bars" aria-label={label}>
+      {terms.map((t) => (
+        <li key={t.term} className={t.term === best ? "best" : ""}>
+          <span className="term-n">{t.term}y</span>
+          <span className="term-bar"><span style={{ width: `${(Number(t.aav) / max) * 100}%` }} /></span>
+          <span className="term-aav">{money(t.aav)}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Player page: the deal he deserves next to the one the market will likely give (Q2-Q6, Q8). */
 export function NextContractCard({ n }: { n: PlayerNextContract }) {
   const best = n.deserved_term;
-  const maxAav = Math.max(...n.deserved_by_term.map((t) => Number(t.aav)), 1);
   const gap = n.gap === null ? null : Number(n.gap);
   const goalie = n.goalie_basis;
+  const priced = n.likely_by_term.length > 0; // second version (2026-12-25)
   return (
     <section className="card next-contract">
       <div className="card-head">
@@ -48,28 +64,32 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
 
       <div className="next-pair">
         <div className="next-box deserved">
-          <span className="next-label" title={goalie ? "What his projected play is worth, fading year by year, at the price goalie deals pay per goal" : "What his projected play is worth, aging curve included, at the price the league pays per goal"}>Deserved</span>
+          <span className="next-label" title={goalie ? "What his projected play is worth, fading year by year, at the price goalie deals pay per goal" : "What his projected play and his ice time are worth, at the prices signed deals pay for them"}>Deserved</span>
           <span className="next-aav">{money(n.deserved_aav)}</span>
           <span className="next-term">× {years(best)}</span>
           <span className="muted small">
-            {goalie ? `Roughly ${money(goalie.low)} to ${money(goalie.high)}` : "Projected play, aging curve, no RFA discount"}
+            {goalie ? `Roughly ${money(goalie.low)} to ${money(goalie.high)}` : "Projected play and ice time, no RFA discount"}
           </span>
         </div>
         <div className={`next-box likely ${n.likely_status !== "public" ? "pending" : ""}`}>
-          <span className="next-label" title={goalie ? "What signed goalie deals say about his workload, level, age and status, at next season's cap" : "What signed players of a similar age, status and production got, scaled to next season's cap"}>Likely</span>
+          <span className="next-label" title={goalie ? "What signed goalie deals say about his workload, level, age and status, at next season's cap" : "What signed deals say a player of his age, status, role and production gets, at next season's cap"}>Likely</span>
           {n.likely_aav !== null ? (
             <>
               <span className="next-aav">{money(n.likely_aav)}</span>
               <span className="next-term">× {years(n.likely_term)}</span>
               <span className="muted small">
-                {goalie ? "From signed goalie deals: workload, level and age" : `From the ${n.n_comparables} most similar signed deals`}
+                {goalie
+                  ? "From signed goalie deals: workload, level and age"
+                  : n.likely_low !== null && n.likely_high !== null
+                    ? `Half of such deals land between ${money(n.likely_low)} and ${money(n.likely_high)}`
+                    : `From the ${n.n_comparables} most similar signed deals`}
               </span>
             </>
           ) : (
             <>
               <span className="next-aav muted">–</span>
               <span className="muted small">
-                {n.likely_status === "none" ? "Too little NHL data to find comparables" : goalie ? "The market guess for goalies is still being tested" : "Comparable-player estimate is still being tested"}
+                {n.likely_status === "none" ? "Too little NHL data for an estimate" : goalie ? "The market guess for goalies is still being tested" : "The market estimate is still being tested"}
               </span>
             </>
           )}
@@ -91,20 +111,20 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
       )}
 
       <h3 className="next-sub">Deserved AAV by term</h3>
-      <ol className="term-bars" aria-label="Deserved average annual value for each contract length">
-        {n.deserved_by_term.map((t) => (
-          <li key={t.term} className={t.term === best ? "best" : ""}>
-            <span className="term-n">{t.term}y</span>
-            <span className="term-bar"><span style={{ width: `${(Number(t.aav) / maxAav) * 100}%` }} /></span>
-            <span className="term-aav">{money(t.aav)}</span>
-          </li>
-        ))}
-      </ol>
+      <TermBars terms={n.deserved_by_term} best={best} label="Deserved average annual value for each contract length" />
       <p className="muted small">
         {goalie
           ? "Highlighted: the longest term the model would offer. Goalies get at most three years, or five if they are under 27 and better than average, because a goalie's level today says little about him after that."
-          : "Highlighted: the longest term whose last year is still worth at least three quarters of the average (as a share of the cap), ending by age 37."}
+          : "Highlighted: the longest term whose last year is still worth at least three quarters of the average (as a share of the cap), ending by age 37. Smaller deals are kept shorter."}
       </p>
+
+      {priced && (
+        <>
+          <h3 className="next-sub">Likely AAV by term</h3>
+          <TermBars terms={n.likely_by_term} best={n.likely_term} label="Likely average annual value for each contract length" />
+          <p className="muted small">Highlighted: the length players like him usually sign for. Longer deals cost more a year.</p>
+        </>
+      )}
 
       {n.comparables.length > 0 && (
         <>
@@ -139,7 +159,7 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
               </tbody>
             </table>
           </div>
-          <p className="source">The same share of the cap at {season(n.season_id + 10001)}'s upper limit.</p>
+          <p className="source">The same share of the cap at {season(n.season_id + 10001)}'s upper limit.{priced ? " Shown for context: the likely number is fitted to all signed deals, not only these." : ""}</p>
         </>
       )}
     </section>

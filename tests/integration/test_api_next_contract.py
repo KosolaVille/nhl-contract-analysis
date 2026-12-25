@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 
 import psycopg
@@ -15,10 +16,12 @@ from nhl_model.repository import (
     load_caps,
     load_contracts,
     load_gar,
+    load_skater_facts,
     save_gar,
     save_next_contracts,
     save_values,
 )
+from nhl_model.skater_next import WalkForward
 from psycopg.rows import dict_row
 
 SEASONS = (20212022, 20222023, 20232024, 20242025, 20252026)
@@ -76,9 +79,22 @@ def setup(make_database, reader_url_for):
             20262027,
             load_birth_dates(conn),
             box=load_box(conn),
+            facts=load_skater_facts(conn),
         )
+        assert r.next_walk is None  # too few deals here: the first version stands
         save_values(conn, 20262027, r.market, r.sigma_per60, r.valued, r.breakeven)
-        save_next_contracts(conn, 20262027, r.next_contracts, r.next_test)
+        # Player 4 as the second version saves him (skater_next.py, 2026-12-25).
+        rows = [
+            replace(
+                n,
+                likely=replace(n.likely, aav_by_term={1: 1.0e6, 2: 1.5e6}, low=1.2e6, high=1.8e6),
+            )
+            if n.player_id == 4
+            else n
+            for n in r.next_contracts
+        ]
+        walk = WalkForward(422, 1.0e6, 0.86e6, 1.34e6, 0.12e6, 1.41, 0.76, 1.15)
+        save_next_contracts(conn, 20262027, rows, r.next_test, walk=walk)
         conn.commit()
 
     mp = pytest.MonkeyPatch()
@@ -134,3 +150,19 @@ def test_player_card_after_the_test_passes(setup):
     rows = client.get("/api/v1/next-contracts", params={"order": "gap"}).json()
     gaps = [float(r["gap"]) for r in rows]
     assert gaps == sorted(gaps, reverse=True)
+
+
+def test_likely_by_length_and_its_range(setup):
+    client, url = setup
+    _set_passed(url, True)
+    card = client.get("/api/v1/players/4/next-contract").json()
+    assert [(t["term"], float(t["aav"])) for t in card["likely_by_term"]] == [(1, 1e6), (2, 1.5e6)]
+    assert (float(card["likely_low"]), float(card["likely_high"])) == (1.2e6, 1.8e6)
+    first = client.get("/api/v1/players/10/next-contract").json()
+    assert first["likely_by_term"] == [] and first["likely_low"] is None
+    _set_passed(url, False)
+    card = client.get("/api/v1/players/4/next-contract").json()
+    assert card["likely_by_term"] == [] and card["likely_low"] is None
+    with psycopg.connect(url) as conn:
+        got = conn.execute("SELECT walk_forward FROM model.next_contract_test").fetchone()[0]
+    assert got["passed"] and got["n"] == 422 and got["mae"] == 1_000_000

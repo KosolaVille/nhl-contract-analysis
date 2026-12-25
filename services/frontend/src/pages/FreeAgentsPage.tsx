@@ -47,8 +47,8 @@ export function FreeAgentsPage() {
         <p className="eyebrow">Next contracts</p>
         <h1>Free agents{year ? ` ${year}` : ""}</h1>
         <p className="muted">
-          Every player whose contract ends this season: the deal his play deserves, and the deal players like him have
-          signed. Players who have already extended are left out.
+          Every player whose contract ends this season: the deal his play deserves, and the deal the market will
+          likely give him. Players who have already extended are left out.
         </p>
       </header>
 
@@ -127,9 +127,10 @@ export function FreeAgentsPage() {
         <p className="source">
           {position !== "G" && (
             <>
-              {goalies ? "Skaters: deserved" : "Deserved"} is projected play along the aging curve, priced at what the league
-              pays per goal above replacement, at the term where the last year still earns its keep. Likely is the ten most
-              similar signed {status} deals by age, points, ice time and playing style, scaled to next season's cap.{" "}
+              {goalies ? "Skaters: deserved" : "Deserved"} is his projected play and ice time, priced at what signed deals
+              pay for them, at the longest term whose last year still earns its keep. Likely is fitted to signed deals: the
+              length players of his age, role and production sign for, then the price of a deal that long, at next season's
+              cap. Half of signed deals land within about 25% of it.{" "}
             </>
           )}
           {goalies && (

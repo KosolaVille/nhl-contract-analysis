@@ -81,25 +81,32 @@ export function MethodologyPage() {
 
       <h2 id="next-contract">7. Next contract (upcoming free agents)</h2>
       <p>
-        For every player whose contract ends this season the model gives two numbers; this is how they are made for skaters. <em>Deserved</em> is what his
-        play is worth: the full-season projection moved along the age curve for each year of a new deal, priced at
-        the league's price per goal at next season's cap (official, then +5% a year), with no RFA discount. The model
-        works out the average annual value for every term from one to seven years, the longest a team can re-sign its
+        For every player whose contract ends this season the model gives two numbers; this is how they are made for skaters.{" "}
+        <em>Deserved</em> is what his play and his job are worth. The model forecasts his GAR for each of the next
+        seasons from what players of his age, level, production and health did next, counting a missed season as zero.
+        It then prices that GAR, and the minutes his coach gives him at even strength and short-handed, at what signed
+        deals pay for them, with no RFA discount. Ice time is included because GAR misses much of what a defensive
+        defenseman does; points are left out of the price.
+      </p>
+      <p>
+        The average annual value is worked out for every term from one to seven years, the longest a team can re-sign its
         own player for since September 2026 (six with a new team), never above the maximum contract (20% of the first
-        season's cap). It suggests the longest term whose last year is still worth at least three quarters of the
-        average, measured as a share of each season's cap, and that ends by the season he plays at 37.
+        season's cap). The model suggests the longest term whose last year is still worth at least three quarters of the
+        average, measured as a share of each season's cap, and that ends by the season he plays at 37. Smaller deals are
+        kept shorter: a player worth about the minimum gets one year. Those limits are a judgement, not a fitted number.
       </p>
       <p>
-        <em>Likely</em> is what the market will probably pay. It takes the ten signed UFA or RFA deals (matching his
-        status and position) closest to him in age at signing, points per 82 games, ice time per game, and offensive
-        and defensive GAR per 60 over the three seasons before the deal. Closer deals count more. Their share of the cap
-        is scaled to next season's cap, and the term is their weighted median, at most seven years. Points are part of the match because
-        teams pay for points more than for GAR. The difference between the two is what the market is likely to over- or
-        underpay; for an RFA a positive difference is the RFA discount.
+        <em>Likely</em> is what the market will probably pay. It is fitted to signed UFA and RFA deals in two steps: first the
+        length players of his age, production, role, health and status sign for, then the price of a deal of that
+        length, as a share of the cap in its first season. Longer deals cost more a year, and the best players' prices
+        have climbed since the cap started to jump in 2025. The difference between the two numbers is what the market
+        is likely to over- or underpay; for an RFA a positive difference is the RFA discount.
       </p>
       <p>
-        Before the likely number is shown it must pass a test: every signed deal is predicted from the others (never
-        from the same player's deals), and the error has to be smaller than the market model's.
+        The likely number is tested the way it is used: every deal signed since the summer of 2024 is predicted only from
+        deals signed in earlier months. If that does not beat the average of the ten most similar deals, the average is
+        used instead. The typical miss is about a million dollars a year, and stars are the hardest, because few deals of
+        their size exist. The similar deals on the player page are there for context.
       </p>
 
       <h3>Goalies on the list</h3>

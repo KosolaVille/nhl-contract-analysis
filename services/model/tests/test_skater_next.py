@@ -1,0 +1,228 @@
+"""Second version of the skaters' next contract (Ville, 2026-12-25)."""
+
+from datetime import date
+from random import Random
+
+import pytest
+from nhl_model import skater_next as sn
+from nhl_model.gar import COMPONENTS, GarRow
+from nhl_model.next_contract import MAX_TERM, longest_term
+from nhl_model.pipeline import run
+
+SEASONS = [y * 10001 + 1 for y in range(2017, 2027)]
+NOW = 20262027
+PATH = [(20272028 + k * 10001, 113.5e6 * 1.05**k, 0.9e6) for k in range(MAX_TERM)]
+
+
+def line(games=82, points=40.0, gar=8.0, toi_min=17.0, ev=14.0, pp=2.0, sh=1.0) -> sn.Line:
+    m = games * 60
+    return sn.Line(games, points * 0.4, points, toi_min * m, ev * m, pp * m, sh * m, gar)
+
+
+def sheets(lines, progress=1.0, births=None, defence=()):
+    pids = {p for p, _ in lines}
+    return sn.Sheets(
+        lines=lines,
+        career={p: {s: x.games for (q, s), x in lines.items() if q == p} for p in pids},
+        births=births or {p: date(1998, 1, 1) for p in pids},
+        height_cm={},
+        centres=set(),
+        defence=set(defence),
+        season=NOW,
+        progress=progress,
+    )
+
+
+def league(n=160):
+    """Players whose level lasts; every third a defenceman. Pay follows points and length."""
+    rnd = Random(7)
+    lines, births, level = {}, {}, {}
+    for pid in range(1, n + 1):
+        level[pid] = rnd.uniform(0.1, 1.0)
+        births[pid] = date(rnd.randint(1990, 2002), rnd.randint(1, 12), 1)
+        for sid in SEASONS:
+            v = level[pid] * rnd.uniform(0.9, 1.1)
+            games = 36 if sid == NOW else 82
+            lines[pid, sid] = line(
+                games, 90 * v * games / 82, 30 * v * games / 82, 10 + 10 * v, 8 + 8 * v, 3 * v, 1.0
+            )
+    return sheets(lines, 0.44, births, [p for p in births if p % 3 == 0]), level, rnd
+
+
+def signed_deals(s, level, rnd):
+    out = []
+    for pid, v in level.items():
+        y = rnd.choice([2022, 2023, 2024, 2025, 2026])
+        sid, day = y * 10001 + 1, date(y, 7 + pid % 3, 5)
+        term = rnd.randint(1, 8)
+        p = sn.profile(s, pid, sid)
+        share = 0.01 + 0.10 * v * (0.6 + 0.4 * term / 8) * rnd.uniform(0.95, 1.05)
+        out.append(sn.Signed(pid, pid, day, pid % 4 == 0, term, share, 0.008, 100e6, p))
+    return out
+
+
+def test_profile_counts_newer_seasons_more():
+    p = sn.profile(sheets({(1, 20252026): line(points=60), (1, 20242025): line(points=30)}), 1, NOW)
+    assert p.points == pytest.approx(82 * (0.5 * 60 + 0.25 * 30) / (0.75 * 82))
+    assert p.toi == pytest.approx(17.0)
+    assert p.available == 1.0
+    assert p.career == 164
+
+
+def test_profile_needs_games_and_a_birth_date():
+    assert sn.profile(sheets({(1, 20252026): line(games=39)}), 1, NOW) is None
+    s = sheets({(1, 20252026): line()}, births={2: date(1998, 1, 1)})
+    assert sn.profile(s, 1, NOW) is None
+
+
+def test_a_season_under_way_is_not_read_as_missed_games():
+    lines = {(1, NOW): line(games=41, points=20), (1, 20252026): line()}
+    healthy = sn.profile(sheets(lines, progress=0.5), 1, 20272028)
+    assert healthy.available == pytest.approx(1.0)
+    hurt = sn.profile(sheets(lines | {(1, NOW): line(games=10)}, progress=0.5), 1, 20272028)
+    assert hurt.available < 0.8
+
+
+def test_a_deal_signed_in_season_sees_the_season_so_far():
+    lines = {(1, 20242025): line(points=80), (1, 20232024): line(points=20)}
+    s = sheets(lines)
+    assert sn.season_share(date(2025, 6, 1)) == 1.0
+    assert sn.season_share(date(2025, 7, 1)) == sn.season_share(None) == 0.0
+    before = sn.profile(s, 1, 20242025).points
+    after = sn.profile(s, 1, 20242025, sn.season_share(date(2025, 6, 1))).points
+    assert before == pytest.approx(20) and after > 55
+
+
+def test_a_longer_deal_costs_more_and_a_better_player_too():
+    s, level, rnd = league()
+    fit = sn.fit_likely(signed_deals(s, level, rnd))
+    best, worst = max(level, key=level.get), min(level, key=level.get)
+    p, q = (sn.profile(s, x, 20272028) for x in (best, worst))
+    on = fit.newest
+    assert fit.share(p, False, 7, 0.008, on) > fit.share(p, False, 2, 0.008, on)
+    assert fit.share(p, False, 4, 0.008, on) > fit.share(q, False, 4, 0.008, on)
+    assert 1 <= fit.years(p, False, 7) <= 7
+    # The market is held at the newest deal.
+    assert fit.share(p, False, 4, 0.008, date(2030, 7, 1)) == fit.share(p, False, 4, 0.008, on)
+
+
+def test_walk_forward_uses_only_earlier_deals():
+    s, level, rnd = league()
+    deals = signed_deals(s, level, rnd)
+    seen = []
+
+    def first(d, past):
+        seen.append(all(x.signed < d.signed.replace(day=1) for x in past))
+        return 0.05
+
+    w = sn.walk_forward(deals, first)
+    assert seen and all(seen) and w.n == len(seen)
+    assert w.passed and w.mae < w.mae_first
+    assert w.low <= 1 <= w.high
+    assert sn.walk_forward(deals[:20], first) is None
+
+
+def test_forecast_does_not_look_at_seasons_after_the_cutoff():
+    s, *_ = league()
+    base = sn.fit_forecast(s, 20242025)
+    spoiled = {k: line(gar=500) if k[1] >= 20242025 else x for k, x in s.lines.items()}
+    again = sn.fit_forecast(sheets(spoiled, 1.0, s.births, s.defence), 20242025)
+    p = sn.profile(s, 1, 20242025)
+    assert sn.forecast(base, p, 7) == sn.forecast(again, p, 7)
+
+
+def test_forecast_keeps_falling_past_the_seasons_it_was_fitted_on():
+    s, *_ = league()
+    f = sn.fit_forecast(s, NOW)
+    p = sn.profile(s, 1, 20272028)
+    old = sn.Profile(**{**p.__dict__, "age": 36.0})
+    got = sn.forecast(f, old, 7)
+    assert len(got) == 7
+    assert got[5] - got[6] == pytest.approx(1.3)
+
+
+def _worth(gar, p, per_goal=0.004):
+    fits = [sn.Ridge(sn.np.zeros(9), sn.np.ones(9), sn.np.zeros(9), g) for g in gar]
+    f = {0.0: fits, 1.0: fits}
+    return sn.deserved(p, f, sn.Worth(per_goal, 0.0, 0.0, -0.01), PATH)
+
+
+def test_deserved_length_by_size_age_and_replacement_level():
+    s, *_ = league()
+    young = sn.Profile(**{**sn.profile(s, 1, 20272028).__dict__, "age": 26.0})
+    old = sn.Profile(**{**young.__dict__, "age": 36.0})
+    star = _worth([25] * 5, young)
+    assert star.best_term == MAX_TERM
+    assert star.years[0].value == pytest.approx(0.9e6 + 0.004 * 25 * 113.5e6)
+    assert _worth([25] * 5, old).best_term == 2  # ends by the season he plays at 37
+    assert _worth([1.5] * 5, young).best_term == 2  # a 1.4 % deal
+    assert _worth([-3] * 5, young).best_term == 1  # was "1.0 M$ x 7"
+    assert _worth([25, 5, 5, 5, 5], young).best_term == 1
+    assert max(_worth([90] * 5, young).aav_by_term.values()) == pytest.approx(0.2 * 113.5e6)
+
+
+def test_longest_term():
+    assert longest_term(0.008, 0.008, 25, 7) == 1
+    assert longest_term(0.05, 0.008, None, 7) == 6
+    assert longest_term(0.12, 0.008, 40, 7) == 1
+
+
+def _run(noise):
+    """The pipeline on the made-up league; noise blurs the pay when the model must fail."""
+    s, level, rnd = league(240)
+    deals = signed_deals(s, level, rnd)
+    contracts = [
+        {
+            "contract_id": d.contract_id,
+            "player_id": d.player_id,
+            "signing_date": d.signed,
+            "start_season": d.signed.year * 10001 + 1,
+            "length_years": NOW // 10000 - d.signed.year + 1 if d.player_id % 2 else d.term,
+            "cap_hit": noise(d) if noise else d.share * 100e6,
+            "signing_status": "RFA" if d.rfa else "UFA",
+            "expiry_status": "UFA",
+        }
+        for d in deals
+    ]
+    gar = {
+        sid: [
+            GarRow(
+                p,
+                sid,
+                "AAA",
+                "D" if p in s.defence else "F",
+                x.toi,
+                {c: 0.0 for c in COMPONENTS} | {"ev_offense": x.gar},
+                x.gar,
+                0.0,
+                x.gar,
+            )
+            for (p, q), x in s.lines.items()
+            if q == sid
+        ]
+        for sid in SEASONS
+    }
+    caps = {y * 10001 + 1: (100e6, 0.8e6) for y in range(2017, 2027)} | {20272028: (113.5e6, 0.9e6)}
+    box = {k: (x.games, x.points, x.toi) for k, x in s.lines.items()}
+    facts = sn.SkaterFacts(s.lines, s.career, {}, set())
+    args = (gar, contracts, caps, NOW, s.births)
+    kw = {"progress": 0.44, "box": box, "relative_category": False}
+    return run(*args, facts=facts, **kw), run(*args, **kw)
+
+
+def test_pipeline_uses_the_second_version_when_it_wins():
+    new, old = _run(None)
+    assert new.next_walk.passed and old.next_walk is None
+    assert [n.player_id for n in new.next_contracts] == [n.player_id for n in old.next_contracts]
+    n = new.next_contracts[0]
+    assert set(n.likely.aav_by_term) == set(range(1, MAX_TERM + 1))
+    assert n.likely.aav == pytest.approx(n.likely.aav_by_term[n.likely.term])
+    assert n.likely.low <= n.likely.aav <= n.likely.high
+    assert n.likely.neighbours == old.next_contracts[0].likely.neighbours
+
+
+def test_pipeline_keeps_the_first_version_when_the_second_loses(monkeypatch):
+    monkeypatch.setattr(sn.WalkForward, "passed", property(lambda self: False))
+    new, old = _run(None)
+    assert new.next_walk is not None
+    assert new.next_contracts == old.next_contracts

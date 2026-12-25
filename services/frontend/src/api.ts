@@ -279,6 +279,8 @@ export interface NextContractRow {
   likely_aav: string | null; // null until the comparables pass the test
   likely_term: number | null;
   gap: string | null; // deserved - likely
+  likely_low: string | null; // half of such deals end up between low and high; null for goalies
+  likely_high: string | null;
   extended: boolean;
   nhl_games: number | null; // goalies only: games the numbers stand on
 }
@@ -309,6 +311,7 @@ export interface PlayerNextContract extends NextContractRow {
   likely_cap_pct: number | null;
   rfa_discount: string | null;
   deserved_by_term: { term: number; aav: string }[];
+  likely_by_term: { term: number; aav: string }[]; // empty for goalies
   deserved_years: { season_id: number; cap: string; gar: number; value: string }[];
   comparables: NextContractComparable[];
   n_comparables: number;

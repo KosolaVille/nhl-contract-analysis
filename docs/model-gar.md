@@ -135,6 +135,24 @@ A candidate run (`--with ...`) is kept too; filter on `forecast_run.params`. A d
 several runs; use the last one of each day. Leave out runs with `season_progress = 1`: a
 finished season is not a forecast.
 
+# Next contract, second version (Ville 2026-12-25)
+
+`skater_next.py` replaces the first version (ten nearest signed deals) for skaters when it
+wins the walk-forward test, which `nhl-model value` runs and prints every time: each deal
+signed since 2024-07 is predicted from deals signed in earlier months only. The result is in
+`model.next_contract_test.walk_forward`. With under 150 signed deals, or a lost test, the
+first version is used. Goalies are not affected.
+
+- Likely: ridge regression for the length, then for log(cap hit / cap of the first season)
+  given the length. `likely_low`/`likely_high` are the middle half of actual/predicted.
+- Deserved: GAR forecast directly for each season ahead, priced with ice time (even strength
+  above a fringe role, and short-handed) by position. Ice time does not improve the GAR
+  forecast; it is in the price because GAR misses most of a defenceman's defending.
+- Length limits by size, age 37 and one year at the minimum: `next_contract.longest_term`.
+- Test new ideas with the walk-forward test, never leave-one-out: the latter hides that the
+  first version cannot follow a rising market. The version was picked on the same deals the
+  test uses, so expect a slightly larger error on new ones.
+
 # 5v5 RAPM (Ville 2026-12-10)
 
     uv run nhl-model rapm --from-season 20152016 --to-season 20262027

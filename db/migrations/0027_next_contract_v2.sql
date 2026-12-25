@@ -1,0 +1,16 @@
+-- Second version of the skaters' next contract (Ville, 2026-12-25): the likely deal is
+-- priced for each length, with the range half of such deals ended up in. NULL for goalies
+-- and whenever the first version (nearest signed deals) is in use.
+ALTER TABLE model.next_contract
+    ADD COLUMN likely_by_term jsonb,            -- [{term, aav}]
+    ADD COLUMN likely_low     numeric(14, 0),
+    ADD COLUMN likely_high    numeric(14, 0);
+
+ALTER TABLE model.forecast_next_contract
+    ADD COLUMN likely_by_term jsonb,
+    ADD COLUMN likely_low     numeric(14, 0),
+    ADD COLUMN likely_high    numeric(14, 0);
+
+-- Every deal since 2024-25 predicted from earlier deals only, in dollars:
+-- {n, mae, mae_known_term, mae_first, bias, mae_term, passed}. NULL: not run.
+ALTER TABLE model.next_contract_test ADD COLUMN walk_forward jsonb;
