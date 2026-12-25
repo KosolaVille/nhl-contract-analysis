@@ -825,6 +825,31 @@ TRADE_FORM_SQL = """
      GROUP BY player_id, season_id
 """
 
+# The same for goalies: games and save percentage less the league's that season.
+TRADE_GOALIE_FORM_SQL = """
+    WITH gs AS (
+        SELECT player_id, season_id, sum(games_played)::int AS games,
+               sum(shots_against) AS shots, sum(goals_against) AS goals
+          FROM core.goalie_season_stats
+         WHERE league = 'NHL' AND game_type = 2 AND season_id = ANY(%(seasons)s)
+           AND games_played > 0 AND shots_against > 0
+         GROUP BY player_id, season_id
+    ), lg AS (
+        SELECT season_id, sum(goals)::float / sum(shots) AS rate FROM gs GROUP BY season_id
+    )
+    SELECT player_id, season_id, games, lg.rate - goals::float / shots AS above
+      FROM gs JOIN lg USING (season_id)
+"""
+
+# The share of this season played so far, 0 before its first standings.
+SEASON_SHARE_SQL = """
+    SELECT coalesce(least(avg(games_played) / 82.0, 1), 0)::float AS share
+      FROM core.team_standing
+     WHERE season_id = %(season_id)s
+       AND snapshot_date = (SELECT max(snapshot_date) FROM core.team_standing
+                             WHERE season_id = %(season_id)s)
+"""
+
 # How strong each team is at each position: this season's GAR of its best centres (3), wingers
 # (4) and defencemen (4), and the value of its best goalie. Rank 1 is the strongest.
 TEAM_STRENGTH_SQL = """
@@ -885,6 +910,14 @@ def _trade_form(conn: psycopg.Connection, seasons: list[int], ids: list[int]) ->
     return {
         (r["player_id"], r["season_id"]): (r["games"], r["points"], r["minutes"])
         for r in conn.execute(TRADE_FORM_SQL, {"seasons": seasons, "ids": ids}).fetchall()
+    }
+
+
+def _goalie_form(conn: psycopg.Connection, seasons: list[int]) -> dict:
+    """(goalie, season) -> (games, save percentage less the league's)."""
+    return {
+        (r["player_id"], r["season_id"]): (r["games"], r["above"])
+        for r in conn.execute(TRADE_GOALIE_FORM_SQL, {"seasons": seasons}).fetchall()
     }
 
 
@@ -1023,21 +1056,30 @@ def trade_assets(conn: Conn):
     params = {"season_id": season_id, "model_season": _model_season(conn, required=False)}
     rows = conn.execute(TRADE_ASSETS_SQL, params).fetchall()
     form = _trade_form(conn, [season_id, last_season], [r["player_id"] for r in rows])
-    players = []
-    for r in rows:
-        pid, rental = r["player_id"], r["pending_ufa"]
-        pace = trade_price.blend(form.get((pid, season_id)), form.get((pid, last_season)))
-        priced = pace and r["position"] != "G" and r["end_season"]
-        players.append(
-            r
-            | {
-                "has_nmc": bool(r["has_nmc"]),
-                "market": round(trade_price.estimate(*pace, r["position"] == "D", rental), 1)
-                if priced
-                else None,
-                "dear_contract": trade_price.dear_contract(rental, r["surplus"]),
-            }
-        )
+    goalie_form = _goalie_form(conn, [season_id, last_season])
+    share = conn.execute(SEASON_SHARE_SQL, params).fetchone()["share"]
+
+    def market(r: dict) -> float | None:
+        now, last = (r["player_id"], season_id), (r["player_id"], last_season)
+        if not r["end_season"]:
+            return None
+        if r["position"] == "G":
+            pace = trade_price.goalie_blend(goalie_form.get(now), goalie_form.get(last), share)
+            return round(trade_price.goalie_estimate(*pace), 1) if pace else None
+        pace = trade_price.blend(form.get(now), form.get(last))
+        if not pace:
+            return None
+        return round(trade_price.estimate(*pace, r["position"] == "D", r["pending_ufa"]), 1)
+
+    players = [
+        r
+        | {
+            "has_nmc": bool(r["has_nmc"]),
+            "market": market(r),
+            "dear_contract": trade_price.dear_contract(r["pending_ufa"], r["surplus"]),
+        }
+        for r in rows
+    ]
     return {
         "season_id": season_id,
         "no_contract_cap_hit": NO_CONTRACT_CAP_HIT,

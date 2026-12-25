@@ -8,6 +8,12 @@ so a few games after the trade are in it, and the check below is a little too ki
 Conditional picks count as the lesser pick, as agreed on the day. The
 tests refit the coefficients from the file and check each season against a fit without it.
 Established players who came back in a trade (often to make the money work) count as nothing.
+Contract years left and pay against what the player's points and minutes usually earn were tried as
+inputs too (2026-12-25), on these trades and on 108 summer trades: neither made the estimate better.
+
+Goalies: 27 trades since July 2022 (trade_prices_goalies.csv) of a goalie with 20 weighted games who
+was the main piece going one way. Two inputs: how many games he plays and how his save percentage
+compares with the league's. What the seller had to add counts against the return.
 
 Fit: how often past buyers were playoff teams comes from the same trades. Positional need and cap
 room are judgement: in a one-time check of the playoff-team buyers (59 forwards, 29 defencemen),
@@ -20,10 +26,11 @@ from __future__ import annotations
 import csv
 from decimal import Decimal
 from functools import lru_cache
-from math import exp
+from math import exp, sinh
 from pathlib import Path
 
 PRICES_FILE = Path(__file__).with_name("trade_prices.csv")
+GOALIE_PRICES_FILE = Path(__file__).with_name("trade_prices_goalies.csv")
 
 PICKS = {1: 100, 2: 35, 3: 15, 4: 8, 5: 5, 6: 3, 7: 2}
 # A: about as good as a 1st-round pick, B: a 2nd, C: a 4th.
@@ -38,6 +45,17 @@ RENTAL = -0.7792
 # Six trades in ten fell between these multiples of the estimate when their season was left out,
 # and eight in ten within the whole LADDER steps that are shown.
 LOW, HIGH = 0.5, 2.2
+# Goalies: ridge as above, on asinh(net return / GOALIE_UNIT), which unlike a log allows trades where
+# the seller paid. Refitted by the tests.
+GOALIE_UNIT = 15
+GOALIE_INTERCEPT = -0.925
+GOALIE_GAMES = 0.058
+GOALIE_SAVES = 0.0455
+GOALIE_MIN_GAMES = 20
+GOALIE_FLOOR = 2.0  # a 7th-round pick, the least the scale shows
+# League-average games added to a goalie's own, so that a short hot streak counts for little.
+GOALIE_PRIOR_GAMES = 30
+
 # Fewer games than this (last season counts half) say too little.
 MIN_GAMES = 30
 
@@ -107,6 +125,42 @@ def estimate(points_82: float, toi_min: float, defence: bool, rental: bool) -> f
     return exp(
         INTERCEPT + POINTS_82 * points_82 + TOI_MIN * toi_min + DEFENCE * defence + RENTAL * rental
     )
+
+
+@lru_cache(maxsize=1)
+def past_goalie_trades() -> list[dict]:
+    with GOALIE_PRICES_FILE.open(encoding="utf-8", newline="") as f:
+        return [
+            r
+            | {
+                "games": float(r["games"]),
+                "saves_above": float(r["saves_above"]),
+                "net": sum(PICKS[int(p)] for p in r["picks"].split())
+                + sum(PROSPECTS[g] for g in r["prospects"].split())
+                - sum(PICKS[int(p)] for p in r["sent"].split()),
+            }
+            for r in csv.DictReader(f)
+        ]
+
+
+def goalie_blend(
+    now: tuple[int, float] | None, last: tuple[int, float] | None, season_share: float
+) -> tuple[float, float] | None:
+    """(games per 82-game season, saves above the league's per 1,000 shots) from (games, save
+    percentage less the league's) this season and last, last season at half weight.
+
+    season_share: how much of this season has been played, 0-1."""
+    parts = [(s, w) for s, w in ((now, 1.0), (last, 0.5)) if s and s[0]]
+    games = sum(s[0] * w for s, w in parts)
+    if games < GOALIE_MIN_GAMES:
+        return None
+    above = sum(s[0] * s[1] * w for s, w in parts) / (games + GOALIE_PRIOR_GAMES)
+    return games / (season_share + 0.5), 1000 * above
+
+
+def goalie_estimate(games: float, saves_above: float) -> float:
+    y = GOALIE_INTERCEPT + GOALIE_GAMES * games + GOALIE_SAVES * saves_above
+    return max(GOALIE_FLOOR, GOALIE_UNIT * sinh(y))
 
 
 def scale() -> list[dict]:

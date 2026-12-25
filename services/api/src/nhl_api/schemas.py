@@ -584,7 +584,7 @@ class TradeAsset(PlayerSummary):
     extended: bool = False
     has_nmc: bool = False
     value: Decimal | None = None  # this season's projection
-    market: float | None = None  # None: goalie, too few games or no contract on file
+    market: float | None = None  # None: too few games or no contract on file
     dear_contract: bool = False
 
 
