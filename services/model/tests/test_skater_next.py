@@ -83,14 +83,12 @@ def test_a_season_under_way_is_not_read_as_missed_games():
     assert hurt.available < 0.8
 
 
-def test_a_deal_signed_in_season_sees_the_season_so_far():
-    lines = {(1, 20242025): line(points=80), (1, 20232024): line(points=20)}
-    s = sheets(lines)
-    assert sn.season_share(date(2025, 6, 1)) == 1.0
-    assert sn.season_share(date(2025, 7, 1)) == sn.season_share(None) == 0.0
-    before = sn.profile(s, 1, 20242025).points
-    after = sn.profile(s, 1, 20242025, sn.season_share(date(2025, 6, 1))).points
-    assert before == pytest.approx(20) and after > 55
+def test_a_deal_signed_in_mid_season_does_not_see_the_rest_of_it():
+    s = sheets({(1, 20242025): line(points=80), (1, 20232024): line(points=20)})
+    assert not sn.season_over(date(2025, 1, 15)) and not sn.season_over(date(2024, 7, 1))
+    assert not sn.season_over(None) and sn.season_over(date(2025, 6, 1))
+    assert sn.profile(s, 1, 20242025).points == pytest.approx(20)
+    assert sn.profile(s, 1, 20242025, sn.season_over(date(2025, 6, 1))).points > 55
 
 
 def test_a_longer_deal_costs_more_and_a_better_player_too():
@@ -167,8 +165,8 @@ def test_longest_term():
     assert longest_term(0.12, 0.008, 40, 7) == 1
 
 
-def _run(noise):
-    """The pipeline on the made-up league; noise blurs the pay when the model must fail."""
+def _setup():
+    """Inputs of the pipeline for the made-up league."""
     s, level, rnd = league(240)
     deals = signed_deals(s, level, rnd)
     contracts = [
@@ -178,7 +176,7 @@ def _run(noise):
             "signing_date": d.signed,
             "start_season": d.signed.year * 10001 + 1,
             "length_years": NOW // 10000 - d.signed.year + 1 if d.player_id % 2 else d.term,
-            "cap_hit": noise(d) if noise else d.share * 100e6,
+            "cap_hit": d.share * 100e6,
             "signing_status": "RFA" if d.rfa else "UFA",
             "expiry_status": "UFA",
         }
@@ -207,11 +205,16 @@ def _run(noise):
     facts = sn.SkaterFacts(s.lines, s.career, {}, set())
     args = (gar, contracts, caps, NOW, s.births)
     kw = {"progress": 0.44, "box": box, "relative_category": False}
+    return args, kw, facts
+
+
+def _run():
+    args, kw, facts = _setup()
     return run(*args, facts=facts, **kw), run(*args, **kw)
 
 
 def test_pipeline_uses_the_second_version_when_it_wins():
-    new, old = _run(None)
+    new, old = _run()
     assert new.next_walk.passed and old.next_walk is None
     assert [n.player_id for n in new.next_contracts] == [n.player_id for n in old.next_contracts]
     n = new.next_contracts[0]
@@ -221,8 +224,35 @@ def test_pipeline_uses_the_second_version_when_it_wins():
     assert n.likely.neighbours == old.next_contracts[0].likely.neighbours
 
 
+def test_a_signed_extension_does_not_price_itself():
+    """Q8: the extension's size must not move the player's own numbers."""
+
+    def one(cap_hit):
+        base = _setup()
+        pid = next(c["player_id"] for c in base[0][1] if c["player_id"] % 2)
+        deal = {
+            "contract_id": 9999,
+            "player_id": pid,
+            "signing_date": date(2026, 10, 1),
+            "start_season": 20272028,
+            "length_years": 7,
+            "cap_hit": cap_hit,
+            "signing_status": "UFA",
+            "expiry_status": "UFA",
+        }
+        args, kw, facts = base
+        r = run(args[0], [*args[1], deal], *args[2:], facts=facts, **kw)
+        assert r.next_walk.passed
+        return next(n for n in r.next_contracts if n.player_id == pid)
+
+    small, large = one(1e6), one(20e6)
+    assert small.extension.cap_hit != large.extension.cap_hit
+    assert small.deserved.aav == pytest.approx(large.deserved.aav)
+    assert small.likely.aav_by_term == pytest.approx(large.likely.aav_by_term)
+
+
 def test_pipeline_keeps_the_first_version_when_the_second_loses(monkeypatch):
     monkeypatch.setattr(sn.WalkForward, "passed", property(lambda self: False))
-    new, old = _run(None)
+    new, old = _run()
     assert new.next_walk is not None
     assert new.next_contracts == old.next_contracts

@@ -62,7 +62,7 @@ from nhl_model.skater_next import (
     Signed,
     SkaterFacts,
     WalkForward,
-    season_share,
+    season_over,
 )
 from nhl_model.valuation import (
     MAX_CONTRACT_SHARE,
@@ -631,7 +631,7 @@ def _next_contracts(
             season=target,
             progress=progress if progress and current else 1.0,
         )
-        last_full = max(gar_all, default=target)
+        last_full = max((sid for sid in gar_all if sid <= target), default=target)
         out, walk = _second_version(out, deals, contracts, caps, path, sheets, last_full)
     return out, test, walk
 
@@ -653,7 +653,7 @@ def _second_version(
         if c["contract_id"] not in by_id:
             continue
         s = signing_season(c["signing_date"], c["start_season"])
-        p = skater_next.profile(sheets, c["player_id"], s, season_share(c["signing_date"]))
+        p = skater_next.profile(sheets, c["player_id"], s, season_over(c["signing_date"]))
         if p is None:
             continue
         cap = caps.get(c["start_season"], caps[s])[0]
@@ -693,11 +693,12 @@ def _second_version(
     if walk is None or not walk.passed:
         return first, walk
     ahead = skater_next.fit_forecast(sheets, next_season(last_full))
-    worth = {
-        pos: skater_next.fit_worth([d for d in signed if d.profile.defence == pos], ahead)
-        for pos, fits in ahead.items()
-        if fits
-    }
+
+    def worth(pos: float, leave_out: int | None = None) -> skater_next.Worth | None:
+        mine = [d for d in signed if d.profile.defence == pos and d.player_id != leave_out]
+        return skater_next.fit_worth(mine, ahead) if ahead[pos] else None
+
+    prices = {pos: worth(pos) for pos in ahead}
     fit = skater_next.fit_likely(signed)
     first_new, new_cap, minimum = path[0]
     out = []
@@ -707,8 +708,9 @@ def _second_version(
             out.append(n)
             continue
         # His own signed extension must not help to predict itself (Q8).
-        own = fit
+        own, price = fit, prices[p.defence]
         if n.extension:
+            price = worth(p.defence, n.player_id)
             own = skater_next.fit_likely([d for d in signed if d.player_id != n.player_id])
         rfa = n.status == "RFA"
         shares = {
@@ -726,7 +728,6 @@ def _second_version(
             low=min(max(aav * walk.low, limits[0]), aav),
             high=max(min(aav * walk.high, limits[1]), aav),
         )
-        price = worth.get(p.defence)
         d = skater_next.deserved(p, ahead, price, path) if price else n.deserved
         out.append(replace(n, deserved=d, likely=lk))
     return out, walk

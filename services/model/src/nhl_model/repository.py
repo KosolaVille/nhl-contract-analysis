@@ -776,7 +776,8 @@ def load_skater_facts(conn: psycopg.Connection) -> SkaterFacts:
         for r in conn.execute(
             """SELECT player_id, season_id, games_played, goals, points, toi_sec, ev_toi_sec,
                       pp_toi_sec, sh_toi_sec
-                 FROM core.nhl_skater_season WHERE game_type = 2 AND games_played > 0"""
+                 FROM core.nhl_skater_season
+                WHERE game_type = 2 AND games_played > 0 AND ev_toi_sec IS NOT NULL"""
         ).fetchall()
     }
     career: dict[int, dict[int, int]] = {}

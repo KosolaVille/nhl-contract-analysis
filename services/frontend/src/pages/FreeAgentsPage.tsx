@@ -130,7 +130,7 @@ export function FreeAgentsPage() {
               {goalies ? "Skaters: deserved" : "Deserved"} is his projected play and ice time, priced at what signed deals
               pay for them, at the longest term whose last year still earns its keep. Likely is fitted to signed deals: the
               length players of his age, role and production sign for, then the price of a deal that long, at next season's
-              cap. Half of signed deals land within about 25% of it.{" "}
+              cap. In testing about half of deals landed within 25% of it.{" "}
             </>
           )}
           {goalies && (

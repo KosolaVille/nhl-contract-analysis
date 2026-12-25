@@ -34,6 +34,7 @@ from statistics import fmean
 
 import numpy as np
 
+from nhl_model.features import AGE_REFERENCE
 from nhl_model.next_contract import (
     LAST_YEAR_SHARE,
     Deserved,
@@ -43,8 +44,7 @@ from nhl_model.next_contract import (
 from nhl_model.valuation import MAX_CONTRACT_SHARE
 
 SEASON_GAMES = {20192020: 69, 20202021: 56}  # shortened; 82 otherwise
-# Share of the season played by the end of the month before a signing.
-SHARE_BY_MONTH = {11: 0.15, 12: 0.3, 1: 0.45, 2: 0.62, 3: 0.8, 4: 1.0, 5: 1.0, 6: 1.0}
+SEASON_OVER = (4, 5, 6)  # months of signing when the season's totals are known
 MIN_GAMES = 40
 RECENCY = 0.5  # a season counts this much of the one after it
 CAREER_CAP = 600
@@ -121,34 +121,33 @@ def _before(season: int, k: int) -> int:
 
 
 def _age(born: date, season: int) -> float:
-    return (date(season // 10000, 10, 1) - born).days / 365.25
+    return (date(season // 10000, *AGE_REFERENCE) - born).days / 365.25
 
 
-def season_share(signed: date | None) -> float:
-    """How much of the season of the signing had been played."""
-    return SHARE_BY_MONTH.get(signed.month, 0.0) if signed else 0.0
+def season_over(signed: date | None) -> bool:
+    """Whether the season of the signing had been played. Only season totals are stored, so
+    a deal signed in mid-season is read without that season: its totals hold games played
+    after the signing."""
+    return signed is not None and signed.month in SEASON_OVER
 
 
-def profile(s: Sheets, player_id: int, season: int, share: float = 0.0) -> Profile | None:
-    """From the three seasons before `season`, and `share` of the season itself."""
+def profile(s: Sheets, player_id: int, season: int, itself: bool = False) -> Profile | None:
+    """From the three seasons before `season`, and the season itself if asked."""
     born = s.births.get(player_id)
     if born is None:
         return None
-    seen: list[tuple[int, float, Line]] = []  # season, share known, line
-    if share > 0:
-        known = min(1.0, share / s.progress) if season == s.season else share
-        if line := s.lines.get((player_id, season)):
-            seen.append((season, known, line))
-    for k in (1, 2, 3):
-        if line := s.lines.get((player_id, _before(season, k))):
-            seen.append((_before(season, k), 1.0, line))
-    seen = [x for x in seen if x[2].games > 0 and x[2].toi > 0]
-    games = sum(w * x.games for _, w, x in seen)
+    seen: list[tuple[int, Line]] = []
+    for k in range(0 if itself else 1, 4):
+        sid = _before(season, k)
+        line = s.lines.get((player_id, sid))
+        if line and line.games > 0 and line.toi > 0:
+            seen.append((sid, line))
+    games = sum(x.games for _, x in seen)
     if games < MIN_GAMES:
         return None
 
     first = season // 10000
-    weights = [(w * RECENCY ** (first - sid // 10000), x) for sid, w, x in seen]
+    weights = [(RECENCY ** (first - sid // 10000), x) for sid, x in seen]
     g = sum(w * x.games for w, x in weights)
     toi = sum(w * x.toi for w, x in weights)
 
@@ -168,7 +167,7 @@ def profile(s: Sheets, player_id: int, season: int, share: float = 0.0) -> Profi
         pp=sum(w * x.pp_toi for w, x in weights) / g / 60,
         sh=sum(w * x.sh_toi for w, x in weights) / g / 60,
         gar60=sum(w * x.gar for w, x in weights) / toi * 3600,
-        available=min(1.0, games / sum(w * played(sid) for sid, w, _ in seen)),
+        available=min(1.0, games / sum(played(sid) for sid, _ in seen)),
         career=min(
             CAREER_CAP, sum(n for sid, n in s.career.get(player_id, {}).items() if sid < season)
         ),
@@ -423,7 +422,7 @@ def deserved(
     ceiling = MAX_CONTRACT_SHARE * path[0][1]
     aav = {n: min(fmean(y.value for y in years[:n]), ceiling) for n in range(1, len(path) + 1)}
     longest = longest_term(shares[0], path[0][2] / path[0][1], p.age, len(path))
-    best = 1
-    while best < longest and shares[best] >= LAST_YEAR_SHARE * fmean(shares[: best + 1]):
-        best += 1
+    best = max(
+        n for n in range(1, longest + 1) if shares[n - 1] >= LAST_YEAR_SHARE * fmean(shares[:n])
+    )
     return Deserved(years, aav, best)
