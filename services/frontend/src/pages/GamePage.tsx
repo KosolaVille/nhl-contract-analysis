@@ -15,8 +15,8 @@ const pay = (p: { cap_hit: string | null; value: string | null }) =>
   p.cap_hit === null ? "no contract data" : `paid ${moneyShort(p.cap_hit)}${p.value === null ? "" : `, worth ${moneyShort(p.value)}`}`;
 
 function Effect({ value }: { value: number }) {
-  // 6 points fills the bar: about what the very best skaters add.
-  const width = Math.min(100, (Math.abs(value) / 0.06) * 100);
+  // 9 points fills the bar: about what the very best skaters add.
+  const width = Math.min(100, (Math.abs(value) / 0.09) * 100);
   return (
     <span className={`gm-effect ${value < -0.0005 ? "gm-minus" : ""}`}>
       <strong>{points(value)}</strong>

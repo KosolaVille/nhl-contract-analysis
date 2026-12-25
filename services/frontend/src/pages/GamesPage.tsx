@@ -80,7 +80,7 @@ export function GamesPage() {
           </p>
         )}
         <p>
-          The chances themselves hold up: when we said about 75%, the team won 75% of the time. A 60% favourite still loses four games in ten, so
+          The chances themselves hold up fairly well: when we said about 75%, the team won 75% of the time, and when we said 67%, it won 64%. A 60% favourite still loses four games in ten, so
           a wrong pick does not mean a bad forecast.
         </p>
         <p>
