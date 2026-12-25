@@ -164,6 +164,12 @@ first version is used. Goalies are not affected.
   error (1.04 M$): a premium for stars over 31, a jump in RFA prices after the Carlsson offer
   sheet of July 2026 (removes a bias of 0.4 M$ but not the error, and would lift Snuggerud
   and Quinn past what is reported), RFAs a year from free agency, a steeper top end.
+- Performance bonuses (`performance_bonuses.json`, `BONUS_SHARE`): the cap hit of a one-year deal at
+  35+ leaves them out (Zuccarello 1.0 M$ and up to 5.5 in bonuses), so Likely is fitted to cap hit
+  + 3/4 of the maximum. Leaving out one player at a time, the error for stars of 36+ (60 points,
+  n=7) fell from 2.22 to 1.29 M$; for players under 36 the
+  walk-forward error stayed at 1.01 M$. Longer deals at 35+ (n=17) got better too, 1.42 to 1.15 M$. Deserved and the first
+  version still use the cap hit. Rumours no, reported contract terms yes; add new deals there.
 - Likely's length: at most two years from 37.5 and one from 39.5 (`OLD_AGE_TERM`).
 - Deserved: GAR forecast directly for each season ahead, priced with ice time (even strength
   above a fringe role, and short-handed) by position. Ice time does not improve the GAR
