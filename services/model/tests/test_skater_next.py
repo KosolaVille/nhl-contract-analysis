@@ -149,6 +149,19 @@ def test_the_star_factor_only_takes_away():
     assert sn._star_smear(fitted, np.full(20, 0.11), 1.03) == pytest.approx(0.11 / 0.12)
 
 
+def test_a_higher_price_stays_higher_with_the_largest_star_cut():
+    deals = star_priced_deals()
+    fit = sn.fit_likely(deals)
+    fit = replace(fit, star_smear=sn._star_smear(np.full(20, 0.12), np.full(20, 0.05), fit.smear))
+    common = replace(fit, star_smear=fit.smear)
+    pairs = sorted(
+        (common.share(*a), fit.share(*a))
+        for a in ((d.profile, d.rfa, d.term, d.floor, d.signed) for d in deals)
+    )
+    after = [b for _, b in pairs]
+    assert after == sorted(after)
+
+
 def team_deals(discount=0.9, longer=1):
     """UFA deals in pairs of like players: one stays for less a year and for longer."""
     s, level, rnd = league()

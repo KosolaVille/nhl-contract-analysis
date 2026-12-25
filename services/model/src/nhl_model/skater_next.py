@@ -14,7 +14,7 @@ Likely: the length first, then the price of a deal of that length.
 
 - The best players' deals follow the fit more closely than the rest, so the step from the log
   fit back to dollars, one factor for everybody, read them 3 to 5% too high. From STAR_PRICE
-  up they have their own factor; nobody below it moves. See _star_smear.
+  up they have their own factor; Likely below it does not move. See _star_smear.
 - Performance bonuses count. A one-year deal at 35 or over often pays the minimum plus
   bonuses, and its cap hit leaves them out: read as they stand, those deals said that stars
   of 40 are nearly free. See BONUS_SHARE.
@@ -82,6 +82,7 @@ MIN_TRAIN = 80  # walk-forward: deals needed before the first prediction
 TEST_FROM = 20242025
 STAR_PRICE = (0.08, 0.10)  # share of the cap: the stars' own factor starts at, is full from
 MIN_STAR_PRICED = 15  # fewer deals above STAR_PRICE: everybody has the same factor
+STAR_CUT = 0.85  # of the common factor at the least, so that a better player never costs less
 STAR_FROM = 1.5  # standard deviations above both his position and the whole league
 STAR_YEARS = 3  # his standing is his forecast over this many seasons
 STAR_FADE = (32.0, 34.0)  # full premium up to the first age, none from the second
@@ -337,7 +338,7 @@ def _star_smear(fitted: np.ndarray, actual: np.ndarray, smear: float) -> float:
     top = fitted * smear >= STAR_PRICE[1]
     if top.sum() < MIN_STAR_PRICED:
         return smear
-    return min(float((actual[top] / fitted[top]).mean()), smear)
+    return min(max(float((actual[top] / fitted[top]).mean()), STAR_CUT * smear), smear)
 
 
 def fit_likely(deals: list[Signed]) -> LikelyFit:

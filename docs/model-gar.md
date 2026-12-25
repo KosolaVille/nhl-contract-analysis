@@ -169,8 +169,9 @@ first version is used. Goalies are not affected.
 
 - Likely: ridge regression for the length, then for log(cap hit / cap of the first season)
   given the length. `likely_low`/`likely_high` are the middle half of actual/predicted.
-  The step from the log back to dollars has its own factor for deals priced at 8% of the cap
-  or more (in full from 10%); prices below that do not depend on it.
+  The step from the log back to dollars has its own, never higher, factor for deals priced at
+  8% of the cap or more (in full from 10%) when 15 such deals are signed. The price is Likely's
+  own, before the same/new team and offer sheet factors. A Likely price below 8% does not move.
 - Same team / new team (`likely_stay_*`, `likely_new_*`): Likely's regressions plus a 0/1 for
   "signed with his own team" (`re_signed_with_own_team` of the approved proposal), UFA deals
   only. Its two effects, price at the same length and years, move Likely to both sides. Likely
