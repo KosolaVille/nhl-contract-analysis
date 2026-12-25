@@ -5,7 +5,7 @@ from __future__ import annotations
 import psycopg
 import pytest
 from fastapi.testclient import TestClient
-from nhl_api import trade_board
+from nhl_api import trade_board, trade_price
 
 SOURCE = [{"publisher": "TSN", "url": "https://www.tsn.ca/x"}]
 
@@ -69,7 +69,7 @@ def client(make_database, reader_url_for):
             (3, 20262027, 1, 2_000_000),
             (4, 20262027, 1, 3_000_000),
             (4, 20272028, 4, 6_000_000),
-            (8, 20262027, 2, 101_000_000),
+            (8, 20262027, 2, 100_000_000),
         ]:
             conn.execute(
                 """INSERT INTO contracts.contract (player_id, start_season, length_years,
@@ -114,6 +114,23 @@ def client(make_database, reader_url_for):
                    sequence, team_name, games_played, shots_against, goals_against)
                VALUES (5, 20262027, 2, 'NHL', 1, 'T', 10, 300, 30)"""
         )
+        # Montréal's starter: 30 of 40 games, .920 against the .915 of all shots here.
+        conn.execute(
+            """INSERT INTO core.player (player_id, first_name, last_name, position,
+                   current_team_abbrev) VALUES (10, 'Test', 'P10', 'G', 'MTL')"""
+        )
+        conn.execute(
+            """INSERT INTO contracts.contract (player_id, start_season, length_years,
+                   cap_hit, signing_status, expiry_status, status, approved_by)
+               VALUES (10, 20262027, 3, 1000000, 'UFA', 'UFA', 'active', 'ville')"""
+        )
+        conn.execute(
+            """INSERT INTO core.goalie_season_stats (player_id, season_id, game_type, league,
+                   sequence, team_name, games_played, shots_against, goals_against)
+               VALUES (10, 20262027, 2, 'NHL', 1, 'T', 20, 600, 48),
+                      (10, 20262027, 2, 'NHL', 2, 'T', 10, 300, 24),
+                      (10, 20262027, 2, 'AHL', 3, 'T', 9, 100, 50)"""
+        )
     mp = pytest.MonkeyPatch()
     mp.setenv("READONLY_DATABASE_URL", reader_url_for(url))
     mp.setattr(trade_board, "load_board", lambda: BOARD)
@@ -124,6 +141,14 @@ def client(make_database, reader_url_for):
         yield c
     mp.undo()
     get_settings.cache_clear()
+
+
+@pytest.fixture
+def reader_conn(client):
+    from nhl_core.config import get_settings
+
+    with psycopg.connect(get_settings().readonly_database_url) as conn:
+        yield conn
 
 
 def test_trade_board(client):
@@ -178,8 +203,23 @@ def test_trade_assets(client):
     assert players[8]["dear_contract"] is False and players[8]["has_nmc"] is False
     assert players[2]["market"] is None and players[2]["end_season"] == 20292030  # no games
     assert players[5]["market"] is None and players[5]["cap_hit"] is None  # goalie, no contract
+    # The league rate is his own shots and the other goalie's together: 102 goals on 1,200.
+    pace = 30 / (40 / 82 + 0.5)
+    above = 1000 * (102 / 1200 - 72 / 900) * 1.5 * pace / (1.5 * pace + 30)
+    assert players[10]["market"] == pytest.approx(trade_price.goalie_estimate(pace, above), abs=0.1)
     space = {t["team_abbrev"]: float(t["space"]) for t in data["teams"]}
     assert space["MTL"] == 3_000_000
     # Two contracts and extension aside, the goalie without a contract counts at 0.9M.
     assert space["TOR"] == 104_000_000 - 5_000_000 - 7_000_000 - 3_000_000 - 900_000
     assert data["picks"]["1"] == 100 and len(data["scale"]) == 9
+
+
+def test_goalie_form_before_the_season_starts(client, reader_conn):
+    """No standings yet: nothing of the season has been played."""
+    from nhl_api.routes import SEASON_SHARE_SQL
+
+    def share(season_id):
+        return reader_conn.execute(SEASON_SHARE_SQL, {"season_id": season_id}).fetchone()[0]
+
+    assert share(20272028) == 0
+    assert share(20262027) == pytest.approx(40 / 82)
