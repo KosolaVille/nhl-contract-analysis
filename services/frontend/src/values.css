@@ -187,3 +187,8 @@
   .cap-outlook th, .cap-outlook td { padding-left: 0.45rem; padding-right: 0.45rem; }
   .cap-outlook th:first-child, .cap-outlook td:first-child { position: sticky; left: 0; z-index: 1; background: var(--panel-solid); box-shadow: 1px 0 0 var(--border); }
 }
+
+/* The value in plain words, at the top of the value card (Ville 2026-12-22). */
+.explain { margin: 0.3rem 0 1.1rem; line-height: 1.55; max-width: 68ch; }
+.explain strong { font-weight: 600; }
+.value-line .pos, .value-line .neg { white-space: nowrap; }
