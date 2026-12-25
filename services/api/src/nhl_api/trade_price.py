@@ -55,7 +55,7 @@ PLAYOFF_PULL = {True: 65 / 10, False: 23 / 10}
 NEED_PULL = 1.0  # judgement: the weakest team at the position counts twice the strongest
 # A team in the league's top quarter at the position is not suggested (judgement).
 STRONG_SHARE = 0.25
-ROOM_PULL = {"full": 1.0, "retained": 0.7, "none": 0.25}  # judgement
+ROOM_PULL = {"full": 1.0, "retained": 0.7}  # judgement; without room a team is not suggested
 # A longer contract that costs this much more than he is worth pulls the return down. The past
 # trades do not record cap hits, so it is only said, not counted.
 DEAR_CONTRACT = Decimal(-1_500_000)
@@ -140,11 +140,11 @@ def price(
     }
 
 
-def room(space: Decimal | None, cap_hit: Decimal | None) -> str:
-    """Does the salary fit: in full, with half of it kept by the seller, or not at all?"""
+def room(space: Decimal | None, cap_hit: Decimal | None) -> str | None:
+    """Does the salary fit: in full, with half of it kept by the seller, or not at all (None)?"""
     if space is None or cap_hit is None or space >= cap_hit:
         return "full"
-    return "retained" if space >= cap_hit * (1 - MAX_RETAINED) else "none"
+    return "retained" if space >= cap_hit * (1 - MAX_RETAINED) else None
 
 
 def fits(
@@ -167,6 +167,8 @@ def fits(
         if len(ranks) >= 8 and ranks[t] <= len(ranks) * STRONG_SHARE:
             continue
         r = room(spaces.get(t), cap_hit)
+        if r is None:
+            continue
         weakness = (ranks[t] - 1) / max(len(ranks) - 1, 1)
         score = (1 + (PLAYOFF_PULL[rental] - 1) * share) * (1 + NEED_PULL * weakness)
         out.append(

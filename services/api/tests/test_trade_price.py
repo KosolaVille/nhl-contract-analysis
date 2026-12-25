@@ -105,7 +105,6 @@ def test_fits_prefer_contenders_with_room_and_skip_the_reported():
     assert [(r["team_abbrev"], r["room"]) for r in rows] == [
         ("IN", "full"),
         ("TIGHT", "retained"),
-        ("FULL", "none"),
         ("OUT", "full"),
     ]
     # Need breaks a tie.

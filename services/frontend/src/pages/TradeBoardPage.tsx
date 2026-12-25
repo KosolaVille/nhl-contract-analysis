@@ -229,7 +229,7 @@ export function TradeBoardPage() {
         </p>
         <p>
           <strong>Could also suit</strong> is our own list, not a report. It favours teams in a playoff spot, which bought 65 of
-          75 rentals, and then cap room and a weak position. Teams in the league's top eight at the position are left out. Past buyers were hardly weaker at the
+          75 rentals, and then cap room and a weak position. Teams in the league's top eight at the position, and teams without room for half of his cap hit, are left out. Past buyers were hardly weaker at the
           position than other playoff teams, so take it as a starting point. Cap room can look too large, because some contracts, buyouts and salary kept in old trades are
           missing from our data.
         </p>

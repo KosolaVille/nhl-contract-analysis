@@ -57,7 +57,6 @@ export function fitReason(f: TeamFit, position: string | null): string {
   const room = {
     full: "has the cap room",
     retained: "has the cap room if his team keeps part of the salary",
-    none: "would have to send salary back",
   }[f.room];
   return `${place}, ranks ${ordinal(f.rank)} ${POSITION[position ?? ""] ?? "at his position"} and ${room}`;
 }

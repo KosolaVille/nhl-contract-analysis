@@ -550,7 +550,7 @@ class TeamFit(BaseModel):
     """A team our own numbers suggest; the reported ones are in TradeBoardRow.linked."""
 
     team_abbrev: str
-    room: str  # full | retained (fits if half the salary is kept) | none
+    room: str  # full | retained (fits if half the salary is kept)
     rank: int  # league rank at his position, 1 = strongest
     playoff_share: float
 
