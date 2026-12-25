@@ -69,12 +69,12 @@ function PlayerRow({ option: o, limits, picked, onToggle, onDeal }: {
           <span className="sim-now"> · now {money(r.current_cap_hit)}</span>
         </span>
       </div>
-      <button type="button" ref={price} className="sim-price" aria-expanded={editing} title="Set your own deal"
-        aria-label={`${name}: ${money(o.aav)} for ${years(o.term)}${o.basis === "custom" ? ", your deal" : ""}. Set your own deal`} onClick={() => setEditing(!editing)}>
+      <button type="button" ref={price} data-price={r.player_id} className="sim-price" aria-expanded={editing} title="Set your own deal"
+        aria-label={`${name}: ${money(o.aav)} for ${years(o.term)}${o.basis === "custom" ? ", your deal" : o.basis === "deserved" ? ", deserved price" : ""}. Set your own deal`} onClick={() => setEditing(!editing)}>
         <strong>{money(o.aav)}</strong>
         <span className="sim-meta">
           {years(o.term)}
-          {o.basis === "custom" && <span className="sim-yours"> · your deal</span>}
+          {o.basis === "custom" && <span className="sim-yours"><span className="sim-dot"> · </span>your deal</span>}
           {o.basis === "deserved" && <span title="No likely price for him: this is what his play deserves"> · deserved</span>}
         </span>
       </button>
@@ -125,13 +125,13 @@ export function CapSimulator({ outlook, noContract }: { outlook: CapOutlook; noC
   // A picked free agent moves to another list and the header buttons can disappear: keep the
   // keyboard focus on the player, or on the heading, instead of losing it.
   const section = useRef<HTMLElement>(null);
-  const focusNext = useRef<number | "heading" | null>(null);
+  const focusNext = useRef<string | null>(null);
   const sim = params.get("sim");
   useEffect(() => {
     const to = focusNext.current;
     focusNext.current = null;
     if (to === null) return;
-    const target = section.current?.querySelector<HTMLElement>(to === "heading" ? "h2" : `[data-player="${to}"]`);
+    const target = section.current?.querySelector<HTMLElement>(to);
     target?.focus({ preventScroll: true });
   }, [sim]);
   const model = useApi("model", () => getCached<ModelInfo>("/model"));
@@ -156,10 +156,10 @@ export function CapSimulator({ outlook, noContract }: { outlook: CapOutlook; noC
   const p = plan(outlook, [...own, ...market].filter(isPicked));
   if (!p) return null;
 
-  const save = (list: Pick[], focus: number | "heading") => {
+  const save = (list: Pick[], focus: string) => {
     if (formatPicks(list) === sim) {
       // The same deal again: nothing re-renders from the address, so move the focus here.
-      if (focus !== "heading") section.current?.querySelector<HTMLElement>(`[data-player="${focus}"]`)?.focus({ preventScroll: true });
+      section.current?.querySelector<HTMLElement>(focus)?.focus({ preventScroll: true });
       return;
     }
     focusNext.current = focus;
@@ -177,8 +177,8 @@ export function CapSimulator({ outlook, noContract }: { outlook: CapOutlook; noC
     const id = o.row.player_id;
     return (
       <PlayerRow key={id} option={o} limits={dealLimits(cap, o.own)} picked={isPicked(o)}
-        onToggle={() => save(isPicked(o) ? picks.filter((k) => k.id !== id) : [...picks, { id, deal: null }], id)}
-        onDeal={(deal) => save(setPick(picks, { id, deal }), id)} />
+        onToggle={() => save(isPicked(o) ? picks.filter((k) => k.id !== id) : [...picks, { id, deal: null }], `[data-player="${id}"]`)}
+        onDeal={(deal) => save(setPick(picks, { id, deal }), `[data-price="${id}"]`)} />
     );
   };
   const signed = market.filter(isPicked);
@@ -191,9 +191,9 @@ export function CapSimulator({ outlook, noContract }: { outlook: CapOutlook; noC
         <h2 tabIndex={-1}>Cap simulator: summer {year}</h2>
         <div className="sim-actions">
           {own.some((o) => !isPicked(o)) && (
-            <button type="button" className="btn-link" onClick={() => save([...picks, ...own.filter((o) => !isPicked(o)).map((o) => ({ id: o.row.player_id, deal: null }))], "heading")}>Re-sign everyone</button>
+            <button type="button" className="btn-link" onClick={() => save([...picks, ...own.filter((o) => !isPicked(o)).map((o) => ({ id: o.row.player_id, deal: null }))], "h2")}>Re-sign everyone</button>
           )}
-          {picks.length > 0 && <button type="button" className="btn-link" onClick={() => save([], "heading")}>Start over</button>}
+          {picks.length > 0 && <button type="button" className="btn-link" onClick={() => save([], "h2")}>Start over</button>}
         </div>
       </div>
       <p className="muted sim-intro">

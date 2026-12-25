@@ -266,10 +266,12 @@
   display: block; height: 2.3rem; padding: 0 0.7rem; border-radius: 8px; font: inherit; font-size: 1rem;
   color: var(--text); background: var(--panel-2); border: 1px solid var(--border-strong);
 }
+.sim-edit .cs-label { margin-bottom: 0.3rem; }
 .sim-edit input { width: 7rem; }
 .sim-edit input[aria-invalid="true"] { border-color: var(--bad); }
 .sim-edit .btn-link { margin-left: 0; height: 2.3rem; }
 .sim-edit .sim-save { width: auto; height: 2.3rem; padding: 0 1rem; color: #07111f; background: var(--ice); }
+.sim-edit .sim-btn.sim-save:hover { background: #a6e1ff; }
 .sim-error { flex-basis: 100%; margin: 0; font-size: 0.82rem; color: var(--bad); }
 .sim-btn {
   flex: none; width: 5.2rem; padding: 0.4rem 0; border-radius: 999px; cursor: pointer; font-size: 0.82rem; font-weight: 600;
@@ -296,5 +298,7 @@
   .sim-row { padding-inline: 0.2rem; }
   .sim-now { display: none; }
   .sim-edit { padding-left: 0; }
+  .sim-yours { display: block; }
+  .sim-dot { display: none; }
   .sim-btn { width: 4.5rem; min-height: 2.4rem; }
 }
