@@ -3,13 +3,16 @@
 Price: 108 deadline-season trades (mid-January to the deadline, 2022-23 to 2025-26) are in
 trade_prices.csv with what came back. Picks and prospects are put on one scale (ASSETS, a
 judgement: a 1st-round pick = 100), and a ridge regression on the log of that total uses four
-things known before the trade: points pace, ice time, position and whether he is a rental. The
+things: points pace, ice time, position and whether he is a rental. The pace is from full seasons,
+so a few games after the trade are in it, and the check below is a little too kind.
+Conditional picks count as the lesser pick, as agreed on the day. The
 tests refit the coefficients from the file and check each season against a fit without it.
 Established players who came back in a trade (often to make the money work) count as nothing.
 
 Fit: how often past buyers were playoff teams comes from the same trades. Positional need and cap
-room are judgement: past buyers were hardly weaker at the position than other playoff teams, so
-need only separates teams that are otherwise alike.
+room are judgement: in a one-time check of the playoff-team buyers (59 forwards, 29 defencemen),
+their strength at the position was at the 51st and 46th percentile of the season's playoff teams,
+so need only separates teams that are otherwise alike.
 """
 
 from __future__ import annotations
@@ -27,12 +30,13 @@ PICKS = {1: 100, 2: 35, 3: 15, 4: 8, 5: 5, 6: 3, 7: 2}
 PROSPECTS = {"A": 100, "B": 35, "C": 8}
 
 # Ridge regression (penalty 3 on standardised inputs) on the log of the total.
-INTERCEPT = 0.1235
-POINTS_82 = 0.0146
-TOI_MIN = 0.2105
-DEFENCE = -0.5352
-RENTAL = -0.7746
-# Six trades in ten fell between these multiples of the estimate when their season was left out.
+INTERCEPT = 0.173
+POINTS_82 = 0.0133
+TOI_MIN = 0.2101
+DEFENCE = -0.5402
+RENTAL = -0.7792
+# Six trades in ten fell between these multiples of the estimate when their season was left out,
+# and eight in ten within the whole LADDER steps that are shown.
 LOW, HIGH = 0.5, 2.2
 # Fewer games than this (last season counts half) say too little.
 MIN_GAMES = 30
@@ -49,14 +53,20 @@ LADDER = [
     (float("inf"), "two 1st-round picks plus a top prospect"),
 ]
 
-# Buyers in the 108 trades: 65 of 75 rentals and 23 of 33 others went to playoff teams, and half
+# Buyers in the 108 trades: 64 of 74 rentals and 24 of 34 others went to playoff teams, and half
 # the league makes the playoffs, so a playoff team is this many times likelier to be the buyer.
-PLAYOFF_PULL = {True: 65 / 10, False: 23 / 10}
+PLAYOFF_PULL = {True: 64 / 10, False: 24 / 10}
 NEED_PULL = 1.0  # judgement: the weakest team at the position counts twice the strongest
 # A team in the league's top quarter at the position is not suggested (judgement).
 STRONG_SHARE = 0.25
-ROOM_PULL = {"full": 1.0, "retained": 0.7}  # judgement; without room a team is not suggested
-# A longer contract that costs this much more than he is worth pulls the return down. The past
+# Nor is a rental suggested to a team this far from the playoffs (judgement).
+RENTAL_MIN_SHARE = 0.25
+ROOM_PULL = {
+    "full": 1.0,
+    "unknown": 0.7,
+    "retained": 0.7,
+}  # judgement; without room a team is not suggested
+# A contract (not a rental) that costs this much more than he is worth pulls the return down. The past
 # trades do not record cap hits, so it is only said, not counted.
 DEAR_CONTRACT = Decimal(-1_500_000)
 MAX_RETAINED = Decimal("0.5")
@@ -103,13 +113,20 @@ def step(total: float) -> int:
     return next(i for i, (top, _) in enumerate(LADDER) if total < top)
 
 
-def similar(points_82: float, toi_min: float, defence: bool, rental: bool, n: int = 2):
-    """The past trades of the most similar players: same position group, rentals with rentals."""
+def similar(
+    points_82: float, toi_min: float, defence: bool, rental: bool, name: str = "", n: int = 2
+) -> list[dict]:
+    """The past trades of the most similar players: same position group, rentals with rentals.
+    His own earlier trade (name) is left out."""
 
     def distance(t: dict) -> float:
         return abs(t["points_82"] - points_82) / 20 + abs(t["toi_min"] - toi_min) / 3
 
-    pool = [t for t in past_trades() if (t["position"] == "D") == defence and t["rental"] == rental]
+    pool = [
+        t
+        for t in past_trades()
+        if (t["position"] == "D") == defence and t["rental"] == rental and t["player"] != name
+    ]
     nearest: dict[str, dict] = {}
     for t in sorted(pool, key=distance):  # one trade per player
         nearest.setdefault(t["player"], t)
@@ -122,6 +139,7 @@ def price(
     defence: bool,
     rental: bool,
     surplus: Decimal | None = None,
+    name: str = "",
 ) -> dict:
     mid = estimate(points_82, toi_min, defence, rental)
     return {
@@ -135,14 +153,16 @@ def price(
                 "to_team": t["to_team"],
                 "received": t["received"],
             }
-            for t in similar(points_82, toi_min, defence, rental)
+            for t in similar(points_82, toi_min, defence, rental, name)
         ],
     }
 
 
 def room(space: Decimal | None, cap_hit: Decimal | None) -> str | None:
     """Does the salary fit: in full, with half of it kept by the seller, or not at all (None)?"""
-    if space is None or cap_hit is None or space >= cap_hit:
+    if space is None or cap_hit is None:
+        return "unknown"
+    if space >= cap_hit:
         return "full"
     return "retained" if space >= cap_hit * (1 - MAX_RETAINED) else None
 
@@ -163,6 +183,8 @@ def fits(
     out = []
     for t, share in playoff.items():
         if t == team or t in skip or t not in ranks:
+            continue
+        if rental and share < RENTAL_MIN_SHARE:
             continue
         if len(ranks) >= 8 and ranks[t] <= len(ranks) * STRONG_SHARE:
             continue

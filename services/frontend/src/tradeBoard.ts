@@ -55,8 +55,9 @@ function ordinal(n: number): string {
 export function fitReason(f: TeamFit, position: string | null): string {
   const place = f.playoff_share > 0.55 ? "is in a playoff spot" : f.playoff_share >= 0.3 ? "is close to a playoff spot" : "is out of the playoffs now";
   const room = {
-    full: "has the cap room",
-    retained: "has the cap room if his team keeps part of the salary",
+    full: " and has the cap room",
+    retained: " and has the cap room if his team keeps part of the salary",
+    unknown: "",
   }[f.room];
-  return `${place}, ranks ${ordinal(f.rank)} ${POSITION[position ?? ""] ?? "at his position"} and ${room}`;
+  return `${place}${room ? "," : " and"} ranks ${ordinal(f.rank)} in the league ${POSITION[position ?? ""] ?? "at his position"}${room}`;
 }

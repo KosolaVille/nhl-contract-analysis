@@ -70,7 +70,7 @@ function Candidate({ p, teams }: { p: TradeCandidate; teams?: Team[] }) {
         )}
         {p.price && (
           <div>
-            <dt>Our estimate</dt>
+            <dt>Price estimate</dt>
             <dd>
               From {p.price.low} up to {p.price.high}
               {p.price.dear_contract && <span className="muted tb-dear">His contract costs more than he is worth, so it could be less.</span>}
@@ -82,7 +82,7 @@ function Candidate({ p, teams }: { p: TradeCandidate; teams?: Team[] }) {
       </dl>
       {(p.price || p.fits.length > 0) && (
         <details className="tb-why">
-          <summary>Why these {p.price && p.fits.length > 0 ? "teams and this price" : p.price ? "numbers" : "teams"}</summary>
+          <summary aria-label={`${p.first_name} ${p.last_name}: why these teams and this price`}>Why these {p.price && p.fits.length > 0 ? "teams and this price" : p.price ? "numbers" : "teams"}</summary>
           {p.fits.length > 0 && (
             <ul>
               {p.fits.map((f) => <li key={f.team_abbrev}><strong>{f.team_abbrev}</strong> {fitReason(f, p.position)}</li>)}
@@ -93,7 +93,7 @@ function Candidate({ p, teams }: { p: TradeCandidate; teams?: Team[] }) {
               <p>Similar players traded near a deadline:</p>
               <ul>
                 {p.price.similar.map((t) => (
-                  <li key={t.player}><strong>{t.player}</strong> to {t.to_team}, {t.season}: {t.received}</li>
+                  <li key={t.player}><strong>{t.player}</strong> to {t.to_team} in {t.season} for {t.received}</li>
                 ))}
               </ul>
             </>
@@ -221,17 +221,18 @@ export function TradeBoardPage() {
           <strong> reported price</strong> is shown only when the press has named one.
         </p>
         <p>
-          <strong>Our estimate</strong> of the price comes from 108 trades made between mid-January and the deadline in
+          <strong>Price estimate</strong> is ours. It comes from 108 trades made between mid-January and the deadline in
           the last four seasons. It uses the player's points and ice time, his position, and whether he is a rental. Tested one
-          season at a time, about six trades in ten landed inside the range, so four in ten did not. We put picks and
+          season at a time, about eight trades in ten landed inside the range shown. We put picks and
           prospects on one scale ourselves. The estimate does not know about salary kept by the seller, bidding
           between teams or how young a player is. Goalies and players with few games get no estimate.
         </p>
         <p>
-          <strong>Could also suit</strong> is our own list, not a report. It favours teams in a playoff spot, which bought 65 of
-          75 rentals, and then cap room and a weak position. Teams in the league's top eight at the position, and teams without room for half of his cap hit, are left out. Past buyers were hardly weaker at the
-          position than other playoff teams, so take it as a starting point. Cap room can look too large, because some contracts, buyouts and salary kept in old trades are
-          missing from our data.
+          <strong>Could also suit</strong> is our own list, not a report. It favours teams in a playoff spot, because playoff teams bought 64 of
+          the 74 rentals, and then cap room and a weak position. Teams in the league's top eight at the position, and teams without room for half of his cap hit, are left out. Rentals are not suggested to teams far from the playoffs. How strong a team is at a position is measured by our own
+          model, and how much each reason weighs is our judgement, so take the list as a starting point. Cap room is
+          approximate: some contracts, buyouts and salary kept in old trades are missing from our data, and relief for
+          injured or demoted players is not counted.
         </p>
       </section>
     </>

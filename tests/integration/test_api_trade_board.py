@@ -51,7 +51,7 @@ def client(make_database, reader_url_for):
             "('MTL', 'Montréal', 'Eastern')"
         )
         for pid, pos, team in [
-            (1, "C", "TOR"), (2, "D", "TOR"), (3, "L", "BOS"), (4, "R", "TOR"), (5, "G", "TOR"),
+            (1, "C", "TOR"), (2, "D", "TOR"), (3, "L", "BOS"), (8, "D", "MTL"), (4, "R", "TOR"), (5, "G", "TOR"),
         ]:  # fmt: skip
             conn.execute(
                 "INSERT INTO core.player (player_id, first_name, last_name, position, "
@@ -69,6 +69,7 @@ def client(make_database, reader_url_for):
             (3, 20262027, 1, 2_000_000),
             (4, 20262027, 1, 3_000_000),
             (4, 20272028, 4, 6_000_000),
+            (8, 20262027, 2, 101_000_000),
         ]:
             conn.execute(
                 """INSERT INTO contracts.contract (player_id, start_season, length_years,
@@ -152,5 +153,6 @@ def test_price_and_fitting_teams(client):
     # Boston is linked in the reports, so only Montréal is ours to suggest.
     assert [f["team_abbrev"] for f in by_id[1]["fits"]] == ["MTL"]
     assert by_id[1]["fits"][0]["rank"] == 2
+    assert by_id[1]["fits"][0]["room"] == "retained"  # 3M of space, a 5M cap hit
     assert by_id[2]["price"] is None  # no games
     assert by_id[5]["price"] is None  # goalie

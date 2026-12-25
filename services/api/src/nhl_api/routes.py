@@ -856,7 +856,13 @@ def trade_board_list(conn: Conn):
                     "pending_ufa": pending_ufa,
                     "playoff_share": round(share, 2),
                     "likelihood": trade_board.rounded_pct(p),
-                    "price": trade_price.price(*pace, defence, pending_ufa, row["surplus"])
+                    "price": trade_price.price(
+                        *pace,
+                        defence,
+                        pending_ufa,
+                        row["surplus"],
+                        f"{row['first_name']} {row['last_name']}",
+                    )
                     if pace and row["position"] != "G" and row["end_season"]
                     else None,
                     "fits": trade_price.fits(

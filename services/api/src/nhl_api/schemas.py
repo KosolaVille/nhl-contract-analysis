@@ -542,7 +542,7 @@ class TradePrice(BaseModel):
 
     low: str
     high: str
-    dear_contract: bool = False  # costs clearly more than he is worth, beyond this season
+    dear_contract: bool = False  # costs clearly more than he is worth; never set for rentals
     similar: list[PastTrade] = []
 
 
@@ -550,7 +550,7 @@ class TeamFit(BaseModel):
     """A team our own numbers suggest; the reported ones are in TradeBoardRow.linked."""
 
     team_abbrev: str
-    room: str  # full | retained (fits if half the salary is kept)
+    room: str  # full | retained (fits if half the salary is kept) | unknown
     rank: int  # league rank at his position, 1 = strongest
     playoff_share: float
 

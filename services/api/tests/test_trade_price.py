@@ -1,5 +1,5 @@
 from decimal import Decimal
-from math import log, sqrt
+from math import exp, log, sqrt
 
 import pytest
 from nhl_api import trade_price as tp
@@ -44,7 +44,7 @@ def test_coefficients_come_from_the_past_trades():
 
 
 def test_each_season_is_estimated_better_than_by_the_average_trade():
-    inside = 0
+    inside = shown = 0
     trades = tp.past_trades()
     for season in sorted({t["season"] for t in trades}):
         train = [t for t in trades if t["season"] != season]
@@ -54,7 +54,11 @@ def test_each_season_is_estimated_better_than_by_the_average_trade():
         miss = [log(t["total"]) - predict(b, t) for t in test]
         assert sum(m * m for m in miss) < 0.7 * sum((log(t["total"]) - flat) ** 2 for t in test)
         inside += sum(log(tp.LOW) <= m <= log(tp.HIGH) for m in miss)
-    assert 0.55 <= inside / len(trades) <= 0.68  # "six in ten" on the page
+        for t in test:
+            mid = exp(predict(b, t))
+            shown += tp.step(mid * tp.LOW) <= tp.step(t["total"]) <= tp.step(mid * tp.HIGH)
+    assert 0.55 <= inside / len(trades) <= 0.68
+    assert 0.75 <= shown / len(trades) <= 0.85  # "eight in ten" on the page
 
 
 def test_playoff_pull_counts_the_buyers():
@@ -84,6 +88,13 @@ def test_better_players_and_longer_contracts_cost_more():
     assert len({t["player"] for t in p["similar"]}) == 2
 
 
+def test_his_own_trade_is_not_a_similar_one():
+    t = next(t for t in tp.past_trades() if t["player"] == "Justin Faulk")
+    args = (t["points_82"], t["toi_min"], True, t["rental"])
+    assert tp.similar(*args)[0]["player"] == "Justin Faulk"
+    assert "Justin Faulk" not in [x["player"] for x in tp.similar(*args, name="Justin Faulk")]
+
+
 def test_dear_contract_is_flagged_only_beyond_this_season():
     assert tp.price(40, 16, False, False, Decimal(-3_000_000))["dear_contract"]
     assert not tp.price(40, 16, False, True, Decimal(-3_000_000))["dear_contract"]
@@ -105,8 +116,13 @@ def test_fits_prefer_contenders_with_room_and_skip_the_reported():
     assert [(r["team_abbrev"], r["room"]) for r in rows] == [
         ("IN", "full"),
         ("TIGHT", "retained"),
-        ("OUT", "full"),
     ]
+    # A team out of the playoffs is suggested only for a player with a longer contract.
+    longer = tp.fits("SEL", Decimal(5), False, playoff, spaces, ranks, ["REP"], n=5)
+    assert longer[-1]["team_abbrev"] == "OUT"
+    # Unknown room is not called room.
+    unknown = tp.fits("SEL", None, True, playoff, spaces, ranks, [], n=1)
+    assert unknown[0]["room"] == "unknown"
     # Need breaks a tie.
     ranks |= {"TIGHT": 6}
     assert (

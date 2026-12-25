@@ -366,7 +366,7 @@ export interface TradePrice {
 }
 export interface TeamFit {
   team_abbrev: string;
-  room: "full" | "retained";
+  room: "full" | "retained" | "unknown";
   rank: number; // league rank at his position, 1 = strongest
   playoff_share: number;
 }

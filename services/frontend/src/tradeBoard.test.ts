@@ -28,10 +28,14 @@ describe("trade board", () => {
   });
   it("says why a team fits", () => {
     const fit = { team_abbrev: "OTT", room: "full" as const, rank: 23, playoff_share: 1 };
-    expect(fitReason(fit, "D")).toBe("is in a playoff spot, ranks 23rd on defense and has the cap room");
+    expect(fitReason(fit, "D")).toBe("is in a playoff spot, ranks 23rd in the league on defense and has the cap room");
     expect(fitReason({ ...fit, rank: 12, playoff_share: 0, room: "retained" }, "L")).toBe(
-      "is out of the playoffs now, ranks 12th on the wing and has the cap room if his team keeps part of the salary",
+      "is out of the playoffs now, ranks 12th in the league on the wing and has the cap room if his team keeps part of the salary",
     );
+  });
+  it("does not claim cap room it does not know", () => {
+    const fit = { team_abbrev: "OTT", room: "unknown" as const, rank: 11, playoff_share: 0.4 };
+    expect(fitReason(fit, "G")).toBe("is close to a playoff spot and ranks 11th in the league in goal");
   });
   it("formats dates and levels", () => {
     expect(shortDate("2026-12-01")).toBe("Dec 1");
