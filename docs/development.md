@@ -90,6 +90,7 @@ After changing `src/data/teams.json`, regenerate it with
 
 ## Working with AI agents
 
-Rules shared by every agent are in [../AGENTS.md](../AGENTS.md). Task cards and reports for
-Codex and Gemini are in [agent-tasks/](agent-tasks/). Claude Code skills used in this repo are
+Rules shared by every agent, with the risk levels that decide who approves a merge, are in
+[../AGENTS.md](../AGENTS.md). Cards and reports from the finished Codex and Gemini trial are in
+[agent-tasks/](agent-tasks/). Claude Code skills used in this repo are
 in `.claude/skills/` (MIT, Matt Pocock).

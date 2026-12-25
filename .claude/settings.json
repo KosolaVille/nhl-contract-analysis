@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.prod)",
+      "Read(**/.env.production)",
+      "Edit(**/.env)",
+      "Edit(**/.env.local)",
+      "Edit(**/.env.prod)",
+      "Edit(**/.env.production)",
+      "Read(/deploy/certs/**)",
+      "Edit(/deploy/certs/**)"
+    ]
+  }
+}
