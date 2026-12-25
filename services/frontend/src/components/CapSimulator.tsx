@@ -201,7 +201,7 @@ export function CapSimulator({ outlook, estimate }: { outlook: CapOutlook; estim
       </div>
       <p className="muted sim-intro">
         Be the general manager for {season(next.season_id)}: re-sign your own players and add free agents, each at the deal he
-        will likely get, and see what is left under the cap. Disagree with the model? Click a price to set your own deal.
+        will likely get, and see what is left under the cap. Disagree with the model? Pick a price to set your own deal.
       </p>
       <Summary p={p} seasonId={next.season_id} />
       <p className="sim-positions muted small">

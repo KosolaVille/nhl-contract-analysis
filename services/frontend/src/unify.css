@@ -1,0 +1,93 @@
+/* One look for old and new pages (layout review 2026-12-25). Loaded last.
+   Shared rules only: a rule for a single page belongs in that page's own file. */
+
+/* ---------- Page heads ---------- */
+.page-head .eyebrow {
+  margin: 0 0 0.3rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ice);
+}
+.page-head p.muted { max-width: 70ch; }
+.card-head p { margin: 0; }
+
+/* ---------- Text cards ---------- */
+.prose > :first-child, .prose.notes > p { margin-top: 0; }
+.prose > :last-child, .card > .source:last-child { margin-bottom: 0; }
+/* Notes under a wide page: as wide as the cards above, in two columns so the lines stay short. */
+.prose.notes { max-width: none; columns: 2 26rem; column-gap: 2.6rem; }
+.prose.notes h2 { column-span: all; }
+.prose.notes li { margin-bottom: 0.6rem; break-inside: avoid; }
+.prose.notes ul { margin-top: 0; padding-left: 1.2rem; }
+
+/* ---------- Form controls: the filter look for every select and checkbox ---------- */
+.ts-team select, .sim-edit select {
+  appearance: none; -webkit-appearance: none; padding-right: 2rem; cursor: pointer;
+  background: var(--panel-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%238fa6c2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.75rem center / 10px;
+  transition: border-color 0.15s;
+}
+.ts-team select:not(.ts-missing):hover, .sim-edit select:hover { border-color: rgb(127 211 255 / 0.5); }
+.ts-team option, .ts-team optgroup, .sim-edit option { background: var(--panel-solid); }
+.check input {
+  appearance: none; -webkit-appearance: none; flex: none; width: 1.1rem; height: 1.1rem; margin: 0; border-radius: 5px; cursor: pointer;
+  border: 1px solid var(--border-strong); background: rgb(255 255 255 / 0.04) center / 0.75rem no-repeat;
+}
+.check:hover input { border-color: var(--ice); }
+.check input:checked {
+  border-color: var(--ice); background-color: var(--ice);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1.5 5.2 4.6 8.3 10.5 1.7' fill='none' stroke='%2307111f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.check { min-height: 2.2rem; }
+@media (forced-colors: active) { .check input { appearance: auto; } }
+
+/* ---------- Small labels: never under 11px ---------- */
+.table th, .cs-label, .tb-likelihood .cs-label, .hero-stats dt, .division-label, .so-far-label, .interval-caption,
+.cap-outlook .co-fa, .cap-outlook .co-clause, .tag { font-size: 0.74rem; }
+.table th { letter-spacing: 0.05em; }
+.cs-label { letter-spacing: 0.07em; }
+.tb-likelihood .cs-label { letter-spacing: 0.03em; }
+
+/* ---------- Tables wider than the screen: a shadow on the side that has more ---------- */
+.scroll {
+  background:
+    linear-gradient(90deg, #0e1e34 40%, transparent) left / 36px 100% no-repeat local,
+    linear-gradient(270deg, #0e1e34 40%, transparent) right / 36px 100% no-repeat local,
+    linear-gradient(90deg, rgb(127 211 255 / 0.16), transparent) left / 14px 100% no-repeat scroll,
+    linear-gradient(270deg, rgb(127 211 255 / 0.16), transparent) right / 14px 100% no-repeat scroll;
+}
+
+/* Free agents on phones: the gap moves under the likely price, so both prices fit the screen. */
+.gap-line { display: none; }
+@media (max-width: 560px) {
+  .gap-line { display: block; font-size: 0.78rem; }
+  .fa-table th, .fa-table td { padding-left: 0.28rem; padding-right: 0.28rem; }
+  .fa-table .team-col { font-size: 0; }
+}
+
+/* ---------- Top bar and footer ---------- */
+@media (min-width: 761px) {
+  .topbar nav a.active-parent { color: var(--text); background: rgb(127 211 255 / 0.12); box-shadow: inset 0 0 0 1px var(--border-strong); }
+}
+.footer-explore ul { grid-template-columns: repeat(2, auto); justify-content: start; column-gap: 2rem; }
+
+/* ---------- Spacing ---------- */
+/* The grid already has a gap; the cards' own margin doubled it. */
+.grid-2 { margin-bottom: 1.4rem; }
+.grid-2 > .card { margin-bottom: 0; }
+/* A short contract card next to the long value card: no tall empty box. */
+.grid-2:not(.standings-grid) { align-items: start; }
+
+/* ---------- Touch ---------- */
+.for-touch { display: none; }
+@media (hover: none) {
+  .for-touch { display: inline; }
+  .for-mouse { display: none; }
+}
+@media (max-width: 760px) {
+  .btn-link { min-height: 2.2rem; padding-inline: 0.85rem; }
+  a.btn-link { display: inline-flex; align-items: center; }
+  .pv-legend button { min-height: 2.2rem; }
+  .division-filter { gap: 0.3rem; }
+  .division-filter .chip { min-height: 2.2rem; padding: 0.3rem 0.55rem; font-size: 0.8rem; }
+  /* At this size the card's numbers are too small to read, and the table below repeats them. The rating stays. */
+  .compare-cards .pcard-stats, .compare-cards .pcard-foot > span:first-child { display: none; }
+  .compare-cards .pcard-foot { justify-content: center; }
+  .compare-cards .pcard-cat { font-size: 0.74rem; }
+}

@@ -213,7 +213,10 @@ export function CardsPage() {
               aria-label="Jump through the deck"
             />
           )}
-          <p className="deck-hint"><kbd>←</kbd> <kbd>→</kbd> to browse · click the card to flip</p>
+          <p className="deck-hint">
+            <span className="for-mouse"><kbd>←</kbd> <kbd>→</kbd> to browse · click the card to flip</span>
+            <span className="for-touch">Swipe to browse · tap the card to flip</span>
+          </p>
           <div className="deck-actions">
             <button type="button" className="btn-ghost" onClick={() => go(Math.floor(Math.random() * deck.length))}>Shuffle</button>
             <Link className="btn-link" to={`/compare?ids=${current.player_id}`}>Compare {current.last_name}</Link>

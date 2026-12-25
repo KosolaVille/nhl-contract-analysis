@@ -11,7 +11,10 @@ export function TeamsPage() {
   const sorted = [...teams.data].sort((a, b) => a.name.localeCompare(b.name, "en"));
   return (
     <>
-      <h1>Teams</h1>
+      <header className="page-head">
+        <h1>Teams</h1>
+        <p className="muted">The letter grades each team's contracts against the rest of the league. Open a team for its cap table and next summer's cap room.</p>
+      </header>
       <section className="card">
         <ul className="team-list">
           {sorted.map((t) => (

@@ -3,7 +3,7 @@ import { getCached, getJson, useApi, type ModelInfo, type NextContractRow } from
 import { Avatar, RankCell, TeamCellLink } from "../components/RowCells";
 import { Empty, Status } from "../components/Status";
 import { talksText } from "../components/NextContractCard";
-import { money, num, signedMoney } from "../format";
+import { money, moneyShort, num, signedMoney, signedMoneyShort } from "../format";
 
 type FaStatus = "UFA" | "RFA";
 type Order = "deserved" | "likely" | "gap" | "overpay";
@@ -16,9 +16,16 @@ const ORDERS: { id: Order; label: string }[] = [
   { id: "overpay", label: "Market overpays most" },
 ];
 
+const tone = (gap: string | null) => (gap === null ? "muted" : Number(gap) >= 0 ? "pos" : "neg");
+
 function Deal({ aav, term }: { aav: string | null | undefined; term: number | null | undefined }) {
   if (aav == null) return <span className="muted">–</span>;
-  return <>{money(aav)} <span className="muted">× {term}</span></>;
+  return (
+    <>
+      <span className="label-full">{money(aav)}</span><span className="label-short">{moneyShort(aav)}</span>{" "}
+      <span className="muted">× {term}</span>
+    </>
+  );
 }
 
 /** Upcoming free agents (Ville 2026-12-11): deserved vs likely next contract, RFA and UFA tabs. */
@@ -89,24 +96,24 @@ export function FreeAgentsPage() {
         {rows.data && rows.data.length === 0 && <Empty title="No upcoming free agents yet">The list fills after the next model run.</Empty>}
         {rows.data && rows.data.length > 0 && (
           <div className="scroll">
-            <table className="table contract-table">
+            <table className="table contract-table fa-table">
               <thead>
                 <tr>
                   <th className="num hide-sm">#</th>
                   <th className="player-col">Player</th>
                   <th className="hide-sm">Pos</th>
-                  <th>Team</th>
+                  <th className="team-col">Team</th>
                   <th className="num hide-sm">Age</th>
                   <th className="num hide-sm">Cap hit now</th>
                   <th className="num">Deserved</th>
                   <th className="num">Likely</th>
-                  {byTeam && <th className="num" title="The likely deal if he signs again with the team he is on, for up to 7 years">Same team</th>}
+                  {byTeam && <th className="num hide-sm" title="The likely deal if he signs again with the team he is on, for up to 7 years">Same team</th>}
                   {byTeam && (
                     status === "UFA"
-                      ? <th className="num" title="The likely deal on the open market, for up to 6 years">New team</th>
-                      : <th className="num" title="A rough guess at what another team would have to offer. His own team can match it.">Offer sheet</th>
+                      ? <th className="num hide-sm" title="The likely deal on the open market, for up to 6 years">New team</th>
+                      : <th className="num hide-sm" title="A rough guess at what another team would have to offer. His own team can match it.">Offer sheet</th>
                   )}
-                  <th className="num"><span className="label-full">Deserved − Likely</span><span className="label-short" aria-hidden="true">Gap</span></th>
+                  <th className="num hide-sm">Deserved − Likely</th>
                 </tr>
               </thead>
               <tbody>
@@ -131,11 +138,14 @@ export function FreeAgentsPage() {
                     <td><TeamCellLink abbrev={r.team_abbrev} /></td>
                     <td className="num hide-sm">{r.age ? num(r.age, 0) : "–"}</td>
                     <td className="num hide-sm">{money(r.current_cap_hit)}</td>
-                    <td className="num"><strong>{money(r.deserved_aav)}</strong> <span className="muted">× {r.deserved_term}</span></td>
-                    <td className="num"><Deal aav={r.likely_aav} term={r.likely_term} /></td>
-                    {byTeam && <td className="num"><Deal aav={r.likely_stay_aav} term={r.likely_stay_term} /></td>}
-                    {byTeam && <td className="num"><Deal aav={r.likely_new_aav} term={r.likely_new_term} /></td>}
-                    <td className={`num ${r.gap === null ? "muted" : Number(r.gap) >= 0 ? "pos" : "neg"}`}>{r.gap === null ? "–" : signedMoney(r.gap)}</td>
+                    <td className="num"><strong><Deal aav={r.deserved_aav} term={r.deserved_term} /></strong></td>
+                    <td className="num">
+                      <Deal aav={r.likely_aav} term={r.likely_term} />
+                      {r.gap !== null && <span className={`gap-line ${tone(r.gap)}`}><span className="muted">Gap</span> {signedMoneyShort(r.gap)}</span>}
+                    </td>
+                    {byTeam && <td className="num hide-sm"><Deal aav={r.likely_stay_aav} term={r.likely_stay_term} /></td>}
+                    {byTeam && <td className="num hide-sm"><Deal aav={r.likely_new_aav} term={r.likely_new_term} /></td>}
+                    <td className={`num hide-sm ${tone(r.gap)}`}>{signedMoney(r.gap)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -143,6 +153,7 @@ export function FreeAgentsPage() {
           </div>
         )}
         <p className="source">
+          <span className="label-short">Gap is deserved minus likely. Prices by team are on wider screens. </span>
           {position !== "G" && (
             <>
               {goalies ? "Skaters: deserved" : "Deserved"} is his projected play and ice time, priced at what signed deals
