@@ -5,18 +5,48 @@ import logging
 import sys
 from datetime import timedelta
 
-from nhl_core.config import get_settings
+from nhl_core.config import Settings, get_settings
 from nhl_core.db import connect
 
-from nhl_ingest import games, images, reports
+from nhl_ingest import boxscores, games, images, reports, repository
 from nhl_ingest.backfill import MoneyPuckClient, run_moneypuck_import, run_stats_backfill
 from nhl_ingest.client import NhlApiClient
 from nhl_ingest.pipeline import run_ingest
+
+log = logging.getLogger("nhl.ingest.cli")
 
 
 def exit_code(status: str, strict: bool = False) -> int:
     """0 for a usable run. A partial run is usable unless the caller asked for strict."""
     return 0 if status == "success" or (status == "partial" and not strict) else 1
+
+
+def load_lineups(settings: Settings, season_id: int | None) -> str:
+    """Boxscores, then the latest shift charts, then MoneyPuck's lines. Returns the status of
+    the boxscores: without shifts or lines the site still shows who played."""
+
+    def nhl(base_url: str) -> NhlApiClient:
+        return NhlApiClient(
+            base_url=base_url,
+            timeout=settings.nhl_api_timeout_seconds,
+            min_interval=settings.nhl_api_min_interval_seconds,
+            max_retries=settings.nhl_api_max_retries,
+        )
+
+    with (
+        nhl(settings.nhl_api_base_url) as web,
+        nhl(settings.nhl_stats_base_url) as stats,
+        MoneyPuckClient(
+            base_url=settings.moneypuck_base_url,
+            min_interval=settings.moneypuck_min_interval_seconds,
+        ) as moneypuck,
+        connect(settings.database_url) as conn,
+    ):
+        season_id = season_id or repository.latest_game_season(conn)
+        status = boxscores.run_boxscores(conn, web, season_id).status
+        boxscores.run_lineup_feeds(conn, stats, web, season_id)
+        games.run_moneypuck_lines(conn, moneypuck, [season_id // 10000])
+    return status
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -65,6 +95,12 @@ def main(argv: list[str] | None = None) -> int:
     lines.add_argument("--from-season", type=int, default=20152016)
     lines.add_argument("--to-season", type=int, required=True)
     lines.add_argument("--playoffs", action="store_true")
+
+    box = sub.add_parser(
+        "boxscores",
+        help="Load who played in each finished game, and what the lines need (also part of run).",
+    )
+    box.add_argument("--season", type=int, help="Season id (default: the latest with games)")
 
     img = sub.add_parser(
         "images",
@@ -166,6 +202,9 @@ def main(argv: list[str] | None = None) -> int:
             result = run_moneypuck_import(conn, client, years, playoffs=args.playoffs)
         return exit_code(result.status, strict=args.strict)
 
+    if args.command == "boxscores":
+        return exit_code(load_lineups(settings, args.season))
+
     teams = (
         [t.strip().upper() for t in args.teams.split(",") if t.strip()]
         if args.teams
@@ -188,6 +227,13 @@ def main(argv: list[str] | None = None) -> int:
             player_stats=not args.skip_player_stats,
             schedule=not args.skip_schedule,
         )
+    # Lineups are extra: a problem there must not stop the nightly job, which rebuilds the
+    # values after this command. Failed games are tried again on the next run.
+    if result.status != "failed" and not teams and not args.skip_schedule:
+        try:
+            load_lineups(settings, args.season)
+        except Exception:  # noqa: BLE001
+            log.exception("lineups were not loaded")
     return 0 if result.status in ("success", "partial") else 1
 
 

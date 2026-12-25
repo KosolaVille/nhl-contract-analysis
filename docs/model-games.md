@@ -30,7 +30,7 @@ Each season forecast with a model fitted only on the seasons before it. Log loss
 | | Games | Home ice only | Team form | As on the page | Real lineup |
 |---|---|---|---|---|---|
 | 2018-19 to 2025-26 | 9,722 | 0.6909 | 0.6652 | 0.6634 | 0.6628 |
-| 2026-27 to December 23 | 600 | 0.6933 | 0.6629 | 0.6609 | 0.6616 |
+| 2026-27, first games | 600 | 0.6933 | 0.6629 | 0.6609 | 0.6616 |
 
 The real lineup beat team form in seven of eight seasons, the page's version in five. The
 difference on 2026-27 is within chance. The favourite won 59.6% of the 9,722 games as on the page.
