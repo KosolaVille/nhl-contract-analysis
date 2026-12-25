@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 from datetime import UTC, date, datetime, timedelta
+from math import exp
 
 import psycopg
 import pytest
 from fastapi.testclient import TestClient
 from nhl_core.db import connect
-from nhl_model import game_forecast
+from nhl_model import game_forecast, season_outlook
 
 SEASON = 20262027
 TODAY = date.today()
@@ -32,7 +33,9 @@ def url(make_database):
     url = make_database()
     with psycopg.connect(url) as conn:
         conn.execute(
-            "INSERT INTO core.team (team_abbrev, name) VALUES ('TOR', 'Toronto'), ('BOS', 'Boston')"
+            """INSERT INTO core.team (team_abbrev, name, conference, division)
+               VALUES ('TOR', 'Toronto', 'Eastern', 'Atlantic'),
+                      ('BOS', 'Boston', 'Eastern', 'Atlantic')"""
         )
         for team, players in (("TOR", TOR), ("BOS", BOS)):
             for pid, pos in players:
@@ -105,7 +108,7 @@ def add_gar(url: str) -> None:
         conn.execute(
             """INSERT INTO model.skater_gar (player_id, season_id, position_group, toi_sec,
                    components, total, replacement, gar)
-               VALUES (100, 20252026, 'F', 80000, '{}', 20, 0, 20)"""
+               VALUES (100, 20252026, 'F', 80000, '{}', 20, 0, 20) ON CONFLICT DO NOTHING"""
         )
 
 
@@ -160,3 +163,46 @@ def test_forecast_from_database_to_api(url, reader_url_for, monkeypatch):
             "favourite_won": 1,
         }
     get_settings.cache_clear()
+
+
+def test_season_outlook_from_database_to_api(url, reader_url_for, monkeypatch):
+    add_gar(url)
+    with connect(url) as conn:
+        got = season_outlook.run(conn, game_forecast.season_state(conn, SEASON), TODAY)
+        again = season_outlook.run(conn, game_forecast.season_state(conn, SEASON), TODAY)
+        assert got == again and got["teams"] == 2
+        done = conn.execute(
+            "SELECT count(*) AS n FROM core.game WHERE game_state = 'OFF'"
+        ).fetchone()["n"]
+        assert got["games_left"] == 5 - done  # the one being played is still to come
+        chances = conn.execute("SELECT * FROM model.playoff_chance").fetchall()
+        assert {(r["team_abbrev"], float(r["chance"])) for r in chances} == {("BOS", 1), ("TOR", 1)}
+
+    from nhl_core.config import get_settings
+
+    monkeypatch.setenv("READONLY_DATABASE_URL", reader_url_for(url))
+    get_settings.cache_clear()
+    from nhl_api.main import app
+
+    with TestClient(app) as client:
+        d = client.get("/api/v1/season-outlook").json()
+        bos, tor = d["teams"]
+        assert (tor["team"], tor["points"], tor["division"]) == ("TOR", 2 * done, "Atlantic")
+        assert sum(p["plays"] for p in tor["skaters"]) == 18
+        assert [g["starts"] for g in tor["goalies"]] == [1, 0]
+        assert len(d["games"]) == got["games_left"] and d["games"][0][:2] == [1, 0]
+        # With one lineup and one goalie so far, the same chance as the game forecast gives.
+        game = client.get("/api/v1/game-forecasts/2026020003").json()
+        edge = next(
+            g[2] for g in d["games"] if g[2] == pytest.approx(game["ice"] + game["rest"], abs=1e-3)
+        )
+        logit = edge + tor["strength"] - bos["strength"]
+        assert 1 / (1 + exp(-logit)) == pytest.approx(game["home_win"], abs=0.003)
+    get_settings.cache_clear()
+
+    # Nothing left to play: yesterday's outlook must not stay up.
+    with connect(url) as conn:
+        conn.execute("UPDATE core.game SET game_state = 'OFF', home_score = 3, away_score = 2")
+        now = game_forecast.season_state(conn, SEASON)
+        assert season_outlook.run(conn, now, TODAY)["teams"] == 0
+        assert conn.execute("SELECT * FROM model.season_outlook").fetchall() == []

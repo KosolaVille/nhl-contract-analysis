@@ -18,7 +18,15 @@ from pathlib import Path
 from nhl_core.config import get_settings
 from nhl_core.db import connect
 
-from nhl_model import game_fit, game_forecast, goalie_list, goalie_report, rapm
+from nhl_model import (
+    game_fit,
+    game_forecast,
+    goalie_list,
+    goalie_report,
+    playoff_test,
+    rapm,
+    season_outlook,
+)
 from nhl_model.aging import candidates
 from nhl_model.backtest import (
     compare,
@@ -598,7 +606,12 @@ def main(argv: list[str] | None = None) -> int:
     gf.add_argument("--save", type=Path, help="write the fitted model to this file")
     gm = sub.add_parser("game-forecast", help="Win probabilities of the coming week's games")
     gm.add_argument("--season", type=int, required=True)
+    pt = sub.add_parser("playoff-test", help="Test the playoff chances on past seasons (exports)")
+    pt.add_argument("--export", type=Path, required=True, help="folder with the CSV exports")
     args = parser.parse_args(argv)
+    if args.cmd == "playoff-test":
+        playoff_test.run(args.export)
+        return 0
     if args.cmd == "game-fit":
         print("\n".join(game_fit.run(args.export, args.through, args.save)))
         return 0
@@ -619,7 +632,9 @@ def main(argv: list[str] | None = None) -> int:
                 n = save_features(conn, build_season(conn, season_id))
                 logging.info("features %s: %d players", season_id, n)
         elif args.cmd == "game-forecast":
-            print(game_forecast.run(conn, args.season))
+            now = game_forecast.season_state(conn, args.season)
+            print(game_forecast.run(conn, args.season, now=now))
+            print(season_outlook.run(conn, now))
         elif args.cmd == "gar":
             for season_id in season_range(args.from_season, args.to_season):
                 chosen = {

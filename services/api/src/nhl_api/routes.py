@@ -1962,6 +1962,18 @@ def game_forecast(conn: Conn, game_id: int):
     return {**row, **detail}
 
 
+@router.get("/season-outlook", response_model=schemas.SeasonOutlook, tags=["trades"])
+def season_outlook(conn: Conn):
+    """Teams, players and the games left, for playing the season on with a trade."""
+    row = conn.execute(
+        "SELECT season_id, built_at, detail FROM model.season_outlook WHERE season_id = %s",
+        (_current_season(conn),),
+    ).fetchone()
+    if row is None:
+        raise HTTPException(404, "no season outlook yet; run nhl-model game-forecast")
+    return {**row.pop("detail"), **row}
+
+
 @router.get("/ingest/runs", response_model=list[schemas.IngestRun], tags=["ops"])
 def ingest_runs(conn: Conn, limit: Annotated[int, Query(ge=1, le=100)] = 20):
     return conn.execute(

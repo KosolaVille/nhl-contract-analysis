@@ -219,7 +219,13 @@ def _played(
         ]  # fmt: skip
         out.append(
             PlayedGame(
-                gid, season_id, r["game_date"], sides[0], sides[1], r["last_period_type"] != "REG"
+                gid,
+                season_id,
+                r["game_date"],
+                sides[0],
+                sides[1],
+                r["last_period_type"] != "REG",
+                r["last_period_type"] == "SO",
             )
         )
     return out
@@ -268,9 +274,19 @@ def _rosters(conn: psycopg.Connection, season_id: int) -> dict[str, list[RosterP
     return out
 
 
-def run(conn: psycopg.Connection, season_id: int, today: date | None = None) -> dict[str, int]:
-    """Forecast every game of the next days. Rows of games that have started are not touched."""
-    today = today or date.today()
+@dataclass(frozen=True)
+class SeasonState:
+    """The season so far replayed on the fitted model: what every forecast starts from."""
+
+    season_id: int
+    model: GameModel
+    state: State
+    quality: dict[int, float]
+    played: list[PlayedGame]
+    rosters: dict[str, list[RosterPlayer]]
+
+
+def season_state(conn: psycopg.Connection, season_id: int) -> SeasonState:
     model = load_model()
     if model.state.season_id != seasons_before(season_id)[0]:
         raise ValueError(
@@ -284,10 +300,21 @@ def run(conn: psycopg.Connection, season_id: int, today: date | None = None) -> 
     state.start_season(season_id)
     for g in played:
         state.update(g, quality)
-    rosters = _rosters(conn, season_id)
+    return SeasonState(season_id, model, state, quality, played, _rosters(conn, season_id))
+
+
+def run(
+    conn: psycopg.Connection,
+    season_id: int,
+    today: date | None = None,
+    now: SeasonState | None = None,
+) -> dict[str, int]:
+    """Forecast every game of the next days. Rows of games that have started are not touched."""
+    today = today or date.today()
+    now = now or season_state(conn, season_id)
     saved = skipped = 0
     for game in _coming(conn, season_id, today):
-        got = forecast(model, state, game, quality, rosters)
+        got = forecast(now.model, now.state, game, now.quality, now.rosters)
         if got is None:
             skipped += 1
             continue
@@ -300,9 +327,10 @@ def run(conn: psycopg.Connection, season_id: int, today: date | None = None) -> 
         )
         saved += 1
     conn.commit()
-    with_players = sum(bool(g.home.skaters and g.away.skaters) for g in played)
+    with_players = sum(bool(g.home.skaters and g.away.skaters) for g in now.played)
     out = {
-        "played": len(played), "with_lineups": with_players, "forecasts": saved, "skipped": skipped,
+        "played": len(now.played), "with_lineups": with_players, "forecasts": saved,
+        "skipped": skipped,
     }  # fmt: skip
     log.info("game forecasts: %s", out)
     return out

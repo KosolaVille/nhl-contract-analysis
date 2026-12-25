@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { getCached, useApi, type Team, type TradeAssets, type TradePlayer } from "../api";
+import { PlayoffOdds } from "../components/PlayoffOdds";
 import { Avatar } from "../components/RowCells";
 import { Status } from "../components/Status";
 import { TeamLogo } from "../components/TeamLogo";
@@ -170,8 +171,8 @@ export function TradeSimulatorPage() {
       <p className="eyebrow"><Link to="/trade-board">Trade board</Link></p>
       <h1>Trade simulator</h1>
       <p className="muted">
-        Build a trade between two teams. See if it fits under the cap and who gets more, judged by what teams have
-        paid near past deadlines.
+        Build a trade between two teams. See if it fits under the cap, who gets more, judged by what teams have
+        paid near past deadlines, and what it does to their playoff chances.
       </p>
     </header>
   );
@@ -233,6 +234,7 @@ export function TradeSimulatorPage() {
           <TeamResult name={names[0]} abbrev={a} side={sides[0]} />
           <TeamResult name={names[1]} abbrev={b} side={sides[1]} />
         </div>
+        <PlayoffOdds trade={trade} names={names} players={players} />
         {unknownMoney && <p className="muted small">A player here has no contract in our data, so the simulator counts him at {money(data.no_contract_cap_hit)}.</p>}
       </section>
 
@@ -259,6 +261,18 @@ export function TradeSimulatorPage() {
           <strong>Cap room</strong> is this season's room, about {million(data.no_contract_cap_hit)} assumed for each player without a contract in our data. Buyouts, salary kept in earlier trades and
           relief for injured players are not counted. Near the deadline a team can often fit more, because only the rest of the season counts.
           <strong> Player value</strong> is the change in what the team's players are worth on the ice over a full season, by our model (<Link to="/methodology">how it works</Link>).
+        </p>
+        <p>
+          <strong>Playoff chance</strong> comes from playing the rest of the season thousands of times with our <Link to="/games">game
+          forecasts</Link>, as if the trade were made today. We tested the
+          chances on six past seasons, at Christmas, in late January and at the deadline: teams we gave a 70 to 90% chance made it 80% of the
+          time, and teams under 10% made it 5% of the time. Some settings were chosen on the same seasons, so this flatters the model a little.
+        </p>
+        <p>
+          The range shows how unsure we are about the players and about how much a lineup matters: four times in five the change should fall inside
+          it. In past seasons results did move when lineups changed, injuries included, but how much is known only roughly. Picks and
+          prospects do not count here, because they help later. We assume a traded player is healthy and plays if he usually gets more ice time than the last man in the lineup, and
+          that a call-up fills an empty place. New goalies share the games by their last ten starts. Our tests could not show that a new goalie changes a team's results over the rest of a season, so his range includes no effect at all.
         </p>
       </section>
     </>

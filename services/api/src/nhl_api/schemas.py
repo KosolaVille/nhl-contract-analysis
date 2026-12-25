@@ -680,6 +680,67 @@ class TradeAssets(BaseModel):
     players: list[TradeAsset]
 
 
+class OutlookSkater(BaseModel):
+    player_id: int
+    position: Literal["F", "D"]
+    seconds: float  # ice time he usually gets
+    gar60: float  # goals above replacement per hour, seasons before this one
+    plays: bool
+
+
+class OutlookGoalie(BaseModel):
+    player_id: int
+    rate: float  # goals saved above expected per expected goal
+    starts: int  # of the team's last ten
+
+
+class OutlookTeam(BaseModel):
+    team: str
+    conference: str
+    division: str
+    points: int
+    reg_wins: int
+    row: int  # regulation and overtime wins
+    strength: float  # log-odds, before any trade
+    skaters: list[OutlookSkater]
+    goalies: list[OutlookGoalie]
+
+
+class OutlookCoef(BaseModel):
+    lineup: float  # log-odds per goal above replacement per game
+    goalie: float
+
+
+class OutlookChances(BaseModel):
+    """How a game ends, given the home team's chance to win it."""
+
+    past_regulation: float
+    overtime_slope: float
+    shootout: float
+
+
+class OutlookError(BaseModel):
+    """Standard errors behind the range shown for a trade."""
+
+    effect: float  # of the weight of lineups, as a share of it
+    goalie_effect: float  # the same for goalies
+    skater: float  # GAR per hour
+    goalie: float  # rate
+
+
+class SeasonOutlook(BaseModel):
+    """What the browser needs to play the rest of the season."""
+
+    season_id: int
+    built_at: datetime
+    teams: list[OutlookTeam]
+    games: list[tuple[int, int, float]]  # home and away as places in teams, home ice and rest
+    coef: OutlookCoef
+    chances: OutlookChances
+    spread: float  # sd of a team around its strength, log-odds
+    error: OutlookError
+
+
 class PlayerNextContract(NextContractRow):
     """The player-page card (Q2-Q6, Q8)."""
 
