@@ -1,7 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { getCached, useApi, type CapOutlook, type ModelInfo, type NextContractRow } from "../api";
-import { buildOptions, canSimulate, countUnpriced, matchesName, parseIds, plan, ROSTER_MAX, toggleId, type Option, type Plan } from "../capSimulator";
+import {
+  buildOptions, canSimulate, countUnpriced, dealLimits, formatPicks, matchesName, parseMillions, parsePicks, plan,
+  ROSTER_MAX, setPick, withDeal, type Deal, type DealLimits, type Option, type Pick, type Plan,
+} from "../capSimulator";
 import { money, season } from "../format";
 import { talksText } from "./NextContractCard";
 import { Avatar } from "./RowCells";
@@ -9,7 +12,49 @@ import { Status } from "./Status";
 
 const PAGE = 10;
 
-function PlayerRow({ option: o, picked, onToggle }: { option: Option; picked: boolean; onToggle: () => void }) {
+const years = (n: number) => `${n} ${n === 1 ? "year" : "years"}`;
+
+/** The visitor's own deal for a player, when he disagrees with the model. */
+function DealEditor({ option: o, limits, picked, onSave, onCancel }: {
+  option: Option; limits: DealLimits; picked: boolean; onSave: (deal: Deal | null) => void; onCancel: () => void;
+}) {
+  const [text, setText] = useState(String(Math.round(o.aav / 1000) / 1000));
+  const [term, setTerm] = useState(Math.min(o.term, limits.maxTerm));
+  const [failed, setFailed] = useState(false);
+  const errorId = `deal-error-${o.row.player_id}`;
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    const aav = parseMillions(text, limits);
+    if (aav === null) setFailed(true);
+    else onSave({ aav, term });
+  };
+  return (
+    <form className="sim-edit" aria-label={`Your deal for ${o.row.first_name} ${o.row.last_name}`} onSubmit={submit}
+      onKeyDown={(e) => { if (e.key === "Escape") onCancel(); }}>
+      <label>
+        <span className="cs-label">$ million a year</span>
+        <input autoFocus inputMode="decimal" autoComplete="off" value={text} aria-invalid={failed} aria-describedby={failed ? errorId : undefined}
+          onFocus={(e) => e.target.select()} onChange={(e) => { setText(e.target.value); setFailed(false); }} />
+      </label>
+      <label>
+        <span className="cs-label">Length</span>
+        <select value={term} onChange={(e) => setTerm(Number(e.target.value))}>
+          {Array.from({ length: limits.maxTerm }, (_, i) => <option key={i + 1} value={i + 1}>{years(i + 1)}</option>)}
+        </select>
+      </label>
+      <button type="submit" className="sim-btn sim-save">{picked ? "Save deal" : o.own ? "Re-sign at this" : "Sign at this"}</button>
+      {o.model && <button type="button" className="btn-link" onClick={() => onSave(null)}>Use model: {money(o.model.aav)} × {o.model.term}</button>}
+      <button type="button" className="btn-link" onClick={onCancel}>Cancel</button>
+      {failed && <p className="sim-error" id={errorId} role="alert">Enter {(limits.min / 1e6).toString()} to {(limits.max / 1e6).toString()}: the league minimum and the most one player can get.</p>}
+    </form>
+  );
+}
+
+function PlayerRow({ option: o, limits, picked, onToggle, onDeal }: {
+  option: Option; limits: DealLimits; picked: boolean; onToggle: () => void; onDeal: (deal: Deal | null) => void;
+}) {
+  const [editing, setEditing] = useState(false);
+  const price = useRef<HTMLButtonElement>(null);
   const { row: r } = o;
   const name = `${r.first_name} ${r.last_name}`;
   const verb = picked ? "Remove" : o.own ? "Re-sign" : "Sign";
@@ -24,14 +69,21 @@ function PlayerRow({ option: o, picked, onToggle }: { option: Option; picked: bo
           <span className="sim-now"> · now {money(r.current_cap_hit)}</span>
         </span>
       </div>
-      <div className="sim-price">
+      <button type="button" ref={price} className="sim-price" aria-expanded={editing} title="Set your own deal"
+        aria-label={`${name}: ${money(o.aav)} for ${years(o.term)}${o.basis === "custom" ? ", your deal" : ""}. Set your own deal`} onClick={() => setEditing(!editing)}>
         <strong>{money(o.aav)}</strong>
         <span className="sim-meta">
-          {o.term} {o.term === 1 ? "year" : "years"}
+          {years(o.term)}
+          {o.basis === "custom" && <span className="sim-yours"> · your deal</span>}
           {o.basis === "deserved" && <span title="No likely price for him: this is what his play deserves"> · deserved</span>}
         </span>
-      </div>
-      <button type="button" data-player={r.player_id} className={`sim-btn${picked ? " on" : ""}`} aria-label={`${verb} ${name}`} onClick={onToggle}>{verb}</button>
+      </button>
+      <button type="button" data-player={r.player_id} className={`sim-btn${picked ? " on" : ""}`} aria-label={`${verb} ${name}`} onClick={() => { setEditing(false); onToggle(); }}>{verb}</button>
+      {editing && (
+        <DealEditor option={o} limits={limits} picked={picked}
+          onSave={(deal) => { setEditing(false); onDeal(deal); }}
+          onCancel={() => { setEditing(false); price.current?.focus(); }} />
+      )}
     </li>
   );
 }
@@ -74,14 +126,14 @@ export function CapSimulator({ outlook, noContract }: { outlook: CapOutlook; noC
   // keyboard focus on the player, or on the heading, instead of losing it.
   const section = useRef<HTMLElement>(null);
   const focusNext = useRef<number | "heading" | null>(null);
-  const picks = params.get("sim");
+  const sim = params.get("sim");
   useEffect(() => {
     const to = focusNext.current;
     focusNext.current = null;
     if (to === null) return;
     const target = section.current?.querySelector<HTMLElement>(to === "heading" ? "h2" : `[data-player="${to}"]`);
     target?.focus({ preventScroll: true });
-  }, [picks]);
+  }, [sim]);
   const model = useApi("model", () => getCached<ModelInfo>("/model"));
   const fas = useApi("sim-free-agents", () =>
     Promise.all((["UFA", "RFA"] as const).map((s) =>
@@ -93,28 +145,42 @@ export function CapSimulator({ outlook, noContract }: { outlook: CapOutlook; noC
 
   const next = outlook.seasons[1];
   if (!fas.data?.length || !canSimulate(outlook, model.data?.season_id)) return null;
-  const { own, market } = buildOptions(fas.data, outlook);
+  const picks = parsePicks(sim);
+  const cap = Number(next.salary_cap_upper);
+  const options = buildOptions(fas.data, outlook);
+  const priced = (o: Option) => withDeal(o, picks.find((k) => k.id === o.row.player_id)?.deal, cap);
+  const own = options.own.map(priced);
+  const market = options.market.map(priced);
   const unpriced = countUnpriced(outlook, own);
-  const ids = parseIds(picks);
-  const isPicked = (o: Option) => ids.includes(o.row.player_id);
+  const isPicked = (o: Option) => picks.some((k) => k.id === o.row.player_id);
   const p = plan(outlook, [...own, ...market].filter(isPicked));
   if (!p) return null;
 
-  const save = (list: number[], focus: number | "heading") => {
+  const save = (list: Pick[], focus: number | "heading") => {
+    if (formatPicks(list) === sim) {
+      // The same deal again: nothing re-renders from the address, so move the focus here.
+      if (focus !== "heading") section.current?.querySelector<HTMLElement>(`[data-player="${focus}"]`)?.focus({ preventScroll: true });
+      return;
+    }
     focusNext.current = focus;
     setParams(
       (prev) => {
         const q = new URLSearchParams(prev);
-        if (list.length) q.set("sim", list.join(","));
+        if (list.length) q.set("sim", formatPicks(list));
         else q.delete("sim");
         return q;
       },
       { replace: true, preventScrollReset: true },
     );
   };
-  const row = (o: Option) => (
-    <PlayerRow key={o.row.player_id} option={o} picked={isPicked(o)} onToggle={() => save(toggleId(ids, o.row.player_id), o.row.player_id)} />
-  );
+  const row = (o: Option) => {
+    const id = o.row.player_id;
+    return (
+      <PlayerRow key={id} option={o} limits={dealLimits(cap, o.own)} picked={isPicked(o)}
+        onToggle={() => save(isPicked(o) ? picks.filter((k) => k.id !== id) : [...picks, { id, deal: null }], id)}
+        onDeal={(deal) => save(setPick(picks, { id, deal }), id)} />
+    );
+  };
   const signed = market.filter(isPicked);
   const found = market.filter((o) => !isPicked(o) && (!position || o.row.position_group === position) && matchesName(o.row, query));
   const year = Math.floor(next.season_id / 10000);
@@ -125,14 +191,14 @@ export function CapSimulator({ outlook, noContract }: { outlook: CapOutlook; noC
         <h2 tabIndex={-1}>Cap simulator: summer {year}</h2>
         <div className="sim-actions">
           {own.some((o) => !isPicked(o)) && (
-            <button type="button" className="btn-link" onClick={() => save([...new Set([...ids, ...own.map((o) => o.row.player_id)])], "heading")}>Re-sign everyone</button>
+            <button type="button" className="btn-link" onClick={() => save([...picks, ...own.filter((o) => !isPicked(o)).map((o) => ({ id: o.row.player_id, deal: null }))], "heading")}>Re-sign everyone</button>
           )}
-          {ids.length > 0 && <button type="button" className="btn-link" onClick={() => save([], "heading")}>Start over</button>}
+          {picks.length > 0 && <button type="button" className="btn-link" onClick={() => save([], "heading")}>Start over</button>}
         </div>
       </div>
       <p className="muted sim-intro">
         Be the general manager for {season(next.season_id)}: re-sign your own players and add free agents, each at the deal he
-        will likely get, and see what is left under the cap.
+        will likely get, and see what is left under the cap. Disagree with the model? Click a price to set your own deal.
       </p>
       <Summary p={p} seasonId={next.season_id} />
       <p className="sim-positions muted small">
@@ -161,7 +227,7 @@ export function CapSimulator({ outlook, noContract }: { outlook: CapOutlook; noC
         </div>
       </div>
       <p className="source">
-        Prices are the model's likely deals: same team for your own players, new team for free agents, and one price for
+        Prices are the model's likely deals unless marked “your deal”: same team for your own players, new team for free agents, and one price for
         both for goalies. A player without a likely price gets the deal he deserves, marked “deserved”. They are estimates,
         and stars are the hardest to guess. A skater's one-year deal at 35 or older includes performance bonuses. Other teams' restricted free agents are left out, because their teams can match an offer.
         {noContract > 0 && (
