@@ -40,6 +40,7 @@ import "./capvalue.css";
 import "./movers.css";
 import "./qa.css";
 import "./unify.css";
+import "./paint.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

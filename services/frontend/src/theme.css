@@ -32,7 +32,7 @@ h2 { letter-spacing: 0.02em; }
 /* Shared surfaces get a hairline top highlight so they read as lit from above. */
 .card { box-shadow: var(--shadow-1); transition: border-color 0.2s; }
 .card:hover { border-color: rgb(127 211 255 / 0.2); }
-.team-hero, .player-hero, .bubble-card { box-shadow: var(--shadow-2), 0 0 60px -24px color-mix(in srgb, var(--team, #7fd3ff) 60%, transparent); }
+.bubble-card { box-shadow: var(--shadow-2), 0 0 60px -24px color-mix(in srgb, var(--team, #7fd3ff) 60%, transparent); }
 
 /* Tables: names in ice-white, accent only on hover, so the eye goes to the numbers. */
 .table a { color: var(--text); }

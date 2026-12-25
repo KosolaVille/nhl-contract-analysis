@@ -1,20 +1,19 @@
-import type { CSSProperties } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { getCached, getJson, useApi, type Contract, type Player, type PlayerNextContract, type PlayerSeason, type PlayerValue, type SeasonRates, type Team, type TradeBoard } from "../api";
 import { NextContractCard } from "../components/NextContractCard";
 import { SeasonChart } from "../components/SeasonChart";
 import { TeamLogo } from "../components/TeamLogo";
-import { CategoryBadge } from "../components/ValueTable";
-import { accentColor } from "../data/teamInfo";
+import { HeroWorth } from "../components/HeroWorth";
+import { accentColor, paintStyle } from "../data/teamInfo";
 import { Empty, PageSkeleton, Status } from "../components/Status";
 import { BreakEvenTable, ValueCard } from "../components/ValueCard";
 import { lastSeason, seasonOn, splitContracts } from "../contracts";
 import { age, money, num, pct, positionName, season, toi } from "../format";
 
-const HERO_LABEL: Record<string, string> = {
-  contract: "Value / season, whole deal",
-  to_date: "Value / season so far",
-  season: "Value at this season's pace",
+const HERO_PERIOD: Record<string, string> = {
+  contract: "Per season over the whole contract",
+  to_date: "Per season over the seasons played so far",
+  season: "This season's own play, at its pace",
 };
 
 export function PlayerPage() {
@@ -44,15 +43,14 @@ export function PlayerPage() {
   const heroValue = picked?.value ?? v?.value ?? null;
   const heroCategory = picked?.category ?? v?.category ?? null;
   // A view without data for this player falls back to the projection, labelled as such.
-  const heroLabel = picked
-    ? HERO_LABEL[viewId]
-    : `Value ${v?.season_id ? season(v.season_id) : "this season"} (projection)`;
+  const heroPeriod = picked ? HERO_PERIOD[viewId] : `${v?.season_id ? season(v.season_id) : "This season"} projection`;
+  const heroLoading = value.loading || contracts.loading;
   const initials = `${p.first_name?.[0] ?? ""}${p.last_name?.[0] ?? ""}`;
 
   return (
     <>
-      <header className="player-hero" style={{ "--team": teamColor } as CSSProperties}>
-        {team?.logo_url && <img className="player-hero-mark" src={team.logo_url} alt="" aria-hidden="true" />}
+      <header className={`paint paint-wide player-hero${heroLoading ? " waiting" : ""}`} style={paintStyle(p.current_team_abbrev)}>
+        {p.current_team_abbrev && <span className="paint-mark" aria-hidden="true">{p.current_team_abbrev}</span>}
         <div className="player-hero-photo">
           {p.headshot_url ? <img className="headshot" src={p.headshot_url} alt="" /> : <span className="headshot headshot-empty" aria-hidden="true">{initials}</span>}
           {team && <TeamLogo abbrev={team.team_abbrev} url={team.logo_url} className="player-hero-badge" />}
@@ -75,15 +73,17 @@ export function PlayerPage() {
             {rumour && <Link className="btn-link" to={`/trade-board?team=${rumour.team}`}>On the trade board</Link>}
           </div>}
         </div>
-        <dl className="hero-stats">
-          <div><dt>Cap hit</dt><dd>{current ? money(current.cap_hit) : "–"}</dd></div>
-          <div><dt>{heroLabel}</dt><dd>{heroValue ? money(heroValue) : "–"}</dd></div>
-          <div>
-            <dt>Rating</dt>
-            <dd>{heroCategory ? <CategoryBadge category={heroCategory} /> : <span className="muted">{v?.status === "goalie" ? "Goalie model soon" : "–"}</span>}</dd>
-          </div>
-          <div><dt>Signed through</dt><dd>{signed ? season(lastSeason(signed)) : "–"}</dd></div>
-        </dl>
+        {!heroLoading && (
+          <HeroWorth
+            key={`${id}:${viewId}`}
+            paid={picked ? Number(picked.cap_hit) : v?.cap_hit ? Number(v.cap_hit) : current ? Number(current.cap_hit) : null}
+            worth={heroValue === null ? null : Number(heroValue)}
+            surplus={picked ? Number(picked.surplus) : v?.surplus ? Number(v.surplus) : null}
+            category={heroCategory}
+            period={heroPeriod}
+            until={signed ? season(lastSeason(signed)) : null}
+          />
+        )}
       </header>
 
       <div className="grid-2">

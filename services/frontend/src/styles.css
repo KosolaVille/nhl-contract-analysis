@@ -211,21 +211,7 @@ button { font: inherit; color: inherit; }
 }
 .bubble-open:hover { filter: brightness(1.2); }
 
-/* Team page hero (the bubble morphs into this) */
-.team-hero {
-  display: flex; gap: 1.25rem; align-items: center; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem; border-radius: 20px;
-  background:
-    linear-gradient(120deg, color-mix(in srgb, var(--team) 35%, transparent), transparent 60%),
-    linear-gradient(180deg, #13294a, #0b1a2e);
-  border: 1px solid color-mix(in srgb, var(--team) 55%, transparent);
-  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.8), 0 0 60px -20px color-mix(in srgb, var(--team) 60%, transparent);
-}
-.team-hero h1 { margin: 0; text-transform: uppercase; }
-.team-hero p { margin: 0.2rem 0 0; }
-.team-hero-logo {
-  width: 88px; height: 88px; flex: none; object-fit: contain; padding: 8px; border-radius: 20px;
-  background: radial-gradient(circle at 35% 30%, #ffffff, #dbe6f3); box-shadow: 0 0 0 2px var(--team), 0 10px 24px rgb(0 0 0 / 0.5);
-}
+/* The bubble on the map morphs into the team page head (paint.css) */
 ::view-transition-group(team-hero) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
 /* Only the card morphs: the old page vanishes at once and the new one fades in, so the
    map and the old bubble never show through the team page. */
@@ -338,7 +324,6 @@ button { font: inherit; color: inherit; }
   .bubble-card { border-radius: 20px 20px 0 0; transform: none; padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
   .bubble-card::after { display: none; }
   .grid-2, .grid-4 { grid-template-columns: 1fr; }
-  .team-hero { flex-direction: column; text-align: center; }
 }
 @keyframes sheet-in { from { transform: translateY(100%); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) {
