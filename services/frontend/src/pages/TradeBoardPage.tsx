@@ -231,8 +231,8 @@ export function TradeBoardPage() {
           <strong>Could also suit</strong> is our own list, not a report. It favours teams in a playoff spot, because playoff teams bought 64 of
           the 74 rentals, and then cap room and a weak position. Teams in the league's top eight at the position, and teams without room for half of his cap hit, are left out. Rentals are not suggested to teams far from the playoffs. How strong a team is at a position is measured by our own
           model, and how much each reason weighs is our judgement, so take the list as a starting point. Cap room is
-          approximate: some contracts, buyouts and salary kept in old trades are missing from our data, and relief for
-          injured or demoted players is not counted.
+          approximate: a player without a contract in our data counts as $0.9M, and buyouts, salary kept in old trades and
+          relief for injured or demoted players are not counted.
         </p>
       </section>
     </>

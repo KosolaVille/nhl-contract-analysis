@@ -778,15 +778,32 @@ TEAM_STRENGTH_SQL = """
      GROUP BY team, pos
 """
 
+# Cap room now. A roster player without a contract on file is assumed to cost 0.9M, as on the
+# team page (EST_CAP_HIT in the frontend's capOutlook.ts).
 TEAM_SPACE_SQL = """
-    SELECT trim(p.current_team_abbrev) AS team,
+    WITH hits AS (
+        SELECT trim(p.current_team_abbrev) AS team, c.player_id, c.cap_hit
+          FROM contracts.contract c
+          JOIN core.player p USING (player_id)
+         WHERE c.status = 'active' AND c.years @> (%(season_id)s / 10000)
+           AND p.current_team_abbrev IS NOT NULL
+    ), roster AS (
+        SELECT trim(team_abbrev) AS team, player_id, last_seen_at,
+               max(last_seen_at) OVER (PARTITION BY team_abbrev) AS latest
+          FROM core.roster_entry
+         WHERE season_id = %(season_id)s
+    ), costs AS (
+        SELECT team, cap_hit FROM hits
+        UNION ALL
+        SELECT team, 900000 FROM roster r
+         WHERE last_seen_at >= latest - interval '1 day'
+           AND NOT EXISTS (SELECT 1 FROM hits h WHERE h.player_id = r.player_id)
+    )
+    SELECT team,
            (SELECT salary_cap_upper FROM core.season WHERE season_id = %(season_id)s)
-             - sum(c.cap_hit) AS space
-      FROM contracts.contract c
-      JOIN core.player p USING (player_id)
-     WHERE c.status = 'active' AND c.years @> (%(season_id)s / 10000)
-       AND p.current_team_abbrev IS NOT NULL
-     GROUP BY 1
+             - sum(cap_hit) AS space
+      FROM costs
+     GROUP BY team
 """
 
 
