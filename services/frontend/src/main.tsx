@@ -5,6 +5,8 @@ import { Layout } from "./components/Layout";
 import { CardsPage } from "./pages/CardsPage";
 import { CapValuePage } from "./pages/CapValuePage";
 import { ComparePage } from "./pages/ComparePage";
+import { GamePage } from "./pages/GamePage";
+import { GamesPage } from "./pages/GamesPage";
 import { Home } from "./pages/Home";
 import { MethodologyPage } from "./pages/MethodologyPage";
 import { NotFound } from "./pages/NotFound";
@@ -31,6 +33,7 @@ import "./values.css";
 import "./cards.css";
 import "./trades.css";
 import "./accuracy.css";
+import "./games.css";
 import "./lineup.css";
 import "./capvalue.css";
 import "./qa.css";
@@ -45,6 +48,8 @@ createRoot(document.getElementById("root")!).render(
           <Route path="players/:id" element={<PlayerPage />} />
           <Route path="teams" element={<TeamsPage />} />
           <Route path="teams/:abbrev" element={<TeamPage />} />
+          <Route path="games" element={<GamesPage />} />
+          <Route path="games/:id" element={<GamePage />} />
           <Route path="cap-value" element={<CapValuePage />} />
           <Route path="free-agents" element={<FreeAgentsPage />} />
           <Route path="trade-board" element={<TradeBoardPage />} />

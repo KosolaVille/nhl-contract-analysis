@@ -8,6 +8,9 @@ REPO=${REPO:-KosolaVille/nhl-contract-analysis}
 STATE_FILE=${STATE_FILE:-/opt/nhl/deployed-sha}
 FAILED_FILE=${FAILED_FILE:-/opt/nhl/failed-sha}
 
+# The morning forecasts share this timer. A failure there must not stop deploys.
+deploy/morning.sh || echo "auto-deploy: the morning job failed, see morning.log" >&2
+
 git fetch --quiet origin main
 HEAD_SHA=$(git rev-parse origin/main)
 [ "$HEAD_SHA" = "$(cat "$STATE_FILE" 2>/dev/null || true)" ] && exit 0

@@ -8,6 +8,7 @@ const STATIC: Record<string, string> = {
   "/cap-value": "Value for the cap",
   "/cards": "Player cards",
   "/compare": "Compare players",
+  "/games": "Games",
   "/trade-board": "Trade board",
   "/trade-simulator": "Trade simulator",
   "/standings": "Standings",
@@ -35,6 +36,8 @@ export function DocumentTitle() {
     } else if (player) {
       set("Player");
       getCached<Player>(`/players/${player.params.id}`).then((p) => set(`${p.first_name} ${p.last_name}`), () => {});
+    } else if (matchPath("/games/:id", pathname)) {
+      set("Game forecast");
     } else {
       set(STATIC[pathname]);
     }

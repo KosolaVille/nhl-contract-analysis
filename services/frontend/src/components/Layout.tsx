@@ -9,6 +9,7 @@ import { ScrollToTop } from "./ScrollToTop";
 
 const NAV: { to: string; label: string; end?: boolean; menuOnly?: boolean; also?: string }[] = [
   { to: "/", label: "Players", end: true },
+  { to: "/games", label: "Games" },
   { to: "/cards", label: "Cards" },
   { to: "/compare", label: "Compare" },
   { to: "/teams", label: "Teams", also: "/cap-value" },
@@ -17,9 +18,9 @@ const NAV: { to: string; label: string; end?: boolean; menuOnly?: boolean; also?
   { to: "/trade-board", label: "Trade board", also: "/trade-simulator" },
   { to: "/trade-simulator", label: "Trade simulator", menuOnly: true }, // linked from the trade board
   { to: "/standings", label: "Standings" },
-  { to: "/methodology", label: "Methodology" },
-  { to: "/accuracy", label: "Accuracy" },
+  { to: "/methodology", label: "Methodology", also: "/accuracy" },
   // In the footer and the phone menu; the desktop bar has no room for a tenth link.
+  { to: "/accuracy", label: "Accuracy", menuOnly: true }, // linked from the methodology
   { to: "/about", label: "About", menuOnly: true },
 ];
 
