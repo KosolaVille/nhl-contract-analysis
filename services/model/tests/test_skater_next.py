@@ -34,12 +34,12 @@ def sheets(lines, progress=1.0, births=None, defence=()):
     )
 
 
-def league(n=160):
+def league(n=160, stars=0):
     """Players whose level lasts; every third a defenceman. Pay follows points and length."""
     rnd = Random(7)
     lines, births, level = {}, {}, {}
     for pid in range(1, n + 1):
-        level[pid] = rnd.uniform(0.1, 1.0)
+        level[pid] = rnd.uniform(0.1, 1.0) if pid > stars else 1.4 + pid / 100
         births[pid] = date(rnd.randint(1990, 2002), rnd.randint(1, 12), 1)
         for sid in SEASONS:
             v = level[pid] * rnd.uniform(0.9, 1.1)
@@ -224,9 +224,9 @@ def test_longest_term():
     assert longest_term(0.12, 0.008, 40, 7) == 1
 
 
-def _setup():
-    """Inputs of the pipeline for the made-up league."""
-    s, level, rnd = league(240)
+def _setup(stars=0):
+    """Inputs of the pipeline for the made-up league; its stars are paid extra."""
+    s, level, rnd = league(240, stars)
     deals = signed_deals(s, level, rnd)
     contracts = [
         {
@@ -234,9 +234,11 @@ def _setup():
             "player_id": d.player_id,
             "signing_date": d.signed,
             "start_season": d.signed.year * 10001 + 1,
-            "length_years": NOW // 10000 - d.signed.year + 1 if d.player_id % 2 else d.term,
-            "cap_hit": d.share * 100e6,
-            "signing_status": "RFA" if d.rfa else "UFA",
+            "length_years": NOW // 10000 - d.signed.year + 1
+            if d.player_id % 2
+            else (max(d.term, 5) if d.player_id <= stars else d.term),
+            "cap_hit": d.share * 100e6 + (6e6 if d.player_id <= stars else 0),
+            "signing_status": "RFA" if d.rfa and d.player_id > stars else "UFA",
             "expiry_status": "UFA",
         }
         for d in deals
@@ -308,6 +310,39 @@ def test_a_signed_extension_does_not_price_itself():
     assert small.extension.cap_hit != large.extension.cap_hit
     assert small.deserved.aav == pytest.approx(large.deserved.aav)
     assert small.likely.aav_by_term == pytest.approx(large.likely.aav_by_term)
+
+
+def test_star_premium_in_the_pipeline(monkeypatch):
+    args, kw, facts = _setup(stars=24)
+    with_star = {n.player_id: n for n in run(*args, facts=facts, **kw).next_contracts}
+    monkeypatch.setattr(sn, "fit_star", lambda *a: None)
+    without = {n.player_id: n for n in run(*args, facts=facts, **kw).next_contracts}
+    paid = {pid for pid, n in with_star.items() if n.deserved.star > 0}
+    assert paid and max(paid) <= 24
+    for pid, n in with_star.items():
+        if pid in paid:
+            assert n.deserved.aav > without[pid].deserved.aav
+            assert n.likely == without[pid].likely
+        elif pid > 24:  # a star may already be at the maximum contract
+            assert n == without[pid]
+
+
+def test_a_deal_after_the_season_is_compared_with_the_same_season(monkeypatch):
+    args, kw, facts = _setup()
+    contracts = [
+        {**c, "signing_date": date(2026, 5, 10), "start_season": 20262027}
+        if c["contract_id"] == 1
+        else c
+        for c in args[1]
+    ]
+    seen = {}
+    monkeypatch.setattr(
+        sn, "fit_star", lambda ds, *a: seen.update({d.contract_id: d.league for d in ds})
+    )
+    run(args[0], contracts, *args[2:], facts=facts, **kw)
+    assert seen[1] == 20262027  # signed in 2025-26, whose totals are in his profile
+    summer = next(c for c in args[1] if c["contract_id"] == 2)
+    assert seen[2] == summer["signing_date"].year * 10001 + 1
 
 
 def test_pipeline_keeps_the_first_version_when_the_second_loses(monkeypatch):

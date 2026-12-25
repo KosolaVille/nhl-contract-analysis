@@ -93,7 +93,7 @@ export function MethodologyPage() {
         position and the whole league have been paid more than a straight price per goal explains, because one lineup spot
         can hold only one player. The premium starts at one and a half standard deviations above both groups, grows from there
         at the rate signed stars were paid, and never goes past the best star in those deals. It is full up to age 32
-        and gone at 34. Everyone below that line keeps exactly the number he would have without it.
+        and gone at 34. Restricted free agents can get it too, because deserved never counts an RFA discount. Everyone below that line keeps exactly the number he would have without it.
       </p>
       <p>
         The average annual value is worked out for every term from one to seven years, the longest a team can re-sign its

@@ -654,7 +654,8 @@ def _second_version(
         if c["contract_id"] not in by_id:
             continue
         s = signing_season(c["signing_date"], c["start_season"])
-        p = skater_next.profile(sheets, c["player_id"], s, season_over(c["signing_date"]))
+        over = season_over(c["signing_date"])
+        p = skater_next.profile(sheets, c["player_id"], s, over)
         if p is None:
             continue
         cap = caps.get(c["start_season"], caps[s])[0]
@@ -663,7 +664,7 @@ def _second_version(
                 contract_id=c["contract_id"],
                 player_id=c["player_id"],
                 signed=c["signing_date"] or date(s // 10000, 7, 1),
-                season=s,
+                league=next_season(s) if over else s,
                 rfa=c["signing_status"] == "RFA",
                 term=c["length_years"],
                 share=float(c["cap_hit"]) / cap,
@@ -707,7 +708,7 @@ def _second_version(
         return worth, skater_next.fit_star(on, ahead, worth, leagues)
 
     first_new, new_cap, minimum = path[0]
-    seasons = {d.season for d in signed} | {first_new}
+    seasons = {d.league for d in signed} | {first_new}
     leagues = {sid: skater_next.league(sheets, ahead, sid) for sid in seasons}
     prices = price(signed)
     fit = skater_next.fit_likely(signed)

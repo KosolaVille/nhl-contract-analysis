@@ -189,7 +189,7 @@ class Signed:
     contract_id: int
     player_id: int
     signed: date
-    season: int  # the season of the signing
+    league: int  # his peers are those seen at the start of this season
     rfa: bool
     term: int
     share: float  # cap hit / cap of the deal's first season
@@ -471,14 +471,14 @@ def fit_star(
     deals: Iterable[Signed], f: Forecast, worth: dict[float, Worth], leagues: dict[int, League]
 ) -> Star | None:
     """What free agents in their prime got above the straight-line price, by standing.
-    leagues: by the season of the signing. RFA deals are left out: the team's rights hold
+    leagues: by Signed.league. RFA deals are left out: the team's rights hold
     their price down."""
     x, y = [], []
     for d in deals:
         p = d.profile
         if d.rfa or d.term < MIN_STAR_TERM or p.age > STAR_FADE[0] or p.defence not in worth:
             continue
-        z = standing(p, fmean(forecast(f, p, STAR_YEARS)), leagues[d.season], worth)
+        z = standing(p, fmean(forecast(f, p, STAR_YEARS)), leagues[d.league], worth)
         if z > STAR_FROM:
             gar = fmean(forecast(f, p, min(d.term, OLD_CBA_TERM)))
             x.append(z)
