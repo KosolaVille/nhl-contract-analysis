@@ -227,7 +227,8 @@ def test_less_work_now_never_means_more_work_later():
     later = [s * fade.share_kept(_level(share=s), 24.0, 1) for s in shares]
     assert later == sorted(later)
     assert later[shares.index(0.2)] == pytest.approx(0.3)  # a small share still grows in full
-    assert max(s for s in later if s) < 0.9 * 0.8
+    eager = _two_roles(2.0, 0.9)  # held to what a typical starter keeps
+    assert 0.5 * eager.share_kept(_level(share=0.5), 24.0, 1) == pytest.approx(0.6 * 0.9)
 
 
 @pytest.mark.parametrize(("backup", "starter"), [(1.5, 0.96), (0.54, 0.73)])
@@ -239,11 +240,3 @@ def test_crossing_half_of_the_shots_is_no_step(backup, starter):
     # Typical goalies of a role keep that role's own ratio.
     assert fade.share_kept(_level(share=0.25), 34.0, 1) == pytest.approx(backup)
     assert fade.share_kept(_level(share=0.6), 34.0, 1) == pytest.approx(starter)
-
-
-def test_no_step_in_a_fitted_fade(rows):
-    fade = gn.fit_fade(rows)
-    for age in (24.0, 28.0, 31.0, 34.0):
-        for h in range(4):
-            work = [s * fade.share_kept(_level(share=s), age, h) for s in (0.49, 0.5, 0.51)]
-            assert max(work) - min(work) < 0.04

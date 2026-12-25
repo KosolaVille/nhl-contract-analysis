@@ -153,3 +153,26 @@ def test_games_count_this_season_and_the_three_before(world):
     )
     row = next(g for g in _run(world).rows if g.contract.player_id == pid)
     assert row.basis.games == want
+
+
+def test_range_width_moves_between_the_roles(world):
+    """Only the misses of the roles differ: a goalie between them gets a range between."""
+    study = world[3]
+    miss = {(role, n): v for role, v in (("starter", 20.0), ("backup", 5.0)) for n in range(1, 6)}
+    now = study.at(TARGET)
+    # The simulated goalies sit at the typical workloads; move those apart to get some between.
+    wide = {k: 0.0 if k[0] == "backup" else 1.0 for k in now.fade.centre}
+    fade = replace(now.fade, centre=wide)
+    before = study.before | {TARGET: replace(now, fade=fade)}
+    rows = _run(world, study=replace(study, before=before, miss=miss)).rows
+    got = [(g.level.share, g.basis.high - g.contract.deserved.aav) for g in rows]
+    assert len({round(w, 1) for w, _ in got}) > 1
+    unit = got[0][1] / (5 + 15 * got[0][0])
+    for share, half in got:
+        assert half == pytest.approx(unit * (5 + 15 * share))
+
+
+def test_the_committed_file_loads():
+    study = gl.load_study()
+    fade = study.before[max(study.before)].fade
+    assert fade.kept.keys() == fade.centre.keys() == fade.usual.keys()
