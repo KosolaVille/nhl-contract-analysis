@@ -163,6 +163,19 @@ A candidate run (`--with ...`) is kept too; filter on `forecast_run.params`. A d
 several runs; use the last one of each day. Leave out runs with `season_progress = 1`: a
 finished season is not a forecast.
 
+## Risers and fallers of the week (Ville 2026-12-25)
+
+`/api/v1/movers` and the site's `/movers` page add up the changes in the whole-contract value
+between consecutive runs of the last seven days (`services/api/src/nhl_api/movers.py`). A step
+counts only when both runs have the same `model_version`, options, `gar_params` and cap and no
+price moved more than 2 %; the drift below that is taken out of the change. A step where nearly
+everyone who moved went the same way is left out too (a later season's cap, corrected old
+statistics, `gar` rebuilt after `value` with new code), and so is a contract whose length was
+corrected. The page says how many steps were left out. The reasons are the changes in the
+projection's components; ice time is the replacement credit plus, for defencemen, the minutes
+(the part of the value that GAR does not explain). Not recognised: a correction to a few players'
+old statistics, which would show as their move.
+
 # Next contract, second version (Ville 2026-12-25)
 
 `skater_next.py` replaces the first version (ten nearest signed deals) for skaters when it
