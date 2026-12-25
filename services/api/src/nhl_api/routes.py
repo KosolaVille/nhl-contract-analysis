@@ -428,7 +428,7 @@ def contract_values(
     category: str | None = Query(None, pattern="^(Bargain|Good value|Fair|Overpay|Dead money)$"),
     signing_status: str | None = Query(None, pattern="^(UFA|RFA|ELC)$"),
     include_elc: bool = False,
-    limit: int = Query(25, ge=1, le=500),
+    limit: int = Query(25, ge=1, le=1000),
     view: str = Query("projection", pattern="^(projection|season|to_date|contract)$"),
 ):
     """Model valuations of approved contracts, by surplus (value - cap hit).
