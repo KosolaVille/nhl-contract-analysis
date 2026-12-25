@@ -12,6 +12,9 @@ Likely: the length first, then the price of a deal of that length.
   which is most of what the first version read as noise. The price of the best players has
   climbed since the cap started to jump in 2025; `year` lets it, up to the newest deal.
 
+- The best players' deals follow the fit more closely than the rest, so the step from the log
+  fit back to dollars, one factor for everybody, read them 3 to 5% too high. From STAR_PRICE
+  up they have their own factor; Likely below it does not move. See _star_smear.
 - Performance bonuses count. A one-year deal at 35 or over often pays the minimum plus
   bonuses, and its cap hit leaves them out: read as they stand, those deals said that stars
   of 40 are nearly free. See BONUS_SHARE.
@@ -77,6 +80,9 @@ MIN_FIT_DEALS = 150  # fewer: the first version is used
 MIN_POSITION_DEALS = 50
 MIN_TRAIN = 80  # walk-forward: deals needed before the first prediction
 TEST_FROM = 20242025
+STAR_PRICE = (0.08, 0.10)  # share of the cap: the stars' own factor starts at, is full from
+MIN_STAR_PRICED = 15  # fewer deals above STAR_PRICE: everybody has the same factor
+STAR_CUT = 0.85  # of the common factor at the least, so that a better player never costs less
 STAR_FROM = 1.5  # standard deviations above both his position and the whole league
 STAR_YEARS = 3  # his standing is his forecast over this many seasons
 STAR_FADE = (32.0, 34.0)  # full premium up to the first age, none from the second
@@ -309,6 +315,7 @@ class LikelyFit:
     price: Ridge
     smear: float  # mean of exp(residual): the average, not the median, of the log fit
     newest: date  # the market is not projected past the newest deal
+    star_smear: float  # the same mean over the deals priced above STAR_PRICE
 
     def years(self, p: Profile, rfa: bool, max_term: int = OLD_CBA_TERM, shift: float = 0.0) -> int:
         t = float(self.length(np.array([_length_row(p, rfa)]))[0]) + shift
@@ -318,7 +325,20 @@ class LikelyFit:
     def share(self, p: Profile, rfa: bool, term: int, floor: float, on: date) -> float:
         row = _price_row(p, rfa, term, min(on, self.newest))
         got = float(np.exp(self.price(np.array([row]))[0]) * self.smear)
+        start, full = STAR_PRICE
+        star = min(max((got - start) / (full - start), 0.0), 1.0)
+        got *= 1 + star * (self.star_smear / self.smear - 1)
         return min(max(got, floor), MAX_CONTRACT_SHARE)
+
+
+def _star_smear(fitted: np.ndarray, actual: np.ndarray, smear: float) -> float:
+    """Mean of actual / fitted over the deals the fit prices as stars'. Picked by the fitted
+    price, not the actual one: the latter would pick those who got more than expected.
+    Never above `smear`: this only takes back what the common factor adds too much."""
+    top = fitted * smear >= STAR_PRICE[1]
+    if top.sum() < MIN_STAR_PRICED:
+        return smear
+    return min(max(float((actual[top] / fitted[top]).mean()), STAR_CUT * smear), smear)
 
 
 def fit_likely(deals: list[Signed]) -> LikelyFit:
@@ -327,8 +347,14 @@ def fit_likely(deals: list[Signed]) -> LikelyFit:
     y = np.log([d.pay for d in deals])
     length = ridge(lx, np.array([min(d.term, OLD_CBA_TERM) for d in deals], float), RIDGE)
     price = ridge(px, y, RIDGE)
+    fitted = np.exp(price(px))
+    smear = float((np.exp(y) / fitted).mean())
     return LikelyFit(
-        length, price, float(np.exp(y - price(px)).mean()), max(d.signed for d in deals)
+        length=length,
+        price=price,
+        smear=smear,
+        newest=max(d.signed for d in deals),
+        star_smear=_star_smear(fitted, np.exp(y), smear),
     )
 
 
