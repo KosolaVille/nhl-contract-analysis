@@ -1,8 +1,9 @@
-import type { CSSProperties } from "react";
+import { useRef, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import type { PlayerValue } from "../api";
 import { explainValue, type ViewId } from "../explain";
-import { factorLabel, money, num, season, signedMoney } from "../format";
+import { categoryClass, factorLabel, money, num, season, signedMoney } from "../format";
+import { useOnSeen } from "../motion";
 import { CategoryBadge } from "./ValueTable";
 
 /** Display only: a common rule of thumb (the model's GOALS_PER_WIN). */
@@ -14,8 +15,11 @@ const NO_VALUE: Record<string, string> = {
   no_contract: "No approved contract for this season yet.",
 };
 
-/** 90 % interval of the model value, with the cap hit marked on the same scale. */
-function IntervalBar({ low, high, value, capHit, of }: { low: number; high: number; value: number; capHit: number; of: string }) {
+/** The model value as a puck, shot at the red line that marks the cap hit: past the line = worth more than
+ * he costs. The shaded ice is the value's 90 % interval. */
+function IntervalBar({ low, high, value, capHit, category, of }: { low: number; high: number; value: number; capHit: number; category: string | null; of: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const phase = useOnSeen(box);
   const lo = Math.min(low, capHit);
   const hi = Math.max(high, capHit);
   const pad = Math.max((hi - lo) * 0.18, 250_000);
@@ -24,13 +28,19 @@ function IntervalBar({ low, high, value, capHit, of }: { low: number; high: numb
   const at = (x: number) => `${((x - min) / (max - min)) * 100}%`;
   const capNearEnd = (capHit - min) / (max - min) > 0.7;
   return (
-    <div className="interval" aria-label={`Value range ${money(low)} to ${money(high)}, cap hit ${money(capHit)}`}>
+    <div ref={box} className={`interval puck-${phase} ${categoryClass(category)}`} role="img" aria-label={`${of} projection: model value ${money(value)}, 90% range ${money(low)} to ${money(high)}, cap hit ${money(capHit)}`}>
       <div className="interval-track" />
+      <div className="interval-over" style={{ left: at(capHit) }} />
       <div className="interval-range" style={{ left: at(low), width: `calc(${at(high)} - ${at(low)})` }} />
-      <div className="interval-value" style={{ left: at(value) }} title={`Model value ${money(value)}`} />
       <div className={`interval-cap${capNearEnd ? " flip" : ""}`} style={{ left: at(capHit) }}>
         <span>Cap hit</span>
       </div>
+      <div className="interval-trail" style={{ width: at(value) }} />
+      <svg className="interval-puck" style={{ left: at(value) }} viewBox="0 0 34 24" width="34" height="24">
+        <title>{`Model value ${money(value)}`}</title>
+        <path d="M2 9v6c0 4 6.7 7 15 7s15-3 15-7V9z" />
+        <ellipse cx="17" cy="9" rx="15" ry="7" />
+      </svg>
       <span className="interval-label" style={{ "--at": at(low) } as CSSProperties}>{money(low)}</span>
       <span className="interval-label end" style={{ "--at": at(high) } as CSSProperties}>{money(high)}</span>
       <span className="interval-caption">90% range of the {of} projection</span>
@@ -142,7 +152,7 @@ export function ValueCard({ v, view }: { v: PlayerValue; view?: ViewId }) {
       <ContractView v={v} active={view === "contract"} />
       <SeasonView v={v} active={view === "season"} />
       <ToDateView v={v} active={view === "to_date"} />
-      <IntervalBar low={Number(v.value_low)} high={Number(v.value_high)} value={Number(v.value)} capHit={Number(v.cap_hit)} of={v.season_id ? season(v.season_id) : "season"} />
+      <IntervalBar key={`${v.contract_id}:${v.value}`} category={v.category} low={Number(v.value_low)} high={Number(v.value_high)} value={Number(v.value)} capHit={Number(v.cap_hit)} of={v.season_id ? season(v.season_id) : "season"} />
       <h3 className="sub">
         What drives it <span className="muted">({goalie ? "goals saved above replacement, by shot danger" : factors.some(([k]) => k === "role") ? "goals above replacement; his minutes count as the goals they are paid like" : "goals above replacement"}, {period})</span>
       </h3>

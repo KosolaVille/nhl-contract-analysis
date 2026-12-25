@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import type { ContractValueRow } from "../api";
 import { categoryClass, money, season } from "../format";
+import { useRowMoves } from "../motion";
 import { ExtensionLine } from "./ExtensionLine";
 import { Avatar, RankCell, TeamCellLink } from "./RowCells";
 import { Empty } from "./Status";
@@ -21,6 +22,7 @@ const VALUE_LABEL: Record<string, [string, string]> = {
 
 export function ValueTable({ rows, start = 1, view = "projection" }: { rows: ContractValueRow[]; start?: number; view?: string }) {
   const [valueLabel, surplusLabel] = VALUE_LABEL[view] ?? VALUE_LABEL.projection;
+  const body = useRowMoves(rows);
   if (rows.length === 0) return <Empty title="No contracts match these filters">Try another position, team or rating.</Empty>;
   return (
     <div className="scroll">
@@ -38,9 +40,9 @@ export function ValueTable({ rows, start = 1, view = "projection" }: { rows: Con
             <th className="hide-sm">Term</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody ref={body}>
           {rows.map((r, i) => (
-            <tr key={r.contract_id}>
+            <tr key={r.contract_id} data-row={r.contract_id}>
               <RankCell rank={start + i} />
               <td className="player-col">
                 <Link to={`/players/${r.player_id}?view=${view}`} className="row-player">
