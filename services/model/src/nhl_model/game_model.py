@@ -26,7 +26,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter, deque
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Container, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import date
 from math import exp, log
@@ -141,12 +141,19 @@ class State:
         fade = 0.5 ** ((day - got[0]).days / GOALIE_HALF_LIFE_DAYS)
         return (got[1] - got[2]) * fade / (got[1] * fade + GOALIE_K)
 
-    def likely_starter(self, abbrev: str, day: date) -> int | None:
-        """The goalie with most of the last ten starts; the other one the day after."""
+    def likely_starter(
+        self, abbrev: str, day: date, among: Container[int] | None = None
+    ) -> int | None:
+        """The goalie with most of the last ten starts; the other one the day after.
+        `among` leaves out goalies who are no longer with the team."""
         t = self.team(abbrev)
         if not t.starters:
             return None
-        order = [g for g, _ in Counter(reversed(t.starters)).most_common()]
+        order = [
+            g for g, _ in Counter(reversed(t.starters)).most_common() if among is None or g in among
+        ]
+        if not order:
+            return None
         yesterday = t.last_day is not None and (day - t.last_day).days == 1
         if yesterday and len(order) > 1 and t.starters[-1] == order[0]:
             return order[1]
@@ -155,8 +162,9 @@ class State:
     def features(
         self, day: date, home: str, away: str,
         skaters: tuple[Iterable[int], Iterable[int]], goalies: tuple[int | None, int | None],
-        quality: Mapping[int, float],
+        quality: Mapping[int, float], b2b: tuple[bool, bool] | None = None,
     ) -> dict[str, float]:  # fmt: skip
+        """`b2b` is given for coming games: the schedule knows of games not yet played."""
         h, a = self.team(home), self.team(away)
         out = {m: (h.off[m] - h.dfn[m]) - (a.off[m] - a.dfn[m]) for m in RATING}
         out["win_pct"] = (h.points + 10) / (h.games + 20) - (a.points + 10) / (a.games + 20)
@@ -166,8 +174,10 @@ class State:
             va - (va if a.lineup_base is None else a.lineup_base)
         )
         out["goalie"] = self.goalie_rate(goalies[0], day) - self.goalie_rate(goalies[1], day)
-        for k, t in (("b2b_home", h), ("b2b_away", a)):
-            out[k] = float(t.last_day is not None and (day - t.last_day).days == 1)
+        for i, (k, t) in enumerate((("b2b_home", h), ("b2b_away", a))):
+            out[k] = float(
+                b2b[i] if b2b else t.last_day is not None and (day - t.last_day).days == 1
+            )
         return out
 
     # ------------------------------------------------------------ after a game

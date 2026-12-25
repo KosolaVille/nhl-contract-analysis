@@ -2,7 +2,8 @@
 nhl-model gar --from-season 20152016 --to-season 20262027  (current season so far included)
 nhl-model backtest
 nhl-model calibrate  (do the 90 % ranges hold; does the market fit price unseen deals)
-nhl-model value --season 20262027 --with aging_curve,trend"""
+nhl-model value --season 20262027 --with aging_curve,trend
+nhl-model game-forecast --season 20262027  (win probabilities of the coming games)"""
 
 from __future__ import annotations
 
@@ -17,7 +18,7 @@ from pathlib import Path
 from nhl_core.config import get_settings
 from nhl_core.db import connect
 
-from nhl_model import goalie_list, goalie_report, rapm
+from nhl_model import game_fit, game_forecast, goalie_list, goalie_report, rapm
 from nhl_model.aging import candidates
 from nhl_model.backtest import (
     compare,
@@ -580,7 +581,18 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="old rule: category from the 50 %% interval (default is position-relative)",
     )
+    gf = sub.add_parser(
+        "game-fit", help="Fit the game model on past seasons from CSV exports (once a year)"
+    )
+    gf.add_argument("--export", type=Path, required=True, help="folder with the .csv.gz files")
+    gf.add_argument("--through", type=int, required=True, help="last season to fit on")
+    gf.add_argument("--save", type=Path, help="write the fitted model to this file")
+    gm = sub.add_parser("game-forecast", help="Win probabilities of the coming week's games")
+    gm.add_argument("--season", type=int, required=True)
     args = parser.parse_args(argv)
+    if args.cmd == "game-fit":
+        print("\n".join(game_fit.run(args.export, args.through, args.save)))
+        return 0
     if getattr(args, "d_price_mult", 1.0) <= 0:
         parser.error("--d-price-mult must be positive")
     if getattr(args, "d_price_mult", 1.0) != 1.0 and getattr(args, "price_by_position", False):
@@ -597,6 +609,8 @@ def main(argv: list[str] | None = None) -> int:
             for season_id in season_range(args.from_season, args.to_season):
                 n = save_features(conn, build_season(conn, season_id))
                 logging.info("features %s: %d players", season_id, n)
+        elif args.cmd == "game-forecast":
+            print(game_forecast.run(conn, args.season))
         elif args.cmd == "gar":
             for season_id in season_range(args.from_season, args.to_season):
                 chosen = {

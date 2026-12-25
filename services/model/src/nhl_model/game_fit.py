@@ -295,10 +295,3 @@ def run(folder: Path, through: int, save: Path | None = None) -> list[str]:
         save.write_text(model.dumps() + "\n", encoding="utf-8")
         lines.append(f"saved {save} ({save.stat().st_size} bytes)")
     return lines
-
-
-if __name__ == "__main__":
-    import sys
-
-    out = Path(sys.argv[3]) if len(sys.argv) > 3 else None
-    print("\n".join(run(Path(sys.argv[1]), int(sys.argv[2]), out)))
