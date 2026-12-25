@@ -118,6 +118,22 @@ Refinements:
   young RFAs for growth the projection cannot see; without the term that premium leaks
   into the RFA coefficient and makes "RFA saving" negative. The run prints both fits.
 
+# Forecast history (Ville 2026-12-25)
+
+`model.contract_value`, `contract_value_view` and `next_contract` hold only the newest run.
+Every `nhl-model value` run therefore also adds a copy of them, never replaced:
+
+- `model.forecast_run`: when, which model version (`git_sha`), the options, the share of the
+  season played, the cap and the price per goal by position.
+- `model.forecast_value`: GAR, value, their 90 % ranges, surplus and category per contract and
+  view. `view = 'projection'` is the forecast of the season's final GAR (with later years in
+  `future_gar`); `season`, `contract` and `to_date` are the site's three views.
+- `model.forecast_next_contract`: deserved and likely contract. Leave out `extended` rows
+  when scoring: the new deal was already known.
+
+A candidate run (`--with ...`) is kept too; filter on `forecast_run.params`. A day can have
+several runs; use the last one of each day.
+
 # 5v5 RAPM (Ville 2026-12-10)
 
     uv run nhl-model rapm --from-season 20152016 --to-season 20262027

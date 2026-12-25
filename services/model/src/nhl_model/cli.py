@@ -68,6 +68,7 @@ from nhl_model.repository import (
     save_backtest,
     save_eval,
     save_features,
+    save_forecast,
     save_gar,
     save_gar_build,
     save_goalie_test,
@@ -808,16 +809,24 @@ def main(argv: list[str] | None = None) -> int:
             # Goalies are listed only while the goalie projection passes its backtest.
             gn = _goalie_next(conn, args.season, caps, progress) if shown else None
             _report_next_contracts(conn, args.season, r, gn)
-            _run_eval(
-                conn,
-                args.season,
-                {
-                    "d_price_mult": args.d_price_mult,
-                    "logics": sorted(logics),
-                    "price_by_position": args.price_by_position,
-                    "gar_params": load_gar_params(conn),
-                },
+            params = {
+                "d_price_mult": args.d_price_mult,
+                "logics": sorted(logics),
+                "price_by_position": args.price_by_position,
+                "gar_params": load_gar_params(conn),
+            }
+            if args.price_by_position:
+                prices = {pos: m.price_pct for pos, m in r.market_by_position.items()}
+            else:
+                shared = r.market.price_pct
+                prices = {"F": shared, "D": shared * args.d_price_mult}
+            if shown:
+                prices["G"] = shown.market.price_pct
+            run_id, n_kept, n_next = save_forecast(
+                conn, args.season, params, _git_sha(), progress, cap, prices
             )
+            print(f"forecast history: run {run_id}, {n_kept} contracts, {n_next} next contracts")
+            _run_eval(conn, args.season, params)
             mults = [float(x) for x in args.compare_d_price.split(",") if x.strip()]
             if mults:
                 _compare_d_price(conn, args, caps, logics, progress, mults)

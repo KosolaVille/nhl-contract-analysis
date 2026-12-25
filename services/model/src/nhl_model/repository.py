@@ -913,6 +913,68 @@ def save_next_contracts(
     return len(rows)
 
 
+# ---------------------------------------------------------------- forecast history (2026-12-25)
+
+
+def save_forecast(
+    conn: psycopg.Connection,
+    season_id: int,
+    params: dict,
+    git_sha: str | None = None,
+    progress: float | None = None,
+    cap: float | None = None,
+    price_pct: dict[str, float] | None = None,
+) -> tuple[int, int, int]:
+    """Copy the season's saved values and next-contract predictions into the forecast
+    history, all or nothing. Call after save_values and save_next_contracts: it reads what
+    they saved, so the history is what the site showed. Returns (run_id, contracts, next
+    contracts)."""
+    with conn.transaction():
+        run_id = conn.execute(
+            """INSERT INTO model.forecast_run (season_id, git_sha, params, season_progress, cap,
+                                               price_pct)
+               VALUES (%s, %s, %s, %s, %s, %s) RETURNING run_id""",
+            (season_id, git_sha, Jsonb(params), progress, cap, Jsonb(price_pct or {})),
+        ).fetchone()["run_id"]
+        n = conn.execute(
+            """INSERT INTO model.forecast_value
+                   (run_id, contract_id, view, player_id, cap_hit, gar, gar_low, gar_high,
+                    value, value_low, value_high, surplus, category, realized_gar, gar_full,
+                    future_gar)
+               SELECT %s, v.contract_id, 'projection', v.player_id, v.cap_hit, v.projected_gar,
+                      v.gar_low, v.gar_high, v.value, v.value_low, v.value_high, v.surplus,
+                      v.category, v.realized_gar, v.gar_full, b.future_gar
+                 FROM model.contract_value v
+                 LEFT JOIN (
+                       SELECT contract_id, jsonb_object_agg(year_season, expected_gar) AS future_gar
+                         FROM model.contract_breakeven
+                        WHERE season_id = %s AND year_season > season_id
+                        GROUP BY contract_id) b USING (contract_id)
+                WHERE v.season_id = %s""",
+            (run_id, season_id, season_id),
+        ).rowcount
+        conn.execute(
+            """INSERT INTO model.forecast_value
+                   (run_id, contract_id, view, player_id, cap_hit, gar, gar_low, gar_high,
+                    value, value_low, value_high, surplus, category)
+               SELECT %s, contract_id, view, player_id, cap_hit, gar, gar_low, gar_high,
+                      value, value_low, value_high, surplus, category
+                 FROM model.contract_value_view WHERE season_id = %s""",
+            (run_id, season_id),
+        )
+        n_next = conn.execute(
+            """INSERT INTO model.forecast_next_contract
+                   (run_id, player_id, fa_status, deserved_aav, deserved_term, likely_aav,
+                    likely_term, likely_cap_pct, extended)
+               SELECT %s, player_id, fa_status, deserved_aav, deserved_term, likely_aav,
+                      likely_term, likely_cap_pct, extension IS NOT NULL
+                 FROM model.next_contract WHERE season_id = %s""",
+            (run_id, season_id),
+        ).rowcount
+    conn.commit()
+    return run_id, n, n_next
+
+
 # ---------------------------------------------------------------- goalies (2026-12-11)
 
 
