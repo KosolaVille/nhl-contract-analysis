@@ -374,8 +374,7 @@ button { font: inherit; color: inherit; }
 .interval-puck ellipse { fill: #1c2b40; }
 /* The shot: once, when the bar comes on screen (useOnSeen). Paper gets the finished picture. */
 @media screen {
-  .puck-wait .interval-puck { left: 0 !important; }
-  .puck-wait .interval-trail { width: 0 !important; }
+  .puck-wait .interval-puck, .puck-wait .interval-trail { visibility: hidden; }
   .puck-go .interval-puck { animation: puck-slide 0.45s var(--ease-out); }
   .puck-go .interval-trail { animation: puck-trail 0.45s var(--ease-out); }
 }

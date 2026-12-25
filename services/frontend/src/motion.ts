@@ -5,9 +5,10 @@ export const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: r
 
 /**
  * How far each kept row has to travel, in px (old place minus new place), and which rows are new.
- * `limit` keeps a row that comes from far away inside the table, so nothing scrolls while it moves.
+ * `lowest` is the lowest place a row fits in the table: one that comes from further down starts there, so
+ * nothing scrolls while it moves.
  */
-export function rowMoves(prev: ReadonlyMap<string, number>, next: ReadonlyMap<string, number>, limit: number) {
+export function rowMoves(prev: ReadonlyMap<string, number>, next: ReadonlyMap<string, number>, lowest: (id: string) => number) {
   const moved = new Map<string, number>();
   const added: string[] = [];
   let kept = 0;
@@ -18,7 +19,7 @@ export function rowMoves(prev: ReadonlyMap<string, number>, next: ReadonlyMap<st
       continue;
     }
     kept++;
-    const by = Math.min(old, limit) - top;
+    const by = Math.min(old, lowest(id)) - top;
     if (Math.abs(by) >= 1) moved.set(id, by);
   }
   // Nothing in common (another tab, the first load): a different list, not a reordered one.
@@ -35,7 +36,10 @@ export function useRowMoves(rows: unknown): RefObject<HTMLTableSectionElement | 
     const trs = [...(body.current?.querySelectorAll<HTMLTableRowElement>("tr[data-row]") ?? [])];
     // offsetTop is the resting place: neither scrolling nor a move still under way changes it.
     const next = new Map(trs.map((tr) => [tr.dataset.row!, tr.offsetTop]));
-    const { moved, added } = rowMoves(places.current, next, Math.max(0, ...next.values()));
+    const heights = new Map(trs.map((tr) => [tr.dataset.row!, tr.offsetHeight]));
+    const last = trs.at(-1);
+    const bottom = last ? last.offsetTop + last.offsetHeight : 0;
+    const { moved, added } = rowMoves(places.current, next, (id) => bottom - heights.get(id)!);
     places.current = next;
     if (reducedMotion()) return;
     const running: Animation[] = [];

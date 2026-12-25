@@ -28,7 +28,7 @@ function IntervalBar({ low, high, value, capHit, category, of }: { low: number; 
   const at = (x: number) => `${((x - min) / (max - min)) * 100}%`;
   const capNearEnd = (capHit - min) / (max - min) > 0.7;
   return (
-    <div ref={box} className={`interval puck-${phase} ${categoryClass(category)}`} role="img" aria-label={`Model value ${money(value)}, range ${money(low)} to ${money(high)}, cap hit ${money(capHit)}`}>
+    <div ref={box} className={`interval puck-${phase} ${categoryClass(category)}`} role="img" aria-label={`${of} projection: model value ${money(value)}, 90% range ${money(low)} to ${money(high)}, cap hit ${money(capHit)}`}>
       <div className="interval-track" />
       <div className="interval-over" style={{ left: at(capHit) }} />
       <div className="interval-range" style={{ left: at(low), width: `calc(${at(high)} - ${at(low)})` }} />
