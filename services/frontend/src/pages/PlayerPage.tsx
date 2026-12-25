@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { getCached, getJson, useApi, type Contract, type Player, type PlayerNextContract, type PlayerSeason, type PlayerValue, type SeasonRates, type Team } from "../api";
+import { getCached, getJson, useApi, type Contract, type Player, type PlayerNextContract, type PlayerSeason, type PlayerValue, type SeasonRates, type Team, type TradeBoard } from "../api";
 import { NextContractCard } from "../components/NextContractCard";
 import { SeasonChart } from "../components/SeasonChart";
 import { TeamLogo } from "../components/TeamLogo";
@@ -27,6 +27,9 @@ export function PlayerPage() {
   const teams = useApi("teams", () => getCached<Team[]>("/teams"));
   const seasons = useApi(`s:${id}`, () => getJson<PlayerSeason[]>(`/players/${id}/seasons`));
   const next = useApi(`n:${id}`, () => getJson<PlayerNextContract | null>(`/players/${id}/next-contract`));
+
+  const board = useApi("trade-board", () => getCached<TradeBoard>("/trade-board"));
+  const rumour = board.data?.players.find((r) => r.player_id === Number(id));
 
   if (!player.data) return <PageSkeleton loading={player.loading} error={player.error} />;
   const p = player.data;
@@ -69,6 +72,7 @@ export function PlayerPage() {
           {p.current_team_abbrev && <div className="player-actions">
             <Link className="btn-link" to={`/cards?at=${p.player_id}${p.current_team_abbrev ? `&team=${p.current_team_abbrev}` : ""}`}>View card</Link>
             <Link className="btn-link" to={`/compare?ids=${p.player_id}`}>Compare</Link>
+            {rumour && <Link className="btn-link" to={`/trade-board?team=${rumour.team}`}>On the trade board</Link>}
           </div>}
         </div>
         <dl className="hero-stats">

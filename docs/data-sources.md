@@ -30,6 +30,17 @@ Contract data is not in the NHL API. Commercial cap sites are not scraped.
 Records come in through the contract data service (`services/contracts`), each with a
 `contracts.source` row (URL, publisher, retrieval time, content hash) and an approver.
 
+## Trade reports (trade board)
+
+`services/api/src/nhl_api/trade_board.json` holds what the press reports about players who may be
+traded before the deadline: the team's stance, linked teams, a reported price, clauses, the date
+and links to the articles. Written by hand (or by an agent) from public news pages in our own
+words, updated about once a week with a PR. Cap sites are not used. They are rumours, so nothing
+goes into `contracts.contract`; a player who changes team or signs an extension leaves the board
+by himself. The trade chance is computed in `trade_board.py`; its base rates come from
+`services/api/tests/trade_board_history.csv`, four earlier boards (Daily Faceoff 2023-01-03 and
+2025-01-07, TSN 2023-12-08, The Fourth Period 2026-01-19) checked against the season's trades.
+
 ## Historical backfill
 
 `nhl-ingest backfill` loads four season reports from the NHL stats REST API

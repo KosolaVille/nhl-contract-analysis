@@ -13,6 +13,7 @@ const NAV = [
   { to: "/compare", label: "Compare" },
   { to: "/teams", label: "Teams" },
   { to: "/free-agents", label: "Free agents" },
+  { to: "/trade-board", label: "Trade board" },
   { to: "/standings", label: "Standings" },
   { to: "/methodology", label: "Methodology" },
   { to: "/about", label: "About" },

@@ -12,6 +12,7 @@ import { AboutPage } from "./pages/AboutPage";
 import { PlayerPage } from "./pages/PlayerPage";
 import { StandingsPage } from "./pages/StandingsPage";
 import { FreeAgentsPage } from "./pages/FreeAgentsPage";
+import { TradeBoardPage } from "./pages/TradeBoardPage";
 import { TeamPage } from "./pages/TeamPage";
 import { TeamsPage } from "./pages/TeamsPage";
 import "@fontsource/inter/400.css";
@@ -25,6 +26,7 @@ import "./polish.css";
 import "./theme.css";
 import "./values.css";
 import "./cards.css";
+import "./trades.css";
 import "./qa.css";
 
 createRoot(document.getElementById("root")!).render(
@@ -37,6 +39,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="teams" element={<TeamsPage />} />
           <Route path="teams/:abbrev" element={<TeamPage />} />
           <Route path="free-agents" element={<FreeAgentsPage />} />
+          <Route path="trade-board" element={<TradeBoardPage />} />
           <Route path="standings" element={<StandingsPage />} />
           <Route path="compare" element={<ComparePage />} />
           <Route path="cards" element={<CardsPage />} />

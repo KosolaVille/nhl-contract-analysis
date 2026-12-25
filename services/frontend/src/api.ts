@@ -337,6 +337,43 @@ export interface PlayerNextContract extends NextContractRow {
   goalie_basis: GoalieBasis | null;
 }
 
+/** A player named in trade reports (rumours), with our own numbers on him. */
+interface TradeBoardRow extends PlayerSummary {
+  team: string; // his team when the report was written
+  stance: "shopping" | "listening" | "mentioned" | "resisting";
+  linked: string[];
+  note: string;
+  asking_price: string | null;
+  clause: string | null;
+  as_of: string;
+  sources: { publisher: string; url: string }[];
+  games_played: number | null;
+  points: number | null;
+  save_pct: string | null;
+  cap_hit: string | null;
+  end_season: number | null;
+  expiry_status: string | null;
+  extension: Extension | null;
+  value: string | null;
+  surplus: string | null;
+  category: Category | null;
+}
+export interface TradeCandidate extends TradeBoardRow {
+  pending_ufa: boolean;
+  playoff_share: number;
+  likelihood: number; // %, traded by the deadline
+}
+export interface SettledCandidate extends TradeBoardRow {
+  outcome: "traded" | "extended";
+}
+export interface TradeBoard {
+  season_id: number;
+  deadline: string;
+  updated: string;
+  players: TradeCandidate[];
+  settled: SettledCandidate[];
+}
+
 /** Regular-season NHL totals: skaters fill the skater fields, goalies the goalie fields. */
 export interface CardStats {
   games_played: number | null;
