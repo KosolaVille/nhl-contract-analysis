@@ -114,10 +114,19 @@ export function MethodologyPage() {
         <em>Same team</em> and <em>new team</em> split the likely deal in two. For a UFA the difference comes from comparing
         signed deals of similar players of the same length: those who stayed took a few percent less a year and signed for
         longer. A new team can offer six years at most. The difference is an average, and knowing the team does not make the
-        likely number itself more accurate, so one player's discount can be much bigger or nothing at all. An RFA almost
-        always signs with his own team, so for him that is the likely deal. The <em>offer sheet</em> number is a rough guess:
-        it has to beat what his own team is willing to match, so it is set 30% above the likely deal of the same length (never above the maximum contract), from the very few signed
+        likely number itself more accurate, so one player's discount can be much bigger or nothing at all. A
+        team that cannot agree with an RFA usually trades him while his rights are worth something: about a quarter of RFA
+        deals were signed with a team that had just traded for him, for about the same money, so the likely deal holds
+        there too. The <em>offer sheet</em> number is a rough guess:
+        it has to beat what his own team is willing to match, so it is set 40% above the likely deal of the same length (never above the maximum contract), from the very few signed
         in recent years. It is shown only for players likely to get at least 4% of the cap.
+      </p>
+      <p>
+        <em>Reported talks</em>. Signed deals cannot know that a star has already said no to an offer. When the press reports
+        what a player has turned down, his likely deal is the model's guess with everything below that offer ruled out, and
+        everything above his own ask or the maximum contract. If both sides have named the same length, that length is
+        used. The rule is the same for everyone, the sources are on the player page, and the reports are rumours, not
+        contracts. They never touch the deserved number or the model's test.
       </p>
       <p>
         The likely number is tested the way it is used: every deal signed since the summer of 2024 is predicted only from

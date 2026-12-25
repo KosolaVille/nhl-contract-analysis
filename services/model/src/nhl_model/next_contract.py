@@ -30,6 +30,7 @@ from math import sqrt
 from statistics import fmean, pstdev
 
 from nhl_model.aging import Curve, age_change
+from nhl_model.talks import Talks
 from nhl_model.valuation import MAX_CONTRACT_SHARE, Market, dollars
 
 # CBA from 2026-09-16: 7 years with the player's own team, 6 with a new one (was 8 and 7).
@@ -220,6 +221,9 @@ class Likely:
     high: float | None = None
     stay: Offer | None = None  # with the team he is on
     new: Offer | None = None  # with another team; an offer sheet for an RFA
+    # What the press has reported of his talks, and what the model alone said (talks.py).
+    talks: Talks | None = None
+    model: Offer | None = None
 
 
 def likely_term(neighbours: list[Neighbour]) -> int:

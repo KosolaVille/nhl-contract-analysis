@@ -5,10 +5,12 @@ from datetime import date
 from random import Random
 
 import pytest
+from nhl_model import pipeline
 from nhl_model import skater_next as sn
 from nhl_model.gar import COMPONENTS, GarRow
 from nhl_model.next_contract import MAX_TERM, longest_term
 from nhl_model.pipeline import run
+from nhl_model.talks import Talks
 
 SEASONS = [y * 10001 + 1 for y in range(2017, 2027)]
 NOW = 20262027
@@ -350,6 +352,27 @@ def test_pipeline_uses_the_second_version_when_it_wins():
     ufa = next(x for x in new.next_contracts if x.status == "UFA")
     assert ufa.likely.stay.aav >= 0.9e6 and 1 <= ufa.likely.new.term <= 6
     assert all(x.likely.stay is None and x.likely.new is None for x in old.next_contracts)
+
+
+def test_reported_talks_move_only_his_likely_deal(monkeypatch):
+    plain, _ = _run()
+    free = [n for n in plain.next_contracts if n.status == "UFA" and n.extension is None]
+    n = free[0]
+    refused = n.likely.aav * 1.1
+    said = Talks(refused, None, 6, date(2026, 12, 1), [])
+    monkeypatch.setattr(pipeline, "load_talks", lambda season: {n.player_id: said})
+    new, _ = _run()
+    assert new.next_walk == plain.next_walk  # the test knows nothing of rumours
+    for a, b in zip(plain.next_contracts, new.next_contracts, strict=True):
+        if a.player_id != n.player_id:
+            assert a == b
+            continue
+        assert a.deserved == b.deserved
+        lk = b.likely
+        assert lk.term == lk.stay.term == lk.new.term == 6
+        assert refused < lk.low < lk.aav < lk.high
+        assert min(lk.stay.aav, lk.new.aav, *lk.aav_by_term.values()) > refused
+        assert (lk.model.aav, lk.model.term) == (a.likely.aav, a.likely.term)
 
 
 def test_a_signed_extension_does_not_price_itself():

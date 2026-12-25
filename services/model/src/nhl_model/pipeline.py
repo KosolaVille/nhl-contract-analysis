@@ -66,6 +66,7 @@ from nhl_model.skater_next import (
     WalkForward,
     season_over,
 )
+from nhl_model.talks import Talks, load_talks, within
 from nhl_model.valuation import (
     MAX_CONTRACT_SHARE,
     OLD_NOW_AGE,
@@ -710,6 +711,7 @@ def _second_version(
         return worth, skater_next.fit_star(on, ahead, worth, leagues)
 
     first_new, new_cap, minimum = path[0]
+    reported = load_talks(first_new)
     seasons = {d.league for d in signed} | {first_new}
     leagues = {sid: skater_next.league(sheets, ahead, sid) for sid in seasons}
     prices = price(signed)
@@ -732,10 +734,14 @@ def _second_version(
         }
         term = own.years(p, rfa, len(path))
         aav = shares[term] * new_cap
+        # A signed deal is compared with what the model said, not with the rumours.
+        talks = None if n.extension else reported.get(n.player_id)
         limits = (minimum, MAX_CONTRACT_SHARE * new_cap)
         stay, new = (
             Offer(o.aav * new_cap, o.term) if o else None
-            for o in skater_next.by_team(own, side, p, rfa, minimum / new_cap, own.newest)
+            for o in skater_next.by_team(
+                own, side, p, rfa, minimum / new_cap, own.newest, talks.years if talks else None
+            )
         )
         lk = Likely(
             cap_pct=shares[term],
@@ -748,6 +754,8 @@ def _second_version(
             stay=stay,
             new=new,
         )
+        if talks:
+            lk = _with_talks(lk, talks, new_cap)
         d = n.deserved
         if p.defence in worth:
             extra = 0.0
@@ -758,6 +766,31 @@ def _second_version(
             d = skater_next.deserved(p, ahead, worth[p.defence], path, extra)
         out.append(replace(n, deserved=d, likely=lk))
     return out, walk
+
+
+def _with_talks(lk: Likely, talks: Talks, cap: float) -> Likely:
+    """Every likely price given what the press has reported of his talks."""
+    ceiling = MAX_CONTRACT_SHARE * cap
+    term = min(talks.years, MAX_TERM) if talks.years else lk.term
+    prices = lk.aav_by_term or {lk.term: lk.aav}
+    got = {t: within(aav, talks, ceiling) for t, aav in prices.items()}
+
+    def offer(o: Offer | None) -> Offer | None:
+        return Offer(within(o.aav, talks, ceiling).mean, o.term) if o else None
+
+    return replace(
+        lk,
+        cap_pct=got[term].mean / cap,
+        aav=got[term].mean,
+        term=term,
+        aav_by_term={t: r.mean for t, r in got.items()},
+        low=got[term].low,
+        high=got[term].high,
+        stay=offer(lk.stay),
+        new=offer(lk.new),
+        talks=talks,
+        model=Offer(lk.aav, lk.term),
+    )
 
 
 @dataclass(frozen=True)

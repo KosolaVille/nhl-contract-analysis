@@ -578,6 +578,7 @@ NEXT_COLS = """
     c.cap_hit AS current_cap_hit, n.deserved_aav, n.deserved_term, n.likely_aav,
     n.likely_term, n.likely_cap_pct, n.likely_low, n.likely_high,
     n.likely_stay_aav, n.likely_stay_term, n.likely_new_aav, n.likely_new_term,
+    n.likely_reported,
     n.extension IS NOT NULL AS extended,
     (n.goalie_basis ->> 'games')::int AS nhl_games
 """

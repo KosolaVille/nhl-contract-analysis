@@ -21,7 +21,7 @@ from nhl_model.features import (
 from nhl_model.gar import COMPONENTS, GarRow, SituationRow, SkaterSeason
 from nhl_model.goalie_list import GoalieList
 from nhl_model.goalies import DANGERS, GoalieSeason, GoalieTest
-from nhl_model.next_contract import SHOWN, LooTest, NextContract, Offer
+from nhl_model.next_contract import SHOWN, Likely, LooTest, NextContract, Offer
 from nhl_model.rapm import EventIn, GameIn, ShiftIn, ShotIn
 from nhl_model.skater_next import Line, SkaterFacts, WalkForward
 from nhl_model.valuation import Z90, Market, Projection, ToDate, Valuation, WholeContract
@@ -810,6 +810,23 @@ def _offer(o: Offer | None) -> tuple[int | None, int | None]:
     return (round(o.aav), o.term) if o else (None, None)
 
 
+def _reported(lk: Likely | None) -> Jsonb | None:
+    if lk is None or lk.talks is None or lk.model is None:
+        return None
+    t = lk.talks
+    return Jsonb(
+        {
+            "refused": round(t.refused),
+            "asked": round(t.asked) if t.asked else None,
+            "years": t.years,
+            "as_of": t.as_of.isoformat(),
+            "sources": t.sources,
+            "model_aav": round(lk.model.aav),
+            "model_term": lk.model.term,
+        }
+    )
+
+
 def save_next_contracts(
     conn: psycopg.Connection,
     season_id: int,
@@ -842,9 +859,9 @@ def save_next_contracts(
                     likely_aav, likely_term, likely_cap_pct, comparables, n_comparables,
                     extension, goalie_basis, likely_by_term, likely_low, likely_high,
                     deserved_star, likely_stay_aav, likely_stay_term, likely_new_aav,
-                    likely_new_term)
+                    likely_new_term, likely_reported)
                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s,
-                       %s, %s, %s, %s, %s, %s, %s, %s)""",
+                       %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
             [
                 (
                     n.player_id,
@@ -932,6 +949,7 @@ def save_next_contracts(
                     round(n.deserved.star),
                     *_offer(n.likely and n.likely.stay),
                     *_offer(n.likely and n.likely.new),
+                    _reported(n.likely),
                 )
                 for n in rows
             ],
@@ -1068,12 +1086,13 @@ def save_forecast(
                     deserved_term, deserved_by_term, deserved_years, likely_aav, likely_term,
                     likely_cap_pct, goalie_basis, extended, likely_by_term, likely_low,
                     likely_high, deserved_star, likely_stay_aav, likely_stay_term,
-                    likely_new_aav, likely_new_term)
+                    likely_new_aav, likely_new_term, likely_reported)
                SELECT %s, player_id, contract_id, position_group, fa_status, deserved_aav,
                       deserved_term, deserved_by_term, deserved_years, likely_aav, likely_term,
                       likely_cap_pct, goalie_basis, extension IS NOT NULL, likely_by_term,
                       likely_low, likely_high, deserved_star, likely_stay_aav,
-                      likely_stay_term, likely_new_aav, likely_new_term
+                      likely_stay_term, likely_new_aav, likely_new_term,
+                      likely_reported
                  FROM model.next_contract WHERE season_id = %s""",
             (run_id, season_id),
         ).rowcount

@@ -13,8 +13,11 @@ Likely: the length first, then the price of a deal of that length.
   climbed since the cap started to jump in 2025; `year` lets it, up to the newest deal.
 
 Same team or a new one (Ville, 2026-12-25): the same fit plus one 0/1 for "signed with his
-own team", from which a UFA's two prices are moved off Likely. See fit_team. An RFA can only
-move on an offer sheet, which is priced apart: see OFFER_FACTOR.
+own team", from which a UFA's two prices are moved off Likely. See fit_team. An RFA moves by a
+trade or on an offer sheet. About a quarter of RFA deals (60 of 240, December 2026) were signed
+with a team that had traded for him since the last season began, for about the same money (4%
+more at the same length, standard error 3%), so a trade needs no number of its own. The offer
+sheet is priced apart: see OFFER_FACTOR.
 
 Deserved: what his play and his job are worth.
 - GAR: his next seasons are forecast directly, one regression per season ahead, on what
@@ -75,11 +78,11 @@ MIN_STAR_TERM = 3  # shorter deals say little: McDavid's two years were a favour
 MIN_STAR_DEALS = 8  # fewer above STAR_FROM: no premium
 MIN_TEAM_DEALS = 30  # UFA deals needed on both sides to compare staying with leaving
 MAX_TERM_NEW_TEAM = 6  # CBA from 2026-09-16; MAX_TERM is for his own team
-# An offer sheet has to be more than his team wants to match. The two since 2019 for players
-# above OFFER_FROM paid 0.95 (Aho) and 1.6 (Carlsson) times Likely at the same length. The
-# three for smaller players paid 2 to 4 times it, which says nothing about a typical one.
-# A judgement on two deals, not a fit.
-OFFER_FACTOR = 1.3
+# An offer sheet has to be more than his team wants to match. The three since 2019 for players
+# above OFFER_FROM paid 0.95 (Aho), 1.6 (Carlsson) and 1.7 (Edvinsson) times Likely at the
+# same length: 1.4 on average. The three for smaller players paid 2 to 4 times it, which says
+# nothing about a typical one. A judgement on three deals, not a fit.
+OFFER_FACTOR = 1.4
 OFFER_FROM = 0.04  # share of the cap; below it no estimate
 # (age, longest deal). Of the 24 deals since 2005 we know of that were signed at 38 or older,
 # one was over two years (Marleau) and one from the age of 40 over one (Whitney). The
@@ -344,9 +347,16 @@ def fit_team(deals: list[Signed]) -> TeamFit | None:
 
 
 def by_team(
-    fit: LikelyFit, team: TeamFit | None, p: Profile, rfa: bool, floor: float, on: date
+    fit: LikelyFit,
+    team: TeamFit | None,
+    p: Profile,
+    rfa: bool,
+    floor: float,
+    on: date,
+    years: int | None = None,
 ) -> tuple[Offer | None, Offer | None]:
-    """(with his own team, with a new team), as shares of the cap; None: no estimate."""
+    """(with his own team, with a new team), as shares of the cap; None: no estimate.
+    years: a UFA's length if it is known."""
     if rfa:
         t = fit.years(p, rfa, MAX_TERM)
         stay = Offer(fit.share(p, rfa, t, floor, on), t)
@@ -360,7 +370,7 @@ def by_team(
 
     def offer(stays: bool, longest: int) -> Offer:
         factor, shift = team.move(stays)
-        t = fit.years(p, rfa, longest, shift)
+        t = min(years, longest) if years else fit.years(p, rfa, longest, shift)
         return Offer(
             min(max(fit.share(p, rfa, t, floor, on) * factor, floor), MAX_CONTRACT_SHARE), t
         )

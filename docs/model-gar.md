@@ -151,7 +151,19 @@ first version is used. Goalies are not affected.
   itself does not use it: knowing the team did not lower the walk-forward error (1.05 against
   1.04 M$, 2026-12-25). Lengths end at 7 and 6 years. Under 30 deals on a side: no estimate.
 - RFA with a new team = offer sheet: Likely at up to 6 years times `OFFER_FACTOR`, a judgement
-  on two offer sheets. Look at it again when new ones are signed.
+  on three offer sheets. Look at it again when new ones are signed. The other way out is a
+  trade: 60 of 240 RFA deals were signed with a team he had joined since the last season
+  began, 4% (standard error 3%) dearer at the same length than the rest, so it has no number.
+- Reported talks (`talks.py`, `reported_talks.json`, `likely_reported`): an offer a player has
+  turned down is a floor and his ask (or the maximum contract) a ceiling; Likely is the mean of
+  the model's lognormal (sd 0.2, from the walk-forward test) between them. The length is used
+  only when both sides have named the same one. Rumours, so never in `contracts.contract`, and
+  never in the walk-forward test. Update the file by pull request when news change; entries of
+  players who have signed do nothing. Only named reports of offers and asks, no projections.
+- Tried for stars and leverage on 2026-12-25 and left out, since none lowered the walk-forward
+  error (1.04 M$): a premium for stars over 31, a jump in RFA prices after the Carlsson offer
+  sheet of July 2026 (removes a bias of 0.4 M$ but not the error, and would lift Snuggerud
+  and Quinn past what is reported), RFAs a year from free agency, a steeper top end.
 - Likely's length: at most two years from 37.5 and one from 39.5 (`OLD_AGE_TERM`).
 - Deserved: GAR forecast directly for each season ahead, priced with ice time (even strength
   above a fringe role, and short-handed) by position. Ice time does not improve the GAR

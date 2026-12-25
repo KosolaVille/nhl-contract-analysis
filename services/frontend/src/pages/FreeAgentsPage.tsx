@@ -2,6 +2,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { getCached, getJson, useApi, type ModelInfo, type NextContractRow } from "../api";
 import { Avatar, RankCell, TeamCellLink } from "../components/RowCells";
 import { Empty, Status } from "../components/Status";
+import { talksText } from "../components/NextContractCard";
 import { money, num, signedMoney } from "../format";
 
 type FaStatus = "UFA" | "RFA";
@@ -117,6 +118,9 @@ export function FreeAgentsPage() {
                         <Avatar url={r.headshot_url} first={r.first_name} last={r.last_name} />
                         <span>{r.first_name} {r.last_name}</span>
                       </Link>
+                      {r.likely_reported && (
+                        <span className="tag few-games" title={talksText(r.likely_reported)}>Reported talks</span>
+                      )}
                       {r.nhl_games !== null && r.nhl_games < FEW_GAMES && (
                         <span className="tag few-games" title="Very little NHL data behind this goalie's numbers">
                           {r.nhl_games} NHL {r.nhl_games === 1 ? "game" : "games"}
@@ -144,7 +148,8 @@ export function FreeAgentsPage() {
               {goalies ? "Skaters: deserved" : "Deserved"} is his projected play and ice time, priced at what signed deals
               pay for them, at the longest term whose last year still earns its keep. Likely is fitted to signed deals: the
               length players of his age, role and production sign for, then the price of a deal that long, at next season's
-              cap. In testing about half of deals landed within 25% of it.{" "}
+              cap. In testing about half of deals landed within 25% of it. Players tagged “Reported talks” have turned
+              down an offer according to the press, and their likely deal is above it.{" "}
             </>
           )}
           {byTeam && status === "UFA" && (
@@ -156,7 +161,9 @@ export function FreeAgentsPage() {
           )}
           {byTeam && status === "RFA" && (
             <>
-              Nearly every RFA signs with his own team, so same team is the likely deal. The offer sheet is a rough guess from
+              A team that cannot agree with an RFA usually trades him while his rights are worth something: about a
+              quarter of RFA deals were signed with a team that had just traded for him, for about the same money. So
+              same team is also the likely deal after a trade. The offer sheet is a rough guess from
               the few signed since 2019, shown for players likely to get at least 4% of the cap.{" "}
             </>
           )}

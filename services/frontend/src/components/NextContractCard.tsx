@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import type { PlayerNextContract } from "../api";
+import type { PlayerNextContract, ReportedTalks } from "../api";
 import { money, num, season } from "../format";
 
 /** "Summer 2027": free agency opens the summer before the new deal's first season. */
@@ -21,6 +21,13 @@ export function gapText(gap: number, status: string): string {
       : `The market is likely to pay him about ${money(gap)} a season less than he is worth.`;
   }
   return `The market is likely to pay him about ${money(-gap)} a season more than he is worth.`;
+}
+
+/** What the press has said of his talks, in one sentence. */
+export function talksText(t: ReportedTalks): string {
+  const ask = t.asked ? ` and to be asking for ${money(t.asked)}` : "";
+  const length = t.years ? ` over ${t.years} years` : "";
+  return `He is reported to have turned down about ${money(t.refused)} a season${ask}${length}.`;
 }
 
 /** Average annual value for each contract length, with the suggested length highlighted. */
@@ -110,6 +117,23 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
         </p>
       )}
 
+      {n.likely_reported && (
+        <p className="next-gap">
+          {talksText(n.likely_reported)} The likely number takes that into account; signed deals alone say{" "}
+          {money(n.likely_reported.model_aav)} × {years(n.likely_reported.model_term)}.{" "}
+          <span className="muted small">
+            Reported by{" "}
+            {n.likely_reported.sources.map((s, i) => (
+              <span key={s.url}>
+                {i > 0 && ", "}
+                <a href={s.url} target="_blank" rel="noreferrer">{s.publisher}</a>
+              </span>
+            ))}
+            , as of {n.likely_reported.as_of}.
+          </span>
+        </p>
+      )}
+
       {gap !== null && (
         <p className={`next-gap ${gap >= 0 ? "pos" : "neg"}`}>
           {gapText(gap, n.fa_status)}
@@ -136,7 +160,12 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
         <>
           <h3 className="next-sub">Likely AAV by term</h3>
           <TermBars terms={n.likely_by_term} best={n.likely_term} label="Likely average annual value for each contract length" />
-          <p className="muted small">Highlighted: the length players like him usually sign for. Longer deals cost more a year.</p>
+          <p className="muted small">
+            {n.likely_reported?.years
+              ? "Highlighted: the length both sides are reported to have in mind."
+              : "Highlighted: the length players like him usually sign for."}{" "}
+            Longer deals cost more a year.
+          </p>
         </>
       )}
 
