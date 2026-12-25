@@ -28,6 +28,49 @@ export interface Team {
 export interface RosterPlayer extends PlayerSummary {
   sweater_number: number | null;
 }
+/** One place in a lineup. `slot` is where he plays here, `position` his listed one. */
+export interface LineupPlayer extends PlayerSummary {
+  slot: "LW" | "C" | "RW" | "LD" | "RD" | "G";
+  sweater_number: number | null;
+  cap_hit: string | null;
+  value: string | null;
+  value_estimated: boolean;
+  category: string | null;
+  toi_sec: number | null;
+}
+export interface LineupUnit {
+  players: LineupPlayer[];
+  games_together: number | null;
+  toi_together_sec: string | null;
+  xgoals_pct: string | null;
+}
+export interface Lineup {
+  forwards: LineupUnit[];
+  defence: LineupUnit[];
+  goalies: LineupPlayer[];
+  skater_value: string;
+  unvalued: number;
+}
+export interface LatestLineup extends Lineup {
+  game: {
+    game_id: number;
+    game_date: string;
+    home_team: string;
+    away_team: string;
+    home_score: number | null;
+    away_score: number | null;
+    last_period_type: string | null;
+  };
+  lines_from: "shifts" | "earlier_games" | "ice_time";
+}
+export interface TeamLineup {
+  team_abbrev: string;
+  season_id: number;
+  latest: LatestLineup | null;
+  best: Lineup | null;
+  missing: LineupPlayer[];
+  best_gain: string | null;
+}
 export interface Standing {
   team_abbrev: string;
   name: string;

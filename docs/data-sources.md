@@ -115,6 +115,20 @@ MoneyPuck's `game_id` lacks the year: the full NHL id is `startYear * 1e6 + game
 `time` is read as seconds from the start of the game. Regular-season shootout attempts
 are dropped. Same terms as above: non-commercial, credit MoneyPuck.
 
+## Lineups
+
+    uv run nhl-ingest boxscores   # also the last step of `nhl-ingest run`
+
+- `/gamecenter/{id}/boxscore` → `core.game_player`: who dressed, ice time, the starting goalie.
+  Each finished regular-season and playoff game once; a game that is not final is refused.
+- Shift charts and play-by-play of each team's latest 10 games go to the game feed tables
+  above. In 2026-27 the NHL's charts are missing or incomplete for about 4 games in 10. The
+  newest two per team are asked for again; the API falls back to the team's earlier charts.
+- MoneyPuck `lines.csv` of the season → `core.moneypuck_line`: time together and xG share.
+
+A failure in any of these does not fail `run`. The lines, the best lineup and the value estimate
+for players without a contract on file are worked out in `services/api/src/nhl_api/lineups.py`.
+
 ## Player card photos
 
     uv run nhl-ingest images            # players not checked in 30 days

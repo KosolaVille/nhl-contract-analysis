@@ -408,3 +408,70 @@ def _copy_shots(conn: psycopg.Connection, shots: list) -> int:
                  s.empty_net, s.home_goals, s.away_goals)
             )  # fmt: skip
     return len(shots)
+
+
+# ------------------------------------------------------------- lineups (2026-12-25)
+def latest_game_season(conn: psycopg.Connection) -> int:
+    row = conn.execute("SELECT max(season_id) AS s FROM core.game").fetchone()
+    if row is None or row["s"] is None:
+        raise RuntimeError("no games yet; run `nhl-ingest run` first")
+    return row["s"]
+
+
+def games_without_players(
+    conn: psycopg.Connection, season_id: int, finished: tuple[str, ...]
+) -> list[int]:
+    """Finished regular-season and playoff games whose players are not loaded, oldest first."""
+    rows = conn.execute(
+        """SELECT g.game_id FROM core.game g
+            WHERE g.season_id = %s AND g.game_type IN (2, 3) AND g.game_state = ANY(%s)
+              AND NOT EXISTS (SELECT 1 FROM core.game_player p WHERE p.game_id = g.game_id)
+            ORDER BY g.game_date, g.game_id""",
+        (season_id, list(finished)),
+    ).fetchall()
+    return [r["game_id"] for r in rows]
+
+
+def replace_game_players(conn: psycopg.Connection, game_id: int, rows: list) -> None:
+    """Replace one game's players. Caller commits."""
+    conn.execute("DELETE FROM core.game_player WHERE game_id = %s", (game_id,))
+    cols = list(asdict(rows[0]))
+    with conn.cursor() as cur:
+        cur.executemany(
+            f"INSERT INTO core.game_player ({', '.join(cols)})"
+            f" VALUES ({', '.join(f'%({c})s' for c in cols)})",
+            [asdict(r) for r in rows],
+        )
+
+
+def games_for_lines(
+    conn: psycopg.Connection, season_id: int, per_team: int, retry: int
+) -> list[dict]:
+    """Each team's latest games with players loaded whose shift chart was never asked for or
+    failed, plus the newest `retry` games whose chart was missing or incomplete."""
+    return conn.execute(
+        """
+        WITH recent AS (
+            SELECT p.game_id, min(p.n) AS n
+              FROM (SELECT t.game_id, row_number() OVER (
+                               PARTITION BY t.team_abbrev ORDER BY g.game_date DESC, g.game_id DESC
+                           ) AS n
+                      FROM (SELECT DISTINCT game_id, team_abbrev FROM core.game_player) t
+                      JOIN core.game g USING (game_id)
+                     WHERE g.season_id = %(season)s) p
+             WHERE p.n <= %(per_team)s
+             GROUP BY p.game_id
+        )
+        SELECT g.game_id, g.game_type, h.nhl_team_id AS home_team_id,
+               a.nhl_team_id AS away_team_id
+          FROM recent r
+          JOIN core.game g USING (game_id)
+          JOIN core.team h ON h.team_abbrev = g.home_team
+          JOIN core.team a ON a.team_abbrev = g.away_team
+          LEFT JOIN core.nhl_game_feed f ON f.game_id = g.game_id
+         WHERE f.game_id IS NULL OR f.status = 'failed'
+            OR (f.status = 'no_shifts' AND r.n <= %(retry)s)
+         ORDER BY g.game_date, g.game_id
+        """,
+        {"season": season_id, "per_team": per_team, "retry": retry},
+    ).fetchall()

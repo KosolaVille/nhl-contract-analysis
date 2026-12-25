@@ -30,6 +30,7 @@ import "./values.css";
 import "./cards.css";
 import "./trades.css";
 import "./accuracy.css";
+import "./lineup.css";
 import "./qa.css";
 import "./unify.css";
 
