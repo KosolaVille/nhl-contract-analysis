@@ -35,7 +35,16 @@ from nhl_model.gar import (
     with_role_replacement,
 )
 from nhl_model.goalies import MIN_FIT_TOI_SEC as GOALIE_MIN_FIT_TOI_SEC
-from nhl_model.goalies import GoalieBySeason, GoalieTest, Shrinkage, project_goalie, season_sd
+from nhl_model.goalies import (
+    GoalieBySeason,
+    GoalieTest,
+    Shrinkage,
+    Workload,
+    fit_workload,
+    project_goalie,
+    recent_toi,
+    season_sd,
+)
 from nhl_model.goalies import backtest as goalie_backtest
 from nhl_model.goalies import fit_shrinkage as fit_goalie_shrinkage
 from nhl_model.goalies import gar_by_season as goalie_gar_rows
@@ -908,6 +917,7 @@ class GoalieRun:
     to_date_view: list[tuple[dict, ToDate, Valuation]]
     contract_view: list[tuple[dict, WholeContract, Valuation]]
     skipped: int  # goalie contracts in force without a MoneyPuck season to project from
+    workload: Workload | None = None  # None: too few seasons to fit it on
 
 
 # The goalie price per goal needs this many UFA/RFA goalie deals; below it, or if the fit
@@ -941,7 +951,9 @@ def run_goalies(
     sh = fit_goalie_shrinkage(complete, test.k_mult)
     a = progress or 0.0
 
-    def projection(player_id: int, season: int) -> Projection | None:
+    work = fit_workload(complete)
+
+    def known(player_id: int, season: int):
         hist = [
             r
             for sid in previous_seasons(season)
@@ -949,8 +961,12 @@ def run_goalies(
             if r.player_id == player_id
         ]
         now = now_rows.get(player_id) if season == target else None
+        return hist, now, a if now else 0.0
+
+    def projection(player_id: int, season: int) -> Projection | None:
+        hist, now, played = known(player_id, season)
         return project_goalie(
-            hist, season, sh, test.sigma, now, a if now else 0.0, work_sd=test.work_sd
+            hist, season, sh, test.sigma, now, played, work_sd=test.work_sd, work=work
         )
 
     mine = [c for c in contracts if c["player_id"] in goalie_ids]
@@ -960,7 +976,8 @@ def run_goalies(
             continue
         s = signing_season(c["signing_date"], c["start_season"])
         p = projection(c["player_id"], s)
-        if s not in caps or p is None or p.toi_sec < GOALIE_MIN_FIT_TOI_SEC:
+        hist, now, played = known(c["player_id"], s)
+        if s not in caps or p is None or recent_toi(hist, s, now, played) < GOALIE_MIN_FIT_TOI_SEC:
             continue
         cap_s, min_s = caps[s]
         samples.append(
@@ -1062,7 +1079,7 @@ def run_goalies(
         contract_view = [(c, w, nv) for (c, w, _), nv in zip(contract_view, cats, strict=True)]
 
     return GoalieRun(
-        test, sh, market, source, valued, season_view, to_date_view, contract_view, skipped
+        test, sh, market, source, valued, season_view, to_date_view, contract_view, skipped, work
     )
 
 

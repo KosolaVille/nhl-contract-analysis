@@ -1,25 +1,20 @@
 from decimal import Decimal
-from math import exp, log, sqrt
+from math import asinh, exp, log, sinh, sqrt
 
 import pytest
 from nhl_api import trade_price as tp
 
 
-def fit(rows, ridge=3.0):
-    """Ridge on standardised inputs, returned in raw units: intercept, then the four slopes."""
-    x = [
-        [t["points_82"], t["toi_min"], float(t["position"] == "D"), float(t["rental"])]
-        for t in rows
-    ]
-    y = [log(t["total"]) for t in rows]
-    n, k = len(rows), 4
+def ridge(x, y, penalty=3.0):
+    """Ridge on standardised inputs, returned in raw units: intercept, then the slopes."""
+    n, k = len(x), len(x[0])
     mean = [sum(r[j] for r in x) / n for j in range(k)]
     sd = [sqrt(sum((r[j] - mean[j]) ** 2 for r in x) / n) for j in range(k)]
     z = [[(r[j] - mean[j]) / sd[j] for j in range(k)] for r in x]
     y0 = sum(y) / n
-    # Gauss-Jordan on (Z'Z + ridge) b = Z'(y - mean).
+    # Gauss-Jordan on (Z'Z + penalty) b = Z'(y - mean).
     m = [
-        [sum(r[i] * r[j] for r in z) + ridge * (i == j) for j in range(k)]
+        [sum(r[i] * r[j] for r in z) + penalty * (i == j) for j in range(k)]
         + [sum(r[i] * (v - y0) for r, v in zip(z, y, strict=True))]
         for i in range(k)
     ]
@@ -30,6 +25,23 @@ def fit(rows, ridge=3.0):
                 m[j] = [a - m[j][i] * b for a, b in zip(m[j], m[i], strict=True)]
     slopes = [m[i][k] / sd[i] for i in range(k)]
     return [y0 - sum(b * v for b, v in zip(slopes, mean, strict=True)), *slopes]
+
+
+def fit(rows):
+    return ridge(
+        [
+            [t["points_82"], t["toi_min"], float(t["position"] == "D"), float(t["rental"])]
+            for t in rows
+        ],
+        [log(t["total"]) for t in rows],
+    )
+
+
+def fit_goalies(rows):
+    return ridge(
+        [[t["games"], t["saves_above"]] for t in rows],
+        [asinh(t["net"] / tp.GOALIE_UNIT) for t in rows],
+    )
 
 
 def predict(b, t):
@@ -59,6 +71,52 @@ def test_each_season_is_estimated_better_than_by_the_average_trade():
             shown += tp.step(mid * tp.LOW) <= tp.step(t["total"]) <= tp.step(mid * tp.HIGH)
     assert 0.55 <= inside / len(trades) <= 0.68
     assert 0.75 <= shown / len(trades) <= 0.85  # "eight in ten" on the page
+
+
+def test_goalie_coefficients_come_from_the_past_trades():
+    trades = tp.past_goalie_trades()
+    assert len(trades) == 27
+    now = [tp.GOALIE_INTERCEPT, tp.GOALIE_GAMES, tp.GOALIE_SAVES]
+    assert fit_goalies(trades) == pytest.approx(now, abs=0.0005)
+
+
+def test_goalies_of_each_year_are_estimated_better_than_by_the_average_trade():
+    trades = tp.past_goalie_trades()
+    miss = flat_miss = inside = 0
+    for year in {t["date"][:4] for t in trades}:
+        train = [t for t in trades if t["date"][:4] != year]
+        b = fit_goalies(train)
+        flat = sum(asinh(t["net"] / tp.GOALIE_UNIT) for t in train) / len(train)
+        for t in (t for t in trades if t["date"][:4] == year):
+            y = asinh(t["net"] / tp.GOALIE_UNIT)
+            guess = b[0] + b[1] * t["games"] + b[2] * t["saves_above"]
+            miss += (y - guess) ** 2
+            flat_miss += (y - flat) ** 2
+            mid = max(tp.GOALIE_FLOOR, tp.GOALIE_UNIT * sinh(guess))
+            inside += abs(tp.step(max(t["net"], 0)) - tp.step(mid)) <= 1
+    assert miss < 0.55 * flat_miss
+    assert inside / len(trades) >= 0.7  # on the right step or the one next to it
+
+
+def test_goalie_estimate_rises_with_games_and_saves_and_never_goes_below_the_floor():
+    starter = tp.goalie_estimate(55, 0)
+    assert starter > 3 * tp.goalie_estimate(25, 0)
+    assert tp.goalie_estimate(55, 6) > starter
+    assert tp.goalie_estimate(0, -20) == tp.GOALIE_FLOOR
+
+
+def test_goalie_blend_counts_games_per_full_season():
+    assert tp.goalie_blend((10, 0.01), None, 0.5) is None
+    assert tp.goalie_blend(None, None, 0.0) is None
+    # 25 of 41 team games now and 50 of 82 last season are the same pace.
+    games, above = tp.goalie_blend((25, 0.010), (50, 0.0), 0.5)
+    assert games == pytest.approx(50)
+    assert above == pytest.approx(1000 * 0.005 * 75 / (75 + tp.GOALIE_PRIOR_GAMES))
+    # Before the season starts last season stands alone.
+    assert tp.goalie_blend(None, (60, 0.0), 0.0)[0] == pytest.approx(60)
+    # The same play gives the same inputs at any point of the season.
+    done = tp.goalie_blend((55, 0.01), (55, 0.01), 1.0)
+    assert tp.goalie_blend(None, (55, 0.01), 0.0) == pytest.approx(done)
 
 
 def test_playoff_pull_counts_the_buyers():

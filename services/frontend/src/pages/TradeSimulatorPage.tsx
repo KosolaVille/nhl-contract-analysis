@@ -239,13 +239,20 @@ export function TradeSimulatorPage() {
       <section className="card prose notes">
         <h2>How to read this</h2>
         <p>
-          <strong>Trade value</strong> is the same price estimate as on the <Link to="/trade-board">trade board</Link>: what
+          <strong>Trade value</strong> of a skater is the same price estimate as on the <Link to="/trade-board">trade board</Link>: what
           teams gave up for similar players in 108 trades near the last four deadlines. It looks at points, ice time, position and whether he
           can leave as a free agent this summer. One estimate can easily be off by half or double, so a gap under one and a half times counts as
-          even. Goalies and players with few games have no estimate. You can set your own value for anyone.
+          even. Players with few games have no estimate. You can set your own value for anyone.
         </p>
         <p>
-          The value does not know a player's age, how long his contract runs or salary his team keeps. A pile of small pieces adds up on paper, but teams
+          <strong>Goalies</strong> are priced from 27 goalie trades since the summer of 2022, by how much they play and how their save percentage
+          compares with the league's. Only the picks and prospects that came back are counted, not the players, and picks the seller added count against it. The
+          trade board does not price goalies. With so few trades behind it, treat a
+          goalie's value as rougher than a skater's.
+        </p>
+        <p>
+          The value does not know a player's age, how long his contract runs or salary his team keeps. We tried contract length and pay, and the
+          estimates did not get closer to what teams really paid. Players under 24 have often brought back more in summer trades than their value here. A pile of small pieces adds up on paper, but teams
           rarely give a star for it. Picks count the same whichever team they come from, and we do not know which picks a team has already traded.
         </p>
         <p>
