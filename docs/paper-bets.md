@@ -8,7 +8,8 @@ placed**, and nothing in the code can place one. Not on the site yet.
 Written down before the first bet, so that they cannot be fitted to the results.
 
 - Three markets: winner (overtime and shootout included), puck line (±1.5) and total goals.
-- Decided once, at 09:00 UTC, from the morning's forecast and the odds of that moment, for the
+- Decided once, at 09:00 UTC (if that call fails, from the day's first one that works before
+  15:00), from the morning's forecast and the odds of that moment, for the
   games before the next 09:00. Never changed afterwards. No odds or forecast that morning = no bets.
 - The line is the one most books offer, from at least three books. The market's chance is the
   middle one of the books, each with its margin removed in proportion.

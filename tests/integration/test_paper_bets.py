@@ -166,6 +166,10 @@ def test_a_failed_call_counts_and_is_tried_once_more(url):
         assert source.calls == 2
         rows = conn.execute("SELECT ok FROM core.odds_fetch").fetchall()
         assert [r["ok"] for r in rows] == [False, False]
+        # A first call that failed does not cost the day its bets.
+        conn.execute("DELETE FROM core.odds_fetch WHERE fetched_at > %s", (MORNING,))
+        assert odds.run_odds(conn, FakeOdds(), MORNING + 5 * MIN)
+        assert paper_bets.run(conn, SEASON, MORNING + 6 * MIN)["markets"] == 3
 
 
 def test_no_bets_on_old_odds_an_old_forecast_or_a_started_game(url):
