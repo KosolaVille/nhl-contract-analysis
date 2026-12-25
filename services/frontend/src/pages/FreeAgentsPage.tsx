@@ -153,6 +153,7 @@ export function FreeAgentsPage() {
           </div>
         )}
         <p className="source">
+          <span className="label-short">Gap is deserved minus likely. Prices by team are on wider screens. </span>
           {position !== "G" && (
             <>
               {goalies ? "Skaters: deserved" : "Deserved"} is his projected play and ice time, priced at what signed deals

@@ -84,7 +84,7 @@ function RangeColumns({ title, rows }: { title: string; rows: RangeTest[] }) {
           <li key={r.tested_season} title={`${season(r.tested_season)}: ${pct(r.within90)} of ${r.n} players`}>
             <span className="acc-col-n">{pct(r.within90, 0)}</span>
             <span className="acc-col" aria-hidden="true"><span style={{ height: `${r.within90 * 100}%` }} /></span>
-            <span className="acc-col-s"><span className="label-full">{season(r.tested_season)}</span><span className="label-short" aria-hidden="true">{season(r.tested_season).slice(2)}</span></span>
+            <span className="acc-col-s"><span className="label-full">{season(r.tested_season)}</span><span className="label-short">{season(r.tested_season).slice(2)}</span></span>
           </li>
         ))}
       </ol>

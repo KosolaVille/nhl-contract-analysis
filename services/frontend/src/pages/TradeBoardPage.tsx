@@ -47,7 +47,7 @@ function Candidate({ p, teams }: { p: TradeCandidate; teams?: Team[] }) {
         <div><dt>Through</dt><dd>{p.end_season ? season(p.end_season) : "–"}</dd></div>
         <div><dt>Season</dt><dd>{stats(p)}</dd></div>
       </dl>
-      <button type="button" className="tb-toggle" aria-expanded={open} aria-controls={details} aria-label={`${p.first_name} ${p.last_name}: teams, price and sources`} onClick={() => setOpen((o) => !o)}>
+      <button type="button" className="tb-toggle" aria-expanded={open} aria-controls={details} aria-label={`${open ? "Hide details" : "Teams, price and sources"}: ${p.first_name} ${p.last_name}`} onClick={() => setOpen((o) => !o)}>
         {open ? "Hide details" : "Teams, price and sources"}
       </button>
       <div className="tb-details" id={details}>
