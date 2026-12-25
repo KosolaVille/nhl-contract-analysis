@@ -984,9 +984,10 @@ def trade_board_list(conn: Conn):
 
 TRADE_ASSETS_SQL = f"""
     SELECT {PLAYER_SUMMARY_COLS}, con.cap_hit, con.end_season, con.has_nmc,
-           coalesce(con.end_season = %(season_id)s AND con.expiry_status = 'UFA', false)
+           coalesce(con.end_season = %(season_id)s AND con.expiry_status = 'UFA'
+                      AND ext.extension IS NULL, false)
              AS pending_ufa,
-           v.value, v.surplus
+           ext.extension IS NOT NULL AS extended, v.value, v.surplus
       FROM core.player p
       LEFT JOIN LATERAL (
         SELECT contract_id, cap_hit, expiry_status, has_nmc,
@@ -997,13 +998,18 @@ TRADE_ASSETS_SQL = f"""
            AND years @> (%(season_id)s / 10000)
          ORDER BY cap_hit DESC LIMIT 1
       ) con ON true
+      {EXTENSION_JOIN}
       LEFT JOIN model.contract_value v
         ON v.contract_id = con.contract_id AND v.season_id = %(model_season)s
      WHERE p.current_team_abbrev IS NOT NULL
        AND (con.contract_id IS NOT NULL OR EXISTS (
              SELECT 1 FROM core.roster_entry r
               WHERE r.player_id = p.player_id AND r.season_id = %(season_id)s
-                AND r.team_abbrev = p.current_team_abbrev))
+                AND r.team_abbrev = p.current_team_abbrev
+                AND r.last_seen_at >= (SELECT max(l.last_seen_at) - interval '1 day'
+                                         FROM core.roster_entry l
+                                        WHERE l.team_abbrev = r.team_abbrev
+                                          AND l.season_id = r.season_id)))
      ORDER BY con.cap_hit DESC NULLS LAST, p.last_name, p.first_name
 """
 

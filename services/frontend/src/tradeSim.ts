@@ -37,7 +37,7 @@ export function parsePieces(param: string | null): Piece[] {
   for (const part of (param ?? "").split(",")) {
     if (out.length === MAX_PIECES) break;
     const pick = /^(20\d\d)\.([1-7])$/.exec(part);
-    const player = /^(\d{7})(?:k(\d+))?(?:w(\d))?$/.exec(part);
+    const player = /^(\d{7})(?:k(\d+))?(?:w([0-8]))?$/.exec(part);
     if (pick) out.push({ kind: "pick", year: Number(pick[1]), round: Number(pick[2]) });
     else if (part === "A" || part === "B" || part === "C") out.push({ kind: "prospect", grade: part });
     else if (player && !seen.has(Number(player[1]))) {
@@ -57,16 +57,15 @@ export function draftYears(seasonId: number): number[] {
 
 export const ordinalRound = (r: number) => `${r}${["st", "nd", "rd"][r - 1] ?? "th"}`;
 
-/** The step of the value scale nearest to these points, by ratio. */
-export function nearestStep(points: number, scale: TradeAssets["scale"]): number {
-  const gap = (p: number) => Math.abs(Math.log(p / Math.max(points, 0.5)));
-  return scale.reduce((best, s, i) => (gap(s.points) < gap(scale[best].points) ? i : best), 0);
+/** The step of the value scale these points fall on. */
+export function stepOf(points: number, scale: TradeAssets["scale"]): number {
+  return scale.findIndex((s) => s.below === null || points < s.below);
 }
 
 /** "about a 1st-round pick"; past the top of the scale no trade in the data goes that far. */
 export function describe(points: number, scale: TradeAssets["scale"]): string {
   const top = scale[scale.length - 1];
-  return points > top.points * 1.25 ? `more than ${top.label}` : `about ${scale[nearestStep(points, scale)].label}`;
+  return points > top.points * 1.25 ? `more than ${top.label}` : `about ${scale[stepOf(points, scale)].label}`;
 }
 
 /** Points of a piece, or null when there is no estimate and the visitor has not set one. */
@@ -120,6 +119,35 @@ export function evaluate(trade: Trade, data: TradeAssets): [Side, Side] {
   return [side(0), side(1)];
 }
 
+/** The trade in the address. An unknown team gets a default, and a player who has changed teams
+ * since the link was made drops out. */
+export function readTrade(from: URLSearchParams, data: TradeAssets, teams: string[]): Trade {
+  const known = (t: string | null) => (t && teams.includes(t) ? t : null);
+  const b0 = known(from.get("b"));
+  const a = known(from.get("a")) ?? ["PIT", "OTT"].find((t) => t !== b0)!;
+  const b = b0 && b0 !== a ? b0 : ["OTT", "PIT"].find((t) => t !== a)!;
+  const club = new Map(data.players.map((p) => [p.player_id, p.current_team_abbrev]));
+  const own = (key: string, team: string) => parsePieces(from.get(key)).filter((p) => p.kind !== "player" || club.get(p.id) === team);
+  return { teams: [a, b], sends: [own("as", a), own("bs", b)] };
+}
+
+export function writeTrade(t: Trade): URLSearchParams {
+  const q = new URLSearchParams({ a: t.teams[0], b: t.teams[1] });
+  (["as", "bs"] as const).forEach((key, i) => {
+    if (t.sends[i].length) q.set(key, formatPieces(t.sends[i]));
+  });
+  return q;
+}
+
+/** A new team starts with nothing to send. */
+export function changeTeam(t: Trade, i: 0 | 1, team: string): Trade {
+  const teams: Trade["teams"] = [...t.teams];
+  const sends: Trade["sends"] = [...t.sends];
+  teams[i] = team;
+  sends[i] = [];
+  return { teams, sends };
+}
+
 export type CapState = "fits" | "relief" | "over" | "unknown";
 
 /** Does the trade fit under the cap? "relief": over the cap in our data, but no worse than before. */
@@ -150,5 +178,5 @@ export function verdict(sides: [Side, Side], sends: Trade["sends"]): Verdict {
 /** Contract line of a player: "$5.4M through 2026-27, rental". */
 export function contractText(p: TradePlayer, money: (v: string | null) => string): string {
   if (p.cap_hit === null || p.end_season === null) return "no contract in our data";
-  return `${money(p.cap_hit)} through ${season(p.end_season)}${p.pending_ufa ? ", rental" : ""}`;
+  return `${money(p.cap_hit)} through ${season(p.end_season)}${p.pending_ufa ? ", then a free agent" : p.extended ? ", extension signed" : ""}`;
 }

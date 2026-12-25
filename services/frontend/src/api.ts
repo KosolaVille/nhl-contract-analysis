@@ -382,6 +382,7 @@ export interface TradePlayer extends PlayerSummary {
   cap_hit: string | null;
   end_season: number | null;
   pending_ufa: boolean;
+  extended: boolean;
   has_nmc: boolean;
   value: string | null;
   market: number | null; // on the scale of TradeAssets.picks
@@ -392,7 +393,7 @@ export interface TradeAssets {
   no_contract_cap_hit: number;
   picks: Record<number, number>;
   prospects: Record<"A" | "B" | "C", number>;
-  scale: { label: string; points: number }[];
+  scale: { label: string; points: number; below: number | null }[];
   teams: { team_abbrev: string; space: string | null }[];
   players: TradePlayer[];
 }

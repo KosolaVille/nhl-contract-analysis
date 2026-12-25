@@ -110,11 +110,17 @@ def estimate(points_82: float, toi_min: float, defence: bool, rental: bool) -> f
 
 
 def scale() -> list[dict]:
-    """The LADDER with one number per step (its middle on the log scale), for the simulator."""
+    """The LADDER for the simulator, with one number per step: its middle on the log scale."""
     out, low = [], 2.0
     for top, label in LADDER:
         high = top if top != float("inf") else low * 1.5
-        out.append({"label": label, "points": round((low * high) ** 0.5)})
+        out.append(
+            {
+                "label": label,
+                "points": round((low * high) ** 0.5),
+                "below": top if top != float("inf") else None,
+            }
+        )
         low = high
     return out
 

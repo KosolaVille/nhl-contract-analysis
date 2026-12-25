@@ -580,7 +580,8 @@ class TradeAsset(PlayerSummary):
 
     cap_hit: Decimal | None = None
     end_season: int | None = None
-    pending_ufa: bool = False
+    pending_ufa: bool = False  # False when he has already signed an extension
+    extended: bool = False
     has_nmc: bool = False
     value: Decimal | None = None  # this season's projection
     market: float | None = None  # None: goalie, too few games or no contract on file
@@ -595,6 +596,7 @@ class TradeTeam(BaseModel):
 class TradeScaleStep(BaseModel):
     label: str
     points: int
+    below: int | None  # the step covers totals under this; None for the last one
 
 
 class TradeAssets(BaseModel):

@@ -6,12 +6,11 @@ import { Status } from "../components/Status";
 import { TeamLogo } from "../components/TeamLogo";
 import { money, signedMoneyShort } from "../format";
 import {
-  capState, contractText, describe, draftYears, evaluate, formatPieces, nearestStep, ordinalRound, parsePieces, pointsOf,
-  PROSPECT_LABEL, RETAIN, verdict, type Piece, type Prospect, type Side, type Trade, type Verdict,
+  capState, changeTeam, contractText, describe, draftYears, evaluate, formatPieces, stepOf, ordinalRound, parsePieces, pointsOf,
+  PROSPECT_LABEL, readTrade, RETAIN, verdict, writeTrade, type Piece, type Prospect, type Side, type Trade, type Verdict,
 } from "../tradeSim";
 
 type Index = 0 | 1;
-const KEYS = [["a", "as"], ["b", "bs"]] as const;
 const million = (v: number) => money(Math.round(v / 100_000) * 100_000);
 
 function pieceName(p: Piece, players: Map<number, TradePlayer>): string {
@@ -33,7 +32,7 @@ function PieceRow({ piece, data, players, onChange, onRemove }: {
       <div className="sim-who">
         {man ? <Link to={`/players/${man.player_id}`}>{name}</Link> : <strong>{name}</strong>}
         <span className="sim-meta">
-          {man ? `${man.position} · ${contractText(man, money)}` : `Counts as ${data.scale[nearestStep(points ?? 0, data.scale)].label}`}
+          {man ? `${man.position} · ${contractText(man, money)}` : `Counts as ${data.scale[stepOf(points ?? 0, data.scale)].label}`}
         </span>
         {man?.has_nmc && <span className="sim-meta">He has a no-movement clause, so he would have to agree.</span>}
         {man?.dear_contract && <span className="sim-meta ts-warn">His contract costs more than he is worth, so teams could pay less.</span>}
@@ -122,12 +121,12 @@ function verdictText(v: Verdict, names: [string, string], sides: [Side, Side]): 
   if (v.level === "empty") return { title: "Build a trade", text: "Add something from both teams to see who gets more." };
   if (v.level === "unpriced") {
     const who = [...sides[0].unpriced, ...sides[1].unpriced].join(", ");
-    return { title: "One value is missing", text: `We have no trade estimate for ${who}. Choose a trade value to get a verdict.` };
+    return { title: "A trade value is missing", text: `We have no trade estimate for ${who}. Choose one to get a verdict.` };
   }
   if (v.winner === null) return { title: "About even", text: "The two sides are close enough that either team could be happy." };
   const name = names[v.winner];
   return v.level === "leans"
-    ? { title: `${name} get a bit more`, text: "The gap is real but inside what teams have paid before." }
+    ? { title: `${name} get a bit more`, text: "But the estimates are too rough to be sure." }
     : { title: `${name} win this trade`, text: "The other team would probably want more before it says yes." };
 }
 
@@ -143,11 +142,11 @@ function TeamResult({ name, abbrev, side }: { name: string; abbrev: string; side
   return (
     <div className="ts-result">
       <h3>{name}</h3>
-      <p className={`ts-cap ts-${state}`}>{CAP_TEXT[state]}</p>
+      <p className={`ts-cap ts-${state}`} role="status">{CAP_TEXT[state]}</p>
       <dl>
         <div><dt>Cap room now</dt><dd>{side.spaceBefore === null ? "–" : signedMoneyShort(side.spaceBefore).replace("+", "")}</dd></div>
         <div><dt>After the trade</dt><dd>{side.spaceAfter === null ? "–" : signedMoneyShort(side.spaceAfter).replace("+", "")}</dd></div>
-        <div><dt>Play this season</dt><dd title="Change in the model's value of its players">{side.valueKnown ? signedMoneyShort(side.value) : "–"}</dd></div>
+        <div><dt>Player value</dt><dd title="Change in what its players are worth this season, by our model">{side.valueKnown ? signedMoneyShort(side.value) : "–"}</dd></div>
         <div><dt>Players</dt><dd>{side.roster > 0 ? `+${side.roster}` : side.roster < 0 ? `−${-side.roster}` : "Same number"}</dd></div>
       </dl>
       <Link to={`/teams/${abbrev}`} className="small">{name} contracts</Link>
@@ -160,6 +159,7 @@ function TeamResult({ name, abbrev, side }: { name: string; abbrev: string; side
 export function TradeSimulatorPage() {
   const [params, setParams] = useSearchParams();
   const [copied, setCopied] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
   const teams = useApi("teams", () => getCached<Team[]>("/teams"));
   const assets = useApi("trade-assets", () => getCached<TradeAssets>("/trade-assets"));
   const query = params.toString();
@@ -180,27 +180,12 @@ export function TradeSimulatorPage() {
   const data = assets.data;
   const players = new Map(data.players.map((p) => [p.player_id, p]));
   const all = [...teams.data].sort((x, y) => x.name.localeCompare(y.name));
-  const known = (t: string | null) => (all.some((x) => x.team_abbrev === t) ? t : null);
-  const read = (from: URLSearchParams): Trade => {
-    const a = known(from.get("a")) ?? (from.get("b") === "PIT" ? "OTT" : "PIT");
-    const b = [known(from.get("b")), "OTT", "PIT"].find((t) => t && t !== a)!;
-    // A player who has changed teams since the link was made drops out.
-    const own = (i: Index, team: string) =>
-      parsePieces(from.get(KEYS[i][1])).filter((p) => p.kind !== "player" || players.get(p.id)?.current_team_abbrev === team);
-    return { teams: [a, b], sends: [own(0, a), own(1, b)] };
-  };
-  const trade = read(params);
+  const codes = all.map((t) => t.team_abbrev);
+  const trade = readTrade(params, data, codes);
   const [a, b] = trade.teams;
   // From the address, not from this render: two quick changes must not undo each other.
-  const save = (change: (now: Trade) => Trade) => {
-    const next = change(read(new URLSearchParams(window.location.search)));
-    const q = new URLSearchParams();
-    ([0, 1] as const).forEach((i) => {
-      q.set(KEYS[i][0], next.teams[i]);
-      if (next.sends[i].length) q.set(KEYS[i][1], formatPieces(next.sends[i]));
-    });
-    setParams(q, { replace: true, preventScrollReset: true });
-  };
+  const save = (change: (now: Trade) => Trade) =>
+    setParams(writeTrade(change(readTrade(new URLSearchParams(window.location.search), data, codes))), { replace: true, preventScrollReset: true });
   const withSide = <T,>(pair: [T, T], i: Index, value: T): [T, T] => (i === 0 ? [value, pair[1]] : [pair[0], value]);
   const names = trade.teams.map((t) => all.find((x) => x.team_abbrev === t)?.common_name ?? t) as [string, string];
   const sides = evaluate(trade, data);
@@ -217,7 +202,7 @@ export function TradeSimulatorPage() {
       <div className="ts-teams">
         {([0, 1] as const).map((i) => (
           <TeamPanel key={i} i={i} trade={trade} teams={all} data={data} players={players}
-            onTeam={(t) => save((now) => ({ teams: withSide(now.teams, i, t), sends: withSide(now.sends, i, []) }))}
+            onTeam={(t) => save((now) => changeTeam(now, i, t))}
             onPieces={(change) => save((now) => ({ ...now, sends: withSide(now.sends, i, change(now.sends[i])) }))} />
         ))}
       </div>
@@ -225,13 +210,13 @@ export function TradeSimulatorPage() {
       <section className="card ts-verdict">
         <div className="card-head">
           <div aria-live="polite" aria-atomic="true">
-            <h2>{text.title}</h2>
+            <h2 ref={heading} tabIndex={-1}>{text.title}</h2>
             <p className="muted">{text.text}</p>
           </div>
           {(trade.sends[0].length > 0 || trade.sends[1].length > 0) && (
             <div className="sim-actions">
               <button type="button" className="btn-link" onClick={() => navigator.clipboard?.writeText(window.location.href).then(() => setCopied(true), () => {})}>{copied ? "Link copied" : "Copy link"}</button>
-              <button type="button" className="btn-link" onClick={() => save((now) => ({ ...now, sends: [[], []] }))}>Start over</button>
+              <button type="button" className="btn-link" onClick={() => { heading.current?.focus(); save((now) => ({ ...now, sends: [[], []] })); }}>Start over</button>
             </div>
           )}
         </div>
@@ -255,8 +240,8 @@ export function TradeSimulatorPage() {
         <h2>How to read this</h2>
         <p>
           <strong>Trade value</strong> is the same price estimate as on the <Link to="/trade-board">trade board</Link>: what
-          teams gave up for similar players in 108 trades near the last four deadlines. It looks at points, ice time, position and whether the
-          contract ends this season. One estimate can easily be off by half or double, so a gap under one and a half times counts as
+          teams gave up for similar players in 108 trades near the last four deadlines. It looks at points, ice time, position and whether he
+          can leave as a free agent this summer. One estimate can easily be off by half or double, so a gap under one and a half times counts as
           even. Goalies and players with few games have no estimate. You can set your own value for anyone.
         </p>
         <p>
@@ -266,7 +251,7 @@ export function TradeSimulatorPage() {
         <p>
           <strong>Cap room</strong> is this season's room, about {million(data.no_contract_cap_hit)} assumed for each player without a contract in our data. Buyouts, salary kept in earlier trades and
           relief for injured players are not counted. Near the deadline a team can often fit more, because only the rest of the season counts.
-          <strong> Play this season</strong> is the change in the model's full-season value of the players (<Link to="/methodology">how it works</Link>).
+          <strong> Player value</strong> is the change in what the team's players are worth on the ice over a full season, by our model (<Link to="/methodology">how it works</Link>).
         </p>
       </section>
     </>
