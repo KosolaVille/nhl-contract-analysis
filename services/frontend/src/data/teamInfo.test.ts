@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contrast, TEAM_INFO, teamPaint } from "./teamInfo";
+import { accentColor, colorDistance, contrast, gameColors, TEAM_INFO, teamPaint } from "./teamInfo";
 
 describe("teamPaint", () => {
   it.each(Object.keys(TEAM_INFO))("%s: text reads on the team colour", (abbrev) => {
@@ -17,5 +17,24 @@ describe("teamPaint", () => {
 
   it("has a neutral look for a player without a team", () => {
     expect(teamPaint(null)).toEqual({ paint: "#13294a", ink: "#ffffff" });
+  });
+});
+
+describe("gameColors", () => {
+  it("tells the two teams apart in every possible game", () => {
+    const teams = Object.keys(TEAM_INFO);
+    for (const home of teams) {
+      for (const away of teams.filter((t) => t !== home)) {
+        const c = gameColors(away, home);
+        expect(colorDistance(c.away, c.home), `${away} at ${home}`).toBeGreaterThanOrEqual(30);
+      }
+    }
+  });
+
+  it("changes only the visitor, and only when the colours clash", () => {
+    expect(gameColors("NYI", "BOS")).toEqual({ away: accentColor("NYI"), home: accentColor("BOS") });
+    const reds = gameColors("DET", "CHI");
+    expect(reds.home).toBe(accentColor("CHI"));
+    expect(reds.away).toBe("#FFFFFF");
   });
 });
