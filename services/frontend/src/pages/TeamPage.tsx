@@ -6,6 +6,7 @@ import { canSimulate } from "../capSimulator";
 import { CapSimulator } from "../components/CapSimulator";
 import { CategoryMix } from "../components/CategoryMix";
 import { GradeBadge } from "../components/GradeBadge";
+import { TeamLineupCard } from "../components/TeamLineupCard";
 import { TeamLogo } from "../components/TeamLogo";
 import { accentColor, TEAM_INFO } from "../data/teamInfo";
 import { CapOutlookTable } from "../components/CapOutlookTable";
@@ -84,6 +85,7 @@ export function TeamPage() {
           </p>
         </section>
       )}
+      <TeamLineupCard key={`lineup:${abbrev}`} abbrev={abbrev} />
       <section className="card">
         <div className="card-head">
           <h2>Contracts {cap.data ? season(cap.data.season_id) : ""}</h2>

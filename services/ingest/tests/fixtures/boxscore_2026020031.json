@@ -1,0 +1,887 @@
+{
+ "id": 2026020031,
+ "season": 20262027,
+ "gameType": 2,
+ "gameDate": "2026-10-05",
+ "gameState": "OFF",
+ "awayTeam": {
+  "id": 6,
+  "abbrev": "BOS",
+  "score": 2
+ },
+ "homeTeam": {
+  "id": 10,
+  "abbrev": "TOR",
+  "score": 4
+ },
+ "playerByGameStats": {
+  "awayTeam": {
+   "forwards": [
+    {
+     "playerId": 9000100,
+     "sweaterNumber": 0,
+     "name": {
+      "default": "T. Player0"
+     },
+     "position": "L",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "18:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000101,
+     "sweaterNumber": 1,
+     "name": {
+      "default": "T. Player1"
+     },
+     "position": "C",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.5,
+     "toi": "17:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000102,
+     "sweaterNumber": 2,
+     "name": {
+      "default": "T. Player2"
+     },
+     "position": "R",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "16:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000103,
+     "sweaterNumber": 3,
+     "name": {
+      "default": "T. Player3"
+     },
+     "position": "L",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "15:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000104,
+     "sweaterNumber": 4,
+     "name": {
+      "default": "T. Player4"
+     },
+     "position": "C",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.5,
+     "toi": "14:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000105,
+     "sweaterNumber": 5,
+     "name": {
+      "default": "T. Player5"
+     },
+     "position": "R",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "13:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000106,
+     "sweaterNumber": 6,
+     "name": {
+      "default": "T. Player6"
+     },
+     "position": "L",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "12:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000107,
+     "sweaterNumber": 7,
+     "name": {
+      "default": "T. Player7"
+     },
+     "position": "C",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.5,
+     "toi": "11:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000108,
+     "sweaterNumber": 8,
+     "name": {
+      "default": "T. Player8"
+     },
+     "position": "R",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "10:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000109,
+     "sweaterNumber": 9,
+     "name": {
+      "default": "T. Player9"
+     },
+     "position": "L",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "9:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000110,
+     "sweaterNumber": 10,
+     "name": {
+      "default": "T. Player10"
+     },
+     "position": "C",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.5,
+     "toi": "8:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000111,
+     "sweaterNumber": 11,
+     "name": {
+      "default": "T. Player11"
+     },
+     "position": "R",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "7:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    }
+   ],
+   "defense": [
+    {
+     "playerId": 9000120,
+     "sweaterNumber": 20,
+     "name": {
+      "default": "T. Player20"
+     },
+     "position": "D",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "24:05",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000121,
+     "sweaterNumber": 21,
+     "name": {
+      "default": "T. Player21"
+     },
+     "position": "D",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "23:05",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000122,
+     "sweaterNumber": 22,
+     "name": {
+      "default": "T. Player22"
+     },
+     "position": "D",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "22:05",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000123,
+     "sweaterNumber": 23,
+     "name": {
+      "default": "T. Player23"
+     },
+     "position": "D",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "21:05",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000124,
+     "sweaterNumber": 24,
+     "name": {
+      "default": "T. Player24"
+     },
+     "position": "D",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "20:05",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000125,
+     "sweaterNumber": 25,
+     "name": {
+      "default": "T. Player25"
+     },
+     "position": "D",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "19:05",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    }
+   ],
+   "goalies": [
+    {
+     "playerId": 9000140,
+     "sweaterNumber": 40,
+     "name": {
+      "default": "G. Goalie40"
+     },
+     "position": "G",
+     "saveShotsAgainst": "11/14",
+     "pim": 0,
+     "goalsAgainst": 3,
+     "toi": "25:00",
+     "starter": true,
+     "shotsAgainst": 14,
+     "saves": 11
+    },
+    {
+     "playerId": 9000141,
+     "sweaterNumber": 41,
+     "name": {
+      "default": "G. Goalie41"
+     },
+     "position": "G",
+     "saveShotsAgainst": "14/15",
+     "pim": 0,
+     "goalsAgainst": 1,
+     "toi": "34:10",
+     "starter": false,
+     "shotsAgainst": 15,
+     "saves": 14
+    }
+   ]
+  },
+  "homeTeam": {
+   "forwards": [
+    {
+     "playerId": 9000200,
+     "sweaterNumber": 0,
+     "name": {
+      "default": "T. Player0"
+     },
+     "position": "L",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "18:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000201,
+     "sweaterNumber": 1,
+     "name": {
+      "default": "T. Player1"
+     },
+     "position": "C",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.5,
+     "toi": "17:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000202,
+     "sweaterNumber": 2,
+     "name": {
+      "default": "T. Player2"
+     },
+     "position": "R",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "16:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000203,
+     "sweaterNumber": 3,
+     "name": {
+      "default": "T. Player3"
+     },
+     "position": "L",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "15:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000204,
+     "sweaterNumber": 4,
+     "name": {
+      "default": "T. Player4"
+     },
+     "position": "C",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.5,
+     "toi": "14:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000205,
+     "sweaterNumber": 5,
+     "name": {
+      "default": "T. Player5"
+     },
+     "position": "R",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "13:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000206,
+     "sweaterNumber": 6,
+     "name": {
+      "default": "T. Player6"
+     },
+     "position": "L",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "12:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000207,
+     "sweaterNumber": 7,
+     "name": {
+      "default": "T. Player7"
+     },
+     "position": "C",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.5,
+     "toi": "11:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000208,
+     "sweaterNumber": 8,
+     "name": {
+      "default": "T. Player8"
+     },
+     "position": "R",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "10:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000209,
+     "sweaterNumber": 9,
+     "name": {
+      "default": "T. Player9"
+     },
+     "position": "L",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "9:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000210,
+     "sweaterNumber": 10,
+     "name": {
+      "default": "T. Player10"
+     },
+     "position": "C",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.5,
+     "toi": "8:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000211,
+     "sweaterNumber": 11,
+     "name": {
+      "default": "T. Player11"
+     },
+     "position": "R",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "7:30",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    }
+   ],
+   "defense": [
+    {
+     "playerId": 9000220,
+     "sweaterNumber": 20,
+     "name": {
+      "default": "T. Player20"
+     },
+     "position": "D",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "24:05",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000221,
+     "sweaterNumber": 21,
+     "name": {
+      "default": "T. Player21"
+     },
+     "position": "D",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "23:05",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000222,
+     "sweaterNumber": 22,
+     "name": {
+      "default": "T. Player22"
+     },
+     "position": "D",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "22:05",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000223,
+     "sweaterNumber": 23,
+     "name": {
+      "default": "T. Player23"
+     },
+     "position": "D",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "21:05",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000224,
+     "sweaterNumber": 24,
+     "name": {
+      "default": "T. Player24"
+     },
+     "position": "D",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "20:05",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    },
+    {
+     "playerId": 9000225,
+     "sweaterNumber": 25,
+     "name": {
+      "default": "T. Player25"
+     },
+     "position": "D",
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "plusMinus": 0,
+     "pim": 0,
+     "hits": 1,
+     "powerPlayGoals": 0,
+     "sog": 1,
+     "faceoffWinningPctg": 0.0,
+     "toi": "19:05",
+     "blockedShots": 0,
+     "shifts": 20,
+     "giveaways": 0,
+     "takeaways": 0
+    }
+   ],
+   "goalies": [
+    {
+     "playerId": 9000240,
+     "sweaterNumber": 40,
+     "name": {
+      "default": "G. Goalie40"
+     },
+     "position": "G",
+     "saveShotsAgainst": "0/0",
+     "pim": 0,
+     "goalsAgainst": 0,
+     "toi": "00:00",
+     "starter": false,
+     "shotsAgainst": 0,
+     "saves": 0
+    },
+    {
+     "playerId": 9000241,
+     "sweaterNumber": 41,
+     "name": {
+      "default": "G. Goalie41"
+     },
+     "position": "G",
+     "saveShotsAgainst": "28/30",
+     "pim": 0,
+     "goalsAgainst": 2,
+     "toi": "60:00",
+     "starter": true,
+     "shotsAgainst": 30,
+     "saves": 28
+    }
+   ]
+  }
+ }
+}

@@ -687,3 +687,60 @@ class Accuracy(BaseModel):
     goalies: GoalieDealTest | None = None
     published_since: date | None = None  # the first saved forecast
     published: list[PublishedForecast] = []
+
+
+# ---------------------------------------------------------------- lineups
+class LineupPlayer(PlayerSummary):
+    """One place in a lineup. position is his listed one, slot where he plays here."""
+
+    slot: str  # LW, C, RW, LD, RD, G
+    sweater_number: int | None
+    cap_hit: Decimal | None
+    value: Decimal | None  # full-season projection
+    value_estimated: bool  # no contract on file, so a rougher estimate (lineups.py)
+    category: str | None
+    has_page: bool  # False for a player who was never on a roster the site has read
+    toi_sec: int | None  # in the game shown, None in the best lineup
+
+
+class LineupUnit(BaseModel):
+    """A forward line or a defence pair, and what it did together this season at 5v5."""
+
+    players: list[LineupPlayer]
+    games_together: int | None
+    toi_together_sec: Decimal | None
+    xgoals_pct: Decimal | None
+
+
+class LineupGame(BaseModel):
+    game_id: int
+    game_date: date
+    home_team: str
+    away_team: str
+    home_score: int | None
+    away_score: int | None
+    last_period_type: str | None
+
+
+class Lineup(BaseModel):
+    forwards: list[LineupUnit]
+    defence: list[LineupUnit]
+    goalies: list[LineupPlayer]  # starter first
+    skater_value: Decimal  # sum over the skaters, the league minimum for those without a value
+    unvalued: int  # skaters counted at the minimum: too little play even for an estimate
+
+
+class LatestLineup(Lineup):
+    game: LineupGame
+    # shifts: this game's shift chart; earlier_games: estimated from earlier charts;
+    # ice_time: no chart at all, ordered by ice time only
+    lines_from: str
+
+
+class TeamLineup(BaseModel):
+    team_abbrev: str
+    season_id: int
+    latest: LatestLineup | None
+    best: Lineup | None  # None without model values
+    missing: list[LineupPlayer]  # in the best lineup but not dressed in the latest game
+    best_gain: Decimal | None  # best skater_value - latest skater_value

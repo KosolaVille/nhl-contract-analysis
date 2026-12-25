@@ -6,7 +6,7 @@ from typing import Annotated
 import psycopg
 from fastapi import APIRouter, Depends, HTTPException, Query
 
-from nhl_api import schemas, trade_board, trade_price
+from nhl_api import lineups, schemas, trade_board, trade_price
 from nhl_api.db import get_conn
 
 router = APIRouter(prefix="/api/v1")
@@ -1351,6 +1351,278 @@ def team_values(conn: Conn, abbrev: str, season_id: int | None = None):
         limit=500,
         view="projection",
     )
+
+
+# Everyone who may be in a lineup: the team's players now, and those of the game shown.
+LINEUP_PLAYER_SQL = """
+    SELECT p.player_id, p.first_name, p.last_name, p.position, p.shoots_catches,
+           trim(p.current_team_abbrev) AS current_team_abbrev, p.birth_date, p.headshot_url,
+           r.sweater_number, con.cap_hit, v.value, v.category, false AS value_estimated,
+           r.on_team,
+           nullif(mp.data->>'faceoffsWon', '')::numeric
+             + nullif(mp.data->>'faceoffsLost', '')::numeric AS draws,
+           mp.games_played AS draw_games, mp.icetime_sec AS season_toi
+      FROM core.player p
+      LEFT JOIN LATERAL (
+          SELECT sweater_number, team_abbrev = %(team)s AS on_team FROM core.roster_entry
+           WHERE player_id = p.player_id AND season_id = %(season_id)s
+           ORDER BY last_seen_at DESC LIMIT 1) r ON true
+      LEFT JOIN LATERAL (
+          SELECT contract_id, cap_hit FROM contracts.contract
+           WHERE player_id = p.player_id AND status = 'active'
+             AND years @> (%(season_id)s / 10000)
+           ORDER BY cap_hit DESC LIMIT 1) con ON true
+      LEFT JOIN model.contract_value v
+        ON v.contract_id = con.contract_id AND v.season_id = %(model_season)s
+      LEFT JOIN core.moneypuck_skater_season mp
+        ON mp.player_id = p.player_id AND mp.season_id = %(season_id)s
+       AND mp.game_type = 2 AND mp.situation = 'all'
+     WHERE p.current_team_abbrev = %(team)s OR p.player_id = ANY(%(ids)s)
+"""
+LINE_HISTORY = 5  # earlier shift charts read when the latest game has none
+
+
+def _latest_game(conn: psycopg.Connection, team: str) -> dict | None:
+    """The team's latest game whose players are loaded."""
+    return conn.execute(
+        """SELECT g.game_id, g.season_id, g.game_date, trim(g.home_team) AS home_team,
+                  trim(g.away_team) AS away_team, g.home_score, g.away_score, g.last_period_type
+             FROM core.game g
+            WHERE EXISTS (SELECT 1 FROM core.game_player p
+                           WHERE p.game_id = g.game_id AND p.team_abbrev = %s)
+            ORDER BY g.game_date DESC, g.game_id DESC LIMIT 1""",
+        (team,),
+    ).fetchone()
+
+
+def _time_together(conn: psycopg.Connection, team: str, game: dict) -> tuple[dict, str]:
+    """Five-on-five time per two teammates, and where it comes from."""
+    charts = conn.execute(
+        """SELECT f.game_id FROM core.nhl_game_feed f JOIN core.game g ON g.game_id = f.game_id
+            WHERE f.status = 'ok' AND f.season_id = %(season)s AND f.game_type IN (2, 3)
+              AND %(team)s IN (g.home_team, g.away_team)
+              AND (g.game_date, g.game_id) <= (%(day)s, %(id)s)
+            ORDER BY g.game_date DESC, g.game_id DESC LIMIT %(n)s""",
+        {"season": game["season_id"], "team": team, "day": game["game_date"],
+         "id": game["game_id"], "n": LINE_HISTORY},
+    ).fetchall()  # fmt: skip
+    ids = [c["game_id"] for c in charts]
+    source = "earlier_games" if ids else "ice_time"
+    if ids and ids[0] == game["game_id"]:
+        ids, source = ids[:1], "shifts"
+    shifts: dict[int, list] = {i: [] for i in ids}
+    for r in conn.execute(
+        "SELECT game_id, player_id, team_id, start_sec, end_sec FROM core.nhl_shift"
+        " WHERE game_id = ANY(%s)",
+        (ids,),
+    ):
+        shifts[r["game_id"]].append((r["player_id"], r["team_id"], r["start_sec"], r["end_sec"]))
+    goalies = {
+        r["player_id"]
+        for r in conn.execute(
+            "SELECT player_id FROM core.game_player WHERE position = 'G'"
+            " UNION SELECT player_id FROM core.player WHERE position = 'G'"
+        )
+    }
+    return lineups.recent_time([lineups.shared_time(shifts[i], goalies) for i in ids]), source
+
+
+def _season_lines(conn: psycopg.Connection, team: str, season_id: int) -> dict[frozenset, dict]:
+    """MoneyPuck's 5v5 season totals by the players of the line or pair. Its line id is the
+    players' seven-digit ids one after another."""
+    rows = conn.execute(
+        """SELECT line_id, games_played, icetime_sec, xgoals_pct FROM core.moneypuck_line
+            WHERE season_id = %s AND game_type = 2 AND situation = '5on5' AND team = %s""",
+        (season_id, team),
+    ).fetchall()
+    return {
+        frozenset(int(r["line_id"][i : i + 7]) for i in range(0, len(r["line_id"]), 7)): r
+        for r in rows
+        if r["line_id"].isdigit() and len(r["line_id"]) in (14, 21)
+    }
+
+
+def _estimate_values(
+    conn: psycopg.Connection,
+    people: dict[int, dict],
+    season_id: int,
+    model_season: int | None,
+    floor: Decimal,
+) -> None:
+    """Fill in a value for skaters whose contract is not on file."""
+    ids = [i for i, r in people.items() if r["value"] is None and r["position"] != "G"]
+    y = season_id // 10000 - 1
+    last = y * 10000 + y + 1
+    gar: dict[tuple[int, int], tuple[float, float]] = {
+        (r["player_id"], r["season_id"]): (float(r["gar"]), float(r["toi_sec"]))
+        for r in conn.execute(
+            "SELECT player_id, season_id, gar, toi_sec FROM model.skater_gar"
+            " WHERE player_id = ANY(%s) AND season_id = ANY(%s)",
+            (ids, [season_id, last]),
+        )
+    }
+    # Usual ice time: this season's, or last season's if he has not played yet.
+    toi = {
+        r["player_id"]: float(r["toi"])
+        for r in conn.execute(
+            """SELECT DISTINCT ON (player_id) player_id,
+                      sum(toi_per_game_sec * games_played)::float / sum(games_played) AS toi
+                 FROM core.skater_season_stats
+                WHERE player_id = ANY(%s) AND season_id = ANY(%s) AND league = 'NHL'
+                  AND game_type = 2 AND games_played > 0 AND toi_per_game_sec IS NOT NULL
+                GROUP BY player_id, season_id ORDER BY player_id, season_id DESC""",
+            (ids, [season_id, last]),
+        )
+    }
+    valued: dict[bool, list[tuple[float, float]]] = {True: [], False: []}
+    for r in conn.execute(
+        """SELECT p.position = 'D' AS defence, v.projected_gar, v.value
+             FROM model.contract_value v JOIN core.player p USING (player_id)
+            WHERE v.season_id = %s AND p.position <> 'G'""",
+        (model_season,),
+    ):
+        valued[r["defence"]].append((float(r["projected_gar"]), float(r["value"])))
+    for i in ids:
+        g = lineups.estimated_gar(gar.get((i, season_id)), gar.get((i, last)), toi.get(i, 0.0))
+        value = None if g is None else lineups.value_at(g, valued[people[i]["position"] == "D"])
+        if value is not None:
+            # To the nearest 100 K$: the estimate is not finer than that.
+            people[i] |= {"value": max(Decimal(round(value, -5)), floor), "value_estimated": True}
+
+
+@router.get("/teams/{abbrev}/lineup", response_model=schemas.TeamLineup, tags=["teams"])
+def team_lineup(conn: Conn, abbrev: str):
+    """Who played in the team's latest game, line by line, and the best lineup by the model's
+    value if everyone were healthy."""
+    team = abbrev.upper()
+    if not conn.execute("SELECT 1 FROM core.team WHERE team_abbrev = %s", (team,)).fetchone():
+        raise HTTPException(404, "team not found")
+    season_id = _current_season(conn)
+    model_season = _model_season(conn, required=False)
+    game = _latest_game(conn, team)
+    if game and game["season_id"] != season_id:
+        game = None  # the season has not started
+    dressed = {
+        r["player_id"]: r
+        for r in conn.execute(
+            "SELECT * FROM core.game_player WHERE game_id = %s AND team_abbrev = %s",
+            (game["game_id"] if game else None, team),
+        )
+    }
+    people = {
+        r["player_id"]: r
+        for r in conn.execute(
+            LINEUP_PLAYER_SQL,
+            {"season_id": season_id, "model_season": model_season, "team": team,
+             "ids": list(dressed)},
+        )
+    }  # fmt: skip
+    minimum = conn.execute(
+        "SELECT league_min_salary AS m FROM core.season WHERE season_id = %s", (season_id,)
+    ).fetchone()
+    floor = (minimum and minimum["m"]) or Decimal(0)
+    _estimate_values(conn, people, season_id, model_season, floor)
+    season_lines = _season_lines(conn, team, season_id)
+
+    def worth(pid: int) -> Decimal:
+        value = people[pid]["value"] if pid in people else None
+        return value if value is not None else floor
+
+    def person(pid: int, slot: str, toi: int | None = None) -> dict:
+        row, box = people.get(pid), dressed.get(pid)
+        if row is None:  # dressed, but never on a roster we have read
+            first, _, last = box["name"].partition(" ")
+            row = dict.fromkeys(schemas.LineupPlayer.model_fields) | {
+                "player_id": pid, "first_name": first, "last_name": last or first,
+                "position": box["position"], "sweater_number": box["sweater_number"],
+                "value_estimated": False, "has_page": False,
+            }  # fmt: skip
+        return {"has_page": True, **row, "slot": slot, "toi_sec": toi}
+
+    def skater(pid: int, position: str, rank: float) -> lineups.Skater:
+        row = people.get(pid) or {}
+        draws, games = row.get("draws"), row.get("draw_games")
+        return lineups.Skater(
+            pid, position, row.get("shoots_catches"),
+            float(draws) / games if draws is not None and games else None, rank,
+        )  # fmt: skip
+
+    def shape(lines, pairs, goalies: list[int], played: bool) -> dict:
+        def unit(seats) -> dict:
+            total = season_lines.get(frozenset(pid for _, pid in seats)) or {}
+            return {
+                "players": [
+                    person(pid, slot, dressed[pid]["toi_sec"] if played else None)
+                    for slot, pid in seats
+                ],
+                "games_together": total.get("games_played"),
+                "toi_together_sec": total.get("icetime_sec"),
+                "xgoals_pct": total.get("xgoals_pct"),
+            }
+
+        ids = [pid for seats in (*lines, *pairs) for _, pid in seats]
+        return {
+            "forwards": [unit(x) for x in lines],
+            "defence": [unit(x) for x in pairs],
+            "goalies": [
+                person(pid, "G", dressed[pid]["toi_sec"] if played else None) for pid in goalies
+            ],
+            "skater_value": sum((worth(i) for i in ids), Decimal(0)),
+            "unvalued": sum(i not in people or people[i]["value"] is None for i in ids),
+        }
+
+    latest = None
+    if game:
+        together, source = _time_together(conn, team, game)
+        lines, pairs = lineups.played_lines(
+            [
+                skater(pid, r["position"], r["toi_sec"])
+                for pid, r in dressed.items()
+                if r["position"] != "G"
+            ],
+            together,
+        )
+        in_net = sorted(
+            (r for r in dressed.values() if r["position"] == "G"),
+            key=lambda r: (not r["starter"], -r["toi_sec"]),
+        )
+        latest = shape(lines, pairs, [r["player_id"] for r in in_net], True)
+        latest |= {"game": game, "lines_from": source}
+
+    # Players without a value come after everyone else, by ice time this season: they fill the
+    # places a team cannot fill with valued players.
+    # He must have been on the team's roster this season: the NHL drops long-term injured
+    # players from the current one, so being on it today is not asked for.
+    pool = [r for r in people.values() if r["current_team_abbrev"] == team and r["on_team"]]
+
+    def rank(r: dict) -> float:
+        return float(r["value"]) if r["value"] else float(r["season_toi"] or 0) / 1e6
+
+    best = None
+    if any(r["value"] for r in pool):
+        lines, pairs = lineups.best_lines(
+            [skater(r["player_id"], r["position"], rank(r)) for r in pool if r["position"] != "G"]
+        )
+        keepers = sorted((r for r in pool if r["position"] == "G"), key=rank, reverse=True)
+        if sum(map(len, lines)) == lineups.FORWARDS and sum(map(len, pairs)) == lineups.DEFENCE:
+            best = shape(lines, pairs, [r["player_id"] for r in keepers[:2]], False)
+    missing, gain = [], None
+    if best and latest:
+        chosen = [p for u in best["forwards"] + best["defence"] for p in u["players"]]
+        chosen += best["goalies"][:1]
+        missing = sorted(
+            (p for p in chosen if p["player_id"] not in dressed),
+            key=lambda p: -worth(p["player_id"]),
+        )
+        gain = best["skater_value"] - latest["skater_value"]
+    return {
+        "team_abbrev": team,
+        "season_id": season_id,
+        "latest": latest,
+        "best": best,
+        "missing": missing,
+        "best_gain": gain,
+    }
 
 
 @router.get("/games", response_model=list[schemas.Game], tags=["games"])

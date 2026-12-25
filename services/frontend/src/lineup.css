@@ -1,0 +1,37 @@
+/* Lineups (Ville 2026-12-25). */
+.lu-lead { margin: 0 0 0.9rem; }
+.lu-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lu-missing { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 1.1rem; }
+.lu-missing .chip { color: var(--text); padding-block: 0.2rem; }
+.lu-missing .chip b { color: var(--bad); font-variant-numeric: tabular-nums; }
+.lu-board { display: grid; grid-template-columns: 3fr 2fr; gap: 1.2rem 1.8rem; align-items: start; }
+.lu-board h3 { margin: 0 0 0.5rem; }
+.lu-units { list-style: none; margin: 0 0 1.1rem; padding: 0; display: grid; gap: 0.8rem; }
+.lu-unit-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.8rem; margin: 0 0 0.3rem; font-size: 0.8rem; color: var(--muted); }
+.lu-unit-head > span:first-child { font-weight: 600; color: var(--text); }
+.lu-note { font-variant-numeric: tabular-nums; }
+.lu-row { display: grid; gap: 0.5rem; }
+.lu-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lu-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lu-tile {
+  display: grid; gap: 0.35rem; min-width: 0; padding: 0.55rem 0.65rem; text-align: left; color: var(--text); font: inherit;
+  border: 1px solid var(--border); border-radius: 10px; background: rgb(127 211 255 / 0.04); transition: border-color 0.15s, background 0.15s;
+}
+button.lu-tile { cursor: pointer; }
+.lu-tile:hover { text-decoration: none; border-color: var(--border-strong); background: rgb(127 211 255 / 0.09); }
+.lu-tile.is-marked { border-color: var(--ice); background: rgb(127 211 255 / 0.12); }
+.lu-who { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.lu-name { display: grid; min-width: 0; line-height: 1.2; }
+.lu-name small { color: var(--muted); font-size: 0.74rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lu-name strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lu-money { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 0.5rem; font-variant-numeric: tabular-nums; }
+.lu-value { display: inline-flex; align-items: center; gap: 0.35rem; font: 700 1.15rem/1.2 var(--display); }
+.lu-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--c); }
+.lu-cap { font-size: 0.76rem; color: var(--muted); white-space: nowrap; }
+@media (max-width: 980px) { .lu-board { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .lu-tile { padding: 0.45rem 0.5rem; }
+  .lu-row { gap: 0.35rem; }
+  .lu-tile .row-avatar { display: none; }
+  .lu-name strong { font-size: 0.86rem; }
+}
