@@ -2,6 +2,7 @@ import { memo, useEffect, useMemo, useRef, useState, type KeyboardEvent, type Mo
 import { Link, useNavigate } from "react-router-dom";
 import type { ContractValueRow } from "../api";
 import { categoryClass, money, signedMoney } from "../format";
+import { useDotMoves } from "../motion";
 import { isHighlighted, layoutLabels, moneyAxis, nearestDot, placeDots, type Dot, type Highlight } from "../payValue";
 
 const LEFT = 46;
@@ -51,6 +52,8 @@ export function PayValueChart({ rows, highlight, view, stale }: {
     () => layoutLabels(lit, plot, small ? 6 : filtered ? 24 : 14, R),
     [lit, plot, small, filtered, R],
   );
+  // Another view: each dot glides to its new value, so you see who gains and who drops.
+  const svg = useDotMoves(rows, lit);
   // Arrow keys walk the highlighted dots from the best contract to the worst.
   const ranked = useMemo(() => [...lit].sort((a, b) => Number(b.row.surplus) - Number(a.row.surplus)), [lit]);
 
@@ -107,6 +110,7 @@ export function PayValueChart({ rows, highlight, view, stale }: {
       onBlur={(e) => !touch && !e.currentTarget.contains(e.relatedTarget) && setActiveId(null)}
     >
       <svg
+        ref={svg}
         viewBox={`0 0 ${W} ${H}`}
         aria-hidden="true"
         onClick={(e) => touch && setActiveId(at(e)?.row.contract_id ?? null)}
@@ -133,7 +137,7 @@ export function PayValueChart({ rows, highlight, view, stale }: {
         <Dots dots={dimmed} r={R} dim />
         <Dots dots={lit} r={R} />
         {labels.map((l) => (
-          <text key={l.id} className="pv-label" x={l.x} y={l.y} textAnchor={l.anchor}>{l.text}</text>
+          <text key={l.id} data-dot-label className="pv-label" x={l.x} y={l.y} textAnchor={l.anchor}>{l.text}</text>
         ))}
         {active && (
           <Link
@@ -163,7 +167,7 @@ const Dots = memo(function Dots({ dots, r, dim }: { dots: Dot[]; r: number; dim?
   return (
     <g>
       {dots.map((d) => (
-        <circle key={d.row.contract_id} className={dim ? "pv-dot pv-dim" : `pv-dot ${categoryClass(d.row.category)}`} cx={d.x} cy={d.y} r={r} />
+        <circle key={d.row.contract_id} data-dot={d.row.contract_id} className={dim ? "pv-dot pv-dim" : `pv-dot ${categoryClass(d.row.category)}`} cx={d.x} cy={d.y} r={r} />
       ))}
     </g>
   );
