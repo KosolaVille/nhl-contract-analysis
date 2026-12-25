@@ -12,7 +12,8 @@ const NAV: { to: string; label: string; end?: boolean; menuOnly?: boolean; also?
   { to: "/games", label: "Games" },
   { to: "/cards", label: "Cards" },
   { to: "/compare", label: "Compare" },
-  { to: "/teams", label: "Teams" },
+  { to: "/teams", label: "Teams", also: "/cap-value" },
+  { to: "/cap-value", label: "Value for the cap", menuOnly: true }, // linked from the teams list
   { to: "/free-agents", label: "Free agents" },
   { to: "/trade-board", label: "Trade board", also: "/trade-simulator" },
   { to: "/trade-simulator", label: "Trade simulator", menuOnly: true }, // linked from the trade board

@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { CardsPage } from "./pages/CardsPage";
+import { CapValuePage } from "./pages/CapValuePage";
 import { ComparePage } from "./pages/ComparePage";
 import { GamePage } from "./pages/GamePage";
 import { GamesPage } from "./pages/GamesPage";
@@ -34,6 +35,7 @@ import "./trades.css";
 import "./accuracy.css";
 import "./games.css";
 import "./lineup.css";
+import "./capvalue.css";
 import "./qa.css";
 import "./unify.css";
 
@@ -48,6 +50,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="teams/:abbrev" element={<TeamPage />} />
           <Route path="games" element={<GamesPage />} />
           <Route path="games/:id" element={<GamePage />} />
+          <Route path="cap-value" element={<CapValuePage />} />
           <Route path="free-agents" element={<FreeAgentsPage />} />
           <Route path="trade-board" element={<TradeBoardPage />} />
           <Route path="trade-simulator" element={<TradeSimulatorPage />} />

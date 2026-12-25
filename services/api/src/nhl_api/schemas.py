@@ -812,3 +812,25 @@ class TeamLineup(BaseModel):
     best: Lineup | None  # None without model values
     missing: list[LineupPlayer]  # in the best lineup but not dressed in the latest game
     best_gain: Decimal | None  # best skater_value - latest skater_value
+
+
+# ------------------------------------------------- what teams get for their cap
+class CapValuePlayer(BaseModel):
+    player_id: int
+    first_name: str
+    last_name: str
+    team_abbrev: str
+    position_group: str  # F, D or G
+    cap_hit: Decimal
+    value: Decimal  # full-season projection
+    value_margin: Decimal  # half the 90% range
+    entry_level: bool
+    on_file: bool  # False: the cap hit is the assumed one of a player without a contract on file
+    # no model value: a rough one instead (lineups.py), or the cap hit for goalies and for
+    # skaters who have not played enough
+    estimated: bool
+
+
+class CapValue(BaseModel):
+    season_id: int
+    players: list[CapValuePlayer]

@@ -81,7 +81,7 @@ export function TeamPage() {
           </dl>
           <p className="source">
             Grades compare teams with each other: A = top 6 of 32, B = 7–12, C = 13–20, D = 21–26, F = bottom 6.{" "}
-            <Link to="/methodology">How the model works</Link>
+            <Link to="/methodology">How the model works</Link> · <Link to="/cap-value">All teams by value for the cap</Link>
           </p>
         </section>
       )}

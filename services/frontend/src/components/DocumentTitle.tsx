@@ -5,6 +5,7 @@ import { getCached, type Player, type Team } from "../api";
 const SITE = "FairPuck";
 const STATIC: Record<string, string> = {
   "/teams": "Teams",
+  "/cap-value": "Value for the cap",
   "/cards": "Player cards",
   "/compare": "Compare players",
   "/games": "Games",
