@@ -8,6 +8,7 @@ const STATIC: Record<string, string> = {
   "/cards": "Player cards",
   "/compare": "Compare players",
   "/trade-board": "Trade board",
+  "/trade-simulator": "Trade simulator",
   "/standings": "Standings",
   "/methodology": "How the model works",
   "/accuracy": "How accurate is the model?",

@@ -109,6 +109,16 @@ def estimate(points_82: float, toi_min: float, defence: bool, rental: bool) -> f
     )
 
 
+def scale() -> list[dict]:
+    """The LADDER with one number per step (its middle on the log scale), for the simulator."""
+    out, low = [], 2.0
+    for top, label in LADDER:
+        high = top if top != float("inf") else low * 1.5
+        out.append({"label": label, "points": round((low * high) ** 0.5)})
+        low = high
+    return out
+
+
 def step(total: float) -> int:
     return next(i for i, (top, _) in enumerate(LADDER) if total < top)
 
@@ -133,6 +143,10 @@ def similar(
     return list(nearest.values())[:n]
 
 
+def dear_contract(rental: bool, surplus: Decimal | None) -> bool:
+    return not rental and surplus is not None and surplus <= DEAR_CONTRACT
+
+
 def price(
     points_82: float,
     toi_min: float,
@@ -145,7 +159,7 @@ def price(
     return {
         "low": LADDER[step(mid * LOW)][1],
         "high": LADDER[step(mid * HIGH)][1],
-        "dear_contract": not rental and surplus is not None and surplus <= DEAR_CONTRACT,
+        "dear_contract": dear_contract(rental, surplus),
         "similar": [
             {
                 "player": t["player"],

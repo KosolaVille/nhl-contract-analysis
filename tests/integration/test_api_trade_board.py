@@ -156,3 +156,18 @@ def test_price_and_fitting_teams(client):
     assert by_id[1]["fits"][0]["room"] == "retained"  # 3M of space, a 5M cap hit
     assert by_id[2]["price"] is None  # no games
     assert by_id[5]["price"] is None  # goalie
+
+
+def test_trade_assets(client):
+    data = client.get("/api/v1/trade-assets").json()
+    players = {p["player_id"]: p for p in data["players"]}
+    rental = players[1]
+    assert rental["pending_ufa"] is True and rental["cap_hit"] == "5000000"
+    assert 15 < rental["market"] < 40
+    assert players[2]["market"] is None and players[2]["end_season"] == 20292030  # no games
+    assert players[5]["market"] is None and players[5]["cap_hit"] is None  # goalie, no contract
+    space = {t["team_abbrev"]: float(t["space"]) for t in data["teams"]}
+    assert space["MTL"] == 3_000_000
+    # Two contracts and extension aside, the goalie without a contract counts at 0.9M.
+    assert space["TOR"] == 104_000_000 - 5_000_000 - 7_000_000 - 3_000_000 - 900_000
+    assert data["picks"]["1"] == 100 and len(data["scale"]) == 9
