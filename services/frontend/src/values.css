@@ -230,6 +230,7 @@
 .seg-committed { background: var(--sim-committed); }
 .seg-own { background: var(--sim-own); }
 .seg-market { background: var(--sim-market); }
+.cap-sim h2:focus { outline: none; }
 .sim-intro { margin: 0 0 0.8rem; max-width: 68ch; }
 .sim-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .sim-actions .btn-link { margin-left: 0; }

@@ -25,10 +25,27 @@ export interface Option extends Price {
   own: boolean;
 }
 
+/** Can the next season be simulated: its cap is known and the model's free agents are those of
+ * the summer right before it. */
+export function canSimulate(outlook: CapOutlook, modelSeason: number | undefined): boolean {
+  const [now, next] = outlook.seasons;
+  return next != null && next.salary_cap_upper !== null && now.season_id === modelSeason;
+}
+
+/** Expiring players the model has no price for: they cannot be offered, so the page says so. */
+export function countUnpriced(outlook: CapOutlook, own: Option[]): number {
+  const priced = new Set(own.map((o) => o.row.player_id));
+  return outlook.players.filter((p) => p.cap_hits[0] != null && p.cap_hits[1] == null && !priced.has(p.player_id)).length;
+}
+
 /** The team's own expiring players and the other teams' UFAs, the most expensive first.
- * Other teams' RFAs are left out: their teams can match an offer. */
-export function buildOptions(rows: NextContractRow[], team: string): { own: Option[]; market: Option[] } {
+ * Other teams' RFAs are left out: their teams can match an offer. So is anyone already on next
+ * season's books: an extension approved after the last model run is there but still in `rows`. */
+export function buildOptions(rows: NextContractRow[], outlook: CapOutlook): { own: Option[]; market: Option[] } {
+  const team = outlook.team_abbrev;
+  const signed = new Set(outlook.players.filter((p) => p.cap_hits[1] != null).map((p) => p.player_id));
   const all = rows
+    .filter((row) => !signed.has(row.player_id))
     .map((row) => {
       const own = row.team_abbrev === team;
       return { row, own, ...priceFor(row, own) };

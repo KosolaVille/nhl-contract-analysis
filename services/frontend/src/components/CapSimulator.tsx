@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { getCached, useApi, type CapOutlook, type ModelInfo, type NextContractRow } from "../api";
-import { buildOptions, matchesName, parseIds, plan, ROSTER_MAX, toggleId, type Option, type Plan } from "../capSimulator";
+import { buildOptions, canSimulate, countUnpriced, matchesName, parseIds, plan, ROSTER_MAX, toggleId, type Option, type Plan } from "../capSimulator";
 import { money, season } from "../format";
 import { talksText } from "./NextContractCard";
 import { Avatar } from "./RowCells";
@@ -28,10 +28,10 @@ function PlayerRow({ option: o, picked, onToggle }: { option: Option; picked: bo
         <strong>{money(o.aav)}</strong>
         <span className="sim-meta">
           {o.term} {o.term === 1 ? "year" : "years"}
-          {o.basis === "deserved" && <span title="Too little NHL data for a likely deal: this is what his play deserves"> · deserved</span>}
+          {o.basis === "deserved" && <span title="No likely price for him: this is what his play deserves"> · deserved</span>}
         </span>
       </div>
-      <button type="button" className={`sim-btn${picked ? " on" : ""}`} aria-label={`${verb} ${name}`} onClick={onToggle}>{verb}</button>
+      <button type="button" data-player={r.player_id} className={`sim-btn${picked ? " on" : ""}`} aria-label={`${verb} ${name}`} onClick={onToggle}>{verb}</button>
     </li>
   );
 }
@@ -42,7 +42,7 @@ function Summary({ p, seasonId }: { p: Plan; seasonId: number }) {
   const width = (v: number) => ({ width: `${(v / scale) * 100}%` });
   return (
     <div className="sim-summary">
-      <div className="sim-headline" aria-live="polite">
+      <div className="sim-headline" aria-live="polite" aria-atomic="true">
         <span><span className="cs-label">{over ? "Over the cap" : "Cap space left"}</span><strong className={over ? "neg" : "pos"}>{money(Math.abs(p.space))}</strong></span>
         <span><span className="cs-label">Roster</span><strong>{p.roster} <span className="muted">/ {ROSTER_MAX}</span></strong></span>
         <span><span className="cs-label">Per open spot</span><strong>{money(p.perSpot)}</strong></span>
@@ -65,11 +65,23 @@ function Summary({ p, seasonId }: { p: Plan; seasonId: number }) {
 
 /** Next summer on the team's books: re-sign its own expiring players and sign free agents at the
  * likely price, and see the cap space left. The picks live in the address, so a plan can be shared. */
-export function CapSimulator({ abbrev, outlook, noContract }: { abbrev: string; outlook: CapOutlook; noContract: number }) {
+export function CapSimulator({ outlook, noContract }: { outlook: CapOutlook; noContract: number }) {
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState("");
   const [position, setPosition] = useState("");
   const [shown, setShown] = useState(PAGE);
+  // A picked free agent moves to another list and the header buttons can disappear: keep the
+  // keyboard focus on the player, or on the heading, instead of losing it.
+  const section = useRef<HTMLElement>(null);
+  const focusNext = useRef<number | "heading" | null>(null);
+  const picks = params.get("sim");
+  useEffect(() => {
+    const to = focusNext.current;
+    focusNext.current = null;
+    if (to === null) return;
+    const target = section.current?.querySelector<HTMLElement>(to === "heading" ? "h2" : `[data-player="${to}"]`);
+    target?.focus({ preventScroll: true });
+  }, [picks]);
   const model = useApi("model", () => getCached<ModelInfo>("/model"));
   const fas = useApi("sim-free-agents", () =>
     Promise.all((["UFA", "RFA"] as const).map((s) =>
@@ -77,18 +89,19 @@ export function CapSimulator({ abbrev, outlook, noContract }: { abbrev: string; 
   );
   const loading = model.loading || fas.loading;
   const error = model.error ?? fas.error;
-  if (loading || error) return <section className="card"><h2>Cap simulator</h2><Status loading={loading} error={error} /></section>;
+  if (loading || error) return <section className="card cap-sim" id="cap-simulator"><h2>Cap simulator</h2><Status loading={loading} error={error} /></section>;
 
   const next = outlook.seasons[1];
-  // The free agents must be those of the summer right before the simulated season.
-  if (!next || !fas.data?.length || model.data?.season_id !== outlook.seasons[0].season_id) return null;
-  const { own, market } = buildOptions(fas.data, abbrev);
-  const ids = parseIds(params.get("sim"));
+  if (!fas.data?.length || !canSimulate(outlook, model.data?.season_id)) return null;
+  const { own, market } = buildOptions(fas.data, outlook);
+  const unpriced = countUnpriced(outlook, own);
+  const ids = parseIds(picks);
   const isPicked = (o: Option) => ids.includes(o.row.player_id);
   const p = plan(outlook, [...own, ...market].filter(isPicked));
   if (!p) return null;
 
-  const save = (list: number[]) =>
+  const save = (list: number[], focus: number | "heading") => {
+    focusNext.current = focus;
     setParams(
       (prev) => {
         const q = new URLSearchParams(prev);
@@ -98,22 +111,23 @@ export function CapSimulator({ abbrev, outlook, noContract }: { abbrev: string; 
       },
       { replace: true, preventScrollReset: true },
     );
+  };
   const row = (o: Option) => (
-    <PlayerRow key={o.row.player_id} option={o} picked={isPicked(o)} onToggle={() => save(toggleId(ids, o.row.player_id))} />
+    <PlayerRow key={o.row.player_id} option={o} picked={isPicked(o)} onToggle={() => save(toggleId(ids, o.row.player_id), o.row.player_id)} />
   );
   const signed = market.filter(isPicked);
   const found = market.filter((o) => !isPicked(o) && (!position || o.row.position_group === position) && matchesName(o.row, query));
   const year = Math.floor(next.season_id / 10000);
 
   return (
-    <section className="card cap-sim" id="cap-simulator">
+    <section className="card cap-sim" id="cap-simulator" ref={section}>
       <div className="card-head">
-        <h2>Cap simulator: summer {year}</h2>
+        <h2 tabIndex={-1}>Cap simulator: summer {year}</h2>
         <div className="sim-actions">
           {own.some((o) => !isPicked(o)) && (
-            <button type="button" className="btn-link" onClick={() => save([...new Set([...ids, ...own.map((o) => o.row.player_id)])])}>Re-sign everyone</button>
+            <button type="button" className="btn-link" onClick={() => save([...new Set([...ids, ...own.map((o) => o.row.player_id)])], "heading")}>Re-sign everyone</button>
           )}
-          {ids.length > 0 && <button type="button" className="btn-link" onClick={() => save([])}>Start over</button>}
+          {ids.length > 0 && <button type="button" className="btn-link" onClick={() => save([], "heading")}>Start over</button>}
         </div>
       </div>
       <p className="muted sim-intro">
@@ -122,12 +136,13 @@ export function CapSimulator({ abbrev, outlook, noContract }: { abbrev: string; 
       </p>
       <Summary p={p} seasonId={next.season_id} />
       <p className="sim-positions muted small">
-        {p.positions.map((g) => `${g.n} ${g.label.toLowerCase()}`).join(" · ")} signed for {season(next.season_id)}
+        {p.positions.map((g) => `${g.n} ${g.key === "D" || g.n !== 1 ? g.label.toLowerCase() : g.label.toLowerCase().slice(0, -1)}`).join(" · ")} signed for {season(next.season_id)}
       </p>
       <div className="sim-cols">
         <div>
           <h3>Own expiring contracts</h3>
-          {own.length ? <ul className="sim-list">{own.map(row)}</ul> : <p className="muted">No contracts end this season.</p>}
+          {own.length ? <ul className="sim-list">{own.map(row)}</ul> : <p className="muted">No expiring players to re-sign.</p>}
+          {unpriced > 0 && <p className="muted small">{unpriced} more expiring {unpriced === 1 ? "contract has" : "contracts have"} no price from the model yet.</p>}
         </div>
         <div>
           <h3>Free agents from other teams</h3>
@@ -147,8 +162,8 @@ export function CapSimulator({ abbrev, outlook, noContract }: { abbrev: string; 
       </div>
       <p className="source">
         Prices are the model's likely deals: same team for your own players, new team for free agents, and one price for
-        both for goalies. They are estimates, and stars are the hardest to guess. A one-year deal at 35 or older includes
-        performance bonuses. Other teams' restricted free agents are left out, because their teams can match an offer.
+        both for goalies. A player without a likely price gets the deal he deserves, marked “deserved”. They are estimates,
+        and stars are the hardest to guess. A skater's one-year deal at 35 or older includes performance bonuses. Other teams' restricted free agents are left out, because their teams can match an offer.
         {noContract > 0 && (
           <> {noContract} {noContract === 1 ? "player" : "players"} on the roster {noContract === 1 ? "has" : "have"} no contract on
             file and {noContract === 1 ? "is" : "are"} not counted, so the real space may be smaller.</>

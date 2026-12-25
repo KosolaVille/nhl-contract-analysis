@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CapOutlook, NextContractRow } from "./api";
-import { buildOptions, matchesName, parseIds, plan, priceFor, toggleId } from "./capSimulator";
+import { buildOptions, canSimulate, countUnpriced, matchesName, parseIds, plan, priceFor, toggleId } from "./capSimulator";
 
 const fa = (id: number, over: Partial<NextContractRow> = {}): NextContractRow => ({
   player_id: id, first_name: "A", last_name: `P${id}`, position: "C", position_group: "F", team_abbrev: "MIN",
@@ -16,9 +16,9 @@ const outlook = (over: Partial<CapOutlook["seasons"][number]> = {}): CapOutlook 
     team_abbrev: "MIN", cap_growth: 0.05,
     seasons: [s, { ...s, season_id: 20272028, salary_cap_upper: "113500000", committed: "60000000", n_contracts: 2, ...over }],
     players: [
-      { ...p, position: "L", cap_hits: ["1", "1"] },
-      { ...p, position: "D", cap_hits: ["1", "1"] },
-      { ...p, position: "G", cap_hits: ["1", null] }, // ends this season: not on next season's books
+      { ...p, player_id: 101, position: "L", cap_hits: ["1", "1"] },
+      { ...p, player_id: 102, position: "D", cap_hits: ["1", "1"] },
+      { ...p, player_id: 103, position: "G", cap_hits: ["1", null] }, // ends this season: not on next season's books
     ],
   };
 };
@@ -40,9 +40,27 @@ describe("buildOptions", () => {
     const { own, market } = buildOptions([
       fa(1, { likely_stay_aav: "1000000" }), fa(2, { fa_status: "RFA" }),
       fa(3, { team_abbrev: "BOS" }), fa(4, { team_abbrev: "BOS", fa_status: "RFA" }), fa(5, { team_abbrev: "TOR", likely_new_aav: "9500000" }),
-    ], "MIN");
+    ], outlook());
     expect(own.map((o) => o.row.player_id)).toEqual([2, 1]);
     expect(market.map((o) => o.row.player_id)).toEqual([5, 3]);
+  });
+});
+
+describe("players already on next season's books", () => {
+  it("are not offered again, so an extension newer than the model run is counted once", () => {
+    expect(buildOptions([fa(101), fa(103)], outlook()).own.map((o) => o.row.player_id)).toEqual([103]);
+  });
+  it("counts expiring players without a price", () => {
+    expect(countUnpriced(outlook(), [])).toBe(1);
+    expect(countUnpriced(outlook(), buildOptions([fa(103)], outlook()).own)).toBe(0);
+  });
+});
+
+describe("canSimulate", () => {
+  it("needs the next cap and free agents of the right summer", () => {
+    expect(canSimulate(outlook(), 20262027)).toBe(true);
+    expect(canSimulate(outlook(), 20252026)).toBe(false);
+    expect(canSimulate(outlook({ salary_cap_upper: null }), 20262027)).toBe(false);
   });
 });
 
@@ -58,7 +76,7 @@ describe("ids in the address", () => {
 });
 
 describe("plan", () => {
-  const { own, market } = buildOptions([fa(1), fa(2, { team_abbrev: "BOS", position: "D" })], "MIN");
+  const { own, market } = buildOptions([fa(1), fa(2, { team_abbrev: "BOS", position: "D" })], outlook());
   it("adds the picked deals to next season's books", () => {
     const p = plan(outlook(), [...own, ...market])!;
     expect(p).toMatchObject({ cap: 113.5e6, committed: 60e6, own: 7.5e6, market: 8.5e6, total: 76e6, space: 37.5e6, roster: 4, openSpots: 19 });

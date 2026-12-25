@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getCached, getJson, useApi, type CapOutlook, type ContractValueRow, type RosterPlayer, type Team, type TeamCap, type TeamGrade } from "../api";
+import { getCached, getJson, useApi, type CapOutlook, type ContractValueRow, type ModelInfo, type RosterPlayer, type Team, type TeamCap, type TeamGrade } from "../api";
+import { canSimulate } from "../capSimulator";
 import { CapSimulator } from "../components/CapSimulator";
 import { CategoryMix } from "../components/CategoryMix";
 import { GradeBadge } from "../components/GradeBadge";
@@ -21,6 +22,7 @@ export function TeamPage() {
   const outlook = useApi(`outlook:${abbrev}`, () => getJson<CapOutlook>(`/teams/${abbrev}/cap-outlook`));
   const roster = useApi(`roster:${abbrev}`, () => getJson<RosterPlayer[]>(`/teams/${abbrev}/roster`));
   const values = useApi(`values:${abbrev}`, () => getJson<ContractValueRow[]>(`/teams/${abbrev}/values`));
+  const model = useApi("model", () => getCached<ModelInfo>("/model"));
   const grades = useApi("grades", () => getCached<TeamGrade[]>("/teams/grades"));
   const grade = grades.data?.find((g) => g.team_abbrev === abbrev);
   const valueMap = values.data ? new Map(values.data.map((v) => [v.contract_id, v])) : undefined;
@@ -78,7 +80,7 @@ export function TeamPage() {
       <section className="card">
         <div className="card-head">
           <h2>Contracts {cap.data ? season(cap.data.season_id) : ""}</h2>
-          {outlook.data && outlook.data.players.length > 0 && (
+          {outlook.data && outlook.data.players.length > 0 && canSimulate(outlook.data, model.data?.season_id) && (
             <button type="button" className="btn-link" onClick={() => document.getElementById("cap-simulator")?.scrollIntoView({ behavior: "smooth" })}>
               Plan next summer ↓
             </button>
@@ -108,7 +110,7 @@ export function TeamPage() {
           : <p className="muted">Contracts in review.</p>)}
       </section>
       {outlook.data && outlook.data.players.length > 0 && (
-        <CapSimulator key={abbrev} abbrev={abbrev} outlook={outlook.data} noContract={missing.length} />
+        <CapSimulator key={abbrev} outlook={outlook.data} noContract={missing.length} />
       )}
       {missing.length > 0 && (
         <section className="card">
