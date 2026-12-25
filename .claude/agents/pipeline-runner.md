@@ -39,7 +39,10 @@ open reviewer findings" and list them.
 Reply in Finnish, base and candidate side by side in tables:
 - Both SHAs, migrations applied, each step ok / failed, contracts in the snapshot (the local
   database can be older than the live site's, so say the number).
-- Eval from the script's comparison table: eye test, correlations F / D, what got worse.
+- First, any `NOT MEASURED` lines: new contracts, ingest and RAPM changes are not run here, so
+  never say that such a change moves nothing.
+- Eval from the script's comparison table: eye test and correlations F / D. Worse means fewer
+  eye hits, or a correlation down by more than 0.01.
 - Price per goal, category counts, best and worst five, the largest changes in value.
 - Anything unexpected.
 Keep it under 400 words.

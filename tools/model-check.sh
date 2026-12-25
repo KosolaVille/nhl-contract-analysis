@@ -36,6 +36,11 @@ cleanup() {
 }
 
 git fetch --quiet origin main "$branch"
+# Otherwise main's newer changes would show up, reversed, as changes of this branch.
+if ! git merge-base --is-ancestor origin/main "origin/$branch"; then
+  echo "$branch does not contain the newest main. Merge main into it first." >&2
+  exit 1
+fi
 trap cleanup EXIT
 git worktree add --quiet --detach "$work-base" origin/main
 git worktree add --quiet --detach "$work-candidate" "origin/$branch"
@@ -63,6 +68,9 @@ for side in base candidate; do
 done
 
 echo "== base against candidate"
+# Only gar and value run here. These parts of a change are not measured.
+git diff --name-only origin/main "origin/$branch" -- data/contracts services/ingest \
+  services/contracts services/model/src/nhl_model/rapm.py | sed 's/^/NOT MEASURED: /'
 psql_in='psql -q -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$1"'
 in_db "$psql_in" nhl_base <<'SQL'
 CREATE TABLE public.cmp_value (side text, contract_id bigint, player_id int, value numeric, category text);
@@ -82,8 +90,8 @@ in_db "$psql_in" nhl_base <<'SQL'
 SELECT count(*) FROM contracts.contract;
 \echo Eval metrics. Use these, not the WORSE lines above, which may compare with an older run.
 SELECT key, b.value AS base, c.value AS candidate
-FROM (SELECT e.* FROM public.cmp_eval, jsonb_each(metrics) e WHERE side = 'base') b
-FULL JOIN (SELECT e.* FROM public.cmp_eval, jsonb_each(metrics) e WHERE side = 'candidate') c USING (key)
+FROM (SELECT e.* FROM public.cmp_eval, jsonb_each(metrics) e WHERE side = 'base' AND key <> 'eye') b
+FULL JOIN (SELECT e.* FROM public.cmp_eval, jsonb_each(metrics) e WHERE side = 'candidate' AND key <> 'eye') c USING (key)
 ORDER BY key;
 \echo Contracts per category
 SELECT category, count(*) FILTER (WHERE side = 'base') AS base,
