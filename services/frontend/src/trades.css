@@ -33,10 +33,14 @@
 .tb-facts dt, .tb-more dt { font-size: 0.75rem; color: var(--muted); }
 .tb-facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 0.92rem; }
 .tb-more { display: grid; gap: 0.4rem; margin: 0; font-size: 0.9rem; }
-.tb-more > div { display: grid; grid-template-columns: 6.2rem 1fr; align-items: baseline; gap: 0.5rem; }
+.tb-more > div { display: grid; grid-template-columns: 7.2rem 1fr; align-items: baseline; gap: 0.5rem; }
 .tb-more dd { margin: 0; }
 .tb-linked { display: flex; flex-wrap: wrap; gap: 0.3rem 0.7rem; }
 .tb-linked a { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--text); font-weight: 600; font-size: 0.85rem; }
+.tb-dear { display: block; font-size: 0.82rem; }
+.tb-why { font-size: 0.86rem; line-height: 1.5; }
+.tb-why summary { cursor: pointer; color: var(--ice); padding: 0.25rem 0; }
+.tb-why ul { margin: 0.3rem 0 0.6rem; padding-left: 1.1rem; display: grid; gap: 0.25rem; }
 .tb-source.source { margin-top: auto; }
 .tb-settled { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; }
 @media (max-width: 420px) { .tb-facts { grid-template-columns: repeat(2, 1fr); } }

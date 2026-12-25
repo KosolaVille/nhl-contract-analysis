@@ -530,10 +530,37 @@ class TradeBoardRow(PlayerSummary):
     category: str | None = None
 
 
+class PastTrade(BaseModel):
+    player: str
+    season: str  # "2023-24"
+    to_team: str
+    received: str
+
+
+class TradePrice(BaseModel):
+    """Estimated return, from past deadline trades (nhl_api/trade_price.py)."""
+
+    low: str
+    high: str
+    dear_contract: bool = False  # costs clearly more than he is worth; never set for rentals
+    similar: list[PastTrade] = []
+
+
+class TeamFit(BaseModel):
+    """A team our own numbers suggest; the reported ones are in TradeBoardRow.linked."""
+
+    team_abbrev: str
+    room: str  # full | retained (fits if half the salary is kept) | unknown
+    rank: int  # league rank at his position, 1 = strongest
+    playoff_share: float
+
+
 class TradeCandidate(TradeBoardRow):
     pending_ufa: bool
     playoff_share: float  # 0 = well out of the playoffs, 1 = well in
     likelihood: int  # %, traded by the deadline, to the nearest 5
+    price: TradePrice | None = None  # skaters with enough games
+    fits: list[TeamFit] = []
 
 
 class SettledCandidate(TradeBoardRow):

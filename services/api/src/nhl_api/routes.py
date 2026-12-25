@@ -6,7 +6,7 @@ from typing import Annotated
 import psycopg
 from fastapi import APIRouter, Depends, HTTPException, Query
 
-from nhl_api import schemas, trade_board
+from nhl_api import schemas, trade_board, trade_price
 from nhl_api.db import get_conn
 
 router = APIRouter(prefix="/api/v1")
@@ -815,22 +815,109 @@ TRADE_BOARD_SQL = f"""
 """
 
 
+# This season and last, for the price estimate: points and minutes over the stints with ice time.
+TRADE_FORM_SQL = """
+    SELECT player_id, season_id, sum(games_played)::int AS games, sum(points)::int AS points,
+           (sum(games_played * toi_per_game_sec) / sum(games_played) / 60.0)::float AS minutes
+      FROM core.skater_season_stats
+     WHERE league = 'NHL' AND game_type = 2 AND season_id = ANY(%(seasons)s)
+       AND player_id = ANY(%(ids)s) AND toi_per_game_sec IS NOT NULL AND games_played > 0
+     GROUP BY player_id, season_id
+"""
+
+# How strong each team is at each position: this season's GAR of its best centres (3), wingers
+# (4) and defencemen (4), and the value of its best goalie. Rank 1 is the strongest.
+TEAM_STRENGTH_SQL = """
+    WITH pl AS (
+        SELECT trim(p.current_team_abbrev) AS team,
+               CASE WHEN p.position IN ('L', 'R') THEN 'W' ELSE p.position END AS pos, g.gar AS x
+          FROM core.player p
+          JOIN model.skater_gar g ON g.player_id = p.player_id AND g.season_id = %(season_id)s
+         WHERE p.current_team_abbrev IS NOT NULL AND p.position <> 'G'
+        UNION ALL
+        SELECT trim(p.current_team_abbrev), 'G', v.value
+          FROM model.contract_value v
+          JOIN contracts.contract c USING (contract_id)
+          JOIN core.player p ON p.player_id = v.player_id
+         WHERE v.season_id = %(model_season)s AND c.status = 'active' AND p.position = 'G'
+           AND p.current_team_abbrev IS NOT NULL
+    ), top AS (
+        SELECT *, row_number() OVER (PARTITION BY team, pos ORDER BY x DESC) AS n FROM pl
+    )
+    SELECT team, pos, rank() OVER (PARTITION BY pos ORDER BY sum(x) DESC)::int AS rank
+      FROM top
+     WHERE n <= CASE pos WHEN 'C' THEN 3 WHEN 'G' THEN 1 ELSE 4 END
+     GROUP BY team, pos
+"""
+
+# Cap room now. A roster player without a contract on file is assumed to cost 0.9M, as on the
+# team page (EST_CAP_HIT in the frontend's capOutlook.ts).
+TEAM_SPACE_SQL = """
+    WITH hits AS (
+        SELECT trim(p.current_team_abbrev) AS team, c.player_id, c.cap_hit
+          FROM contracts.contract c
+          JOIN core.player p USING (player_id)
+         WHERE c.status = 'active' AND c.years @> (%(season_id)s / 10000)
+           AND p.current_team_abbrev IS NOT NULL
+    ), roster AS (
+        SELECT trim(team_abbrev) AS team, player_id, last_seen_at,
+               max(last_seen_at) OVER (PARTITION BY team_abbrev) AS latest
+          FROM core.roster_entry
+         WHERE season_id = %(season_id)s
+    ), costs AS (
+        SELECT team, cap_hit FROM hits
+        UNION ALL
+        SELECT team, 900000 FROM roster r
+         WHERE last_seen_at >= latest - interval '1 day'
+           AND NOT EXISTS (SELECT 1 FROM hits h WHERE h.player_id = r.player_id)
+    )
+    SELECT team,
+           (SELECT salary_cap_upper FROM core.season WHERE season_id = %(season_id)s)
+             - sum(cap_hit) AS space
+      FROM costs
+     GROUP BY team
+"""
+
+
+def _position_group(position: str | None) -> str | None:
+    return "W" if position in ("L", "R") else position
+
+
 @router.get("/trade-board", response_model=schemas.TradeBoard, tags=["trades"])
 def trade_board_list(conn: Conn):
     """Players the press expects may move before the deadline, most likely first. The reports
-    are rumours (nhl_api/trade_board.json); contracts, value and standings are our own data."""
+    are rumours (nhl_api/trade_board.json); contracts, value and standings are our own data, and
+    the price and the fitting teams are our own estimates (nhl_api/trade_price.py)."""
     board = trade_board.load_board()
     season_id = _current_season(conn)
+    model_season = _model_season(conn, required=False)
+    ids = [e["player_id"] for e in board["players"]]
     rows = {
         r["player_id"]: r
         for r in conn.execute(
             TRADE_BOARD_SQL,
             {
                 "season_id": season_id,
-                "model_season": _model_season(conn, required=False),
-                "ids": [e["player_id"] for e in board["players"]],
+                "model_season": model_season,
+                "ids": ids,
             },
         ).fetchall()
+    }
+    last_season = _season_after(season_id, -1)
+    form = {
+        (r["player_id"], r["season_id"]): (r["games"], r["points"], r["minutes"])
+        for r in conn.execute(
+            TRADE_FORM_SQL, {"seasons": [season_id, last_season], "ids": ids}
+        ).fetchall()
+    }
+    ranks: dict[str, dict[str, int]] = {}
+    for r in conn.execute(
+        TEAM_STRENGTH_SQL, {"season_id": season_id, "model_season": model_season}
+    ).fetchall():
+        ranks.setdefault(r["pos"], {})[r["team"]] = r["rank"]
+    spaces = {
+        r["team"]: r["space"]
+        for r in conn.execute(TEAM_SPACE_SQL, {"season_id": season_id}).fetchall()
     }
     playoff = trade_board.playoff_share(standings(conn))
     players, settled = [], []
@@ -849,12 +936,33 @@ def trade_board_list(conn: Conn):
             pending_ufa = expiring and row["expiry_status"] == "UFA"
             share = playoff.get(entry["team"], 0.5)
             p = trade_board.likelihood(entry["stance"], pending_ufa, share)
+            pid = entry["player_id"]
+            pace = trade_price.blend(form.get((pid, season_id)), form.get((pid, last_season)))
+            defence = row["position"] == "D"
             players.append(
                 out
                 | {
                     "pending_ufa": pending_ufa,
                     "playoff_share": round(share, 2),
                     "likelihood": trade_board.rounded_pct(p),
+                    "price": trade_price.price(
+                        *pace,
+                        defence,
+                        pending_ufa,
+                        row["surplus"],
+                        f"{row['first_name']} {row['last_name']}",
+                    )
+                    if pace and row["position"] != "G" and row["end_season"]
+                    else None,
+                    "fits": trade_price.fits(
+                        entry["team"],
+                        row["cap_hit"],
+                        pending_ufa,
+                        playoff,
+                        spaces,
+                        ranks.get(_position_group(row["position"]), {}),
+                        entry["linked"],
+                    ),
                     "_p": p,
                 }
             )

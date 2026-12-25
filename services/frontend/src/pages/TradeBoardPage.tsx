@@ -4,7 +4,7 @@ import { Avatar, TeamCellLink } from "../components/RowCells";
 import { Empty, Status } from "../components/Status";
 import { TeamLogo } from "../components/TeamLogo";
 import { money, season } from "../format";
-import { boardTeams, daysTo, filterBoard, likelihoodClass, shortDate, STANCE } from "../tradeBoard";
+import { boardTeams, daysTo, filterBoard, fitReason, likelihoodClass, shortDate, STANCE } from "../tradeBoard";
 
 function stats(p: TradeCandidate): string {
   if (!p.games_played) return "No games yet";
@@ -55,9 +55,51 @@ function Candidate({ p, teams }: { p: TradeCandidate; teams?: Team[] }) {
             </dd>
           </div>
         )}
+        {p.fits.length > 0 && (
+          <div>
+            <dt>Could also suit</dt>
+            <dd className="tb-linked">
+              {p.fits.map((f) => (
+                <Link key={f.team_abbrev} to={`/teams/${f.team_abbrev}`} title={name(f.team_abbrev)?.name ?? f.team_abbrev} aria-label={`${f.team_abbrev}, ${name(f.team_abbrev)?.name ?? f.team_abbrev}`}>
+                  <TeamLogo abbrev={f.team_abbrev} url={name(f.team_abbrev)?.logo_url ?? null} className="row-team-logo" onDark />
+                  {f.team_abbrev}
+                </Link>
+              ))}
+            </dd>
+          </div>
+        )}
+        {p.price && (
+          <div>
+            <dt>Price estimate</dt>
+            <dd>
+              From {p.price.low} up to {p.price.high}
+              {p.price.dear_contract && <span className="muted tb-dear">His contract costs more than he is worth, so it could be less.</span>}
+            </dd>
+          </div>
+        )}
         {p.asking_price && <div><dt>Reported price</dt><dd>{p.asking_price}</dd></div>}
         {p.clause && <div><dt>Clause</dt><dd>{p.clause}</dd></div>}
       </dl>
+      {(p.price || p.fits.length > 0) && (
+        <details className="tb-why">
+          <summary aria-label={`${p.first_name} ${p.last_name}: why these teams and this price`}>Why these {p.price && p.fits.length > 0 ? "teams and this price" : p.price ? "numbers" : "teams"}</summary>
+          {p.fits.length > 0 && (
+            <ul>
+              {p.fits.map((f) => <li key={f.team_abbrev}><strong>{f.team_abbrev}</strong> {fitReason(f, p.position)}</li>)}
+            </ul>
+          )}
+          {p.price && p.price.similar.length > 0 && (
+            <>
+              <p>Similar players traded near a deadline:</p>
+              <ul>
+                {p.price.similar.map((t) => (
+                  <li key={t.player}><strong>{t.player}</strong> to {t.to_team} in {t.season} for {t.received}</li>
+                ))}
+              </ul>
+            </>
+          )}
+        </details>
+      )}
       <p className="source tb-source">
         {shortDate(p.as_of)} ·{" "}
         {p.sources.map((s, i) => (
@@ -119,8 +161,8 @@ export function TradeBoardPage() {
           <p className="eyebrow">Trade deadline{board.data ? ` · ${shortDate(board.data.deadline)}, ${board.data.deadline.slice(0, 4)}` : ""}</p>
           <h1>Trade board</h1>
           <p className="muted">
-            Players the press expects could move before the deadline, with what each one is worth and an
-            estimate of the chance of a trade, based on earlier years. The reports are rumours.
+            Players the press expects could move before the deadline, with our estimates of the chance of a trade,
+            the price and the teams that could suit. The reports are rumours.
           </p>
         </div>
         {board.data && (
@@ -175,8 +217,22 @@ export function TradeBoardPage() {
         </p>
         <p>
           <strong>Worth</strong> is the model's value for this season, the {board.data ? season(board.data.season_id) : "season"} projection on the player pages (<Link to="/methodology">how it works</Link>).{" "}
-          A <strong>rental</strong> is a player whose contract ends this season. <strong>Linked to</strong> lists teams the press has named as interested or as a good fit. A price is shown only
-          when one has been reported.
+          A <strong>rental</strong> is a player whose contract ends this season. <strong>Linked to</strong> lists teams the press has named as interested or as a good fit. A
+          <strong> reported price</strong> is shown only when the press has named one.
+        </p>
+        <p>
+          <strong>Price estimate</strong> is ours. It comes from 108 trades made between mid-January and the deadline in
+          the last four seasons. It uses the player's points and ice time, his position, and whether he is a rental. Tested one
+          season at a time, about eight trades in ten landed inside the range shown. We put picks and
+          prospects on one scale ourselves. The estimate does not know about salary kept by the seller, bidding
+          between teams or how young a player is. Goalies and players with few games get no estimate.
+        </p>
+        <p>
+          <strong>Could also suit</strong> is our own list, not a report. It favours teams in a playoff spot, because playoff teams bought 64 of
+          the 74 rentals, and then cap room and a weak position. Teams in the league's top eight at the position, and teams without room for half of his cap hit, are left out. Rentals are not suggested to teams far from the playoffs. How strong a team is at a position is measured by our own
+          model, and how much each reason weighs is our judgement, so take the list as a starting point. Cap room is
+          approximate: a player without a contract in our data counts as $0.9M, and buyouts, salary kept in old trades and
+          relief for injured or demoted players are not counted.
         </p>
       </section>
     </>

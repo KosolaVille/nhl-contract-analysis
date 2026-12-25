@@ -1,4 +1,4 @@
-import type { TradeCandidate } from "./api";
+import type { TeamFit, TradeCandidate } from "./api";
 
 export const STANCE: Record<TradeCandidate["stance"], { label: string; title: string }> = {
   shopping: { label: "Being shopped", title: "His team is reported to be trying to trade him" },
@@ -42,4 +42,22 @@ export function shortDate(iso: string): string {
 
 export function likelihoodClass(pct: number): string {
   return pct >= 60 ? "lk-high" : pct >= 35 ? "lk-mid" : "lk-low";
+}
+
+const POSITION: Record<string, string> = { C: "at center", L: "on the wing", R: "on the wing", D: "on defense", G: "in goal" };
+
+function ordinal(n: number): string {
+  const tail = n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] ?? "th");
+  return `${n}${tail}`;
+}
+
+/** "is in a playoff spot, ranks 23rd on defense and has the cap room" */
+export function fitReason(f: TeamFit, position: string | null): string {
+  const place = f.playoff_share > 0.55 ? "is in a playoff spot" : f.playoff_share >= 0.3 ? "is close to a playoff spot" : "is out of the playoffs now";
+  const room = {
+    full: " and has the cap room",
+    retained: " and has the cap room if his team keeps part of the salary",
+    unknown: "",
+  }[f.room];
+  return `${place}${room ? "," : " and"} ranks ${ordinal(f.rank)} in the league ${POSITION[position ?? ""] ?? "at his position"}${room}`;
 }

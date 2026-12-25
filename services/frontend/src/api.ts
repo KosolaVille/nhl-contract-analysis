@@ -358,10 +358,24 @@ interface TradeBoardRow extends PlayerSummary {
   surplus: string | null;
   category: Category | null;
 }
+export interface TradePrice {
+  low: string; // "a 3rd-round pick"
+  high: string;
+  dear_contract: boolean;
+  similar: { player: string; season: string; to_team: string; received: string }[];
+}
+export interface TeamFit {
+  team_abbrev: string;
+  room: "full" | "retained" | "unknown";
+  rank: number; // league rank at his position, 1 = strongest
+  playoff_share: number;
+}
 export interface TradeCandidate extends TradeBoardRow {
   pending_ufa: boolean;
   playoff_share: number;
   likelihood: number; // %, traded by the deadline
+  price: TradePrice | null;
+  fits: TeamFit[];
 }
 export interface SettledCandidate extends TradeBoardRow {
   outcome: "traded" | "extended";
