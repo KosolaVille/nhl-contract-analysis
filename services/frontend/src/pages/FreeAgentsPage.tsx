@@ -119,7 +119,7 @@ export function FreeAgentsPage() {
                         <span>{r.first_name} {r.last_name}</span>
                       </Link>
                       {r.likely_reported && (
-                        <span className="tag few-games" title={talksText(r.likely_reported)}>Reported talks</span>
+                        <span className="tag few-games" title={talksText(r.likely_reported)}>Talks</span>
                       )}
                       {r.nhl_games !== null && r.nhl_games < FEW_GAMES && (
                         <span className="tag few-games" title="Very little NHL data behind this goalie's numbers">
@@ -148,7 +148,7 @@ export function FreeAgentsPage() {
               {goalies ? "Skaters: deserved" : "Deserved"} is his projected play and ice time, priced at what signed deals
               pay for them, at the longest term whose last year still earns its keep. Likely is fitted to signed deals: the
               length players of his age, role and production sign for, then the price of a deal that long, at next season's
-              cap. In testing about half of deals landed within 25% of it. Players tagged “Reported talks” have turned
+              cap. In testing about half of deals landed within 25% of it. Players tagged “Talks” have turned
               down an offer according to the press, and their likely deal is above it.{" "}
             </>
           )}

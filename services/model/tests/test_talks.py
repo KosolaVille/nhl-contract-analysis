@@ -31,8 +31,13 @@ def test_a_higher_guess_or_offer_gives_a_higher_price():
 def test_never_above_the_maximum_contract():
     assert within(20e6, talks(21e6, 30e6), CEILING).high <= CEILING
     assert within(20e6, talks(CEILING), CEILING).mean == CEILING
-    r = within(2e6, talks(20e6), CEILING)  # a guess far off still gives a number in range
-    assert 20e6 <= r.low <= r.mean <= r.high <= CEILING
+
+
+def test_a_guess_far_off_ends_at_the_nearest_end():
+    said = talks(15e6, 20e6)
+    got = [within(g * 1e6, said, CEILING).mean for g in (2, 4, 5.5, 6, 8, 12, 18, 22, 60, 90)]
+    assert got == sorted(got)
+    assert (got[0], got[-1]) == (15e6, 20e6)
 
 
 def test_the_committed_file():

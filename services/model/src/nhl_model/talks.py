@@ -64,8 +64,9 @@ def within(guess: float, talks: Talks, ceiling: float) -> Range:
         return Range(top, top, top)
     mu = log(guess) - SPREAD**2 / 2
     a, b = _N.cdf((log(talks.refused) - mu) / SPREAD), _N.cdf((log(top) - mu) / SPREAD)
-    if b - a < 1e-6:  # the guess is nowhere near: the model has nothing to add
-        return Range((talks.refused + top) / 2, talks.refused, top)
+    if b - a < 1e-6:  # the guess is nowhere near: the end closest to it
+        end = talks.refused if guess < talks.refused else top
+        return Range(end, end, end)
 
     def at(q: float) -> float:
         return exp(mu + SPREAD * _N.inv_cdf(a + q * (b - a)))

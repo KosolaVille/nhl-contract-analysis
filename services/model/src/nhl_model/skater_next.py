@@ -356,9 +356,9 @@ def by_team(
     years: int | None = None,
 ) -> tuple[Offer | None, Offer | None]:
     """(with his own team, with a new team), as shares of the cap; None: no estimate.
-    years: a UFA's length if it is known."""
+    years: his length if it is known."""
     if rfa:
-        t = fit.years(p, rfa, MAX_TERM)
+        t = min(years, MAX_TERM) if years else fit.years(p, rfa, MAX_TERM)
         stay = Offer(fit.share(p, rfa, t, floor, on), t)
         if stay.aav < OFFER_FROM:
             return stay, None
