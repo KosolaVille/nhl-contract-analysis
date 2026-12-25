@@ -14,6 +14,7 @@ export function TeamsPage() {
       <header className="page-head">
         <h1>Teams</h1>
         <p className="muted">The letter grades each team's contracts against the rest of the league. Open a team for its cap table and next summer's cap room.</p>
+        <p><Link className="btn-link" to="/cap-value">Who gets the most for its cap? →</Link></p>
       </header>
       <section className="card">
         <ul className="team-list">
