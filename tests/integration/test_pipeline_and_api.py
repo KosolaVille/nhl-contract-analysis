@@ -57,6 +57,7 @@ def test_migrations_are_recorded(database_url):
         "0028_accuracy",
         "0029_game_player",
         "0030_game_forecast",
+        "0031_season_outlook",
     ]
 
 

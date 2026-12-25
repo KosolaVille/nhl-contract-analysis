@@ -1,0 +1,81 @@
+import json
+from datetime import date
+from pathlib import Path
+
+import numpy as np
+import pytest
+from nhl_model import game_model as gm
+from nhl_model.playoffs import (
+    Chances,
+    Fixture,
+    Record,
+    qualified,
+    record_after,
+    simulate,
+)
+
+SEASON = Path(__file__).resolve().parents[2] / "frontend" / "src" / "testdata" / "season.json"
+HOW = Chances(past_regulation=0.23, overtime_slope=0.5, shootout=0.35)
+
+
+def test_the_ways_a_game_ends_add_up():
+    for p in (0.2, 0.5, 0.8):
+        b = [float(x) for x in HOW.bounds(np.array(p))]
+        assert b == sorted(b)
+        assert b[2] == pytest.approx(p)  # home wins, one way or another
+        assert b[4] - b[0] == pytest.approx(0.23)
+
+
+def test_points_and_tie_breakers_of_a_finished_game():
+    def side(team, goals):
+        return gm.Side(team, goals, None, None, None, {}, {}, None)
+
+    records: dict[str, Record] = {}
+    day = date(2026, 12, 1)
+    ot = gm.PlayedGame(1, 20262027, day, side("AAA", 3), side("BBB", 2), True)
+    record_after(records, ot, shootout=True)
+    assert records == {"AAA": Record(2, 0, 0), "BBB": Record(1, 0, 0)}
+    record_after(records, ot)
+    assert records["AAA"] == Record(4, 0, 1)
+    record_after(records, gm.PlayedGame(2, 20262027, day, side("AAA", 0), side("BBB", 2), False))
+    assert records == {"AAA": Record(4, 0, 1), "BBB": Record(4, 1, 1)}
+
+
+def test_every_game_gives_two_or_three_points():
+    teams, points, _ = simulate(
+        {"AAA": Record(10, 4, 5), "BBB": Record(8, 4, 4)}, [Fixture("AAA", "BBB", 0.1)] * 5,
+        {"AAA": 0.0, "BBB": 0.0}, 0.2, HOW, 2000,
+    )  # fmt: skip
+    total = points.sum(axis=1) - 18
+    assert teams == ["AAA", "BBB"]
+    assert total.min() >= 10 and total.max() <= 15
+    assert total.mean() == pytest.approx(5 * 2.23, abs=0.1)
+
+
+def test_three_from_each_division_and_two_wild_cards():
+    teams = [f"{c}{d}{i}" for c in "EW" for d in "AB" for i in range(6)]
+    groups = {t: (t[0], t[:2]) for t in teams}
+    # Division EA has the five best teams of its conference.
+    points = {t: 100 - i for i, t in enumerate(teams)}
+    key = np.array([[float(points[t]) for t in teams]])
+    made = {t for t, m in zip(teams, qualified(teams, key, groups)[0], strict=True) if m}
+    assert {t for t in made if t[0] == "E"} == {
+        "EA0", "EA1", "EA2", "EA3", "EA4", "EB0", "EB1", "EB2",
+    }  # fmt: skip
+    assert len(made) == 16
+
+
+def test_the_season_the_browser_is_tested_on():
+    """The same numbers as in services/frontend/src/playoffOdds.test.ts."""
+    d = json.loads(SEASON.read_text("utf-8"))
+    names = [t["team"] for t in d["teams"]]
+    order, _, key = simulate(
+        {t["team"]: Record(t["points"], t["reg_wins"], t["row"]) for t in d["teams"]},
+        [Fixture(names[h], names[a], edge) for h, a, edge in d["games"]],
+        {t["team"]: t["strength"] for t in d["teams"]}, d["spread"], Chances(**d["chances"]),
+        20_000, seed=7,
+    )  # fmt: skip
+    assert order == names
+    groups = {t["team"]: (t["conference"], t["division"]) for t in d["teams"]}
+    chance = qualified(order, key, groups).mean(axis=0)
+    assert np.abs(chance - np.array(d["expected"])).max() < 0.02

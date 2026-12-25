@@ -671,3 +671,38 @@ export function useApi<T>(key: string | null, fetcher: () => Promise<T>) {
   }, [key]);
   return state;
 }
+
+/** The rest of the season, for playing it on with a trade; see playoffOdds.ts. */
+export interface OutlookSkater {
+  player_id: number;
+  position: "F" | "D";
+  seconds: number;
+  gar60: number;
+  plays: boolean;
+}
+export interface OutlookGoalie {
+  player_id: number;
+  rate: number;
+  starts: number;
+}
+export interface OutlookTeam {
+  team: string;
+  conference: string;
+  division: string;
+  points: number;
+  reg_wins: number;
+  row: number;
+  strength: number;
+  skaters: OutlookSkater[];
+  goalies: OutlookGoalie[];
+}
+export interface SeasonOutlook {
+  season_id: number;
+  built_at: string;
+  teams: OutlookTeam[];
+  games: [number, number, number][];
+  coef: { lineup: number; goalie: number };
+  chances: { past_regulation: number; overtime_slope: number; shootout: number };
+  spread: number;
+  error: { effect: number; skater: number; goalie: number };
+}
