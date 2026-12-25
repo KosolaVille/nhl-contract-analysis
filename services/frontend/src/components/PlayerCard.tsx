@@ -132,7 +132,7 @@ export function PlayerCard({
           </div>
           <dl className="pcard-kv">
             <dt>Cap hit</dt><dd>{card.cap_hit ? money(card.cap_hit) : "No contract on file"}</dd>
-            {ext && <><dt>Extension</dt><dd>{money(ext.cap_hit)} from {season(ext.start_season)}</dd></>}
+            {ext && <><dt>Next contract</dt><dd>{money(ext.cap_hit)} from {season(ext.start_season)}</dd></>}
             {signed.end_season && <><dt>Signed through</dt><dd>{season(signed.end_season)}{signed.expiry_status ? ` (${signed.expiry_status})` : ""}</dd></>}
             <dt>Model value</dt>
             <dd>{card.value ? `${money(card.value)} / season` : goalie ? "Goalie model soon" : "Not rated yet"}</dd>

@@ -101,6 +101,11 @@ def client(make_database, reader_url_for):
                    signing_status, expiry_status, approved_by)
                VALUES (2, 20282029, 4, 6500000, 'UFA', 'UFA', 'ville')"""
         )
+        conn.execute(  # Cheap's later deal was voided: it is not an extension
+            """INSERT INTO contracts.contract (player_id, start_season, length_years, cap_hit,
+                   signing_status, status, approved_by)
+               VALUES (1, 20282029, 2, 9000000, 'UFA', 'voided', 'ville')"""
+        )
         progress = season_progress(conn, 20262027)
         assert progress == pytest.approx(0.4)
         r = run(load_gar(conn), load_contracts(conn), load_caps(conn), 20262027, progress=progress)

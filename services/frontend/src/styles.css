@@ -349,7 +349,7 @@ button { font: inherit; color: inherit; }
 .small { font-size: 0.85rem; }
 .text { color: var(--text); }
 .tag { margin-left: 0.4rem; font-size: 0.68rem; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 0 0.3rem; vertical-align: middle; }
-.ext-line { display: block; font-size: 0.78rem; color: var(--ice); white-space: nowrap; }
+.ext-line { display: block; font-size: 0.78rem; color: var(--ice); white-space: normal; }
 .ext-line.only-sm { display: none; }
 .cat { letter-spacing: 0.02em; }
 .cat-bargain { color: var(--good); border-color: rgb(74 222 128 / 0.45); background: rgb(74 222 128 / 0.08); }
