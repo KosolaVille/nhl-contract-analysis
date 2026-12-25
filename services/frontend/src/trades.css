@@ -5,8 +5,6 @@
 .tb-count { display: grid; justify-items: end; }
 .tb-count strong { font-family: var(--display); font-size: 2rem; line-height: 1.05; color: var(--ice); }
 .tb-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 0.9rem; }
-.tb-check { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.2rem; cursor: pointer; }
-.tb-check input { accent-color: var(--ice); width: 1.05rem; height: 1.05rem; }
 .tb-n { margin-left: auto; }
 
 .tb-grid { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
@@ -18,7 +16,7 @@
 .tb-player > span:last-child { display: grid; min-width: 0; }
 .tb-player strong { font-size: 1.08rem; line-height: 1.2; }
 .tb-player .muted { font-size: 0.85rem; }
-.tb-likelihood { --lk: var(--muted); display: grid; justify-items: end; gap: 0.15rem; flex: none; width: 5.6rem; }
+.tb-likelihood { --lk: var(--muted); display: grid; justify-items: end; gap: 0.15rem; flex: none; min-width: 5.6rem; }
 .tb-likelihood strong { font-family: var(--display); font-size: 1.9rem; line-height: 1; color: var(--lk); font-variant-numeric: tabular-nums; }
 .tb-likelihood .cs-label { font-size: 0.66rem; letter-spacing: 0.06em; white-space: nowrap; }
 .tb-meter { width: 100%; height: 5px; border-radius: 3px; background: rgb(255 255 255 / 0.08); overflow: hidden; }
@@ -33,9 +31,10 @@
 .tb-facts dt, .tb-more dt { font-size: 0.75rem; color: var(--muted); }
 .tb-facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 0.92rem; }
 .tb-more { display: grid; gap: 0.4rem; margin: 0; font-size: 0.9rem; }
-.tb-more > div { display: grid; grid-template-columns: 7.2rem 1fr; align-items: baseline; gap: 0.5rem; }
-.tb-more dd { margin: 0; }
-.tb-linked { display: flex; flex-wrap: wrap; gap: 0.3rem 0.7rem; }
+.tb-more > div { display: grid; grid-template-columns: 6.4rem 1fr; align-items: start; gap: 0.5rem; }
+.tb-more dt { line-height: 1.35rem; }
+.tb-more dd { margin: 0; line-height: 1.35rem; }
+.tb-linked { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; }
 .tb-linked a { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--text); font-weight: 600; font-size: 0.85rem; }
 .tb-dear { display: block; font-size: 0.82rem; }
 .tb-why { font-size: 0.86rem; line-height: 1.5; }
@@ -43,7 +42,6 @@
 .tb-why ul { margin: 0.3rem 0 0.6rem; padding-left: 1.1rem; display: grid; gap: 0.25rem; }
 .tb-source.source { margin-top: auto; }
 .tb-settled { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; }
-@media (max-width: 420px) { .tb-facts { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) {
   .tb-count { justify-items: start; }
   .tb-filters select { flex: 1 1 8rem; }
@@ -101,3 +99,20 @@
 .ts-result dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 @media (max-width: 760px) { .ts-teams, .ts-results { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 480px) { .ts-controls { grid-template-columns: minmax(0, 1fr); } }
+
+/* Card details: always open on wide screens, behind a button on phones (40 full cards are a very long page). */
+.tb-details { display: flex; flex-direction: column; flex: 1; gap: 0.7rem; }
+.tb-toggle { display: none; }
+.tb-all { margin: 0 0 1.6rem; text-align: center; }
+@media (max-width: 640px) {
+  .tb-toggle {
+    display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 2.4rem; padding: 0; cursor: pointer;
+    border: 0; background: none; color: var(--ice); font-size: 0.88rem; font-weight: 600; text-align: left;
+  }
+  .tb-toggle::after { content: ""; width: 0.5rem; height: 0.5rem; margin-right: 0.3rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+  .is-open .tb-toggle::after { transform: translateY(2px) rotate(225deg); }
+  .tb-card:not(.is-open) .tb-details { display: none; }
+  .tb-card { gap: 0.55rem; padding: 1rem 1.05rem 0.6rem; }
+  .tb-facts { grid-template-columns: repeat(4, auto); gap: 0.4rem; }
+  .tb-facts dd { font-size: 0.86rem; }
+}

@@ -124,7 +124,7 @@ export function PlayerPage() {
       {seasons.data && seasons.data.length > 1 && (
         <section className="card">
           <h2>Season by season</h2>
-          <p className="muted small">NHL regular seasons. GAR is the model's goals above replacement, the measure the contract value is built on. Hover or tab through a season for the details.</p>
+          <p className="muted small">NHL regular seasons. GAR is the model's goals above replacement, the measure the contract value is built on. Pick a season for the details.</p>
           <SeasonChart seasons={seasons.data} color={teamColor} />
         </section>
       )}

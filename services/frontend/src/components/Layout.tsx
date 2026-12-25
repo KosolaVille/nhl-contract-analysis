@@ -7,13 +7,13 @@ import { DocumentTitle } from "./DocumentTitle";
 import { PlayerSearch } from "./PlayerSearch";
 import { ScrollToTop } from "./ScrollToTop";
 
-const NAV: { to: string; label: string; end?: boolean; menuOnly?: boolean }[] = [
+const NAV: { to: string; label: string; end?: boolean; menuOnly?: boolean; also?: string }[] = [
   { to: "/", label: "Players", end: true },
   { to: "/cards", label: "Cards" },
   { to: "/compare", label: "Compare" },
   { to: "/teams", label: "Teams" },
   { to: "/free-agents", label: "Free agents" },
-  { to: "/trade-board", label: "Trade board" },
+  { to: "/trade-board", label: "Trade board", also: "/trade-simulator" },
   { to: "/trade-simulator", label: "Trade simulator", menuOnly: true }, // linked from the trade board
   { to: "/standings", label: "Standings" },
   { to: "/methodology", label: "Methodology" },
@@ -50,7 +50,7 @@ export function Layout() {
           </NavLink>
           <nav id="site-nav" aria-label="Main">
             {NAV.map((n) => (
-              <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => [isActive && "active", n.menuOnly && "menu-only"].filter(Boolean).join(" ")}>{n.label}</NavLink>
+              <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => [isActive ? "active" : pathname === n.also && "active-parent", n.menuOnly && "menu-only"].filter(Boolean).join(" ")}>{n.label}</NavLink>
             ))}
           </nav>
           {pathname !== "/" && <PlayerSearch compact />}
@@ -79,7 +79,7 @@ export function Layout() {
               <Link to="/about">About this project</Link>
             </p>
           </div>
-          <div>
+          <div className="footer-explore">
             <h2>Explore</h2>
             <ul>
               {NAV.map((n) => <li key={n.to}><Link to={n.to}>{n.label}</Link></li>)}

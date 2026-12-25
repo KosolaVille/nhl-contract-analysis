@@ -236,7 +236,7 @@ export function TradeSimulatorPage() {
         {unknownMoney && <p className="muted small">A player here has no contract in our data, so the simulator counts him at {money(data.no_contract_cap_hit)}.</p>}
       </section>
 
-      <section className="card prose">
+      <section className="card prose notes">
         <h2>How to read this</h2>
         <p>
           <strong>Trade value</strong> is the same price estimate as on the <Link to="/trade-board">trade board</Link>: what

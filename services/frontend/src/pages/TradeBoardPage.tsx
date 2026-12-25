@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { getCached, useApi, type SettledCandidate, type Team, type TradeBoard, type TradeCandidate } from "../api";
 import { Avatar, TeamCellLink } from "../components/RowCells";
@@ -5,6 +6,8 @@ import { Empty, Status } from "../components/Status";
 import { TeamLogo } from "../components/TeamLogo";
 import { money, season } from "../format";
 import { boardTeams, daysTo, filterBoard, fitReason, likelihoodClass, shortDate, STANCE } from "../tradeBoard";
+
+const FIRST = 12; // cards shown before "Show all"
 
 function stats(p: TradeCandidate): string {
   if (!p.games_played) return "No games yet";
@@ -14,9 +17,11 @@ function stats(p: TradeCandidate): string {
 
 function Candidate({ p, teams }: { p: TradeCandidate; teams?: Team[] }) {
   const name = (abbrev: string) => teams?.find((t) => t.team_abbrev === abbrev);
+  const [open, setOpen] = useState(false); // phones only: wider screens always show the details
+  const details = `details-${p.player_id}`;
   const buyer = p.linked[0] ?? p.fits[0]?.team_abbrev;
   return (
-    <li className="card tb-card" id={`p${p.player_id}`}>
+    <li className={`card tb-card ${open ? "is-open" : ""}`} id={`p${p.player_id}`}>
       <div className="tb-top">
         <Link to={`/players/${p.player_id}`} className="tb-player">
           <Avatar url={p.headshot_url} first={p.first_name} last={p.last_name} />
@@ -42,72 +47,77 @@ function Candidate({ p, teams }: { p: TradeCandidate; teams?: Team[] }) {
         <div><dt>Through</dt><dd>{p.end_season ? season(p.end_season) : "–"}</dd></div>
         <div><dt>Season</dt><dd>{stats(p)}</dd></div>
       </dl>
-      <dl className="tb-more">
-        {p.linked.length > 0 && (
-          <div>
-            <dt>Linked to</dt>
-            <dd className="tb-linked">
-              {p.linked.map((t) => (
-                <Link key={t} to={`/teams/${t}`} title={name(t)?.name ?? t} aria-label={`${t}, ${name(t)?.name ?? t}`}>
-                  <TeamLogo abbrev={t} url={name(t)?.logo_url ?? null} className="row-team-logo" onDark />
-                  {t}
-                </Link>
-              ))}
-            </dd>
-          </div>
-        )}
-        {p.fits.length > 0 && (
-          <div>
-            <dt>Could also suit</dt>
-            <dd className="tb-linked">
-              {p.fits.map((f) => (
-                <Link key={f.team_abbrev} to={`/teams/${f.team_abbrev}`} title={name(f.team_abbrev)?.name ?? f.team_abbrev} aria-label={`${f.team_abbrev}, ${name(f.team_abbrev)?.name ?? f.team_abbrev}`}>
-                  <TeamLogo abbrev={f.team_abbrev} url={name(f.team_abbrev)?.logo_url ?? null} className="row-team-logo" onDark />
-                  {f.team_abbrev}
-                </Link>
-              ))}
-            </dd>
-          </div>
-        )}
-        {p.price && (
-          <div>
-            <dt>Price estimate</dt>
-            <dd>
-              From {p.price.low} up to {p.price.high}
-              {p.price.dear_contract && <span className="muted tb-dear">His contract costs more than he is worth, so it could be less.</span>}
-            </dd>
-          </div>
-        )}
-        {p.asking_price && <div><dt>Reported price</dt><dd>{p.asking_price}</dd></div>}
-        {p.clause && <div><dt>Clause</dt><dd>{p.clause}</dd></div>}
-      </dl>
-      {(p.price || p.fits.length > 0) && (
-        <details className="tb-why">
-          <summary aria-label={`${p.first_name} ${p.last_name}: why these teams and this price`}>Why these {p.price && p.fits.length > 0 ? "teams and this price" : p.price ? "numbers" : "teams"}</summary>
-          {p.fits.length > 0 && (
-            <ul>
-              {p.fits.map((f) => <li key={f.team_abbrev}><strong>{f.team_abbrev}</strong> {fitReason(f, p.position)}</li>)}
-            </ul>
-          )}
-          {p.price && p.price.similar.length > 0 && (
-            <>
-              <p>Similar players traded near a deadline:</p>
-              <ul>
-                {p.price.similar.map((t) => (
-                  <li key={t.player}><strong>{t.player}</strong> to {t.to_team} in {t.season} for {t.received}</li>
+      <button type="button" className="tb-toggle" aria-expanded={open} aria-controls={details} aria-label={`${p.first_name} ${p.last_name}: teams, price and sources`} onClick={() => setOpen((o) => !o)}>
+        {open ? "Hide details" : "Teams, price and sources"}
+      </button>
+      <div className="tb-details" id={details}>
+        <dl className="tb-more">
+          {p.linked.length > 0 && (
+            <div>
+              <dt>Linked to</dt>
+              <dd className="tb-linked">
+                {p.linked.map((t) => (
+                  <Link key={t} to={`/teams/${t}`} title={name(t)?.name ?? t} aria-label={`${t}, ${name(t)?.name ?? t}`}>
+                    <TeamLogo abbrev={t} url={name(t)?.logo_url ?? null} className="row-team-logo" onDark />
+                    {t}
+                  </Link>
                 ))}
-              </ul>
-            </>
+              </dd>
+            </div>
           )}
-        </details>
-      )}
-      <Link className="btn-ghost tb-build" to={`/trade-simulator?a=${p.team}&as=${p.player_id}${buyer ? `&b=${buyer}` : ""}`} aria-label={`Build a trade for ${p.first_name} ${p.last_name}`}>Build a trade</Link>
-      <p className="source tb-source">
-        {shortDate(p.as_of)} ·{" "}
-        {p.sources.map((s, i) => (
-          <span key={s.url}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noreferrer">{s.publisher}</a></span>
-        ))}
-      </p>
+          {p.fits.length > 0 && (
+            <div>
+              <dt>Could also suit</dt>
+              <dd className="tb-linked">
+                {p.fits.map((f) => (
+                  <Link key={f.team_abbrev} to={`/teams/${f.team_abbrev}`} title={name(f.team_abbrev)?.name ?? f.team_abbrev} aria-label={`${f.team_abbrev}, ${name(f.team_abbrev)?.name ?? f.team_abbrev}`}>
+                    <TeamLogo abbrev={f.team_abbrev} url={name(f.team_abbrev)?.logo_url ?? null} className="row-team-logo" onDark />
+                    {f.team_abbrev}
+                  </Link>
+                ))}
+              </dd>
+            </div>
+          )}
+          {p.price && (
+            <div>
+              <dt>Price estimate</dt>
+              <dd>
+                From {p.price.low} up to {p.price.high}
+                {p.price.dear_contract && <span className="muted tb-dear">His contract costs more than he is worth, so it could be less.</span>}
+              </dd>
+            </div>
+          )}
+          {p.asking_price && <div><dt>Reported price</dt><dd>{p.asking_price}</dd></div>}
+          {p.clause && <div><dt>Clause</dt><dd>{p.clause}</dd></div>}
+        </dl>
+        {(p.price || p.fits.length > 0) && (
+          <details className="tb-why">
+            <summary aria-label={`${p.first_name} ${p.last_name}: why these teams and this price`}>Why these {p.price && p.fits.length > 0 ? "teams and this price" : p.price ? "numbers" : "teams"}</summary>
+            {p.fits.length > 0 && (
+              <ul>
+                {p.fits.map((f) => <li key={f.team_abbrev}><strong>{f.team_abbrev}</strong> {fitReason(f, p.position)}</li>)}
+              </ul>
+            )}
+            {p.price && p.price.similar.length > 0 && (
+              <>
+                <p>Similar players traded near a deadline:</p>
+                <ul>
+                  {p.price.similar.map((t) => (
+                    <li key={t.player}><strong>{t.player}</strong> to {t.to_team} in {t.season} for {t.received}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </details>
+        )}
+        <Link className="btn-ghost tb-build" to={`/trade-simulator?a=${p.team}&as=${p.player_id}${buyer ? `&b=${buyer}` : ""}`} aria-label={`Build a trade for ${p.first_name} ${p.last_name}`}>Build a trade</Link>
+        <p className="source tb-source">
+          {shortDate(p.as_of)} ·{" "}
+          {p.sources.map((s, i) => (
+            <span key={s.url}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noreferrer">{s.publisher}</a></span>
+          ))}
+        </p>
+      </div>
     </li>
   );
 }
@@ -154,6 +164,8 @@ export function TradeBoardPage() {
   const teams = useApi("teams", () => getCached<Team[]>("/teams"));
   const all = board.data?.players ?? [];
   const rows = filterBoard(all, { position, team, rentals });
+  const showAll = params.get("all") === "1";
+  const shown = showAll ? rows : rows.slice(0, FIRST);
   const teamName = (t: string) => teams.data?.find((x) => x.team_abbrev === t)?.name ?? t;
 
   return (
@@ -188,7 +200,7 @@ export function TradeBoardPage() {
             <option value="">All teams</option>
             {boardTeams(all).map((t) => <option key={t} value={t}>{teamName(t)}</option>)}
           </select>
-          <label className="tb-check">
+          <label className="check">
             <input type="checkbox" checked={rentals} onChange={(e) => set("rentals", e.target.checked ? "1" : "")} />
             Rentals only
           </label>
@@ -198,13 +210,20 @@ export function TradeBoardPage() {
         <Status loading={board.loading} error={board.error} lines={6} />
         {board.data && rows.length === 0 && <Empty title="No players match">Try another position or team.</Empty>}
         <ul className="tb-grid">
-          {rows.map((p) => <Candidate key={p.player_id} p={p} teams={teams.data} />)}
+          {shown.map((p) => <Candidate key={p.player_id} p={p} teams={teams.data} />)}
         </ul>
+        {rows.length > FIRST && (
+          <p className="tb-all">
+            <button type="button" className="btn-ghost" aria-expanded={showAll} onClick={() => set("all", showAll ? "" : "1")}>
+              {showAll ? `Show the first ${FIRST}` : `Show all ${rows.length} players`}
+            </button>
+          </p>
+        )}
       </section>
 
       {board.data && board.data.settled.length > 0 && <Settled rows={board.data.settled} />}
 
-      <section className="card prose">
+      <section className="card prose notes">
         <h2>How to read this</h2>
         <p>
           <strong>Trade chance</strong> starts from 101 players named on mid-season trade boards in the last four

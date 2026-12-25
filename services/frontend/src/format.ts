@@ -75,6 +75,11 @@ export function factorLabel(key: string): string {
   return FACTOR_LABELS[key] ?? key.replace(/_/g, " ");
 }
 
+/** "$22.1M": one decimal, for phones. */
+export function moneyShort(value: string | number | null | undefined): string {
+  return signedMoneyShort(value).replace(/^[+−]/, "");
+}
+
 /** "+$10.5M" / "−$950K": signed amount rounded to one decimal of a million, for narrow screens. */
 export function signedMoneyShort(value: string | number | null | undefined): string {
   if (value === null || value === undefined || value === "") return "–";
