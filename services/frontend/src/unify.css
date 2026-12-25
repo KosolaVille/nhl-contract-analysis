@@ -38,7 +38,7 @@
 @media (forced-colors: active) { .check input { appearance: auto; } }
 
 /* ---------- Small labels: never under 11px ---------- */
-.table th, .cs-label, .tb-likelihood .cs-label, .hero-stats dt, .division-label, .so-far-label, .interval-caption,
+.table th, .cs-label, .tb-likelihood .cs-label, .division-label, .so-far-label, .interval-caption,
 .cap-outlook .co-fa, .cap-outlook .co-clause, .tag { font-size: 0.74rem; }
 .table th { letter-spacing: 0.05em; }
 .cs-label { letter-spacing: 0.07em; }

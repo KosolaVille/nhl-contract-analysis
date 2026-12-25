@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import raw from "./teams.json";
 
 export interface TeamInfo {
@@ -28,4 +29,25 @@ export function accentColor(abbrev: string): string {
   if (luminance(t.primary) >= 0.06) return t.primary;
   if (luminance(t.secondary) >= 0.06) return t.secondary;
   return "#7fd3ff";
+}
+
+/** WCAG contrast of two colours, 1 to 21. */
+export function contrast(a: string, b: string): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+/** A surface painted in the team's own colour, and the text colour that reads on it (at least 4.5:1). */
+export function teamPaint(abbrev: string | null | undefined): { paint: string; ink: string } {
+  const t = abbrev ? TEAM_INFO[abbrev] : undefined;
+  if (!t) return { paint: "#13294a", ink: "#ffffff" };
+  if (contrast(t.primary, "#ffffff") >= 4.5) return { paint: t.primary, ink: "#ffffff" };
+  // A bright colour takes the club's own dark one when that reads well, else the site's darkest navy.
+  return { paint: t.primary, ink: contrast(t.primary, t.secondary) >= 4.5 ? t.secondary : "#07111f" };
+}
+
+/** The same as CSS variables, for a `.paint` element. */
+export function paintStyle(abbrev: string | null | undefined): CSSProperties {
+  const { paint, ink } = teamPaint(abbrev);
+  return { "--paint": paint, "--ink": ink } as CSSProperties;
 }

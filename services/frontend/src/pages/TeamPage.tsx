@@ -8,7 +8,7 @@ import { CategoryMix } from "../components/CategoryMix";
 import { GradeBadge } from "../components/GradeBadge";
 import { TeamLineupCard } from "../components/TeamLineupCard";
 import { TeamLogo } from "../components/TeamLogo";
-import { accentColor, TEAM_INFO } from "../data/teamInfo";
+import { paintStyle, TEAM_INFO } from "../data/teamInfo";
 import { CapOutlookTable } from "../components/CapOutlookTable";
 import { ContractTable } from "../components/ContractTable";
 import { Status } from "../components/Status";
@@ -44,9 +44,10 @@ export function TeamPage() {
   return (
     <>
       <header
-        className="team-hero"
-        style={{ "--team": accentColor(abbrev), "--team-2": info?.secondary ?? "#7fd3ff", viewTransitionName: "team-hero" } as CSSProperties}
+        className="paint paint-wide team-hero"
+        style={{ ...paintStyle(abbrev), viewTransitionName: "team-hero" } as CSSProperties}
       >
+        <span className="paint-mark" aria-hidden="true">{abbrev}</span>
         <TeamLogo abbrev={abbrev} url={team?.logo_url ?? null} className="team-hero-logo" />
         <div>
           <h1>{team?.name ?? abbrev} {grade && <GradeBadge grade={grade.grade} size="lg" />}</h1>

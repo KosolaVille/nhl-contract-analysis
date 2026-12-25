@@ -9,6 +9,7 @@ import { Status } from "../components/Status";
 import { ValueTable } from "../components/ValueTable";
 import { Avatar } from "../components/RowCells";
 import { SurplusBadge } from "../components/SurplusCell";
+import { paintStyle } from "../data/teamInfo";
 import { categoryClass } from "../format";
 import { countAbove, isHighlighted, type Highlight } from "../payValue";
 
@@ -335,13 +336,13 @@ function Spotlight() {
       {top.data && (
         <ol>
           {top.data.map((r, i) => (
-            <li key={r.contract_id}>
+            <li key={r.contract_id} className="paint" style={paintStyle(r.team_abbrev)}>
               <span className={`rank-chip rank-${i + 1}`}>{i + 1}</span>
               <Link to={`/players/${r.player_id}?view=contract`} className="row-player">
                 <Avatar url={r.headshot_url} first={r.first_name} last={r.last_name} />
                 <span>{r.first_name} {r.last_name}</span>
               </Link>
-              <span className="muted small">{r.team_abbrev}</span>
+              <span className="small">{r.team_abbrev}</span>
               <SurplusBadge surplus={r.surplus} />
             </li>
           ))}

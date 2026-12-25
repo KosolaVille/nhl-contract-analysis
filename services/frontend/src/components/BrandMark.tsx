@@ -1,19 +1,11 @@
-/** The site's mark: a puck seen from above with a rising value line, on an ice tile. */
-export function BrandMark({ size = 32 }: { size?: number }) {
+/** The site's mark: a puck and a coin in balance on a red faceoff triangle. The same drawing is in public/favicon.svg. */
+export function BrandMark({ size = 36 }: { size?: number }) {
   return (
-    <svg className="brand-mark" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <defs>
-        <linearGradient id="bm-ice" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#d9f2ff" />
-          <stop offset="1" stopColor="#4f8ff0" />
-        </linearGradient>
-      </defs>
-      <rect x="1" y="1" width="30" height="30" rx="8" fill="url(#bm-ice)" />
-      <rect x="1.5" y="1.5" width="29" height="29" rx="7.5" fill="none" stroke="#fff" strokeOpacity="0.55" />
-      <ellipse cx="16" cy="21.5" rx="9" ry="3.4" fill="#07111f" />
-      <ellipse cx="16" cy="19.6" rx="9" ry="3.4" fill="#16263d" />
-      <path d="M7.5 14.5 12.5 10.5 16.5 12.5 24.5 6.5" fill="none" stroke="#07111f" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="24.5" cy="6.5" r="1.8" fill="#07111f" />
+    <svg className="brand-mark" width={size} height={size} viewBox="2 6 60 56" aria-hidden="true">
+      <rect x="4" y="33" width="56" height="6" rx="3" fill="#dff1ff" />
+      <path d="M32 39 43 58H21Z" fill="#ff4d5e" />
+      <rect x="5" y="18" width="24" height="13" rx="5" fill="#dff1ff" />
+      <circle cx="48" cy="21" r="10" fill="none" stroke="#dff1ff" strokeWidth="5" />
     </svg>
   );
 }
