@@ -12,6 +12,10 @@ Likely: the length first, then the price of a deal of that length.
   which is most of what the first version read as noise. The price of the best players has
   climbed since the cap started to jump in 2025; `year` lets it, up to the newest deal.
 
+- Performance bonuses count. A one-year deal at 35 or over often pays the minimum plus
+  bonuses, and its cap hit leaves them out: read as they stand, those deals said that stars
+  of 40 are nearly free. See BONUS_SHARE.
+
 Same team or a new one (Ville, 2026-12-25): the same fit plus one 0/1 for "signed with his
 own team", from which a UFA's two prices are moved off Likely. See fit_team. An RFA moves by a
 trade or on an offer sheet. About a quarter of RFA deals (60 of 240, December 2026) were signed
@@ -37,9 +41,11 @@ Judged by walk_forward: every deal is predicted from deals signed in earlier mon
 
 from __future__ import annotations
 
+import json
 from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date
+from pathlib import Path
 from statistics import fmean
 
 import numpy as np
@@ -88,6 +94,12 @@ OFFER_FROM = 0.04  # share of the cap; below it no estimate
 # one was over two years (Marleau) and one from the age of 40 over one (Whitney). The
 # regression alone gave Doughty (38) three or four.
 OLD_AGE_TERM = ((39.5, 1), (37.5, 2))
+
+BONUS_FILE = Path(__file__).with_name("performance_bonuses.json")
+# How much of the most he can earn in bonuses counts as pay. Most are for games played and
+# close to certain, the rest for the team's playoffs. A judgement: Pro Hockey Rumors expected
+# Burns to earn 3 M$ of his 4 in 2025-26.
+BONUS_SHARE = 0.75
 
 
 @dataclass(frozen=True)
@@ -218,6 +230,20 @@ class Signed:
     cap: float  # of the deal's first season
     profile: Profile
     stayed: bool | None = None  # signed with the team he was on; None: not known
+    bonus: float = 0.0  # the most he can earn in performance bonuses, share of the same cap
+
+    @property
+    def pay(self) -> float:
+        """What Likely is fitted to and judged on; Deserved keeps to the cap hit."""
+        return self.share + BONUS_SHARE * self.bonus
+
+
+def load_bonuses(path: Path = BONUS_FILE) -> dict[tuple[int, int], float]:
+    """(player_id, first season) -> maximum performance bonuses in dollars."""
+    return {
+        (b["player_id"], b["start_season"]): float(b["maximum"])
+        for b in json.loads(path.read_text(encoding="utf-8"))["bonuses"]
+    }
 
 
 # ---------------------------------------------------------------- regression
@@ -297,7 +323,7 @@ class LikelyFit:
 def fit_likely(deals: list[Signed]) -> LikelyFit:
     lx = np.array([_length_row(d.profile, d.rfa) for d in deals])
     px = np.array([_price_row(d.profile, d.rfa, d.term, d.signed) for d in deals])
-    y = np.log([d.share for d in deals])
+    y = np.log([d.pay for d in deals])
     length = ridge(lx, np.array([min(d.term, OLD_CBA_TERM) for d in deals], float), RIDGE)
     price = ridge(px, y, RIDGE)
     return LikelyFit(
@@ -337,7 +363,7 @@ def fit_team(deals: list[Signed]) -> TeamFit | None:
     ]
     years = np.array([min(d.term, OLD_CBA_TERM) for d in known], float)
     length = ridge(np.array(lx), years, RIDGE)
-    price = ridge(np.array(px), np.log([d.share for d in known]), RIDGE)
+    price = ridge(np.array(px), np.log([d.pay for d in known]), RIDGE)
     return TeamFit(
         price=float(price.coef[-1] / price.sd[-1]),
         years=float(length.coef[-1] / length.sd[-1]),
@@ -419,13 +445,13 @@ def walk_forward(deals: list[Signed], first_version) -> WalkForward | None:
             rows.append((d, got, known, old, abs(t - d.term)))
     if not rows:
         return None
-    low, high = np.quantile([d.share / got for d, got, *_ in rows], [0.25, 0.75])
+    low, high = np.quantile([d.pay / got for d, got, *_ in rows], [0.25, 0.75])
     return WalkForward(
         n=len(rows),
-        mae=fmean(abs(got - d.share) * d.cap for d, got, *_ in rows),
-        mae_known_term=fmean(abs(k - d.share) * d.cap for d, _, k, *_ in rows),
-        mae_first=fmean(abs(o - d.share) * d.cap for d, _, _, o, _ in rows),
-        bias=fmean((got - d.share) * d.cap for d, got, *_ in rows),
+        mae=fmean(abs(got - d.pay) * d.cap for d, got, *_ in rows),
+        mae_known_term=fmean(abs(k - d.pay) * d.cap for d, _, k, *_ in rows),
+        mae_first=fmean(abs(o - d.pay) * d.cap for d, _, _, o, _ in rows),
+        bias=fmean((got - d.pay) * d.cap for d, got, *_ in rows),
         mae_term=fmean(t for *_, t in rows),
         low=float(low),
         high=float(high),

@@ -1,0 +1,115 @@
+{
+  "about": "Performance bonuses on top of the cap hit, in dollars, at their maximum. Only one-year deals of players of 35 and over (and a few after long injuries) may have them, and the cap hit in contracts.contract leaves them out. Read by the likely next contract only (skater_next.py). Found for the deals in data/contracts on 2026-12-25; add new ones by pull request. Of the other one-year deals at 35+ (Foligno, Perron, Cole, Schenn), no bonuses were reported.",
+  "bonuses": [
+    {
+      "player_id": 8470621,
+      "name": "Corey Perry",
+      "start_season": 20262027,
+      "maximum": 2000000,
+      "source": {
+        "publisher": "TSN",
+        "url": "https://www.tsn.ca/nhl/article/kings-sign-f-haula-to-two-year-72m-contract/"
+      }
+    },
+    {
+      "player_id": 8471214,
+      "name": "Alex Ovechkin",
+      "start_season": 20262027,
+      "maximum": 4750000,
+      "source": {
+        "publisher": "Pro Hockey Rumors",
+        "url": "https://www.prohockeyrumors.com/2026/07/capitals-sign-alex-ovechkin-to-one-year-contract.html"
+      }
+    },
+    {
+      "player_id": 8470613,
+      "name": "Brent Burns",
+      "start_season": 20262027,
+      "maximum": 2150000,
+      "source": {
+        "publisher": "Daily Faceoff",
+        "url": "https://www.dailyfaceoff.com/news/brent-burns-brett-kulak-colorado-avalanche-contract-extension-free-agency"
+      }
+    },
+    {
+      "player_id": 8471215,
+      "name": "Evgeni Malkin",
+      "start_season": 20262027,
+      "maximum": 3500000,
+      "source": {
+        "publisher": "Pittsburgh Hockey Now",
+        "url": "https://pittsburghhockeynow.com/breaking-malkin-re-signs-contract-details-and-reaction/"
+      }
+    },
+    {
+      "player_id": 8475692,
+      "name": "Mats Zuccarello",
+      "start_season": 20262027,
+      "maximum": 5500000,
+      "source": {
+        "publisher": "NHL.com",
+        "url": "https://www.nhl.com/kings/news/kings-sign-forward-mats-zuccarello-to-one-year-contract"
+      }
+    },
+    {
+      "player_id": 8473512,
+      "name": "Claude Giroux",
+      "start_season": 20262027,
+      "maximum": 3000000,
+      "source": {
+        "publisher": "NHL.com",
+        "url": "https://www.nhl.com/news/topic/free-agency/claude-giroux-signs-one-year-contract-with-ottawa-senators"
+      }
+    },
+    {
+      "player_id": 8474189,
+      "name": "Lars Eller",
+      "start_season": 20262027,
+      "maximum": 250000,
+      "source": {
+        "publisher": "Pro Hockey Rumors",
+        "url": "https://www.prohockeyrumors.com/players/lars-eller"
+      }
+    },
+    {
+      "player_id": 8473994,
+      "name": "Jamie Benn",
+      "start_season": 20262027,
+      "maximum": 1150000,
+      "source": {
+        "publisher": "TSN",
+        "url": "https://www.tsn.ca/nhl/article/stars-re-sign-captain-benn-to-one-year-850k-contract/"
+      }
+    },
+    {
+      "player_id": 8474567,
+      "name": "Zach Bogosian",
+      "start_season": 20262027,
+      "maximum": 100000,
+      "source": {
+        "publisher": "Daily Faceoff",
+        "url": "https://www.dailyfaceoff.com/news/minnesota-wild-nick-foligno-zach-bogosian-one-year-contract-nhl-free-agency"
+      }
+    },
+    {
+      "player_id": 8475184,
+      "name": "Chris Kreider",
+      "start_season": 20262027,
+      "maximum": 3250000,
+      "source": {
+        "publisher": "TSN",
+        "url": "https://www.tsn.ca/nhl/article/canadiens-agree-to-one-year-deal-with-kreider/"
+      }
+    },
+    {
+      "player_id": 8473533,
+      "name": "Jordan Staal",
+      "start_season": 20272028,
+      "maximum": 5100000,
+      "source": {
+        "publisher": "NHL.com",
+        "url": "https://www.nhl.com/news/jordan-staal-signs-1-year-contract-with-carolina-hurricanes"
+      }
+    }
+  ]
+}

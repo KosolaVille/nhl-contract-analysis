@@ -53,6 +53,8 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
   const goalie = n.goalie_basis;
   const star = Number(n.deserved_star);
   const priced = n.likely_by_term.length > 0; // second version (2026-12-25)
+  // Only one-year deals from the age of 35 may have them (age: at the start of the new deal).
+  const withBonuses = priced && n.likely_term === 1 && Number(n.age) >= 35;
   return (
     <section className="card next-contract">
       <div className="card-head">
@@ -93,6 +95,7 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
                     ? `Roughly ${money(n.likely_low)} to ${money(n.likely_high)}`
                     : `From the ${n.n_comparables} most similar signed deals`}
               </span>
+              {withBonuses && <span className="muted small">Performance bonuses included</span>}
             </>
           ) : (
             <>
@@ -202,7 +205,7 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
               </tbody>
             </table>
           </div>
-          <p className="source">The same share of the cap at {season(n.season_id + 10001)}'s upper limit.{priced ? " Shown for context: the likely number is fitted to all signed deals, not only these." : ""}</p>
+          <p className="source">The same share of the cap at {season(n.season_id + 10001)}'s upper limit.{priced ? " Shown for context: the likely number is fitted to all signed deals, not only these. Cap hits leave out performance bonuses." : ""}</p>
         </>
       )}
     </section>

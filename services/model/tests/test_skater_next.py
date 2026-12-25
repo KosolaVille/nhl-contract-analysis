@@ -354,6 +354,24 @@ def test_pipeline_uses_the_second_version_when_it_wins():
     assert all(x.likely.stay is None and x.likely.new is None for x in old.next_contracts)
 
 
+def test_bonuses_count_as_pay_in_likely_only():
+    s, level, rnd = league(240)
+    deals = signed_deals(s, level, rnd)
+    paid = [replace(d, bonus=d.share) for d in deals]
+    assert paid[0].pay == pytest.approx(paid[0].share * (1 + sn.BONUS_SHARE))
+    a, b = sn.fit_likely(deals), sn.fit_likely(paid)
+    p = deals[0].profile
+    on = deals[0].signed
+    plain, more = (f.share(p, False, 3, 0.0, on) for f in (a, b))
+    assert more == pytest.approx(min(plain * (1 + sn.BONUS_SHARE), 0.2))
+
+
+def test_the_committed_bonuses():
+    got = sn.load_bonuses()
+    assert got[(8475692, 20262027)] == 5_500_000
+    assert all(0 < v < 10e6 for v in got.values())
+
+
 def test_reported_talks_move_only_his_likely_deal(monkeypatch):
     plain, _ = _run()
     free = [n for n in plain.next_contracts if n.status == "UFA" and n.extension is None]

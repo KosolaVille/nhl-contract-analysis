@@ -651,6 +651,7 @@ def _second_version(
     """The first version's predictions with Deserved and Likely from skater_next.py, for
     everyone with enough games; unchanged if it does not beat the first version."""
     by_id = {d.contract_id: d for d in deals}
+    bonuses = skater_next.load_bonuses()
     signed = []
     for c in contracts:
         if c["contract_id"] not in by_id:
@@ -674,6 +675,7 @@ def _second_version(
                 cap=cap,
                 profile=p,
                 stayed=c.get("stayed"),
+                bonus=bonuses.get((c["player_id"], c["start_season"]), 0.0) / cap,
             )
         )
     if len(signed) < skater_next.MIN_FIT_DEALS:

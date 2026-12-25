@@ -106,7 +106,9 @@ export function MethodologyPage() {
         <em>Likely</em> is what the market will probably pay. It is fitted to signed UFA and RFA deals in two steps: first the
         length players of his age, production, role, health and status sign for, then the price of a deal of that
         length, as a share of the cap in its first season. Players of about 38 get at most two years and those of 40 one,
-        because longer deals at that age hardly exist. Longer deals cost more a year, and the best players' prices
+        because longer deals at that age hardly exist. One-year deals from the age of 35 often pay little in salary and most
+        in performance bonuses, which the cap hit leaves out. The likely number counts three quarters of the most a player
+        can earn in them, a judgement: most are for games played, the rest for the team's playoffs. Longer deals cost more a year, and the best players' prices
         have climbed since the cap started to jump in 2025. The difference between the two numbers is what the market
         is likely to over- or underpay; for an RFA a positive difference is the RFA discount.
       </p>
