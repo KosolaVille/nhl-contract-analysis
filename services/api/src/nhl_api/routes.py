@@ -833,6 +833,7 @@ TRADE_GOALIE_FORM_SQL = """
           FROM core.goalie_season_stats
          WHERE league = 'NHL' AND game_type = 2 AND season_id = ANY(%(seasons)s)
            AND games_played > 0 AND shots_against > 0
+           AND goals_against IS NOT NULL
          GROUP BY player_id, season_id
     ), lg AS (
         SELECT season_id, sum(goals)::float / sum(shots) AS rate FROM gs GROUP BY season_id
@@ -843,7 +844,7 @@ TRADE_GOALIE_FORM_SQL = """
 
 # The share of this season played so far, 0 before its first standings.
 SEASON_SHARE_SQL = """
-    SELECT coalesce(least(avg(games_played) / 82.0, 1), 0)::float AS share
+    SELECT least(coalesce(avg(games_played) / 82.0, 0), 1)::float AS share
       FROM core.team_standing
      WHERE season_id = %(season_id)s
        AND snapshot_date = (SELECT max(snapshot_date) FROM core.team_standing

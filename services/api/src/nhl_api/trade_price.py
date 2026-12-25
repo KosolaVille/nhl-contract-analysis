@@ -13,7 +13,9 @@ inputs too (2026-12-25), on these trades and on 108 summer trades: neither made 
 
 Goalies: 27 trades since July 2022 (trade_prices_goalies.csv) of a goalie with 20 weighted games who
 was the main piece going one way. Two inputs: how many games he plays and how his save percentage
-compares with the league's. What the seller had to add counts against the return.
+compares with the league's, over the season of the trade (the one before for summer and autumn
+trades) and half of the season before; the 56-game 2020-21 is scaled to 82. For trades during a
+season the whole season is used, as above. What the seller had to add counts against the return.
 
 Fit: how often past buyers were playoff teams comes from the same trades. Positional need and cap
 room are judgement: in a one-time check of the playoff-team buyers (59 forwards, 29 defencemen),
@@ -48,9 +50,9 @@ LOW, HIGH = 0.5, 2.2
 # Goalies: ridge as above, on asinh(net return / GOALIE_UNIT), which unlike a log allows trades where
 # the seller paid. Refitted by the tests.
 GOALIE_UNIT = 15
-GOALIE_INTERCEPT = -0.925
-GOALIE_GAMES = 0.058
-GOALIE_SAVES = 0.0455
+GOALIE_INTERCEPT = -0.7618
+GOALIE_GAMES = 0.0517
+GOALIE_SAVES = 0.0513
 GOALIE_MIN_GAMES = 20
 GOALIE_FLOOR = 2.0  # a 7th-round pick, the least the scale shows
 # League-average games added to a goalie's own, so that a short hot streak counts for little.
@@ -152,10 +154,12 @@ def goalie_blend(
     season_share: how much of this season has been played, 0-1."""
     parts = [(s, w) for s, w in ((now, 1.0), (last, 0.5)) if s and s[0]]
     games = sum(s[0] * w for s, w in parts)
-    if games < GOALIE_MIN_GAMES:
+    # Weighted games as if this season were complete, which is how the past trades are measured.
+    full = games * 1.5 / (season_share + 0.5)
+    if full < GOALIE_MIN_GAMES:
         return None
-    above = sum(s[0] * s[1] * w for s, w in parts) / (games + GOALIE_PRIOR_GAMES)
-    return games / (season_share + 0.5), 1000 * above
+    rate = sum(s[0] * s[1] * w for s, w in parts) / games
+    return full / 1.5, 1000 * rate * full / (full + GOALIE_PRIOR_GAMES)
 
 
 def goalie_estimate(games: float, saves_above: float) -> float:

@@ -143,6 +143,14 @@ def client(make_database, reader_url_for):
     get_settings.cache_clear()
 
 
+@pytest.fixture
+def reader_conn(client):
+    from nhl_core.config import get_settings
+
+    with psycopg.connect(get_settings().readonly_database_url) as conn:
+        yield conn
+
+
 def test_trade_board(client):
     r = client.get("/api/v1/trade-board")
     assert r.status_code == 200
@@ -196,11 +204,22 @@ def test_trade_assets(client):
     assert players[2]["market"] is None and players[2]["end_season"] == 20292030  # no games
     assert players[5]["market"] is None and players[5]["cap_hit"] is None  # goalie, no contract
     # The league rate is his own shots and the other goalie's together: 102 goals on 1,200.
-    above = 1000 * 30 * (102 / 1200 - 72 / 900) / 60
     pace = 30 / (40 / 82 + 0.5)
+    above = 1000 * (102 / 1200 - 72 / 900) * 1.5 * pace / (1.5 * pace + 30)
     assert players[10]["market"] == pytest.approx(trade_price.goalie_estimate(pace, above), abs=0.1)
     space = {t["team_abbrev"]: float(t["space"]) for t in data["teams"]}
     assert space["MTL"] == 3_000_000
     # Two contracts and extension aside, the goalie without a contract counts at 0.9M.
     assert space["TOR"] == 104_000_000 - 5_000_000 - 7_000_000 - 3_000_000 - 900_000
     assert data["picks"]["1"] == 100 and len(data["scale"]) == 9
+
+
+def test_goalie_form_before_the_season_starts(client, reader_conn):
+    """No standings yet: nothing of the season has been played."""
+    from nhl_api.routes import SEASON_SHARE_SQL
+
+    def share(season_id):
+        return reader_conn.execute(SEASON_SHARE_SQL, {"season_id": season_id}).fetchone()[0]
+
+    assert share(20272028) == 0
+    assert share(20262027) == pytest.approx(40 / 82)

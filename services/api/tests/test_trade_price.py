@@ -107,12 +107,16 @@ def test_goalie_estimate_rises_with_games_and_saves_and_never_goes_below_the_flo
 
 def test_goalie_blend_counts_games_per_full_season():
     assert tp.goalie_blend((10, 0.01), None, 0.5) is None
+    assert tp.goalie_blend(None, None, 0.0) is None
     # 25 of 41 team games now and 50 of 82 last season are the same pace.
     games, above = tp.goalie_blend((25, 0.010), (50, 0.0), 0.5)
     assert games == pytest.approx(50)
-    assert above == pytest.approx(1000 * 25 * 0.010 / (50 + tp.GOALIE_PRIOR_GAMES))
+    assert above == pytest.approx(1000 * 0.005 * 75 / (75 + tp.GOALIE_PRIOR_GAMES))
     # Before the season starts last season stands alone.
     assert tp.goalie_blend(None, (60, 0.0), 0.0)[0] == pytest.approx(60)
+    # The same play gives the same inputs at any point of the season.
+    done = tp.goalie_blend((55, 0.01), (55, 0.01), 1.0)
+    assert tp.goalie_blend(None, (55, 0.01), 0.0) == pytest.approx(done)
 
 
 def test_playoff_pull_counts_the_buyers():

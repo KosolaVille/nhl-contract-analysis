@@ -239,14 +239,15 @@ export function TradeSimulatorPage() {
       <section className="card prose notes">
         <h2>How to read this</h2>
         <p>
-          <strong>Trade value</strong> is the same price estimate as on the <Link to="/trade-board">trade board</Link>: what
+          <strong>Trade value</strong> of a skater is the same price estimate as on the <Link to="/trade-board">trade board</Link>: what
           teams gave up for similar players in 108 trades near the last four deadlines. It looks at points, ice time, position and whether he
           can leave as a free agent this summer. One estimate can easily be off by half or double, so a gap under one and a half times counts as
           even. Players with few games have no estimate. You can set your own value for anyone.
         </p>
         <p>
           <strong>Goalies</strong> are priced from 27 goalie trades since the summer of 2022, by how much they play and how their save percentage
-          compares with the league's. Even starters rarely bring back more than a 1st-round pick. With so few trades behind it, treat a
+          compares with the league's. Only the picks and prospects that came back are counted, not the players. The
+          trade board does not price goalies. With so few trades behind it, treat a
           goalie's value as rougher than a skater's.
         </p>
         <p>
