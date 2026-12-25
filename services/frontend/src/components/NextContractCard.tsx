@@ -54,7 +54,7 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
   const star = Number(n.deserved_star);
   const priced = n.likely_by_term.length > 0; // second version (2026-12-25)
   // Only one-year deals from the age of 35 may have them (age: at the start of the new deal).
-  const withBonuses = priced && n.likely_term === 1 && Number(n.age) >= 35;
+  const withBonuses = priced && n.likely_term === 1 && Number(n.age) >= 35 && !n.likely_reported;
   return (
     <section className="card next-contract">
       <div className="card-head">
@@ -69,6 +69,7 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
         <p className="next-extended">
           Already extended: <strong>{money(n.extension.cap_hit)}</strong> × {years(n.extension.term)} from{" "}
           {season(n.season_id + 10001)}. The model's numbers below show how that deal compares.
+          {n.extension.term === 1 && Number(n.age) >= 35 && " Any performance bonuses come on top of it."}
         </p>
       )}
 
