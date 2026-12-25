@@ -24,7 +24,4 @@ deploy/backup.sh
 "${COMPOSE[@]}" run --rm ingest nhl-ingest moneypuck --from-season "$SEASON" --to-season "$SEASON" --strict
 "${COMPOSE[@]}" run --rm model nhl-model gar --to-season "$SEASON"
 "${COMPOSE[@]}" run --rm model nhl-model value --season "$SEASON"
-# Last, so a problem here never holds back the contract values.
-"${COMPOSE[@]}" run --rm ingest nhl-ingest moneypuck-shots --from-season "$SEASON" --to-season "$SEASON"
-"${COMPOSE[@]}" run --rm model nhl-model game-forecast --season "$SEASON"
 echo "=== nightly done $(date -u +%FT%TZ)"

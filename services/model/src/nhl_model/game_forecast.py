@@ -76,6 +76,8 @@ def pick_lineup(
         key=lambda p: (-minutes.get(p, 0.0), p),
     )
     for p in bench:
+        if len(stayed) >= FORWARDS + DEFENCE:  # 13 and 5 played
+            break
         if have[pos[p]] < want[pos[p]]:
             stayed.append(p)
             have[pos[p]] += 1
@@ -95,7 +97,10 @@ def forecast(
         if len(skaters) < MIN_SKATERS:
             return None
         keepers = [p.player_id for p in roster if p.position == "G"]
-        starter = state.likely_starter(abbrev, game.day, keepers) or next(iter(keepers), None)
+        # Before the first start of the season: the one who has faced the most lately.
+        starter = state.likely_starter(abbrev, game.day, keepers) or max(
+            keepers, key=lambda g: state.goalies.get(g, (None, 0.0, 0.0))[1], default=None
+        )
         lineups.append(skaters)
         starters.append(starter)
         playing = set(skaters)
@@ -242,14 +247,21 @@ def _coming(conn: psycopg.Connection, season_id: int, today: date) -> list[Comin
     ]  # fmt: skip
 
 
-def _rosters(conn: psycopg.Connection) -> dict[str, list[RosterPlayer]]:
+def _rosters(conn: psycopg.Connection, season_id: int) -> dict[str, list[RosterPlayer]]:
+    """Players on the NHL roster now; one sent down or waived is no longer there."""
     out: dict[str, list[RosterPlayer]] = defaultdict(list)
     for r in conn.execute(
-        """SELECT player_id, trim(current_team_abbrev) AS team,
-                  CASE WHEN position IN ('C', 'L', 'R') THEN 'F' ELSE position::text END AS pos
-             FROM core.player
-            WHERE current_team_abbrev IS NOT NULL AND is_active AND position IS NOT NULL
-            ORDER BY player_id"""
+        """SELECT player_id, trim(p.current_team_abbrev) AS team,
+                  CASE WHEN p.position IN ('C', 'L', 'R') THEN 'F' ELSE p.position::text END AS pos
+             FROM core.player p JOIN core.roster_entry r USING (player_id)
+            WHERE r.season_id = %s AND r.team_abbrev = p.current_team_abbrev
+              AND p.position IS NOT NULL
+              AND r.last_seen_at >= (SELECT max(l.last_seen_at) - interval '1 day'
+                                       FROM core.roster_entry l
+                                      WHERE l.season_id = r.season_id
+                                        AND l.team_abbrev = r.team_abbrev)
+            ORDER BY player_id""",
+        (season_id,),
     ).fetchall():
         out[r["team"]].append(RosterPlayer(r["player_id"], r["pos"]))
     return out
@@ -259,8 +271,10 @@ def run(conn: psycopg.Connection, season_id: int, today: date | None = None) -> 
     """Forecast every game of the next days. Rows of games that have started are not touched."""
     today = today or date.today()
     model = load_model()
-    if model.state.season_id is not None and season_id <= model.state.season_id:
-        raise ValueError(f"the game model already holds {season_id}; it forecasts later seasons")
+    if model.state.season_id != seasons_before(season_id)[0]:
+        raise ValueError(
+            f"the game model ends with {model.state.season_id}: fit it again for {season_id}"
+        )
     quality = player_quality(_gar(conn, season_id), season_id)
     if not quality:
         raise ValueError("no GAR for the seasons before; run nhl-model gar first")
@@ -269,7 +283,7 @@ def run(conn: psycopg.Connection, season_id: int, today: date | None = None) -> 
     state.start_season(season_id)
     for g in played:
         state.update(g, quality)
-    rosters = _rosters(conn)
+    rosters = _rosters(conn, season_id)
     saved = skipped = 0
     for game in _coming(conn, season_id, today):
         got = forecast(model, state, game, quality, rosters)

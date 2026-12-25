@@ -51,6 +51,16 @@ def url(make_database):
                    signing_status, expiry_status, status, approved_by)
                VALUES (100, 20262027, 3, 9000000, 'UFA', 'UFA', 'active', 'ville')"""
         )
+        # Sent down a week ago: still on the team in core.player, but not on the roster.
+        conn.execute(
+            """INSERT INTO core.player (player_id, first_name, last_name, position,
+                   current_team_abbrev, is_active) VALUES (150, 'Test', 'P', 'C', 'TOR', true)"""
+        )
+        conn.execute(
+            """INSERT INTO core.roster_entry (season_id, team_abbrev, player_id, last_seen_at)
+               VALUES (%s, 'TOR', 150, now() - interval '7 days')""",
+            (SEASON,),
+        )
         now = datetime.now(UTC)
         for gid, days, score, state in [
             (2026020001, -3, (4, 2), "OFF"),
@@ -105,6 +115,8 @@ def test_forecast_from_database_to_api(url, reader_url_for, monkeypatch):
     add_gar(url)
     with connect(url) as conn:
         got = game_forecast.run(conn, SEASON)
+        with pytest.raises(ValueError, match="fit it again"):
+            game_forecast.run(conn, 20272028)
         assert got == {"played": 1, "with_lineups": 1, "forecasts": 2, "skipped": 0}
         assert game_forecast.run(conn, SEASON)["forecasts"] == 2  # replaced, not added
 
@@ -124,6 +136,7 @@ def test_forecast_from_database_to_api(url, reader_url_for, monkeypatch):
         assert (home["team"], home["starter"], len(home["goalies"])) == ("TOR", 120, 2)
         assert sum(p["plays"] for p in home["skaters"]) == 18
         assert not any(p["plays"] for p in home["skaters"] if p["player_id"] in SCRATCHED)
+        assert 150 not in {p["player_id"] for p in home["skaters"]}
         star = next(p for p in home["skaters"] if p["player_id"] == 100)
         assert float(star["cap_hit"]) == 9_000_000 and star["gar60"] > 0
         assert (star["group"], star["position"]) == ("F", "C")

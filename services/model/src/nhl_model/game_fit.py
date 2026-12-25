@@ -229,7 +229,7 @@ def walk_forward(rows: list, through: int) -> tuple[dict, list[str]]:
                 hits[k] += (p > 0.5) == bool(won)
             hits["starter"] += right
             if t <= through:
-                pooled.append((ps["model"], won))
+                pooled.append((ps["morning"], won))  # what the page shows
         n = len(test)
         row = {"season_id": t, "games": n}
         for k, v in loss.items():

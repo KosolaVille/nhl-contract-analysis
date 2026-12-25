@@ -21,7 +21,8 @@ visitor ── HTTPS ── Cloudflare (DNS, cache, DDoS, Access for admin.) ─
 | `deploy/check-env.sh` | Refuses missing or `change-me` secrets and missing certificates |
 | `deploy/deploy.sh` | Build, migrate, start, smoke test; rolls the code back on failure |
 | `deploy/backup.sh` | `pg_dump` to `/var/backups/nhl`, keeps 14 |
-| `deploy/nightly.sh` + `deploy/systemd/` | Nightly backup, ingest (NHL, season reports, MoneyPuck), model run and game forecasts at 04:00 Finnish time |
+| `deploy/nightly.sh` + `deploy/systemd/` | Nightly backup, ingest (NHL, season reports, MoneyPuck) and model run at 04:00 Finnish time |
+| `deploy/morning.sh` | Once a day after 08:00 UTC, when the night's games are over: results, box scores, shots and game forecasts. Started by `auto-deploy.sh`, so it needs no timer of its own |
 | `deploy/server-setup.sh` | One-time server setup (Docker, firewall, SSH keys only, auto updates) |
 | `deploy/auto-deploy.sh` + `nhl-autodeploy.timer` | Every 5 min: deploys a new commit on `main` once all its GitHub checks are green; a failed commit is not retried |
 
@@ -89,6 +90,8 @@ an agent with SSH access.
   they fail. Logs: `/var/log/nhl/deploy.log`, `journalctl -u nhl-autodeploy`. A commit that failed is skipped until the next one; to retry by hand run `deploy/deploy.sh`.
 - Contract review: `https://admin.<domain>` (Access code by email, then the admin password).
 - Nightly job: `systemctl list-timers nhl-nightly.timer`, log `/var/log/nhl/nightly.log`.
+- Morning job (game forecasts): log `/var/log/nhl/morning.log`. To run it again the same day, delete
+  `/opt/nhl/morning-date`.
 - Migrations must stay additive: a rollback restores old code, not the old schema.
 - Deploys and the nightly job share a lock, so they never run at the same time.
 

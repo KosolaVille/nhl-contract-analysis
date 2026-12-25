@@ -45,20 +45,19 @@
 .gm-teams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; align-items: start; margin-bottom: 1.2rem; }
 .gm-team { margin: 0; min-width: 0; }
 .gm-team h3 { margin: 1rem 0 0.2rem; font-size: 0.95rem; color: var(--muted); }
-.gm-row { flex-wrap: nowrap; }
 .gm-effect { flex: none; display: grid; gap: 0.25rem; width: 3.6rem; text-align: right; font-variant-numeric: tabular-nums; }
 .gm-meter { height: 4px; border-radius: 2px; background: rgb(255 255 255 / 0.08); overflow: hidden; }
 .gm-meter > span { display: block; height: 100%; border-radius: inherit; background: var(--ice); }
 .gm-minus strong { color: var(--bad); }
 .gm-minus .gm-meter > span { background: var(--bad); }
-.gm-swap {
-  appearance: none; -webkit-appearance: none; flex: none; width: 5.2rem; min-height: 2.2rem; padding: 0 1.6rem 0 0.8rem; border-radius: 999px; cursor: pointer;
-  font: inherit; font-size: 0.82rem; font-weight: 600; color: var(--ice); border: 1px solid var(--border-strong);
-  background: rgb(127 211 255 / 0.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%237fd3ff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.65rem center / 9px;
-}
-.gm-swap:hover:not(:disabled) { background-color: rgb(127 211 255 / 0.18); }
 .gm-swap:disabled { opacity: 0.4; cursor: default; }
-.gm-swap option { background: var(--panel-solid); color: var(--text); }
+.gm-options { flex-basis: 100%; list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0.2rem 0 0.5rem; }
+.gm-options button {
+  min-height: 2.3rem; padding: 0.35rem 0.8rem; border-radius: 999px; cursor: pointer; font: inherit; font-size: 0.85rem;
+  color: var(--text); background: var(--panel-2); border: 1px solid var(--border-strong);
+}
+.gm-options button:hover { border-color: var(--ice); }
+.gm-options .gm-up, .gm-options .gm-down { margin-left: 0.3rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 @media (max-width: 860px) {
   .gm-teams { grid-template-columns: minmax(0, 1fr); }
   .gm-causes { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -72,6 +71,5 @@
   .gm-biglogo { width: 54px; height: 54px; }
   .gm-row { gap: 0.5rem; }
   .gm-effect { width: 3rem; }
-  .gm-swap { width: 4.7rem; min-height: 2.4rem; padding-left: 0.65rem; }
 }
 @media (prefers-reduced-motion: reduce) { .gm-bar > span { transition: none; } }

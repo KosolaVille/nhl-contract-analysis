@@ -138,7 +138,9 @@ export function writeLineups(d: GameForecastDetail, now: Lineups): URLSearchPara
 
 // ---------------------------------------------------------------- display
 export const isFinal = (g: { game_state: string | null }) => g.game_state === "OFF" || g.game_state === "FINAL";
-export const isLive = (g: { game_state: string | null }) => g.game_state === "LIVE" || g.game_state === "CRIT";
+/** Started, but we have not fetched the result yet: that happens once a day. */
+export const isStarted = (g: { game_state: string | null; start_time_utc: string | null }, now = Date.now()) =>
+  !isFinal(g) && (g.game_state === "LIVE" || g.game_state === "CRIT" || (g.start_time_utc !== null && Date.parse(g.start_time_utc) < now));
 
 /** Whole percents that add up to 100. */
 export function chances(home: number): Record<Who, number> {

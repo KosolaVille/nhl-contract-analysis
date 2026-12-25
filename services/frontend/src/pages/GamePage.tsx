@@ -25,9 +25,35 @@ function Effect({ value }: { value: number }) {
   );
 }
 
+function SwapButton({ label, open, disabled, onClick }: { label: string; open: boolean; disabled: boolean; onClick: () => void }) {
+  return <button type="button" className="sim-btn gm-swap" aria-label={label} aria-expanded={open} disabled={disabled} onClick={onClick}>{open ? "Close" : "Swap"}</button>;
+}
+
+function SwapList({ name, options, onPick }: { name: string; options: { id: number; name: string; undo: boolean; move: number }[]; onPick: (id: number) => void }) {
+  return (
+    <ul className="gm-options" aria-label={`Players who could replace ${name}`}>
+      {options.map((o) => (
+        <li key={o.id}>
+          <button type="button" onClick={() => onPick(o.id)}>
+            {o.name}{o.undo && <span className="muted"> (undo)</span>} <span className={o.move < 0 ? "gm-down" : "gm-up"}>{points(o.move)}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function TeamLineup({ d, who, name, lineups, onLineup }: { d: GameForecastDetail; who: Who; name: string; lineups: Lineups; onLineup: (change: (now: Lineup) => Lineup) => void }) {
+  const [open, setOpen] = useState<number | null>(null); // the row whose swap list is open; 0 = goalie
+  const box = useRef<HTMLElement>(null);
   const side = d[who];
   const lineup = lineups[who];
+  const gain = (l: Lineup) => (homeWin(d, { ...lineups, [who]: l }) - homeWin(d, lineups)) * (who === "home" ? 1 : -1);
+  const pick = (row: number, change: (now: Lineup) => Lineup) => {
+    onLineup(change);
+    setOpen(null);
+    box.current?.querySelector<HTMLElement>(`[data-row="${row}"] .gm-swap`)?.focus();
+  };
   const saved = savedLineup(side);
   const start = savedLineups(d);
   const men = new Map(side.skaters.map((p) => [p.player_id, p]));
@@ -44,7 +70,7 @@ function TeamLineup({ d, who, name, lineups, onLineup }: { d: GameForecastDetail
         {rows.filter((r) => r.was.group === group).map(({ was, now }) => {
           const full = `${now.first_name} ${now.last_name}`;
           return (
-            <li key={was.player_id} className={`sim-row gm-row ${now === was ? "" : "picked"}`}>
+            <li key={was.player_id} data-row={was.player_id} className={`sim-row gm-row ${now === was ? "" : "picked"}`}>
               <Avatar url={now.headshot_url} first={now.first_name} last={now.last_name} />
               <div className="sim-who">
                 <Link to={`/players/${now.player_id}`}>{full}</Link>
@@ -52,11 +78,11 @@ function TeamLineup({ d, who, name, lineups, onLineup }: { d: GameForecastDetail
                 {now !== was && <span className="sim-meta">In for {was.first_name} {was.last_name}</span>}
               </div>
               <Effect value={effect(d, lineups, who, now.player_id)} />
-              <select className="gm-swap" value="" aria-label={`Swap ${full} for`} disabled={spare.length === 0 && now === was}
-                onChange={(e) => { const into = Number(e.target.value); onLineup((l) => swap(l, now.player_id, into)); }}>
-                <option value="" disabled>Swap</option>
-                {spare.map((p) => <option key={p.player_id} value={p.player_id}>{p.first_name} {p.last_name}{p === was ? " (undo)" : ""}</option>)}
-              </select>
+              <SwapButton label={`Swap ${full}`} open={open === was.player_id} disabled={spare.length === 0} onClick={() => setOpen(open === was.player_id ? null : was.player_id)} />
+              {open === was.player_id && (
+                <SwapList name={full} options={spare.map((p) => ({ id: p.player_id, name: `${p.first_name} ${p.last_name}`, undo: p === was, move: gain(swap(lineup, now.player_id, p.player_id)) }))}
+                  onPick={(into) => pick(was.player_id, (l) => swap(l, now.player_id, into))} />
+              )}
             </li>
           );
         })}
@@ -64,7 +90,7 @@ function TeamLineup({ d, who, name, lineups, onLineup }: { d: GameForecastDetail
     );
   };
   return (
-    <section className="card gm-team">
+    <section className="card gm-team" ref={box}>
       <div className="card-head">
         <h2>{name}</h2>
         <p className="muted small">
@@ -73,18 +99,18 @@ function TeamLineup({ d, who, name, lineups, onLineup }: { d: GameForecastDetail
       </div>
       <h3>Goalie</h3>
       <ul className="sim-list">
-        <li className={`sim-row gm-row ${lineup.goalie === saved.goalie ? "" : "picked"}`}>
+        <li data-row={0} className={`sim-row gm-row ${lineup.goalie === saved.goalie ? "" : "picked"}`}>
           {goalie ? <Avatar url={goalie.headshot_url} first={goalie.first_name} last={goalie.last_name} /> : null}
           <div className="sim-who">
             {goalie ? <Link to={`/players/${goalie.player_id}`}>{goalie.first_name} {goalie.last_name}</Link> : "Not known"}
             <span className="sim-meta">{goalie ? `G · ${pay(goalie)}` : ""}</span>
           </div>
           {goalie && <Effect value={effect(d, lineups, who, goalie.player_id)} />}
-          <select className="gm-swap" value="" aria-label={`Swap the ${name} goalie for`} disabled={side.goalies.length < 2}
-            onChange={(e) => { const into = Number(e.target.value); onLineup((l) => ({ ...l, goalie: into })); }}>
-            <option value="" disabled>Swap</option>
-            {side.goalies.filter((g) => g !== goalie).map((g) => <option key={g.player_id} value={g.player_id}>{g.first_name} {g.last_name}{g.player_id === saved.goalie ? " (undo)" : ""}</option>)}
-          </select>
+          <SwapButton label={`Swap the ${name} goalie`} open={open === 0} disabled={side.goalies.length < 2} onClick={() => setOpen(open === 0 ? null : 0)} />
+          {open === 0 && (
+            <SwapList name="the goalie" options={side.goalies.filter((g) => g !== goalie).map((g) => ({ id: g.player_id, name: `${g.first_name} ${g.last_name}`, undo: g.player_id === saved.goalie, move: gain({ ...lineup, goalie: g.player_id }) }))}
+              onPick={(into) => pick(0, (l) => ({ ...l, goalie: into }))} />
+          )}
         </li>
       </ul>
       <h3>Forwards</h3>
@@ -96,7 +122,7 @@ function TeamLineup({ d, who, name, lineups, onLineup }: { d: GameForecastDetail
 }
 
 const CAUSES: [keyof Parts, string, string][] = [
-  ["form", "Season so far", "Shot quality, goals and results, adjusted for opponents"],
+  ["form", "Season so far", "Shot quality, goals and results. Last season counts too, less and less"],
   ["skaters", "Skaters", "The 18 in the lineup, and how they differ from the team's usual ones"],
   ["goalies", "Goalies", "Goals saved above expected"],
   ["ice", "Home ice", "The average edge of playing at home"],
@@ -202,7 +228,7 @@ export function GamePage() {
       </section>
 
       <p className="gm-hint">
-        The number by each player is how many points of win chance he adds for his team. Use <strong>Swap</strong> to change who plays.
+        The number by each player is how many points of win chance he adds for his team. Use <strong>Swap</strong> to change who plays; the list shows how far each change would move the chance.
       </p>
       <div className="gm-teams">
         {[...WHO].reverse().map((who) => <TeamLineup key={who} d={d} who={who} name={name(who)} lineups={lineups} onLineup={(change) => save(who, change)} />)}

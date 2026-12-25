@@ -3,7 +3,7 @@ import { getCached, useApi, type GameForecast, type GameForecasts, type Team } f
 import { ChanceBar } from "../components/ChanceBar";
 import { Empty, Status } from "../components/Status";
 import { TeamLogo } from "../components/TeamLogo";
-import { byDay, chances, dayLabel, isFinal, isLive } from "../gameForecast";
+import { byDay, chances, dayLabel, isFinal, isStarted } from "../gameForecast";
 
 function GameCard({ game, teams }: { game: GameForecast; teams: Team[] }) {
   const pct = chances(game.home_win);
@@ -13,7 +13,7 @@ function GameCard({ game, teams }: { game: GameForecast; teams: Team[] }) {
     { who: "home", abbrev: game.home_team, score: game.home_score, won: over && game.home_score! > game.away_score! },
   ] as const;
   const start = game.start_time_utc && new Date(game.start_time_utc).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-  const status = over ? `Final${game.last_period_type && game.last_period_type !== "REG" ? ` (${game.last_period_type})` : ""}` : isLive(game) ? "Under way" : (start ?? "Time not set");
+  const status = over ? `Final${game.last_period_type && game.last_period_type !== "REG" ? ` (${game.last_period_type})` : ""}` : isStarted(game) ? "Started, result comes in the morning" : (start ?? "Time not set");
   return (
     <li>
       <Link to={`/games/${game.game_id}`} className="card gm-card">
@@ -60,7 +60,7 @@ export function GamesPage() {
         </p>
       </header>
       {!list.data && <Status loading={list.loading} error={list.error} lines={6} />}
-      {list.data && coming.length === 0 && <Empty title="No forecasts right now">Forecasts cover the next seven days and are made every night during the regular season.</Empty>}
+      {list.data && coming.length === 0 && <Empty title="No forecasts right now">Forecasts cover the next seven days and are made every morning during the regular season.</Empty>}
       {cards(coming)}
       {done.length > 0 && <h2 className="gm-past">Last few days</h2>}
       {cards(done)}
@@ -70,7 +70,7 @@ export function GamesPage() {
         <h2>How good are these?</h2>
         <p>
           Hockey is hard to predict, and no public model gets far. We tested ours on 9,722 games from the last eight seasons, each season
-          forecast only from the ones before it, with the lineup of the last game and a guessed goalie, just as here. The favourite won 59.6% of the time.
+          forecast only from the ones before it, with the lineup of the last game and a guessed goalie, as here. The favourite won 59.6% of the time.
           Picking the home team every time would have been right 53.6% of the time.
         </p>
         {record && record.games > 0 && (

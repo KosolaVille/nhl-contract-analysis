@@ -123,6 +123,14 @@ def test_pick_lineup_replaces_players_who_left():
     assert len(got) == 18
 
 
+def test_pick_lineup_never_dresses_nineteen():
+    roster = [RosterPlayer(p, "F") for p in range(1, 15)] + [
+        RosterPlayer(p, "D") for p in range(20, 27)
+    ]
+    last = [*range(1, 14), *range(20, 25)]
+    assert sorted(pick_lineup(last, roster, {})) == sorted(last)
+
+
 def test_pick_lineup_keeps_eleven_and_seven():
     roster = [RosterPlayer(p, "F") for p in range(1, 14)] + [
         RosterPlayer(p, "D") for p in range(20, 28)

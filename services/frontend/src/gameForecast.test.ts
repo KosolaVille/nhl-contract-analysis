@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ForecastGoalie, ForecastSide, ForecastSkater, GameForecastDetail } from "./api";
-import { bench, byDay, causes, chances, effect, homeWin, payroll, points, readLineups, savedLineups, swap, writeLineups } from "./gameForecast";
+import { bench, byDay, causes, chances, effect, homeWin, isStarted, payroll, points, readLineups, savedLineups, swap, writeLineups } from "./gameForecast";
 
 const skater = (player_id: number, over: Partial<ForecastSkater> = {}) =>
   ({ player_id, last_name: `P${player_id}`, group: "F", position: "C", seconds: 1000, gar60: 0, plays: true, cap_hit: "1000000", ...over }) as ForecastSkater;
@@ -79,6 +79,11 @@ describe("lineup in the address", () => {
 it("lists the bench by ice time and job", () => {
   expect(bench(game.home, saved.home, "F").map((p) => p.player_id)).toEqual([104, 103]);
   expect(bench(game.home, saved.home, "D").map((p) => p.player_id)).toEqual([105]);
+});
+
+it("knows a game has started from the clock too", () => {
+  const at = (h: number, game_state = "FUT") => ({ game_state, start_time_utc: new Date(h * 3600_000).toISOString() });
+  expect([isStarted(at(1), 2 * 3600_000), isStarted(at(3), 2 * 3600_000), isStarted(at(1, "OFF"), 2 * 3600_000)]).toEqual([true, false, false]);
 });
 
 it("adds up the pay on the ice", () => {
