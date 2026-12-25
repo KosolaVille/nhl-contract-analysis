@@ -118,6 +118,7 @@ export function Home() {
         set={set}
         filtered={Boolean(position || team || category || status)}
         onClear={clearFilters}
+        sharesList={tab !== "cap"}
       />
 
       <section className="card" id="rankings" tabIndex={-1}>
@@ -219,7 +220,7 @@ export function Home() {
 
 /** Every valued contract in one chart. It shares its settings with the ranking below: what the
  * list filters to, the chart highlights. */
-function PayVsValue({ view, highlight, includeElc, teams, set, filtered, onClear }: {
+function PayVsValue({ view, highlight, includeElc, teams, set, filtered, onClear, sharesList }: {
   view: View;
   highlight: Highlight;
   includeElc: boolean;
@@ -227,6 +228,8 @@ function PayVsValue({ view, highlight, includeElc, teams, set, filtered, onClear
   set: (key: string, value: string) => void;
   filtered: boolean;
   onClear: () => void;
+  /** False on the cap hit list, which has no team or rating filter. */
+  sharesList: boolean;
 }) {
   const all = useApi(`values:all:${view}:${includeElc}`, () =>
     getJson<ContractValueRow[]>("/values", { view, include_elc: includeElc, limit: 1000 }),
@@ -281,7 +284,7 @@ function PayVsValue({ view, highlight, includeElc, teams, set, filtered, onClear
             ))}
           </div>
           <p className="source">
-            {includeElc ? "" : "Entry-level deals are left out. "}The filters here also apply to the ranking below.
+            {includeElc ? "" : "Entry-level deals are left out. "}{sharesList && "The filters here also apply to the ranking below."}
           </p>
         </>
       )}

@@ -94,7 +94,7 @@ export function PayValueChart({ rows, highlight, view, stale }: {
       className={`pv-chart ${stale ? "stale" : ""}`}
       ref={box}
       tabIndex={0}
-      role="group"
+      role="application"
       aria-label={`Cap hit against model value for ${lit.length} contracts. Use the arrow keys to go from the best contract to the worst, Enter to open the player.`}
       onKeyDown={onKeyDown}
       onPointerDown={(e) => setTouch(e.pointerType !== "mouse")}
@@ -149,7 +149,7 @@ export function PayValueChart({ rows, highlight, view, stale }: {
           </Link>
         )}
       </svg>
-      <div aria-live="polite">
+      <div aria-live="polite" aria-atomic="true">
         {active && <Tip dot={active} W={W} H={H} to={pageOf(active)} touch={touch} />}
       </div>
     </div>
