@@ -1625,6 +1625,67 @@ def team_lineup(conn: Conn, abbrev: str):
     }
 
 
+# Every player who counts for his team: a contract in force, or a place on the current roster
+# without one on file (the same players the team page lists).
+CAP_VALUE_SQL = """
+    WITH latest AS (
+        SELECT team_abbrev, max(last_seen_at) - interval '1 day' AS since
+          FROM core.roster_entry WHERE season_id = %(season_id)s GROUP BY team_abbrev
+    )
+    SELECT p.player_id, p.first_name, p.last_name, p.position,
+           trim(p.current_team_abbrev) AS team_abbrev,
+           CASE p.position WHEN 'D' THEN 'D' WHEN 'G' THEN 'G' ELSE 'F' END AS position_group,
+           con.cap_hit, con.signing_status, v.value, (v.value_high - v.value_low) / 2 AS half_range
+      FROM core.player p
+      JOIN core.team t ON t.team_abbrev = p.current_team_abbrev AND t.conference IS NOT NULL
+      LEFT JOIN LATERAL (
+          SELECT contract_id, cap_hit, signing_status FROM contracts.contract
+           WHERE player_id = p.player_id AND status = 'active'
+             AND years @> (%(season_id)s / 10000)
+           ORDER BY cap_hit DESC LIMIT 1) con ON true
+      LEFT JOIN model.contract_value v
+        ON v.contract_id = con.contract_id AND v.season_id = %(season_id)s
+     WHERE con.contract_id IS NOT NULL
+        OR EXISTS (SELECT 1 FROM core.roster_entry r JOIN latest l USING (team_abbrev)
+                    WHERE r.player_id = p.player_id AND r.season_id = %(season_id)s
+                      AND r.team_abbrev = p.current_team_abbrev AND r.last_seen_at >= l.since)
+     ORDER BY p.player_id
+"""
+# Half a 90% range for the rough values: 1.5 M$ off on average (lineups.py), 2.06 times that
+# if the misses are normally distributed.
+ESTIMATE_MARGIN = Decimal(3_100_000)
+
+
+@router.get("/cap-value", response_model=schemas.CapValue, tags=["model"])
+def cap_value(conn: Conn):
+    """What every player costs his team and what the model says he is worth this season, for
+    comparing how much teams get for their cap."""
+    season_id = _model_season(conn)
+    people = {
+        r["player_id"]: r for r in conn.execute(CAP_VALUE_SQL, {"season_id": season_id}).fetchall()
+    }
+    minimum = conn.execute(
+        "SELECT league_min_salary AS m FROM core.season WHERE season_id = %s", (season_id,)
+    ).fetchone()
+    _estimate_values(conn, people, season_id, season_id, (minimum and minimum["m"]) or Decimal(0))
+    players = []
+    for r in people.values():
+        on_file = r["cap_hit"] is not None
+        hit = r["cap_hit"] if on_file else Decimal(NO_CONTRACT_CAP_HIT)
+        known = r["value"] is not None
+        players.append(
+            r
+            | {
+                "cap_hit": hit,
+                "value": r["value"] if known else hit,
+                "value_margin": r["half_range"] if r["half_range"] is not None else ESTIMATE_MARGIN,
+                "entry_level": r["signing_status"] == "ELC",
+                "estimated": not on_file or r["half_range"] is None,
+            }
+        )
+    return {"season_id": season_id, "players": players}
+
+
 @router.get("/games", response_model=list[schemas.Game], tags=["games"])
 def list_games(
     conn: Conn,

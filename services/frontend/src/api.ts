@@ -72,6 +72,23 @@ export interface TeamLineup {
   missing: LineupPlayer[];
   best_gain: string | null;
 }
+/** What one player costs his team and what the model says he is worth this season. */
+export interface CapValuePlayer {
+  player_id: number;
+  first_name: string;
+  last_name: string;
+  team_abbrev: string;
+  position_group: "F" | "D" | "G";
+  cap_hit: string;
+  value: string;
+  value_margin: string;
+  entry_level: boolean;
+  estimated: boolean;
+}
+export interface CapValue {
+  season_id: number;
+  players: CapValuePlayer[];
+}
 export interface Standing {
   team_abbrev: string;
   name: string;
