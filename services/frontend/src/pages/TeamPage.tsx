@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getCached, getJson, useApi, type CapOutlook, type ContractValueRow, type RosterPlayer, type Team, type TeamCap, type TeamGrade } from "../api";
+import { CapSimulator } from "../components/CapSimulator";
 import { CategoryMix } from "../components/CategoryMix";
 import { GradeBadge } from "../components/GradeBadge";
 import { TeamLogo } from "../components/TeamLogo";
@@ -75,7 +76,14 @@ export function TeamPage() {
         </section>
       )}
       <section className="card">
-        <h2>Contracts {cap.data ? season(cap.data.season_id) : ""}</h2>
+        <div className="card-head">
+          <h2>Contracts {cap.data ? season(cap.data.season_id) : ""}</h2>
+          {outlook.data && outlook.data.players.length > 0 && (
+            <button type="button" className="btn-link" onClick={() => document.getElementById("cap-simulator")?.scrollIntoView({ behavior: "smooth" })}>
+              Plan next summer ↓
+            </button>
+          )}
+        </div>
         <Status loading={cap.loading} error={cap.error} />
         {cap.data && (
           <>
@@ -99,6 +107,9 @@ export function TeamPage() {
           ? <CapOutlookTable outlook={outlook.data} />
           : <p className="muted">Contracts in review.</p>)}
       </section>
+      {outlook.data && outlook.data.players.length > 0 && (
+        <CapSimulator key={abbrev} abbrev={abbrev} outlook={outlook.data} noContract={missing.length} />
+      )}
       {missing.length > 0 && (
         <section className="card">
           <h2>On the roster, no contract on file yet</h2>
