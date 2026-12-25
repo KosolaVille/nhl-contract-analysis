@@ -545,34 +545,133 @@
         }
       ],
       "confidence_reason": "cap hit from the team's contract tracker; release did not give terms"
-    }
-  ],
-  "unresolved": [
+    },
     {
-      "player_id": 8480981,
-      "player_name": "Joel Hofer",
-      "reason": "Re-signed 2025-06-28 at a reported $3.4M cap hit; term and total not confirmed.",
+      "player_id": 8477573,
+      "player_name": "Nathan Walker",
+      "signing_team_abbrev": "STL",
+      "signing_date": "2025-09-17",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 887500,
+      "total_value": 1775000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
       "sources": [
         {
-          "url": "https://www.nhl.com/blues/team/contracts",
-          "title": "Contracts",
+          "url": "https://www.nhl.com/blues/news/walker-signs-two-year-contract-extension",
+          "title": "Walker signs two-year contract extension",
           "publisher": "St. Louis Blues (NHL.com)",
           "kind": "press_release"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/09/blues-sign-nathan-walker-to-two-year-extension-2.html",
+          "title": "Blues Sign Nathan Walker To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481006,
+      "player_name": "Tyler Tucker",
+      "signing_team_abbrev": "STL",
+      "signing_date": "2025-02-28",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 925000,
+      "total_value": 1850000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/st-louis-blues-tyler-tucker-agree-to-two-year-extension-1.2262881",
+          "title": "St. Louis Blues, Tyler Tucker agree to two-year extension",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/st-louis-blues-sign-tyler-tucker-two-year-extension",
+          "title": "Blues sign Tyler Tucker to two-year extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
         }
       ]
     },
     {
       "player_id": 8482111,
       "player_name": "Justin Barron",
-      "reason": "Claimed off waivers 2026-09-27; contract terms only seen in a betting-site salary list.",
-      "sources": []
+      "signing_team_abbrev": "NSH",
+      "signing_date": "2026-07-05",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 1575000,
+      "total_value": 1575000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Nashville; claimed off waivers by St. Louis on 2026-09-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/predators/news/predators-sign-justin-barron-to-one-year-1-575-million-contract-2026-07-05",
+          "title": "Predators Sign Justin Barron to One-Year, $1.575 Million Contract",
+          "publisher": "Nashville Predators (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://sports.yahoo.com/articles/nashville-predators-sign-defenseman-justin-200233077.html",
+          "title": "Nashville Predators Sign Defenseman Justin Barron To A 1-Year Contract",
+          "publisher": "Yahoo Sports",
+          "kind": "news_article"
+        }
+      ]
     },
     {
-      "player_id": 8481006,
-      "player_name": "Tyler Tucker",
-      "reason": "Contract seen only in the NHLPA salary list ($950K for 2026-27); signing details not found.",
-      "sources": []
-    },
+      "player_id": 8480981,
+      "player_name": "Joel Hofer",
+      "signing_team_abbrev": "STL",
+      "signing_date": "2025-06-28",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 3400000,
+      "total_value": 6800000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/joel-hofer-signs-two-year-contract-with-st-louis-blues",
+          "title": "Hofer signs 2-year, $6.8 million contract with Blues",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.co.uk/nhl/story/_/id/45604379/blues-sign-goaltender-joel-hofer-2-year-68m-extension",
+          "title": "Blues sign goaltender Joel Hofer to 2-year, $6.8M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
     {
       "player_id": 8480157,
       "player_name": "Calle Rosen",

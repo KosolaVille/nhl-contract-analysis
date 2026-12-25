@@ -924,6 +924,12 @@
           "kind": "press_release"
         }
       ]
+    },
+    {
+      "player_id": 8483512,
+      "player_name": "Matt Savoie",
+      "reason": "Entry-level contract. No permitted source found gives the cap hit.",
+      "sources": []
     }
   ]
 }

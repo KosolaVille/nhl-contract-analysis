@@ -625,6 +625,69 @@
         }
       ],
       "confidence_reason": "$2M per season from Fear the Fin only (NHL.com confirms two years); signing status inferred"
+    },
+    {
+      "player_id": 8477480,
+      "player_name": "Eric Comrie",
+      "signing_team_abbrev": "SJS",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1150000,
+      "total_value": 2300000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/sharks/news/sharks-sign-goaltender-eric-comrie-to-two-year-contract",
+          "title": "Sharks sign goaltender Eric Comrie to two-year contract",
+          "publisher": "San Jose Sharks (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/san-jose-sharks-eric-comrie-two-year-contract-nhl-free-agency",
+          "title": "Sharks sign Eric Comrie, Andre Gasseau to two-year contracts",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8485402,
+      "player_name": "Michael Misa",
+      "signing_team_abbrev": "SJS",
+      "signing_date": "2025-09-10",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 975000,
+      "total_value": 2925000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": null,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Value read from one publisher.",
+      "sources": [
+        {
+          "url": "https://lastwordonsports.com/hockey/2025/09/10/san-jose-sharks-sign-second-overall-selection/",
+          "title": "San Jose Sharks Sign Second Overall Selection",
+          "publisher": "Last Word On Hockey",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/news/michael-misa-signs-entry-level-contract-with-san-jose-sharks",
+          "title": "Misa signs 3-year, entry-level contract with Sharks",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        }
+      ]
     }
   ],
   "unresolved": [
@@ -673,12 +736,6 @@
       ]
     },
     {
-      "player_id": 8485402,
-      "player_name": "Michael Misa",
-      "reason": "Entry-level contract presumed (2025 draft pick); term, date and cap hit not found in permitted sources within the search budget.",
-      "sources": []
-    },
-    {
       "player_id": 8484806,
       "player_name": "Sam Dickinson",
       "reason": "Entry-level contract presumed; term, start season and cap hit not found in permitted sources within the search budget.",
@@ -687,7 +744,7 @@
     {
       "player_id": 8484994,
       "player_name": "Igor Chernyshov",
-      "reason": "Entry-level contract presumed; term, start season and cap hit not found in permitted sources within the search budget.",
+      "reason": "Entry-level contract. No permitted source found gives the cap hit; the only figures are credited to salary-cap databases.",
       "sources": []
     },
     {
@@ -699,7 +756,7 @@
     {
       "player_id": 8484152,
       "player_name": "Luca Cagnoni",
-      "reason": "Contract covering 2026-27 not found in permitted sources within the search budget.",
+      "reason": "Entry-level contract. No permitted source found gives the cap hit; the only figures are credited to salary-cap databases.",
       "sources": []
     }
   ]

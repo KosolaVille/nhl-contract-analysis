@@ -467,6 +467,183 @@
         }
       ],
       "confidence_reason": "value from secondary sources"
+    },
+    {
+      "player_id": 8482201,
+      "player_name": "Gage Goncalves",
+      "signing_team_abbrev": "TBL",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1200000,
+      "total_value": 2400000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Both sources come from the team; seasons inferred from the signing date.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/lightning/news/tampa-bay-lightning-re-sign-forward-gage-goncalves-to-a-two-year-contract",
+          "title": "Lightning re-sign forward Gage Goncalves to a two-year contract",
+          "publisher": "Tampa Bay Lightning (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://x.com/TBLightning/status/1940089565743837439",
+          "title": "We've signed Gage Goncalves to a two-year contract worth an AAV of $1.2M",
+          "publisher": "Tampa Bay Lightning",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481719,
+      "player_name": "Max Crozier",
+      "signing_team_abbrev": "TBL",
+      "signing_date": "2025-06-06",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 775000,
+      "total_value": 2325000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-way in 2025-26, one-way after that. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Value from the team release only.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/lightning/news/lightning-sign-defenseman-max-crozier-to-a-three-year-contract",
+          "title": "Lightning sign defenseman Max Crozier to a three-year contract",
+          "publisher": "Tampa Bay Lightning (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8480426,
+      "player_name": "Charle-Edouard D'Astous",
+      "signing_team_abbrev": "TBL",
+      "signing_date": "2026-01-02",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 875000,
+      "total_value": 875000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-way contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Value from the team release only.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/lightning/news/tampa-bay-lightning-sign-defenseman-charle-edouard-d-astous-to-one-year-contract-extension-2026",
+          "title": "Lightning sign D Charle-Edouard D’Astous to one-year contract extension",
+          "publisher": "Tampa Bay Lightning (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8482929,
+      "player_name": "Emil Lilleberg",
+      "signing_team_abbrev": "TBL",
+      "signing_date": "2024-07-02",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 800000,
+      "total_value": 1600000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-way contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/lightning/news/lightning-sign-d-emil-lilleberg-to-two-year-contract-extension",
+          "title": "Lightning sign D Emil Lilleberg to a two-year contract extension",
+          "publisher": "Tampa Bay Lightning (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/lightning-sign-emil-lilleberg-to-two-year-1-6-million-contract",
+          "title": "Lightning sign Emil Lilleberg to two-year, $1.6 million contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483710,
+      "player_name": "Dennis Hildeby",
+      "signing_team_abbrev": "TOR",
+      "signing_date": "2025-09-02",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 841667,
+      "total_value": 2525001,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-way in 2025-26 and 2026-27, one-way in 2027-28. Signed with Toronto. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.yardbarker.com/nhl/articles/maple_leafs_sign_dennis_hildeby_to_3_year_extension_worth_841667_aav/s1_15332_42675788",
+          "title": "Maple Leafs sign Dennis Hildeby to 3-year extension worth $841,667 AAV",
+          "publisher": "Yardbarker",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2025/09/maple-leafs-sign-dennis-hildeby-to-three-year-deal.html",
+          "title": "Maple Leafs Sign Dennis Hildeby To Three-Year Deal",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479705,
+      "player_name": "Jeffrey Viel",
+      "signing_team_abbrev": "TBL",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 5,
+      "cap_hit": 2500000,
+      "total_value": 12500000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/lightning/news/tampa-bay-lightning-sign-forward-jeffrey-viel-to-five-year-contract",
+          "title": "Lightning sign forward Jeffrey Viel to five-year contract",
+          "publisher": "Tampa Bay Lightning (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/article/lighting-add-mikheyev-with-four-year-deal/",
+          "title": "Lightning add Ilya Mikheyev with four-year deal; sign Jeffrey Viel to five-year, $12.5M contract",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
     }
   ],
   "unresolved": [
@@ -477,50 +654,14 @@
       "sources": []
     },
     {
-      "player_id": 8482929,
-      "player_name": "Emil Lilleberg",
-      "reason": "Two-year $1.6M deal reported only in a fan roster overview; signing date not found.",
-      "sources": []
-    },
-    {
-      "player_id": 8480426,
-      "player_name": "Charle-Edouard D'Astous",
-      "reason": "Current contract terms not found in public news reports.",
-      "sources": []
-    },
-    {
-      "player_id": 8483710,
-      "player_name": "Dennis Hildeby",
-      "reason": "Current contract terms not found in public news reports.",
-      "sources": []
-    },
-    {
       "player_id": 8481592,
       "player_name": "Jakob Pelletier",
       "reason": "Current contract terms not found in public news reports.",
       "sources": []
     },
     {
-      "player_id": 8479705,
-      "player_name": "Jeffrey Viel",
-      "reason": "Current contract terms not found in public news reports.",
-      "sources": []
-    },
-    {
       "player_id": 8477149,
       "player_name": "Scott Sabourin",
-      "reason": "Current contract terms not found in public news reports.",
-      "sources": []
-    },
-    {
-      "player_id": 8481719,
-      "player_name": "Max Crozier",
-      "reason": "Current contract terms not found in public news reports.",
-      "sources": []
-    },
-    {
-      "player_id": 8482201,
-      "player_name": "Gage Goncalves",
       "reason": "Current contract terms not found in public news reports.",
       "sources": []
     },
@@ -533,7 +674,7 @@
     {
       "player_id": 8482518,
       "player_name": "Lucas Mercuri",
-      "reason": "Entry-level contract terms not found.",
+      "reason": "Two-year entry-level contract from 2025-26. No permitted source found gives the cap hit.",
       "sources": []
     },
     {

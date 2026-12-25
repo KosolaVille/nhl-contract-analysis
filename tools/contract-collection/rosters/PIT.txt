@@ -24,3 +24,5 @@
 8477845|Trevor van Riemsdyk|D
 8483703|Sergei Murashov|G
 8481668|Arturs Silovs|G
+8485019|Chase Pietila|D
+8485351|Bill Zonnon|R

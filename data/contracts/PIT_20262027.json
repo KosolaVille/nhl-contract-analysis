@@ -838,6 +838,18 @@
           "kind": "press_release"
         }
       ]
+    },
+    {
+      "player_id": 8485019,
+      "player_name": "Chase Pietila",
+      "reason": "No permitted source found gives the cap hit of the contract covering 2026-27.",
+      "sources": []
+    },
+    {
+      "player_id": 8485351,
+      "player_name": "Bill Zonnon",
+      "reason": "Entry-level contract. No permitted source found gives the cap hit.",
+      "sources": []
     }
   ]
 }

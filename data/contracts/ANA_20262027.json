@@ -696,6 +696,18 @@
           "kind": "news_article"
         }
       ]
+    },
+    {
+      "player_id": 8484238,
+      "player_name": "Anton Wahlberg",
+      "reason": "Entry-level contract. No permitted source found gives the cap hit; the only figures are credited to salary-cap databases.",
+      "sources": []
+    },
+    {
+      "player_id": 8484201,
+      "player_name": "Nico Myatovic",
+      "reason": "Entry-level contract. No permitted source found gives the cap hit.",
+      "sources": []
     }
   ]
 }

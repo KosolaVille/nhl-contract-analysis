@@ -442,18 +442,34 @@
         }
       ],
       "confidence_reason": "value from one report"
-    }
-  ],
-  "unresolved": [
+    },
     {
       "player_id": 8476448,
       "player_name": "William Karlsson",
-      "reason": "Current eight-year deal (signed 2019) not verified from public news in this pass; two-year $13.5M extension starts 2027-28.",
+      "signing_team_abbrev": "VGK",
+      "signing_date": "2019-06-24",
+      "start_season": 20192020,
+      "length_years": 8,
+      "cap_hit": 5900000,
+      "total_value": 47200000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Extension from 2027-28 is recorded separately. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
       "sources": [
         {
-          "url": "https://www.tsn.ca/nhl/article/golden-knights-sign-f-karlsson-to-two-year-135-million-contract-extension/",
-          "title": "Vegas Golden Knights sign William Karlsson to two-year, $13.5 million contract extension",
-          "publisher": "TSN",
+          "url": "https://www.espn.com/nhl/story?id=27049021",
+          "title": "Golden Knights sign F William Karlsson to 8-year contract",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://russianmachineneverbreaks.com/2019/06/25/vegas-golden-knights-sign-william-karlsson-to-eight-year-47-2-million-contract-extension/",
+          "title": "Vegas Golden Knights sign William Karlsson to eight-year, $47.2 million contract extension",
+          "publisher": "Russian Machine Never Breaks",
           "kind": "news_article"
         }
       ]
@@ -461,25 +477,135 @@
     {
       "player_id": 8475188,
       "player_name": "Brayden McNabb",
-      "reason": "Extension terms only found on a cap site.",
-      "sources": []
+      "signing_team_abbrev": "VGK",
+      "signing_date": "2024-11-15",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 3650000,
+      "total_value": 10950000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/golden-knights-sign-brayden-mcnabb-to-three-year-extension-with-3-65-million-aav",
+          "title": "Golden Knights sign Brayden McNabb to three-year extension with $3.65 million AAV",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.thescore.com/nhl/news/3129342/golden-knights-mc-nabb-agree-to-3-year-extension-with-3-65-m-aav",
+          "title": "Golden Knights, McNabb agree to 3-year extension with $3.65M AAV",
+          "publisher": "theScore",
+          "kind": "news_article"
+        }
+      ]
     },
     {
       "player_id": 8475343,
       "player_name": "Nic Dowd",
-      "reason": "Acquired from Washington 2026-03-05; contract terms not found.",
-      "sources": []
+      "signing_team_abbrev": "WSH",
+      "signing_date": "2025-04-16",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 3000000,
+      "total_value": 6000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Washington; acquired by Vegas on 2026-03-05. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.thescore.com/nhl/news/3268764/capitals-ink-dowd-to-2-year-6-m-extension",
+          "title": "Capitals ink Dowd to 2-year, $6M extension",
+          "publisher": "theScore",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.washingtonpost.com/sports/2025/04/16/nic-dowd-capitals-contract-extension/",
+          "title": "Capitals sign Nic Dowd to two-year contract extension",
+          "publisher": "The Washington Post",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://novacapsfans.com/2025/04/16/washington-capitals-re-sign-nic-dowd-to-two-year-6-million-contract-extension/comment-page-1/",
+          "title": "Washington Capitals Re-sign Nic Dowd To Two-Year, $6 Million Contract Extension",
+          "publisher": "NoVa Caps",
+          "kind": "news_article"
+        }
+      ]
     },
     {
       "player_id": 8478450,
       "player_name": "Parker Wotherspoon",
-      "reason": "Acquired from Pittsburgh 2026-06-30 with 50% retained; original contract terms not found.",
-      "sources": []
+      "signing_team_abbrev": "PIT",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 1000000,
+      "total_value": 2000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Pittsburgh; acquired by Vegas on 2026-06-30 with 50% of the salary retained by Pittsburgh. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Value read from one publisher.",
+      "sources": [
+        {
+          "url": "https://pittsburghhockeynow.com/penguins-sign-lhd-parker-wotherspoon-from-bruins/",
+          "title": "Penguins Sign LHD Wotherspoon From Bruins",
+          "publisher": "Pittsburgh Hockey Now",
+          "kind": "news_article"
+        }
+      ]
     },
+    {
+      "player_id": 8483890,
+      "player_name": "Braeden Bowman",
+      "signing_team_abbrev": "VGK",
+      "signing_date": "2025-03-02",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 912500,
+      "total_value": 1825000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": null,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Six-year extension from 2027-28 is recorded separately. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Value from one publisher, which rounds it ($912.5K).",
+      "sources": [
+        {
+          "url": "https://www.yardbarker.com/nhl/articles/golden_knights_sign_braeden_bowman_to_six_year_extension/s1_14825_44287865",
+          "title": "Golden Knights sign Braeden Bowman to six-year extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/goldenknights/news/vegas-golden-knights-sign-forwards-braeden-bowman-and-kai-uchacz-to-two-year-entry-level-contracts",
+          "title": "Vegas Golden Knights Sign Forwards Braeden Bowman and Kai Uchacz to Two-Year, Entry-Level Contracts",
+          "publisher": "Vegas Golden Knights (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
     {
       "player_id": 8483553,
       "player_name": "Marc Gatcomb",
-      "reason": "Current contract terms not found in public news reports.",
+      "reason": "Two-year contract signed 2026-07-02. No permitted source found gives the cap hit; the only figures are credited to salary-cap databases.",
       "sources": []
     },
     {
@@ -491,13 +617,13 @@
     {
       "player_id": 8484803,
       "player_name": "Trevor Connelly",
-      "reason": "Entry-level contract terms not found.",
+      "reason": "Three-year entry-level contract signed 2025-04-01. No permitted source found gives the cap hit.",
       "sources": []
     },
     {
-      "player_id": 8483890,
-      "player_name": "Braeden Bowman",
-      "reason": "Entry-level contract terms not found.",
+      "player_id": 8480007,
+      "player_name": "Jonas Rondbjerg",
+      "reason": "Contract covering 2026-27. No permitted source found gives the cap hit; the only figures are credited to salary-cap databases.",
       "sources": []
     }
   ]

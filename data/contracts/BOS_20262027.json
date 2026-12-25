@@ -776,6 +776,68 @@
           "kind": "news_article"
         }
       ]
+    },
+    {
+      "player_id": 8480887,
+      "player_name": "Jordan Harris",
+      "signing_team_abbrev": "BOS",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/bruins/news/bruins-sign-jordan-harris-to-one-year-contract",
+          "title": "Bruins Sign Jordan Harris to One-Year Contract",
+          "publisher": "Boston Bruins (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://985thesportshub.com/2026/07/01/bruins-sign-jordan-harris-one-year-contract/",
+          "title": "Bruins retain defenseman Jordan Harris",
+          "publisher": "98.5 The Sports Hub",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480035,
+      "player_name": "Henri Jokiharju",
+      "signing_team_abbrev": "BOS",
+      "signing_date": "2025-06-30",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 3000000,
+      "total_value": 9000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nbcsportsboston.com/nhl/boston-bruins/henri-jokiharju-john-beecher-michael-dipietro-contract-free-agents/717376/",
+          "title": "Bruins announce contracts for Henri Jokiharju, John Beecher, Michael DiPietro",
+          "publisher": "NBC Sports Boston",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.masslive.com/bruins/2025/06/bruins-fortify-defense-with-3-year-9-million-signing.html",
+          "title": "Bruins fortify defense with 3-year, $9 million signing",
+          "publisher": "MassLive",
+          "kind": "news_article"
+        }
+      ]
     }
   ],
   "unresolved": []

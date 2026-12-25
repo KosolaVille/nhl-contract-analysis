@@ -450,44 +450,336 @@
         }
       ],
       "confidence_reason": "team did not disclose terms; value from one report"
-    }
-  ],
-  "unresolved": [
-    {
-      "player_id": 8480078,
-      "player_name": "Filip Chytil",
-      "reason": "Four-year deal signed with the Rangers in March 2023 (about $4.44M AAV); terms only found on a cap site.",
-      "sources": []
     },
     {
-      "player_id": 8484901,
-      "player_name": "Jacob Quillan",
-      "reason": "One-year $850K deal signed with Toronto (figure from a cap site via one blog); acquired 2026-10-15; signing date not found.",
-      "sources": []
+      "player_id": 8480075,
+      "player_name": "Cameron Crotty",
+      "signing_team_abbrev": "OTT",
+      "signing_date": "2025-08-25",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 812500,
+      "total_value": 1625000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-way contract. Claimed off waivers by Minnesota (2026-10-29) and Vancouver (2026-11-10). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Value read from one publisher.",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/vancouver-canucks-claim-cameron-crotty-off-waivers-from-wild",
+          "title": "Canucks claim Cameron Crotty off waivers from Wild",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://bellevillesens.com/crotty-signing-2025/",
+          "title": "Senators sign former Iowa captain Cam Crotty to two-year, two-way NHL contract",
+          "publisher": "Belleville Senators",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8478465,
+      "player_name": "Guillaume Brisebois",
+      "signing_team_abbrev": "VAN",
+      "signing_date": "2026-06-30",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 900000,
+      "total_value": 900000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-way contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://canucksarmy.com/news/vancouver-canucks-re-sign-veteran-defenceman-guillaume-brisebois-one-year-two-way-extension",
+          "title": "Canucks re-sign veteran defenceman Guillaume Brisebois to a one year, two-way extension",
+          "publisher": "CanucksArmy",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/canucks/news/canucks-agree-to-terms-with-guillaume-brisebois-on-a-one-year-two-way-contract-2026",
+          "title": "CANUCKS AGREE TO TERMS WITH GUILLAUME BRISEBOIS ON A ONE-YEAR, TWO-WAY CONTRACT",
+          "publisher": "Vancouver Canucks (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49235590/nhl-free-agency-tracker-2026-contracts-teams-analysis-updates",
+          "title": "Live NHL free agency tracker: Contract details for all the latest signings",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
     },
     {
       "player_id": 8483395,
       "player_name": "Arshdeep Bains",
-      "reason": "Two-year contract signed June 2025; value not found in public news reports.",
+      "signing_team_abbrev": "VAN",
+      "signing_date": "2025-06-30",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 775000,
+      "total_value": 1550000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Value reported by Rick Dhaliwal through one publisher.",
       "sources": [
         {
+          "url": "https://canucksarmy.com/news/dhaliwal-vancouver-canucks-working-deals-bains-sasson-raty",
+          "title": "Canucks sign Bains, Sasson, Räty and Brisebois",
+          "publisher": "CanucksArmy",
+          "kind": "news_article"
+        },
+        {
           "url": "https://www.nhl.com/canucks/news/canucks-agree-to-terms-with-arshdeep-bains-on-a-two-year-contract-extension",
-          "title": "Canucks agree to terms with Arshdeep Bains on a two-year contract extension",
+          "title": "CANUCKS AGREE TO TERMS WITH ARSHDEEP BAINS ON A TWO-YEAR CONTRACT EXTENSION",
           "publisher": "Vancouver Canucks (NHL.com)",
           "kind": "press_release"
         }
       ]
     },
     {
-      "player_id": 8481032,
-      "player_name": "Paul Cotter",
-      "reason": "One-year contract signed 2026-07-01; value not found in public news reports.",
-      "sources": []
+      "player_id": 8482447,
+      "player_name": "Leevi Meriläinen",
+      "signing_team_abbrev": "OTT",
+      "signing_date": "2026-07-02",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 1100000,
+      "total_value": 1100000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "One-way contract signed with Ottawa; claimed off waivers by Vancouver on 2026-09-25. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/senators/news/senators-agree-to-contract-extension-with-leevi-merilainen-for-the-2026-27-season",
+          "title": "Senators agree to contract extension with Leevi Meriläinen for the 2026-27 season",
+          "publisher": "Ottawa Senators (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/senators-re-sign-leevi-merilainen.html",
+          "title": "Senators Re-Sign Leevi Merilainen",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
     },
     {
-      "player_id": 8482447,
-      "player_name": "Leevi MerilÃ¤inen",
-      "reason": "One-year contract signed with Ottawa (July 2026); claimed off waivers 2026-09-25; value only found on a cap site.",
+      "player_id": 8481032,
+      "player_name": "Paul Cotter",
+      "signing_team_abbrev": "VAN",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 2150000,
+      "total_value": 2150000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Not qualified by New Jersey. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://canucksarmy.com/news/vancouver-canucks-sign-paul-cotter-one-year-2-15m-aav-contract",
+          "title": "Canucks sign forward Paul Cotter to a one-year, $2.15M AAV contract",
+          "publisher": "CanucksArmy",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://x.com/Canucks/status/2072369689796493515",
+          "title": "Canucks have agreed to terms with forward Paul Cotter on a one-year contract worth $2.15M AAV",
+          "publisher": "Vancouver Canucks",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483476,
+      "player_name": "Jonathan Lekkerimäki",
+      "signing_team_abbrev": "VAN",
+      "signing_date": "2023-05-06",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 918333,
+      "total_value": 2754999,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": null,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Value read from one publisher; start season inferred (slid in 2023-24, expires in 2027).",
+      "sources": [
+        {
+          "url": "https://canucksarmy.com/news/very-early-look-ahead-vancouver-canucks-cap-space-for-2026-offseason",
+          "title": "A very early look ahead at the Canucks’ cap space for the 2026 offseason",
+          "publisher": "CanucksArmy",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://canucksarmy.com/news/vancouver-canucks-sign-2022-first-round-pick-jonathan-lekkerimaki-to-entry-level-contract",
+          "title": "Vancouver Canucks sign 2022 first-round pick Jonathan Lekkerimäki to entry-level contract",
+          "publisher": "CanucksArmy",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483678,
+      "player_name": "Elias Pettersson",
+      "signing_team_abbrev": "VAN",
+      "signing_date": "2023-04-19",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 838000,
+      "total_value": 2514000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": null,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "The defenceman born in 2004, not the centre of the same name. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Cap hit rounded to the nearest thousand in the source ($838K); start season inferred (slid in 2023-24, expires in 2027). The value comes from an uncredited depth chart that lists surnames only.",
+      "sources": [
+        {
+          "url": "https://canucksarmy.com/news/very-early-look-ahead-vancouver-canucks-cap-space-for-2026-offseason",
+          "title": "A very early look ahead at the Canucks’ cap space for the 2026 offseason",
+          "publisher": "CanucksArmy",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.nhl.com/canucks/news/canucks-sign-defenceman-elias-pettersson-to-three-year-elc-343687242",
+          "title": "Canucks Sign Defenceman Elias Pettersson to Three-Year, ELC",
+          "publisher": "Vancouver Canucks (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8481133,
+      "player_name": "Cole Reinhardt",
+      "signing_team_abbrev": "VGK",
+      "signing_date": "2025-07-01",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 812500,
+      "total_value": 1625000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Claimed off waivers by Florida, then by Vancouver (2026-11-23). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Value read from one publisher.",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/canucks-claim-f-reinhardt-off-waivers-from-panthers/",
+          "title": "Vancouver Canucks claim forward Cole Reinhardt off waivers from Florida Panthers",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.cbssports.com/fantasy/hockey/news/golden-knights-cole-reinhardt-headed-to-sin-city/",
+          "title": "Golden Knights' Cole Reinhardt: Headed to Sin City",
+          "publisher": "CBS Sports",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8480078,
+      "player_name": "Filip Chytil",
+      "signing_team_abbrev": "NYR",
+      "signing_date": null,
+      "start_season": 20232024,
+      "length_years": 4,
+      "cap_hit": 4437500,
+      "total_value": 17750000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with the NY Rangers in late March 2023. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Term and value are confirmed by several publishers; the exact signing date (late March 2023) is not.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/filip-chytil-agrees-to-four-year-contract-with-new-york-rangers-342878888",
+          "title": "Chytil agrees to 4-year, $17.75 million contract with Rangers",
+          "publisher": "NHL.com",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/35996897/rangers-sign-filip-chytil-4-year-1775-million-extension",
+          "title": "Rangers sign Filip Chytil to 4-year, $17.75 million extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483499,
+      "player_name": "Liam Ohgren",
+      "signing_team_abbrev": "MIN",
+      "signing_date": "2022-07-16",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 950000,
+      "total_value": 2850000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": null,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Minnesota; slid in 2022-23 and 2023-24 (4 NHL games). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Start season inferred from the entry-level slide rule and games played (fewer than 10 NHL games in the earlier seasons); the source gives the value at signing, and the cap hit after a slide can be slightly lower.",
+      "sources": [
+        {
+          "url": "https://lastwordonsports.com/hockey/2022/07/16/minnesota-wild-sign-liam-ohgren/",
+          "title": "Minnesota Wild Sign 19th Overall Pick",
+          "publisher": "Last Word On Hockey",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.startribune.com/wild-signs-liam-ohgren-to-entry-level-contract/600190749",
+          "title": "Wild signs first draft pick Liam Ohgren to entry-level contract",
+          "publisher": "Star Tribune",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8484901,
+      "player_name": "Jacob Quillan",
+      "reason": "One-year $850K deal signed with Toronto (figure from a cap site via one blog); acquired 2026-10-15; signing date not found.",
       "sources": []
     },
     {
@@ -503,18 +795,6 @@
       "sources": []
     },
     {
-      "player_id": 8478465,
-      "player_name": "Guillaume Brisebois",
-      "reason": "One-year two-way deal (2026-06-30); value not found.",
-      "sources": []
-    },
-    {
-      "player_id": 8481133,
-      "player_name": "Cole Reinhardt",
-      "reason": "Claimed off waivers from Florida 2026-11-23; contract terms not found.",
-      "sources": []
-    },
-    {
       "player_id": 8483467,
       "player_name": "Kirill Kudryavtsev",
       "reason": "Current contract terms not found in public news reports.",
@@ -524,30 +804,6 @@
       "player_id": 8484406,
       "player_name": "Ty Mueller",
       "reason": "Current contract terms not found in public news reports.",
-      "sources": []
-    },
-    {
-      "player_id": 8480075,
-      "player_name": "Cameron Crotty",
-      "reason": "Claimed off waivers from Minnesota 2026-11-10; contract terms not found.",
-      "sources": []
-    },
-    {
-      "player_id": 8483678,
-      "player_name": "Elias Pettersson",
-      "reason": "Defenceman (born 2004); entry-level contract terms not found.",
-      "sources": []
-    },
-    {
-      "player_id": 8483476,
-      "player_name": "Jonathan LekkerimÃ¤ki",
-      "reason": "Entry-level contract terms not found.",
-      "sources": []
-    },
-    {
-      "player_id": 8483499,
-      "player_name": "Liam Ohgren",
-      "reason": "Entry-level contract (signed with Minnesota) terms not found.",
       "sources": []
     }
   ]

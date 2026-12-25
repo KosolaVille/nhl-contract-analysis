@@ -23,3 +23,6 @@
 8479378|Logan Stanley|D
 8478009|Ilya Sorokin|G
 8473575|Semyon Varlamov|G
+8481237|Kyle MacLean|C
+8486136|Joshua Kotai|G
+8483441|Quinn Finley|L

@@ -529,62 +529,227 @@
         }
       ],
       "confidence_reason": "signing date approximate (late March 2025)"
-    }
-  ],
-  "unresolved": [
-    {
-      "player_id": 8479292,
-      "player_name": "Charlie Lindgren",
-      "reason": "Contract through 2027-28 (about $3M) seen only in a roster salary list; signing details not found.",
-      "sources": []
-    },
-    {
-      "player_id": 8483430,
-      "player_name": "Ryan Chesley",
-      "reason": "Entry-level contract terms not found.",
-      "sources": []
     },
     {
       "player_id": 8484873,
       "player_name": "Cole Hutson",
-      "reason": "Entry-level contract terms not found.",
-      "sources": []
+      "signing_team_abbrev": "WSH",
+      "signing_date": "2026-03-15",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 975000,
+      "total_value": 2925000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": null,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/capitals/news/capitals-sign-cole-hutson",
+          "title": "Capitals Sign Cole Hutson",
+          "publisher": "Washington Capitals (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://russianmachineneverbreaks.com/2026/03/15/cole-hutson-contract-washington-capitals-entry-level/",
+          "title": "Cole Hutson signs three-year, entry-level contract with Washington Capitals",
+          "publisher": "Russian Machine Never Breaks",
+          "kind": "news_article"
+        }
+      ]
     },
     {
       "player_id": 8484999,
       "player_name": "Ilya Protas",
-      "reason": "Entry-level contract terms not found.",
-      "sources": []
+      "signing_team_abbrev": "WSH",
+      "signing_date": "2024-07-06",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 889167,
+      "total_value": 2667501,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": null,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed at 17; slid in 2024-25 and 2025-26 (4 NHL games). Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Start season inferred from the entry-level slide rule and games played (fewer than 10 NHL games in the earlier seasons); the source gives the value at signing, and the cap hit after a slide can be slightly lower.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/capitals/news/capitals-sign-ilya-protas",
+          "title": "Capitals Sign Ilya Protas",
+          "publisher": "Washington Capitals (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://russianmachineneverbreaks.com/2024/07/06/ilya-protas-signs-three-year-entry-level-contract-with-washington-capitals/",
+          "title": "Ilya Protas signs three year, entry-level contract with Washington Capitals",
+          "publisher": "Russian Machine Never Breaks",
+          "kind": "news_article"
+        }
+      ]
     },
     {
       "player_id": 8483491,
       "player_name": "Ivan Miroshnichenko",
-      "reason": "Entry-level contract terms not found.",
-      "sources": []
-    },
-    {
-      "player_id": 8483573,
-      "player_name": "Ethen Frank",
-      "reason": "Extension dated 2026-03-04 seen in a transfers list; term and value not found.",
-      "sources": []
-    },
-    {
-      "player_id": 8481030,
-      "player_name": "Jack St. Ivany",
-      "reason": "Current $850K contract (claimed from Winnipeg 2026-10-24) not found; two-year $2.35M extension starts 2027-28.",
+      "signing_team_abbrev": "WSH",
+      "signing_date": "2025-10-31",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 925000,
+      "total_value": 1850000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Start season inferred: signed during the last year of his entry-level deal. Value from the team release only.",
       "sources": [
         {
-          "url": "https://www.espn.com/nhl/story/_/id/50574271/capitals-re-sign-defenseman-jack-st-ivany-two-year-deal",
-          "title": "Capitals re-sign defenseman Jack St. Ivany to 2-year, $2.35M deal",
-          "publisher": "ESPN",
-          "kind": "news_article"
+          "url": "https://www.nhl.com/capitals/news/capitals-re-sign-ivan-miroshnichenko",
+          "title": "Capitals Re-Sign Ivan Miroshnichenko",
+          "publisher": "Washington Capitals (NHL.com)",
+          "kind": "press_release"
         }
       ]
     },
     {
       "player_id": 8482088,
       "player_name": "Justin Sourdif",
-      "reason": "Current contract terms not found in public news reports.",
+      "signing_team_abbrev": "WSH",
+      "signing_date": "2025-06-28",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 825000,
+      "total_value": 1650000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Rights acquired from Florida on 2025-06-26. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/capitals/news/capitals-sign-justin-sourdif",
+          "title": "Capitals Sign Justin Sourdif",
+          "publisher": "Washington Capitals (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://russianmachineneverbreaks.com/2025/06/28/capitals-sign-trade-acquisition-justin-sourdif-two-year-1-65-million-contract/",
+          "title": "Capitals sign trade acquisition Justin Sourdif to a two-year, $1.65 million contract",
+          "publisher": "Russian Machine Never Breaks",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483573,
+      "player_name": "Ethen Frank",
+      "signing_team_abbrev": "WSH",
+      "signing_date": "2026-03-04",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 2000000,
+      "total_value": 4000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/capitals/news/capitals-re-sign-ethen-frank",
+          "title": "Capitals Re-Sign Ethen Frank",
+          "publisher": "Washington Capitals (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.espn.co.uk/nhl/story/_/id/48103536/capitals-sign-ethen-frank-2-year-4-million-extension",
+          "title": "Capitals sign Ethen Frank to a 2-year, $4 million extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8479292,
+      "player_name": "Charlie Lindgren",
+      "signing_team_abbrev": "WSH",
+      "signing_date": "2025-03-03",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 3000000,
+      "total_value": 9000000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/44092769/capitals-sign-goalie-charlie-lindgren-3-year-9m-extension",
+          "title": "Capitals sign goalie Charlie Lindgren to 3-year, $9M extension",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.tsn.ca/nhl/washington-capitals-extend-g-charlie-lindgren-on-three-year-9m-deal-1.2263927",
+          "title": "Washington Capitals extend G Charlie Lindgren on three-year, $9M deal",
+          "publisher": "TSN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8481030,
+      "player_name": "Jack St. Ivany",
+      "signing_team_abbrev": "PIT",
+      "signing_date": "2024-05-21",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 775000,
+      "total_value": 2325000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with Pittsburgh; traded to Winnipeg, claimed off waivers by Washington on 2026-10-24. Extension from 2027-28 is recorded separately. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Two sources differ: the team gave a $775,000 AAV in 2024, Pro Hockey Rumors listed an $850,000 cap hit in October 2026.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/penguins/news/penguins-re-sign-defenseman-jack-st-ivany-to-a-three-year-contract",
+          "title": "Penguins Re-Sign Defenseman Jack St. Ivany to a Three-Year Contract",
+          "publisher": "Pittsburgh Penguins (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/players/jack-st-ivany",
+          "title": "Jack St. Ivany",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "player_id": 8483430,
+      "player_name": "Ryan Chesley",
+      "reason": "Entry-level contract terms not found.",
       "sources": []
     },
     {

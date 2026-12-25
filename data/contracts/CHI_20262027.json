@@ -575,6 +575,243 @@
         }
       ],
       "confidence_reason": "value ($17.49M) from one publisher headline (TSN); signing date from report date; statuses inferred"
+    },
+    {
+      "player_id": 8484783,
+      "player_name": "Artyom Levshunov",
+      "signing_team_abbrev": "CHI",
+      "signing_date": "2024-07-06",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 975000,
+      "total_value": 2925000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": null,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Term, value and end season from the team release only.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/blackhawks/news/release-blackhawks-sign-artyom-levshunov-to-entry-level-deal",
+          "title": "RELEASE: Blackhawks Sign Artyom Levshunov to Entry-Level Deal",
+          "publisher": "Chicago Blackhawks (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8484197,
+      "player_name": "Oliver Moore",
+      "signing_team_abbrev": "CHI",
+      "signing_date": "2025-03-29",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 950000,
+      "total_value": 2850000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": null,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Term, value and end season from the team release only.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/blackhawks/news/release-blackhawks-sign-moore-and-rinzel-to-entry-level-deals",
+          "title": "RELEASE: Blackhawks Sign Moore and Rinzel to Entry-Level Deals",
+          "publisher": "Chicago Blackhawks (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8483506,
+      "player_name": "Sam Rinzel",
+      "signing_team_abbrev": "CHI",
+      "signing_date": "2025-03-29",
+      "start_season": 20242025,
+      "length_years": 3,
+      "cap_hit": 950000,
+      "total_value": 2850000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": null,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Term, value and end season from the team release only.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/blackhawks/news/release-blackhawks-sign-moore-and-rinzel-to-entry-level-deals",
+          "title": "RELEASE: Blackhawks Sign Moore and Rinzel to Entry-Level Deals",
+          "publisher": "Chicago Blackhawks (NHL.com)",
+          "kind": "press_release"
+        }
+      ]
+    },
+    {
+      "player_id": 8485391,
+      "player_name": "Anton Frondell",
+      "signing_team_abbrev": "CHI",
+      "signing_date": "2025-07-15",
+      "start_season": 20252026,
+      "length_years": 3,
+      "cap_hit": 975000,
+      "total_value": 2925000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": null,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Value read from one publisher. He played 12 NHL games in 2025-26, so the deal did not slide.",
+      "sources": [
+        {
+          "url": "https://www.bleachernation.com/blackhawks/2025/07/15/blackhawks-sign-anton-frondell-to-entry-level-contract/",
+          "title": "Blackhawks Sign Anton Frondell to Entry-Level Contract",
+          "publisher": "Bleacher Nation",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/45747950/chicago-blackhawks-reach-3-year-entry-level-deal-third-overall-pick-anton-frondell",
+          "title": "Blackhawks reach entry-level deal with No. 3 pick Anton Frondell",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8484390,
+      "player_name": "Roman Kantserov",
+      "signing_team_abbrev": "CHI",
+      "signing_date": "2026-05-14",
+      "start_season": 20262027,
+      "length_years": 3,
+      "cap_hit": 1075000,
+      "total_value": 3225000,
+      "signing_status": "ELC",
+      "re_signed_with_own_team": null,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Value read from one publisher.",
+      "sources": [
+        {
+          "url": "https://www.bleachernation.com/blackhawks/2026/05/14/official-blackhawks-sign-top-forward-prospect-roman-kantserov/",
+          "title": "OFFICIAL: Blackhawks Sign Top Forward Prospect Roman Kantserov",
+          "publisher": "Bleacher Nation",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/news/chicago-blackhawks-sign-roman-kantserov-three-year-entry-level-contract-nhl-khl-metallurg",
+          "title": "Blackhawks sign Roman Kantserov to entry-level contract",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8483466,
+      "player_name": "Kevin Korchinski",
+      "signing_team_abbrev": "CHI",
+      "signing_date": "2026-08-29",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 1325000,
+      "total_value": 2650000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Value from the team release only.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/blackhawks/news/release-blackhawks-sign-kevin-korchinski-to-two-year-contract",
+          "title": "RELEASE: Blackhawks Sign Kevin Korchinski to Two-Year Contract",
+          "publisher": "Chicago Blackhawks (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.bleachernation.com/blackhawks/2026/08/29/blackhawks-sign-kevin-korchinski-to-two-year-deal/",
+          "title": "Blackhawks Sign Kevin Korchinski to Two-Year Deal",
+          "publisher": "Bleacher Nation",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8482123,
+      "player_name": "Drew Commesso",
+      "signing_team_abbrev": "CHI",
+      "signing_date": "2026-07-06",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 875000,
+      "total_value": 1750000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Value from the team release only.",
+      "sources": [
+        {
+          "url": "https://www.nhl.com/blackhawks/news/release-blackhawks-agree-to-terms-with-goaltender-drew-commesso-on-two-year-contract",
+          "title": "RELEASE: Blackhawks Agree to Terms With Goaltender Drew Commesso on Two-Year Contract",
+          "publisher": "Chicago Blackhawks (NHL.com)",
+          "kind": "press_release"
+        },
+        {
+          "url": "https://www.prohockeyrumors.com/2026/07/blackhawks-sign-drew-commesso-to-two-year-extension.html",
+          "title": "Blackhawks Sign Drew Commesso To Two-Year Extension",
+          "publisher": "Pro Hockey Rumors",
+          "kind": "news_article"
+        }
+      ]
+    },
+    {
+      "player_id": 8476822,
+      "player_name": "Luke Glendening",
+      "signing_team_abbrev": "NYR",
+      "signing_date": "2026-10-22",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Signed with the Rangers after a tryout; claimed off waivers by Chicago on 2026-11-22. Salary is pro-rated for the season. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.tsn.ca/nhl/article/rangers-agree-to-one-year-deal-with-veteran-forward-glendening/",
+          "title": "New York Rangers agree to one-year deal with veteran forward Luke Glendening",
+          "publisher": "TSN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.foreverblueshirts.com/new-york-rangers-news/sign-veteran-center-luke-glendening-1-year-contract",
+          "title": "Rangers sign veteran center Luke Glendening to 1-year contract",
+          "publisher": "Forever Blueshirts",
+          "kind": "news_article"
+        }
+      ]
     }
   ],
   "unresolved": [
@@ -587,44 +824,6 @@
           "url": "https://www.cbssports.com/fantasy/hockey/news/blackhawks-dillon-boucher-inks-first-two-way-deal/",
           "title": "Blackhawks' Dillon Boucher: Inks first two-way deal",
           "publisher": "CBS Sports",
-          "kind": "news_article"
-        }
-      ]
-    },
-    {
-      "player_id": 8485391,
-      "player_name": "Anton Frondell",
-      "reason": "Three-year entry-level contract signed 2025-07-15 (No. 3 pick 2025; played in Sweden 2025-26, so start season may have slid); cap hit not found in headlines.",
-      "sources": [
-        {
-          "url": "https://www.dailyfaceoff.com/news/chicago-blackhawks-sign-anton-frondell-three-year-entry-level-contract",
-          "title": "Blackhawks sign Anton Frondell to three-year, entry-level contract",
-          "publisher": "Daily Faceoff",
-          "kind": "news_article"
-        },
-        {
-          "url": "https://chicago.suntimes.com/blackhawks/2025/07/15/blackhawks-anton-frondell-signs-nhl-entry-level-contract",
-          "title": "Blackhawks' Anton Frondell signs entry-level contract but will play in Sweden in 2025-26",
-          "publisher": "Chicago Sun-Times",
-          "kind": "news_article"
-        }
-      ]
-    },
-    {
-      "player_id": 8476822,
-      "player_name": "Luke Glendening",
-      "reason": "Signed a one-year contract with the NY Rangers (Oct 2026) after a tryout; claimed off waivers by Chicago (2026-11-22). Cap hit not found in headlines.",
-      "sources": [
-        {
-          "url": "https://www.blueshirtbanter.com/rangers-sign-luke-glendening-to-one-year-contract/",
-          "title": "Rangers Sign Luke Glendening to One-Year Contract",
-          "publisher": "Blueshirt Banter",
-          "kind": "news_article"
-        },
-        {
-          "url": "https://www.prohockeyrumors.com/2026/11/rangers-place-luke-glendening-on-waivers.html",
-          "title": "Blackhawks Claim Luke Glendening Off Waivers",
-          "publisher": "Pro Hockey Rumors",
           "kind": "news_article"
         }
       ]
@@ -649,44 +848,6 @@
       ]
     },
     {
-      "player_id": 8484390,
-      "player_name": "Roman Kantserov",
-      "reason": "Three-year entry-level contract (team release); signing date and cap hit not confirmed.",
-      "sources": [
-        {
-          "url": "https://www.nhl.com/blackhawks/news/release-blackhawks-agree-to-terms-with-roman-kantserov-on-three-year-entry-level-contract",
-          "title": "RELEASE: Blackhawks Agree to Terms with Roman Kantserov on Three-Year, Entry-Level Contract",
-          "publisher": "Chicago Blackhawks (NHL.com)",
-          "kind": "press_release"
-        }
-      ]
-    },
-    {
-      "player_id": 8484197,
-      "player_name": "Oliver Moore",
-      "reason": "Entry-level contract signed March 2025; five-year, $21.25M ($4.25M AAV) extension signed 2026-09-24. Could not confirm whether the extension starts in 2026-27 or 2027-28, or the ELC cap hit.",
-      "sources": [
-        {
-          "url": "https://www.nhl.com/news/oliver-moore-signs-5-year-contract-with-chicago-blackhawks",
-          "title": "Moore signs 5-year, $21.25 million contract with Blackhawks",
-          "publisher": "NHL.com",
-          "kind": "news_article"
-        },
-        {
-          "url": "https://chicago.suntimes.com/blackhawks/2026/09/24/blackhawks-oliver-moore-contract-nhl-salary-cap-cost-certainty",
-          "title": "Blackhawks get cost certainty on Oliver Moore's new five-year contract",
-          "publisher": "Chicago Sun-Times",
-          "kind": "news_article"
-        },
-        {
-          "url": "https://www.tsn.ca/nhl/chicago-blackhawks-sign-prospects-sam-rinzel-and-oliver-moore-to-entry-level-deals-1.2278823",
-          "title": "Chicago Blackhawks sign prospects Sam Rinzel and Oliver Moore to entry-level deals",
-          "publisher": "TSN",
-          "kind": "news_article"
-        }
-      ]
-    },
-    {
       "player_id": 8482172,
       "player_name": "Landon Slaggert",
       "reason": "Two-year extension with Chicago (team release) following his 2024 entry-level deal; cap hit and dates not found in headlines.",
@@ -696,82 +857,6 @@
           "title": "RELEASE: Blackhawks Sign Slaggert to Two-Year Extension",
           "publisher": "Chicago Blackhawks (NHL.com)",
           "kind": "press_release"
-        }
-      ]
-    },
-    {
-      "player_id": 8483466,
-      "player_name": "Kevin Korchinski",
-      "reason": "Two-year contract signed late August 2026 (team release; Bleacher Nation 2026-08-29) after his ELC; cap hit not found in headlines.",
-      "sources": [
-        {
-          "url": "https://www.nhl.com/blackhawks/news/release-blackhawks-sign-kevin-korchinski-to-two-year-contract",
-          "title": "RELEASE: Blackhawks Sign Kevin Korchinski to Two-Year Contract",
-          "publisher": "Chicago Blackhawks (NHL.com)",
-          "kind": "press_release"
-        },
-        {
-          "url": "https://www.espn.com/nhl/story/_/id/49767267/blackhawks-agree-two-year-contract-kevin-korchinski",
-          "title": "Blackhawks agree to two-year contract with Kevin Korchinski",
-          "publisher": "ESPN",
-          "kind": "news_article"
-        }
-      ]
-    },
-    {
-      "player_id": 8484783,
-      "player_name": "Artyom Levshunov",
-      "reason": "Three-year entry-level contract signed 2024-07-06 (No. 2 pick 2024); cap hit not found in headlines.",
-      "sources": [
-        {
-          "url": "https://www.nhl.com/news/chicago-blackhawks-sign-second-overall-pick-artyom-levshunov",
-          "title": "Levshunov signs 3-year, entry-level contract with Blackhawks",
-          "publisher": "NHL.com",
-          "kind": "news_article"
-        },
-        {
-          "url": "https://chicago.suntimes.com/blackhawks/2024/07/06/blackhawks-sign-artyom-levshunov-contract-rockford-ahl-nhl-michigan-state",
-          "title": "Blackhawks sign Artyom Levshunov to entry-level contract",
-          "publisher": "Chicago Sun-Times",
-          "kind": "news_article"
-        }
-      ]
-    },
-    {
-      "player_id": 8483506,
-      "player_name": "Sam Rinzel",
-      "reason": "Entry-level contract signed late March 2025; term, start season and cap hit not confirmed from headlines.",
-      "sources": [
-        {
-          "url": "https://www.tsn.ca/nhl/chicago-blackhawks-sign-prospects-sam-rinzel-and-oliver-moore-to-entry-level-deals-1.2278823",
-          "title": "Chicago Blackhawks sign prospects Sam Rinzel and Oliver Moore to entry-level deals",
-          "publisher": "TSN",
-          "kind": "news_article"
-        },
-        {
-          "url": "https://www.prohockeyrumors.com/2025/03/blackhawks-to-sign-sam-rinzel.html",
-          "title": "Blackhawks Sign Sam Rinzel",
-          "publisher": "Pro Hockey Rumors",
-          "kind": "news_article"
-        }
-      ]
-    },
-    {
-      "player_id": 8482123,
-      "player_name": "Drew Commesso",
-      "reason": "Two-year extension with Chicago signed early July 2026 (reports 2026-07-06); cap hit not found in headlines.",
-      "sources": [
-        {
-          "url": "https://www.dailyfaceoff.com/news/chicago-blackhawks-sign-drew-commesso-two-year-contract-nhl-news",
-          "title": "Blackhawks sign Drew Commesso to two-year contract",
-          "publisher": "Daily Faceoff",
-          "kind": "news_article"
-        },
-        {
-          "url": "https://www.prohockeyrumors.com/2026/07/blackhawks-sign-drew-commesso-to-two-year-extension.html",
-          "title": "Blackhawks Sign Drew Commesso To Two-Year Extension",
-          "publisher": "Pro Hockey Rumors",
-          "kind": "news_article"
         }
       ]
     }

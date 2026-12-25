@@ -22,3 +22,5 @@
 8477507|Nikita Zadorov|D
 8480022|Michael DiPietro|G
 8480280|Jeremy Swayman|G
+8480887|Jordan Harris|D
+8480035|Henri Jokiharju|D

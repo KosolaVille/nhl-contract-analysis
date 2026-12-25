@@ -669,6 +669,32 @@
         }
       ],
       "confidence_reason": "value from one publisher (Pro Hockey Rumors citing the team); pre-signing status inferred"
+    },
+    {
+      "player_id": 8482171,
+      "player_name": "William Wallinder",
+      "signing_team_abbrev": "DET",
+      "signing_date": "2026-06-25",
+      "start_season": 20262027,
+      "length_years": 2,
+      "cap_hit": 875000,
+      "total_value": 1750000,
+      "signing_status": "RFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "RFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-way in 2026-27. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Value read from one publisher.",
+      "sources": [
+        {
+          "url": "https://www.dailyfaceoff.com/news/detroit-red-wings-sign-william-wallinder-two-year-contract-extension-nhl-ahl-grand-rapids-griffins",
+          "title": "Red Wings sign William Wallinder to two-year extension",
+          "publisher": "Daily Faceoff",
+          "kind": "news_article"
+        }
+      ]
     }
   ],
   "unresolved": [
@@ -725,17 +751,10 @@
       ]
     },
     {
-      "player_id": 8482171,
-      "player_name": "William Wallinder",
-      "reason": "Two-year two-way extension signed 2026-06-25 (Red Wings); cap hit could not be found in a permitted source (available figures come only from pages crediting salary-cap databases).",
-      "sources": [
-        {
-          "url": "https://www.nhl.com/redwings/news/red-wings-sign-william-wallinder-to-two-year-two-way-contract-extension",
-          "title": "Red Wings sign William Wallinder to two-year, two-way contract extension",
-          "publisher": "Detroit Red Wings (NHL.com)",
-          "kind": "press_release"
-        }
-      ]
+      "player_id": 8485545,
+      "player_name": "Michal Postava",
+      "reason": "Two-year entry-level contract through 2026-27. No permitted source found gives the cap hit.",
+      "sources": []
     }
   ]
 }

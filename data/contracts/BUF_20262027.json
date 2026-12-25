@@ -736,6 +736,37 @@
           "kind": "news_article"
         }
       ]
+    },
+    {
+      "player_id": 8484255,
+      "player_name": "Jason Polin",
+      "signing_team_abbrev": "BUF",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-way contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.espn.com/nhl/story/_/id/49235590/nhl-free-agency-tracker-2026-contracts-teams-analysis-updates",
+          "title": "Live NHL free agency tracker: Contract details for all the latest signings",
+          "publisher": "ESPN",
+          "kind": "news_article"
+        },
+        {
+          "url": "https://www.sabrespace.com/2026/07/02/sabres-have-a-few-minor-signings-in-day-1-of-free-agency/",
+          "title": "Sabres have a few minor signings in Day 1 of free agency",
+          "publisher": "SabreSpace",
+          "kind": "news_article"
+        }
+      ]
     }
   ],
   "unresolved": [

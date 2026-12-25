@@ -499,13 +499,68 @@
         {"url": "https://www.tsn.ca/nhl/article/maple-leafs-sign-d-blankenburg-to-one-year-14m-deal/", "title": "Toronto Maple Leafs sign defenceman Nick Blankenburg to one-year, $1.4 million deal", "publisher": "TSN", "kind": "news_article"},
         {"url": "https://heavy.com/sports/nhl/toronto-maple-leafs/maple-leafs-signing-blankenburg-is-about-more-than-depth/", "title": "Maple Leafs Signing Blankenburg Is About More Than Depth", "publisher": "Heavy", "kind": "news_article"}
       ]
+    },
+    {
+      "player_id": 8483546,
+      "player_name": "Marshall Rifai",
+      "signing_team_abbrev": "TOR",
+      "signing_date": "2024-09-05",
+      "start_season": 20252026,
+      "length_years": 2,
+      "cap_hit": 775000,
+      "total_value": 1550000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": true,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Value read from one publisher.",
+      "sources": [
+        {"url": "https://www.dailyfaceoff.com/news/toronto-maple-leafs-sign-marshall-rifai-to-two-year-775000-aav-extension", "title": "Toronto Maple Leafs sign Marshall Rifai to two-year, $775,000 AAV extension", "publisher": "Daily Faceoff", "kind": "news_article"},
+        {"url": "https://www.tsn.ca/nhl/toronto-maple-leafs-sign-d-marshall-rifai-to-two-year-contract-extension-1.2169706", "title": "Toronto Maple Leafs sign D Marshall Rifai to two-year contract extension", "publisher": "TSN", "kind": "news_article"}
+      ]
     }
   ],
   "unresolved": [
-    {"player_id": 8484158, "player_name": "Easton Cowan", "reason": "Three-year ELC signed 2023-08-10 (slid two seasons); cap hit only found on a cap site.", "sources": [{"url": "https://www.nhl.com/mapleleafs/news/maple-leafs-sign-first-round-pick-easton-cowan-to-entry-level-contract-345563264", "title": "Maple Leafs Sign First-round Pick Easton Cowan To Entry-level Contract", "publisher": "Toronto Maple Leafs (NHL.com)", "kind": "press_release"}]},
-    {"player_id": 8484287, "player_name": "Cole McWard", "reason": "Two-year deal at $875K AAV signed July 2026, but signing date and one-way/two-way structure conflict between reports.", "sources": [{"url": "https://www.pensionplanpuppets.com/leafs-sign-cole-mcward/", "title": "Leafs Sign Cole McWard", "publisher": "Pension Plan Puppets", "kind": "news_article"}]},
-    {"player_id": 8483546, "player_name": "Marshall Rifai", "reason": "Contract expiring 2027; term and value not found in public news reports.", "sources": []},
-    {"player_id": 8485467, "player_name": "Luke Haymes", "reason": "Two-year ELC signed 2025-03-24 out of Dartmouth; cap hit not found in public news reports.", "sources": [{"url": "https://www.thescore.com/nhl/news/3249953", "title": "Maple Leafs sign Dartmouth's Haymes to 2-year ELC", "publisher": "theScore", "kind": "news_article"}]},
-    {"player_id": 8484464, "player_name": "Noah Chadwick", "reason": "Three-year ELC signed 2023-12-22; start season and cap hit not found in public news reports.", "sources": [{"url": "https://www.nhl.com/mapleleafs/news/maple-leafs-sign-noah-chadwick-to-three-year-entry-level-contract", "title": "Maple Leafs Sign Noah Chadwick to Three-Year, Entry-Level Contract", "publisher": "Toronto Maple Leafs (NHL.com)", "kind": "press_release"}]}
+    {
+      "player_id": 8484158,
+      "player_name": "Easton Cowan",
+      "reason": "Three-year ELC signed 2023-08-10 (slid two seasons); cap hit only found on a cap site.",
+      "sources": [
+        {"url": "https://www.nhl.com/mapleleafs/news/maple-leafs-sign-first-round-pick-easton-cowan-to-entry-level-contract-345563264", "title": "Maple Leafs Sign First-round Pick Easton Cowan To Entry-level Contract", "publisher": "Toronto Maple Leafs (NHL.com)", "kind": "press_release"}
+      ]
+    },
+    {
+      "player_id": 8484287,
+      "player_name": "Cole McWard",
+      "reason": "Two-year deal at $875K AAV signed July 2026, but signing date and one-way/two-way structure conflict between reports.",
+      "sources": [
+        {"url": "https://www.pensionplanpuppets.com/leafs-sign-cole-mcward/", "title": "Leafs Sign Cole McWard", "publisher": "Pension Plan Puppets", "kind": "news_article"}
+      ]
+    },
+    {
+      "player_id": 8485467,
+      "player_name": "Luke Haymes",
+      "reason": "Two-year ELC signed 2025-03-24 out of Dartmouth; cap hit not found in public news reports.",
+      "sources": [
+        {"url": "https://www.thescore.com/nhl/news/3249953", "title": "Maple Leafs sign Dartmouth's Haymes to 2-year ELC", "publisher": "theScore", "kind": "news_article"}
+      ]
+    },
+    {
+      "player_id": 8484464,
+      "player_name": "Noah Chadwick",
+      "reason": "Three-year ELC signed 2023-12-22; start season and cap hit not found in public news reports.",
+      "sources": [
+        {"url": "https://www.nhl.com/mapleleafs/news/maple-leafs-sign-noah-chadwick-to-three-year-entry-level-contract", "title": "Maple Leafs Sign Noah Chadwick to Three-Year, Entry-Level Contract", "publisher": "Toronto Maple Leafs (NHL.com)", "kind": "press_release"}
+      ]
+    },
+    {
+      "player_id": 8484805,
+      "player_name": "Ben Danford",
+      "reason": "Entry-level contract. No permitted source found gives the cap hit.",
+      "sources": []
+    }
   ]
 }

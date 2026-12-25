@@ -755,22 +755,35 @@
         }
       ],
       "confidence_reason": "value from one publisher (ClutchPoints citing Elliotte Friedman); NHL.com did not disclose terms; RFA status inferred from his arbitration filing"
-    }
-  ],
-  "unresolved": [
+    },
     {
       "player_id": 8478147,
       "player_name": "Bokondji Imama",
-      "reason": "One-year, two-way contract signed 2026-07-01 (Panthers release, CBS Sports); cap hit could not be found in a permitted source (available figures come only from pages crediting salary-cap databases).",
+      "signing_team_abbrev": "FLA",
+      "signing_date": "2026-07-01",
+      "start_season": 20262027,
+      "length_years": 1,
+      "cap_hit": 850000,
+      "total_value": 850000,
+      "signing_status": "UFA",
+      "re_signed_with_own_team": false,
+      "expiry_status": "UFA",
+      "has_nmc": false,
+      "has_ntc": false,
+      "clause_notes": "Two-way contract. Clauses (NMC/NTC) not verified from public sources.",
+      "confidence": "medium",
+      "confidence_reason": "Value read from one publisher.",
       "sources": [
         {
-          "url": "https://www.nhl.com/panthers/news/florida-panthers-agree-to-terms-with-forward-bokondji-imama-on-a-one-year-two-way-contract",
-          "title": "Florida Panthers Agree to Terms with Forward Bokondji Imama on a One-Year, Two-Way Contract",
-          "publisher": "Florida Panthers (NHL.com)",
-          "kind": "press_release"
+          "url": "https://community.triblive.com/news/4085598",
+          "title": "Bruising former Penguins forward Boko Imama signs with Panthers",
+          "publisher": "TribLive",
+          "kind": "news_article"
         }
       ]
-    },
+    }
+  ],
+  "unresolved": [
     {
       "player_id": 8483771,
       "player_name": "Sandis Vilmanis",
