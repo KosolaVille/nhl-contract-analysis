@@ -9,7 +9,9 @@ CREATE TABLE model.forecast_run (
     params           jsonb       NOT NULL DEFAULT '{}',  -- value options used, as in eval_run
     season_progress  numeric(5, 4),                 -- share of the league's games played
     cap              numeric(12, 0),                -- the season's upper limit
-    price_pct        jsonb       NOT NULL DEFAULT '{}'   -- {"F": 0.0116}: share of the cap per goal
+    -- The market in use per position, in shares of the cap:
+    -- {"F": {"price_pct": 0.0116, "rfa_discount_pct": -0.004, "base_pct": 0}}
+    market           jsonb       NOT NULL DEFAULT '{}'
 );
 CREATE INDEX forecast_run_season_idx ON model.forecast_run (season_id, run_at);
 
@@ -28,11 +30,15 @@ CREATE TABLE model.forecast_value (
     value         numeric(14, 0) NOT NULL,
     value_low     numeric(14, 0) NOT NULL,
     value_high    numeric(14, 0) NOT NULL,
+    value_low50   numeric(14, 0),            -- projection only: 50 % range
+    value_high50  numeric(14, 0),
     surplus       numeric(14, 0) NOT NULL,
     category      text    NOT NULL,
+    seasons       numeric(5, 2),             -- views only: seasons the per-season figures cover
+    components    jsonb,                     -- projection only: goals per component
     realized_gar  numeric(8, 3),             -- projection only: the season so far
     gar_full      numeric(8, 3),             -- projection only: a full season at this level
-    future_gar    jsonb,                     -- projection only: {"20272028": 5.2}, later years
+    future_gar    jsonb,                     -- projection only: {"20272028": 5.2}, skaters' later years
     PRIMARY KEY (run_id, contract_id, view)
 );
 CREATE INDEX forecast_value_player_idx ON model.forecast_value (player_id, view);
@@ -40,12 +46,17 @@ CREATE INDEX forecast_value_player_idx ON model.forecast_value (player_id, view)
 CREATE TABLE model.forecast_next_contract (
     run_id          bigint  NOT NULL REFERENCES model.forecast_run (run_id) ON DELETE CASCADE,
     player_id       integer NOT NULL,
+    contract_id     bigint  NOT NULL,        -- the expiring deal
+    position_group  text    NOT NULL,
     fa_status       text    NOT NULL,
     deserved_aav    numeric(14, 0) NOT NULL,
     deserved_term   integer NOT NULL,
+    deserved_by_term jsonb  NOT NULL,        -- [{term, aav}]: he may sign for another term
+    deserved_years  jsonb   NOT NULL,        -- [{season_id, cap, gar, value}]
     likely_aav      numeric(14, 0),
     likely_term     integer,
     likely_cap_pct  numeric(7, 5),
+    goalie_basis    jsonb,                   -- {games, signal, low, high}; NULL for skaters
     extended        boolean NOT NULL,        -- the new deal was already known: not a forecast
     PRIMARY KEY (run_id, player_id)
 );

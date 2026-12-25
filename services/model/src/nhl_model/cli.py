@@ -11,7 +11,7 @@ import logging
 import os
 import subprocess
 import sys
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 
 from nhl_core.config import get_settings
@@ -815,15 +815,24 @@ def main(argv: list[str] | None = None) -> int:
                 "price_by_position": args.price_by_position,
                 "gar_params": load_gar_params(conn),
             }
-            if args.price_by_position:
-                prices = {pos: m.price_pct for pos, m in r.market_by_position.items()}
-            else:
-                shared = r.market.price_pct
-                prices = {"F": shared, "D": shared * args.d_price_mult}
+            markets = (
+                dict(r.market_by_position)
+                if args.price_by_position
+                else {
+                    "F": r.market,
+                    "D": replace(r.market, price_pct=r.market.price_pct * args.d_price_mult),
+                }
+            )
             if shown:
-                prices["G"] = shown.market.price_pct
+                markets["G"] = shown.market
             run_id, n_kept, n_next = save_forecast(
-                conn, args.season, params, _git_sha(), progress, cap, prices
+                conn,
+                args.season,
+                params | {"interval_category": args.interval_category},
+                _git_sha(),
+                progress,
+                cap,
+                markets,
             )
             print(f"forecast history: run {run_id}, {n_kept} contracts, {n_next} next contracts")
             _run_eval(conn, args.season, params)

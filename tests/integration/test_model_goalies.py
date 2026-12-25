@@ -17,6 +17,7 @@ from nhl_model.repository import (
     load_contracts,
     load_goalie_players,
     load_goalie_seasons,
+    save_forecast,
     save_goalie_test,
     save_next_contracts,
     save_values,
@@ -221,6 +222,15 @@ def test_goalies_on_the_free_agents_list(make_database, reader_url_for, monkeypa
         got = cli._goalie_next(conn, 20262027, load_caps(conn), None)
         assert got.test.passed
         assert save_next_contracts(conn, 20262027, [], None, got) == 31
+        # The forecast history keeps the goalies' ranges too.
+        run_id, _, kept = save_forecast(conn, 20262027, {})
+        same = conn.execute(
+            """SELECT count(*) AS n FROM model.forecast_next_contract f
+                 JOIN model.next_contract n USING (player_id, goalie_basis)
+                WHERE f.run_id = %s""",
+            (run_id,),
+        ).fetchone()
+        assert kept == same["n"] == 31
 
     monkeypatch.setenv("READONLY_DATABASE_URL", reader_url_for(url))
     get_settings.cache_clear()
