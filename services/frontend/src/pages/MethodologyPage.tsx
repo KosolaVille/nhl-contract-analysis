@@ -105,7 +105,8 @@ export function MethodologyPage() {
       <p>
         <em>Likely</em> is what the market will probably pay. It is fitted to signed UFA and RFA deals in two steps: first the
         length players of his age, production, role, health and status sign for, then the price of a deal of that
-        length, as a share of the cap in its first season. Longer deals cost more a year, and the best players' prices
+        length, as a share of the cap in its first season. Players of about 38 get at most two years and those of 40 one,
+        because longer deals at that age hardly exist. Longer deals cost more a year, and the best players' prices
         have climbed since the cap started to jump in 2025. The difference between the two numbers is what the market
         is likely to over- or underpay; for an RFA a positive difference is the RFA discount.
       </p>
@@ -115,7 +116,7 @@ export function MethodologyPage() {
         longer. A new team can offer six years at most. The difference is an average, and knowing the team does not make the
         likely number itself more accurate, so one player's discount can be much bigger or nothing at all. An RFA almost
         always signs with his own team, so for him that is the likely deal. The <em>offer sheet</em> number is a rough guess:
-        it has to beat what his own team is willing to match, so it is set 30% above the likely deal, from the very few signed
+        it has to beat what his own team is willing to match, so it is set 30% above the likely deal of the same length (never above the maximum contract), from the very few signed
         in recent years. It is shown only for players likely to get at least 4% of the cap.
       </p>
       <p>

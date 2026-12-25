@@ -98,7 +98,7 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
         </div>
       </div>
 
-      {n.likely_stay_aav !== null && (
+      {!n.extension && n.likely_stay_aav != null && (
         <p className="next-gap">
           If he stays with his team: <strong>{money(n.likely_stay_aav)}</strong> × {years(n.likely_stay_term)}.{" "}
           {n.likely_new_aav !== null && (

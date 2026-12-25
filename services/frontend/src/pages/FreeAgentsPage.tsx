@@ -15,8 +15,8 @@ const ORDERS: { id: Order; label: string }[] = [
   { id: "overpay", label: "Market overpays most" },
 ];
 
-function Deal({ aav, term }: { aav: string | null; term: number | null }) {
-  if (aav === null) return <span className="muted">–</span>;
+function Deal({ aav, term }: { aav: string | null | undefined; term: number | null | undefined }) {
+  if (aav == null) return <span className="muted">–</span>;
   return <>{money(aav)} <span className="muted">× {term}</span></>;
 }
 
@@ -44,7 +44,7 @@ export function FreeAgentsPage() {
   const year = model.data ? Math.floor(model.data.season_id / 10000) + 1 : null;
   const likelyShown = rows.data?.some((r) => r.likely_aav !== null) ?? false;
 
-  const byTeam = rows.data?.some((r) => r.likely_stay_aav !== null) ?? false;
+  const byTeam = rows.data?.some((r) => r.likely_stay_aav != null) ?? false;
   const goalies = rows.data?.some((r) => r.position_group === "G") ?? false;
 
   return (
@@ -149,8 +149,9 @@ export function FreeAgentsPage() {
           )}
           {byTeam && status === "UFA" && (
             <>
-              Same team and new team split the likely deal in two: players who stay have signed for a little less a year and
-              for longer, and a new team can offer six years at most, his own team seven.{" "}
+              Same team and new team split the likely deal in two: for a deal of the same length, players who stay
+              have taken a little less a year, but they sign for longer, and longer deals cost more a year. A new team can
+              offer six years at most, his own team seven.{" "}
             </>
           )}
           {byTeam && status === "RFA" && (

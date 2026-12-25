@@ -14,7 +14,7 @@ Likely: the length first, then the price of a deal of that length.
 
 Same team or a new one (Ville, 2026-12-25): the same fit plus one 0/1 for "signed with his
 own team", from which a UFA's two prices are moved off Likely. See fit_team. An RFA can only
-move on an offer sheet, which is priced apart: see OFFER_PREMIUM.
+move on an offer sheet, which is priced apart: see OFFER_FACTOR.
 
 Deserved: what his play and his job are worth.
 - GAR: his next seasons are forecast directly, one regression per season ahead, on what
