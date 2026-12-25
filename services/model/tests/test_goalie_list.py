@@ -103,7 +103,13 @@ def test_a_signed_deal_is_judged_by_what_was_known_then(world):
         if k >= s
         for i, r in enumerate(rs)
     }
-    bad = gn.Fade({("starter", None, 0): (0.1, 99), ("backup", None, 0): (0.1, 99)}, {0: 0}, {}, {})
+    bad = gn.Fade(
+        {("starter", None, 0): (0.1, 99), ("backup", None, 0): (0.1, 99)},
+        {0: 0},
+        {},
+        {},
+        {("starter", None, 0): 0.6, ("backup", None, 0): 0.3},
+    )
     late = {k: replace(v, fade=bad) if k > s else v for k, v in study.before.items()}
     assert deals(db, study) == deals({**db, **spoilt}, replace(study, before=late))
     # The same spoiling one season earlier is seen.

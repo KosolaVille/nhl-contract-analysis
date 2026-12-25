@@ -214,11 +214,36 @@ def test_only_the_played_part_of_the_season_lifts_the_workload(rows):
     assert gar[0] < gar[1] < gar[2]
 
 
+def _two_roles(backup, starter):
+    kept = {("backup", None, h): (backup, 50) for h in range(3)}
+    kept |= {("starter", None, h): (starter, 50) for h in range(3)}
+    centre = {k: 0.25 if k[0] == "backup" else 0.6 for k in kept}
+    return gn.Fade(kept, {0: 1.0}, {}, {}, centre)
+
+
 def test_less_work_now_never_means_more_work_later():
-    kept = {("backup", None, h): (1.5, 50) for h in range(3)}
-    kept |= {("starter", None, h): (0.96, 50) for h in range(3)}
-    fade = gn.Fade(kept, {0: 1.0}, {}, {})
-    later = [s * fade.share_kept(_level(share=s), 24.0, 1) for s in (0.1, 0.2, 0.3, 0.45, 0.5, 0.6)]
+    fade = _two_roles(1.5, 0.9)
+    shares = [k / 100 for k in range(10, 80)]
+    later = [s * fade.share_kept(_level(share=s), 24.0, 1) for s in shares]
     assert later == sorted(later)
-    assert later[1] == pytest.approx(0.3)  # a small share still grows in full
-    assert later[3] == pytest.approx(0.48)
+    assert later[shares.index(0.2)] == pytest.approx(0.3)  # a small share still grows in full
+    assert max(s for s in later if s) < 0.9 * 0.8
+
+
+@pytest.mark.parametrize(("backup", "starter"), [(1.5, 0.96), (0.54, 0.73)])
+def test_crossing_half_of_the_shots_is_no_step(backup, starter):
+    fade = _two_roles(backup, starter)
+    lv = [_level(share=s) for s in (0.495, 0.505)]
+    a, b = (p.share * fade.share_kept(p, 34.0, 1) for p in lv)
+    assert a <= b == pytest.approx(a, rel=0.05)
+    # Typical goalies of a role keep that role's own ratio.
+    assert fade.share_kept(_level(share=0.25), 34.0, 1) == pytest.approx(backup)
+    assert fade.share_kept(_level(share=0.6), 34.0, 1) == pytest.approx(starter)
+
+
+def test_no_step_in_a_fitted_fade(rows):
+    fade = gn.fit_fade(rows)
+    for age in (24.0, 28.0, 31.0, 34.0):
+        for h in range(4):
+            work = [s * fade.share_kept(_level(share=s), age, h) for s in (0.49, 0.5, 0.51)]
+            assert max(work) - min(work) < 0.04

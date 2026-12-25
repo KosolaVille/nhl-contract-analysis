@@ -8,7 +8,7 @@ The saved goalie projection is flat: the same level and the same workload every 
 both fade, by what actually happened to goalies since 2008-09:
 
 - Workload: the share of a team's shots a goalie faces h years on, per share he was
-  projected to face, by role and age. Goalies who are gone count as zero, so losing the job
+  projected to face, by role and age, and on a straight line between the two roles. Goalies who are gone count as zero, so losing the job
   is in the number (this is where survivor bias would hide).
   A better projected goalie keeps more of it than a worse one of the same age and role.
 - Level: the slope of the actual rate h years on against the projected one. 1 = the
@@ -224,24 +224,47 @@ class Fade:
     push: dict[int, float]
     usual: dict[tuple[str, tuple[int, int] | None, int], float]  # the cell's mean edge
 
-    def _cell(self, share: float, age: float | None, h: int):
-        role = _role(share)
+    # the cell's mean projected share: where its ratio holds
+    centre: dict[tuple[str, tuple[int, int] | None, int], float]
+
+    def _cell(self, role: str, age: float | None, h: int):
         for key in ((role, _band(age), h), (role, None, h)):
             if key in self.kept and (self.kept[key][1] >= MIN_CELL or key[1] is None):
                 return key
         return None
 
-    def share_kept(self, p: Level, age: float | None, h: int) -> float:
-        key = self._cell(p.share, age, h)
-        if key is None:
-            return self.share_kept(p, age, h - 1) if h > 0 else 1.0
-        kept = self.kept[key][0]
+    def starter_weight(self, share: float, age: float | None, h: int) -> float:
+        """0 = a typical backup's workload, 1 = a typical starter's, a straight line between."""
+        low, high = self._cell("backup", age, h), self._cell("starter", age, h)
+        if low is None or high is None:
+            return 0.0 if high is None else 1.0
+        lo, hi = self.centre[low], self.centre[high]
+        return min(max((share - lo) / (hi - lo), 0.0), 1.0)
+
+    def _at(self, share: float, age: float | None, h: int) -> tuple[float, float] | None:
+        """Workload kept and the usual edge at this share, between the two roles. A goalie
+        crossing half of his team's shots moves along the line, not over a step."""
+        low, high = self._cell("backup", age, h), self._cell("starter", age, h)
+        if low is None and high is None:
+            return None
+        w = self.starter_weight(share, age, h)
+        kept = usual = 0.0
+        for key, part in ((low, 1 - w), (high, w)):
+            if part > 0:
+                kept += part * self.kept[key][0]
+                usual += part * self.usual.get(key, 0.0)
         # Young backups gain work, mostly from small shares. A busy one is not projected past
         # a goalie of his age who already has the job.
-        job = self._cell(STARTER_SHARE, age, h)
-        if key[0] == "backup" and job is not None:
-            kept = min(kept, STARTER_SHARE * self.kept[job][0] / p.share)
-        more = 1 + self.push.get(h, 0.0) * (p.edge - self.usual.get(key, 0.0))
+        if high is not None and share < self.centre[high]:
+            kept = min(kept, self.centre[high] * self.kept[high][0] / share)
+        return kept, usual
+
+    def share_kept(self, p: Level, age: float | None, h: int) -> float:
+        at = self._at(p.share, age, h)
+        if at is None:
+            return self.share_kept(p, age, h - 1) if h > 0 else 1.0
+        kept, usual = at
+        more = 1 + self.push.get(h, 0.0) * (p.edge - usual)
         return kept * min(max(more, 0.0), 2.0)
 
     def gar_share(self, p: Level, age: float | None, h: int) -> float:
@@ -273,7 +296,8 @@ def fit_fade(rows: list[Outcome], with_push: bool = True) -> Fade:
         slope[h] = top
     kept = {k: (a / b, n) for k, (a, b, n, _) in sums.items() if b > 0}
     usual = {k: e / b for k, (_, b, _, e) in sums.items() if b > 0}
-    plain = Fade(kept, slope, {}, usual)
+    centre = {k: b / n for k, (_, b, n, _) in sums.items() if b > 0}
+    plain = Fade(kept, slope, {}, usual, centre)
     if not with_push:
         return plain
     push = {}
@@ -283,11 +307,11 @@ def fit_fade(rows: list[Outcome], with_push: bool = True) -> Fade:
             if o.h != h:
                 continue
             base = o.proj.share * plain.share_kept(o.proj, o.age, h)
-            x = base * (o.proj.edge - usual[plain._cell(o.proj.share, o.age, h)])
+            x = base * (o.proj.edge - plain._at(o.proj.share, o.age, h)[1])
             sxy += x * (o.share - base)
             sxx += x * x
         push[h] = sxy / sxx if sxx > 0 else 0.0
-    return Fade(kept, slope, push, usual)
+    return Fade(kept, slope, push, usual, centre)
 
 
 @dataclass(frozen=True)
