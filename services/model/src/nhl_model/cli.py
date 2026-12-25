@@ -1,6 +1,7 @@
 """nhl-model features --from-season 20182019 --to-season 20262027
 nhl-model gar --from-season 20152016 --to-season 20262027  (current season so far included)
 nhl-model backtest
+nhl-model calibrate  (do the 90 % ranges hold; does the market fit price unseen deals)
 nhl-model value --season 20262027 --with aging_curve,trend"""
 
 from __future__ import annotations
@@ -29,6 +30,8 @@ from nhl_model.backtest import (
     toi_prior_projector,
     walk_forward,
 )
+from nhl_model.calibration import interval_coverage, price_test
+from nhl_model.calibration import report as calibration_report
 from nhl_model.evaluate import corr as _eval_corr
 from nhl_model.gar import (
     DEPTH_RANKS,
@@ -38,6 +41,9 @@ from nhl_model.gar import (
     with_rapm,
     with_role_replacement,
 )
+from nhl_model.goalie_calibration import interval_coverage as goalie_interval_coverage
+from nhl_model.goalie_calibration import price_test as goalie_price_test
+from nhl_model.goalie_calibration import report as goalie_calibration_report
 from nhl_model.pipeline import run as run_valuation
 from nhl_model.pipeline import run_goalies
 from nhl_model.repository import (
@@ -236,6 +242,7 @@ def _value_goalies(conn, args, caps, progress, r):
     )
     for sid, n, m, b in t.seasons:
         print(f"  {sid}: n={n:<3} SSE model {m:8.1f}  league rate {b:8.1f}")
+    print(f"  range: save rate sigma {t.sigma}, workload sd {t.work_sd} xG faced")
     print(
         "  prior K (xG faced): "
         + ", ".join(f"{d} {k:.0f}" for d, k in g.shrinkage.k.items())
@@ -267,6 +274,7 @@ def _value_goalies(conn, args, caps, progress, r):
             "seasons": t.seasons,
             "grid": {str(k): v for k, v in t.grid.items()},
             "k": g.shrinkage.k,
+            "work_sd": t.work_sd,
             "mean": g.shrinkage.mean,
             "replacement": g.shrinkage.replacement,
             "market_source": g.market_source,
@@ -471,6 +479,10 @@ def main(argv: list[str] | None = None) -> int:
         "--save-fade",
         type=Path,
         help="write the fitted fade to this file (goalie_fade.json, used by `value`)",
+    )
+    sub.add_parser(
+        "calibrate",
+        help="Do the 90 %% ranges hold, and how close are prices for deals not seen (read-only)",
     )
     ev = sub.add_parser("eval", help="Score the saved valuation: eye test, correlations")
     ev.add_argument("--season", type=int, default=20262027)
@@ -693,6 +705,19 @@ def main(argv: list[str] | None = None) -> int:
             conn.execute("SET default_transaction_read_only = on")
             conn.commit()
             _goalie_study(conn, args.season, args.history, args.save_fade)
+        elif args.cmd == "calibrate":
+            conn.read_only = True  # the database refuses any write from here on
+            rows, caps = load_gar(conn), load_caps(conn)
+            gar = complete_seasons_only(conn, rows)
+            contracts = load_contracts(conn)
+            prices = price_test(gar, contracts, caps)
+            # Dollars at the cap of the newest season with rows; caps also holds later ones.
+            cap = caps.get(max(rows, default=0))
+            cap = cap[0] if cap else None
+            print(calibration_report(interval_coverage(gar), prices, cap))
+            goalies = complete_seasons_only(conn, load_goalie_seasons(conn))
+            goalie_prices = goalie_price_test(goalies, contracts, load_goalie_players(conn), caps)
+            print(goalie_calibration_report(goalie_interval_coverage(goalies), goalie_prices, cap))
         elif args.cmd == "eval":
             _run_eval(conn, args.season, {"source": "eval"}, save=args.save)
         elif args.cmd == "value":

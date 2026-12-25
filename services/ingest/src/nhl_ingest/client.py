@@ -90,6 +90,9 @@ class NhlApiClient:
         resp = self._http.get(endpoint)
         if resp.status_code in RETRYABLE_STATUS:
             raise RetryableHttpError(resp.status_code, endpoint)
+        if resp.is_client_error:
+            # The body says why (e.g. "Unsupported request (SEASON)"); the status alone does not.
+            log.warning("HTTP %d for %s: %s", resp.status_code, endpoint, resp.text[:200])
         resp.raise_for_status()
         return ApiResponse(endpoint=endpoint, status=resp.status_code, data=resp.json())
 

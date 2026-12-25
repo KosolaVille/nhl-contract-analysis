@@ -48,6 +48,7 @@ docker compose --profile tools run --rm model nhl-model gar --to-season 20262027
 docker compose --profile tools run --rm model nhl-model value --season 20262027
 docker compose --profile tools run --rm model nhl-model backtest
 docker compose --profile tools run --rm -v /path/to/history:/history:ro model nhl-model goalie-study --history /history
+docker compose --profile tools run --rm model nhl-model calibrate   # read-only: do the 90 % ranges hold
 ```
 
 `goalie-study` only reads and prints: goalies by age, season-to-season swing, how much data a

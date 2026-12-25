@@ -2,6 +2,7 @@ import random
 from datetime import date
 
 import pytest
+from nhl_model import goalies
 from nhl_model.goalies import (
     DANGERS,
     GoalieSeason,
@@ -11,6 +12,8 @@ from nhl_model.goalies import (
     gar_row,
     project_goalie,
     replacement_rates,
+    season_sd,
+    workload_error,
 )
 from nhl_model.pipeline import run_goalies
 from nhl_model.valuation import Market
@@ -101,6 +104,42 @@ def test_projection_in_season_uses_this_seasons_shots():
     assert (p.gar_high - p.gar) < (full.gar_high - full.gar)  # half the season is known
 
 
+def test_workload_error_is_the_miss_in_expected_goals_faced():
+    seasons = {
+        20232024: [even(1, 20232024, "AAA", 100.0, 0.0), even(2, 20232024, "AAA", 60.0, 0.0)],
+        # One faced 30 more than projected, the other 40 fewer; the third has no history and
+        # the fourth is projected for under 300 minutes.
+        20242025: [
+            even(1, 20242025, "AAA", 130.0, 0.0),
+            even(2, 20242025, "AAA", 20.0, 0.0),
+            even(3, 20242025, "AAA", 90.0, 0.0),
+            even(4, 20242025, "AAA", 90.0, 0.0),
+        ],
+    }
+    seasons[20232024].append(even(4, 20232024, "AAA", 5.0, 0.0, toi=9_000.0))
+    assert workload_error(seasons, [20242025]) == pytest.approx(((30**2 + 40**2) / 2) ** 0.5)
+    assert workload_error(seasons, [20232024]) == 0.0
+
+
+def test_the_range_widens_with_workload_error_but_the_value_does_not_move():
+    sh = Shrinkage(
+        dict.fromkeys(DANGERS, 0.0), dict.fromkeys(DANGERS, 1.0), dict.fromkeys(DANGERS, -0.1)
+    )
+    hist = [even(1, 20252026, "AAA", 100.0, 10.0)]
+    a = project_goalie(hist, 20262027, sh, 1.0)
+    b = project_goalie(hist, 20262027, sh, 1.0, work_sd=40.0)
+    assert (b.gar, b.toi_sec, b.components) == (a.gar, a.toi_sec, a.components)
+    # 40 expected goals more or fewer, each worth his rate over replacement.
+    sd = (100.0 + (a.gar / 100 * 40) ** 2) ** 0.5
+    assert b.gar_high - b.gar == pytest.approx(1.645 * sd, abs=0.01)
+    assert b.gar_high50 - b.gar == pytest.approx(0.674 * sd, abs=0.01)
+    # In season both shrink with what is left; a finished season has no range.
+    assert season_sd(20, 100, 1.0, 40, left=0.5) == pytest.approx((50 + 4**2) ** 0.5)
+    assert season_sd(20, 100, 1.0, 40, left=0.0) == 0.0
+    # A goalie at replacement level: how much he plays does not matter.
+    assert season_sd(0.0, 100, 1.0, 40) == pytest.approx(10.0)
+
+
 def test_backtest_passes_with_real_talent_and_fails_without():
     assert backtest(simulated_league(0.04)).passed
     flat = backtest(simulated_league(0.0))
@@ -146,3 +185,33 @@ def test_run_goalies_values_contracts_and_falls_back_to_forward_price():
     assert all(w.seasons == 3 for _, w, _ in r.contract_view)
     # Contract so far: 2025-26 was played under it.
     assert len(r.to_date_view) == 5
+
+
+def test_run_goalies_widens_every_projected_range_with_workload_error(monkeypatch):
+    seasons = simulated_league(0.04)
+    starters = [t * 10 + 1 for t in range(32)]
+    # Signed from 2026-27 for three years, so this season and later ones are projected.
+    contracts = [contract(pid, 5e6, start=20262027) for pid in starters]
+
+    def run(work_sd):
+        monkeypatch.setattr(goalies, "workload_error", lambda *_: work_sd)
+        return run_goalies(seasons, contracts, set(starters), CAPS, 20262027, Market(0.01, 0, 100))
+
+    narrow, wide = run(0.0), run(60.0)
+    assert [v.value for *_, v in wide.valued] == [v.value for *_, v in narrow.valued]
+    assert [w.valuation.value for _, w, _ in wide.contract_view] == [
+        w.valuation.value for _, w, _ in narrow.contract_view
+    ]
+    a, b = (
+        max(r.valued, key=lambda x: abs(x[1].gar))[1] for r in (narrow, wide)
+    )  # far from replacement, where workload matters most
+    this_year = [((p.gar_high - p.gar) / 1.645) for p in (a, b)]
+    assert this_year[1] > 1.02 * this_year[0]
+    later = []
+    for r in (narrow, wide):
+        w = next(w for c, w, _ in r.contract_view if c["player_id"] == a.player_id)
+        sd = next(
+            (p.gar_high - p.gar) / 1.645 for _, p, _ in r.valued if p.player_id == a.player_id
+        )
+        later.append(3 * w.gar_sd - sd)  # the two seasons after this one
+    assert later[1] > 1.02 * later[0]
