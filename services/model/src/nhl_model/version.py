@@ -1,7 +1,7 @@
 """Which model made a run: a fingerprint of the model's own code and data files.
 
 `git_sha` cannot answer that, because it changes with every commit, also when only the site
-changed. Two runs with the same fingerprint differ only in what they read."""
+changed. Two runs with the same fingerprint and options differ only in what they read."""
 
 from __future__ import annotations
 
