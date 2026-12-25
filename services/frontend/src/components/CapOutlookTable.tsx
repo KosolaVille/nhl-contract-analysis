@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
 import type { CapOutlook } from "../api";
-import { cellFor, groupByPosition, groupTotals } from "../capOutlook";
+import { cellFor, EST_CAP_HIT, groupByPosition, groupTotals, NO_ESTIMATE, spaceAfter, type Estimate } from "../capOutlook";
 import { money, season } from "../format";
 
 /** Committed cap hits per player for this season and the next ones, with totals,
- * cap space and when each player is next a free agent. */
-export function CapOutlookTable({ outlook }: { outlook: CapOutlook }) {
+ * cap space and when each player is next a free agent. `estimate` is for players without a
+ * contract on file, this season only: when their deals end is not known. */
+export function CapOutlookTable({ outlook, estimate }: { outlook: CapOutlook; estimate: Estimate }) {
   const ids = outlook.seasons.map((s) => s.season_id);
   const n = ids.length;
   const groups = groupByPosition(outlook.players);
@@ -52,6 +53,12 @@ export function CapOutlookTable({ outlook }: { outlook: CapOutlook }) {
               <th>Committed</th>
               {outlook.seasons.map((s) => <td key={s.season_id} className="num"><strong>{money(s.committed)}</strong></td>)}
             </tr>
+            {estimate.n > 0 && (
+              <tr>
+                <th>Not on file ({estimate.n}, est.)</th>
+                {ids.map((id, i) => <td key={id} className="num muted">{i === 0 ? `~${money(estimate.amount)}` : ""}</td>)}
+              </tr>
+            )}
             <tr>
               <th>Cap{projected ? " *" : ""}</th>
               {outlook.seasons.map((s) => (
@@ -62,9 +69,10 @@ export function CapOutlookTable({ outlook }: { outlook: CapOutlook }) {
             </tr>
             <tr>
               <th>Cap space</th>
-              {outlook.seasons.map((s) => (
-                <td key={s.season_id} className={`num ${s.space === null ? "" : Number(s.space) >= 0 ? "pos" : "neg"}`}><strong>{money(s.space)}</strong></td>
-              ))}
+              {outlook.seasons.map((s, i) => {
+                const space = spaceAfter(s.space, i === 0 ? estimate : NO_ESTIMATE);
+                return <td key={s.season_id} className={`num ${space === null ? "" : space >= 0 ? "pos" : "neg"}`}><strong>{money(space)}</strong></td>;
+              })}
             </tr>
             <tr>
               <th>Contracts</th>
@@ -84,6 +92,10 @@ export function CapOutlookTable({ outlook }: { outlook: CapOutlook }) {
       <p className="source">
         Approved contracts of players on the roster now, signed extensions included. The last season of a deal is
         underlined; the next column shows whether the player is then an unrestricted (UFA) or restricted (RFA) free agent; deals with no recorded status show FA and are not counted under deals ending.
+        {estimate.n > 0 && (
+          <> {estimate.n} roster {estimate.n === 1 ? "player has" : "players have"} no contract on file: {money(EST_CAP_HIT)} each is
+            assumed and taken off this season's cap space. Later seasons leave them out.</>
+        )}
         {projected && <> * Not announced yet: the last announced cap grown {Math.round(outlook.cap_growth * 100)}% a year.</>}
       </p>
     </>
