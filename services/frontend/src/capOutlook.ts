@@ -51,6 +51,11 @@ export function estimateMissing(missing: number[], players: CapOutlookPlayer[], 
   return { n, amount: n * EST_CAP_HIT };
 }
 
+/** Cap space once the estimate is taken off; null when the cap is not known. */
+export function spaceAfter(space: string | null, estimate: Estimate): number | null {
+  return space === null ? null : Number(space) - estimate.amount;
+}
+
 /** Sum of the group's cap hits per season. */
 export function groupTotals(rows: CapOutlookPlayer[], n: number): number[] {
   return Array.from({ length: n }, (_, i) => rows.reduce((s, r) => s + Number(r.cap_hits[i] ?? 0), 0));

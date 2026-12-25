@@ -302,6 +302,7 @@ button { font: inherit; color: inherit; }
 .source { color: var(--muted); font-size: 0.8rem; margin-top: 0.5rem; }
 .capbar { display: flex; height: 12px; background: rgb(255 255 255 / 0.06); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: 0.45rem 0; }
 .capbar > div { flex: none; }
+.capbar-used:has(+ .capbar-est) { border-start-end-radius: 0; border-end-end-radius: 0; }
 .capbar-used { height: 100%; background: linear-gradient(90deg, #3b82f6, var(--ice)); border-radius: 999px; }
 
 .team-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.55rem; list-style: none; padding: 0; margin: 0; }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CapOutlookPlayer } from "./api";
-import { cellFor, estimateMissing, groupByPosition, groupTotals } from "./capOutlook";
+import { cellFor, estimateMissing, spaceAfter, groupByPosition, groupTotals } from "./capOutlook";
 
 const seasons = [20262027, 20272028, 20282029, 20292030];
 const p = (position: string, cap_hits: (string | null)[], end_season: number, expiry_status: string | null = "UFA"): CapOutlookPlayer => ({
@@ -40,6 +40,14 @@ describe("estimateMissing", () => {
     expect(estimateMissing([7, 8], [signedNext], 0)).toEqual({ n: 2, amount: 1_800_000 });
     expect(estimateMissing([7, 8], [signedNext], 1)).toEqual({ n: 1, amount: 900_000 });
     expect(estimateMissing([], [signedNext], 0)).toEqual({ n: 0, amount: 0 });
+  });
+});
+
+describe("spaceAfter", () => {
+  it("takes the estimate off the space, below zero too, and keeps an unknown cap unknown", () => {
+    expect(spaceAfter("5000000", { n: 2, amount: 1_800_000 })).toBe(3_200_000);
+    expect(spaceAfter("900000", { n: 2, amount: 1_800_000 })).toBe(-900_000);
+    expect(spaceAfter(null, { n: 2, amount: 1_800_000 })).toBeNull();
   });
 });
 

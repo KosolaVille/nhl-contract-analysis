@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import type { CapOutlook } from "../api";
-import { cellFor, EST_CAP_HIT, groupByPosition, groupTotals, type Estimate } from "../capOutlook";
+import { cellFor, EST_CAP_HIT, groupByPosition, groupTotals, NO_ESTIMATE, spaceAfter, type Estimate } from "../capOutlook";
 import { money, season } from "../format";
 
 /** Committed cap hits per player for this season and the next ones, with totals,
@@ -70,7 +70,7 @@ export function CapOutlookTable({ outlook, estimate }: { outlook: CapOutlook; es
             <tr>
               <th>Cap space</th>
               {outlook.seasons.map((s, i) => {
-                const space = s.space === null ? null : Number(s.space) - (i === 0 ? estimate.amount : 0);
+                const space = spaceAfter(s.space, i === 0 ? estimate : NO_ESTIMATE);
                 return <td key={s.season_id} className={`num ${space === null ? "" : space >= 0 ? "pos" : "neg"}`}><strong>{money(space)}</strong></td>;
               })}
             </tr>

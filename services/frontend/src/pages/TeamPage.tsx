@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getCached, getJson, useApi, type CapOutlook, type ContractValueRow, type ModelInfo, type RosterPlayer, type Team, type TeamCap, type TeamGrade } from "../api";
-import { EST_CAP_HIT, estimateMissing } from "../capOutlook";
+import { EST_CAP_HIT, estimateMissing, spaceAfter } from "../capOutlook";
 import { canSimulate } from "../capSimulator";
 import { CapSimulator } from "../components/CapSimulator";
 import { CategoryMix } from "../components/CategoryMix";
@@ -33,7 +33,9 @@ export function TeamPage() {
   const signed = new Set(cap.data?.contracts.map((c) => c.player_id));
   const missing = (cap.data && roster.data?.filter((p) => !signed.has(p.player_id))) || [];
   const estimate = { n: missing.length, amount: missing.length * EST_CAP_HIT };
-  const space = upper - committed - estimate.amount;
+  // Space is shown only once the roster is in: without it the estimate would be missing.
+  const rosterDone = !roster.loading;
+  const space = cap.data && rosterDone ? spaceAfter(cap.data.space, estimate) : null;
   const pct = (v: number) => (upper ? (v / upper) * 100 : 0);
   const usedPct = Math.min(100, pct(committed));
   const estPct = Math.min(100 - usedPct, pct(estimate.amount));
@@ -97,14 +99,15 @@ export function TeamPage() {
             <div className="cap-summary">
               <div><span className="cs-label">Committed</span><strong>{money(committed)}</strong></div>
               <div><span className="cs-label">Cap</span><strong>{money(upper)}</strong></div>
-              <div><span className="cs-label">Space</span><strong className={cap.data.space === null ? "" : space >= 0 ? "pos" : "neg"}>{money(cap.data.space === null ? null : space)}</strong></div>
+              <div><span className="cs-label">Space</span><strong className={space === null ? "" : space >= 0 ? "pos" : "neg"}>{money(space)}</strong></div>
               <div><span className="cs-label">Contracts</span><strong>{cap.data.contracts.length}</strong></div>
             </div>
             <div className="capbar" role="img" aria-label={`${usedPct.toFixed(1)}% of the cap committed${estPct ? `, ${estPct.toFixed(1)}% estimated for players without contract data` : ""}`}>
               <div className="capbar-used" style={{ width: `${usedPct}%` }} />
               {estPct > 0 && <div className="capbar-est seg-est" style={{ width: `${estPct}%` }} />}
             </div>
-            {estimate.n > 0 && (
+            {roster.error && <p className="muted small">The roster did not load, so players without a contract on file are not counted.</p>}
+            {estimate.n > 0 && space !== null && (
               <p className="muted small cap-est"><i className="seg-est" />Space includes an estimate: {money(EST_CAP_HIT)} for {estimate.n === 1 ? "one player" : `each of ${estimate.n} players`} whose contract is not on file (~{money(estimate.amount)}).</p>
             )}
             <ContractTable rows={cap.data.contracts} showTeam={false} values={valueMap} />
@@ -113,12 +116,12 @@ export function TeamPage() {
       </section>
       <section className="card">
         <h2>Cap outlook</h2>
-        <Status loading={outlook.loading} error={outlook.error} />
-        {outlook.data && (outlook.data.players.length > 0
+        <Status loading={outlook.loading || !rosterDone} error={outlook.error} />
+        {outlook.data && rosterDone && (outlook.data.players.length > 0
           ? <CapOutlookTable outlook={outlook.data} estimate={estimate} />
           : <p className="muted">Contracts in review.</p>)}
       </section>
-      {outlook.data && outlook.data.players.length > 0 && (
+      {outlook.data && rosterDone && outlook.data.players.length > 0 && (
         <CapSimulator key={abbrev} outlook={outlook.data} estimate={estimateMissing(missing.map((p) => p.player_id), outlook.data.players, 1)} />
       )}
       {missing.length > 0 && (
