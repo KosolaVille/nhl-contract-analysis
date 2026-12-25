@@ -224,3 +224,61 @@
 }
 .pv-legend button:hover { color: var(--text); border-color: var(--border-strong); }
 .pv-legend button[aria-pressed="true"] { color: var(--text); border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+
+/* ---------- Cap simulator on the team page ---------- */
+.cap-sim { scroll-margin-top: 5rem; --sim-committed: #3b82f6; --sim-own: #fbbf24; --sim-market: #c084fc; }
+.seg-committed { background: var(--sim-committed); }
+.seg-own { background: var(--sim-own); }
+.seg-market { background: var(--sim-market); }
+.cap-sim h2:focus { outline: none; }
+.sim-intro { margin: 0 0 0.8rem; max-width: 68ch; }
+.sim-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.sim-actions .btn-link { margin-left: 0; }
+.sim-summary {
+  position: sticky; top: 4.2rem; z-index: 5; padding: 0.75rem 0.9rem; border-radius: 12px;
+  background: var(--panel-solid); border: 1px solid var(--border-strong); box-shadow: 0 14px 28px -18px rgb(0 0 0 / 0.9);
+}
+.sim-headline { display: flex; gap: 2.2rem; flex-wrap: wrap; }
+.sim-headline strong { font-family: var(--display); font-size: 1.6rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.sim-bar { position: relative; display: flex; gap: 2px; height: 16px; margin: 0.55rem 0; border-radius: 6px; overflow: hidden; background: rgb(255 255 255 / 0.07); }
+.sim-bar > div { flex: none; min-width: 0; transition: width 0.3s var(--ease-out); }
+.sim-bar .sim-cap-mark { position: absolute; inset-block: 0; width: 3px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px var(--bg); }
+.sim-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; margin: 0; padding: 0; font-size: 0.82rem; color: var(--muted); }
+.sim-legend b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.sim-legend i { display: inline-block; width: 0.65rem; height: 0.65rem; margin-right: 0.4rem; border-radius: 3px; }
+.sim-legend .sim-cap { margin-left: auto; }
+.sim-positions { margin: 0.6rem 0 1rem; }
+.sim-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem; align-items: start; }
+.sim-list { list-style: none; margin: 0; padding: 0; }
+.sim-row { display: flex; align-items: center; gap: 0.65rem; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--border); }
+.sim-row.picked { background: rgb(127 211 255 / 0.08); border-radius: 8px; }
+.sim-who { flex: 1; min-width: 0; line-height: 1.3; }
+.sim-who a { color: var(--text); font-weight: 600; }
+.sim-meta { display: block; font-size: 0.78rem; color: var(--muted); }
+.sim-price { text-align: right; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sim-btn {
+  flex: none; width: 5.2rem; padding: 0.4rem 0; border-radius: 999px; cursor: pointer; font-size: 0.82rem; font-weight: 600;
+  color: var(--ice); background: rgb(127 211 255 / 0.08); border: 1px solid var(--border-strong);
+}
+.sim-btn:hover { background: rgb(127 211 255 / 0.18); }
+.sim-btn.on { color: var(--muted); background: transparent; }
+.sim-signed { margin-bottom: 0.8rem; }
+.sim-filters { margin-bottom: 0.4rem; }
+.sim-filters input {
+  flex: 1; min-width: 0; padding: 0.45rem 0.9rem; border-radius: 999px; font: inherit; font-size: 0.88rem;
+  color: var(--text); background: rgb(255 255 255 / 0.04); border: 1px solid var(--border);
+}
+.sim-more { margin-top: 0.8rem; }
+@media (prefers-reduced-motion: reduce) { .sim-bar > div { transition: none; } }
+@media (max-width: 860px) { .sim-cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .sim-summary { padding: 0.55rem 0.7rem; }
+  .sim-headline { justify-content: space-between; gap: 0.6rem; }
+  .sim-headline strong { font-size: 1.3rem; }
+  .sim-headline .cs-label { letter-spacing: 0.04em; }
+  .sim-legend { gap: 0.1rem 0.8rem; font-size: 0.75rem; }
+  .sim-legend .sim-cap { margin-left: 0; }
+  .sim-row { padding-inline: 0.2rem; }
+  .sim-now { display: none; }
+  .sim-btn { width: 4.5rem; min-height: 2.4rem; }
+}
