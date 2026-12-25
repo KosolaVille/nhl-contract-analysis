@@ -20,8 +20,9 @@ exec 9>/tmp/nhl-ops.lock
 flock 9
 # Before the work: a failure waits for tomorrow instead of asking the NHL again every 5 minutes.
 echo "$TODAY" > "$STAMP_FILE"
+# Time limits: a job that hangs would hold the lock and stop deploys.
 echo "=== morning $(date -u +%FT%TZ), season $SEASON"
-"${COMPOSE[@]}" run --rm -T ingest nhl-ingest run --skip-player-stats
-"${COMPOSE[@]}" run --rm -T ingest nhl-ingest moneypuck-shots --from-season "$SEASON" --to-season "$SEASON"
-"${COMPOSE[@]}" run --rm -T model nhl-model game-forecast --season "$SEASON"
+timeout 30m "${COMPOSE[@]}" run --rm -T ingest nhl-ingest run --skip-player-stats
+timeout 30m "${COMPOSE[@]}" run --rm -T ingest nhl-ingest moneypuck-shots --from-season "$SEASON" --to-season "$SEASON"
+timeout 30m "${COMPOSE[@]}" run --rm -T model nhl-model game-forecast --season "$SEASON"
 echo "=== morning done $(date -u +%FT%TZ)"

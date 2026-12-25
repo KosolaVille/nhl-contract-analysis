@@ -93,7 +93,8 @@ an agent with SSH access.
 - Morning job (game forecasts): log `/var/log/nhl/morning.log`. To run it again the same day, delete
   `/opt/nhl/morning-date`.
 - Migrations must stay additive: a rollback restores old code, not the old schema.
-- Deploys and the nightly job share a lock, so they never run at the same time.
+- Deploys, the nightly job and the morning job share a lock, so they never run at the same time. A deploy can wait
+  a few minutes for the morning job.
 
 ## Restore a backup
 

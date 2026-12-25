@@ -248,7 +248,8 @@ def _coming(conn: psycopg.Connection, season_id: int, today: date) -> list[Comin
 
 
 def _rosters(conn: psycopg.Connection, season_id: int) -> dict[str, list[RosterPlayer]]:
-    """Players on the NHL roster now; one sent down or waived is no longer there."""
+    """Players on the NHL roster now; one sent down or waived is no longer there.
+    A team's roster is saved in one go and read twice a day, so an hour tells the reads apart."""
     out: dict[str, list[RosterPlayer]] = defaultdict(list)
     for r in conn.execute(
         """SELECT player_id, trim(p.current_team_abbrev) AS team,
@@ -256,7 +257,7 @@ def _rosters(conn: psycopg.Connection, season_id: int) -> dict[str, list[RosterP
              FROM core.player p JOIN core.roster_entry r USING (player_id)
             WHERE r.season_id = %s AND r.team_abbrev = p.current_team_abbrev
               AND p.position IS NOT NULL
-              AND r.last_seen_at >= (SELECT max(l.last_seen_at) - interval '1 day'
+              AND r.last_seen_at >= (SELECT max(l.last_seen_at) - interval '1 hour'
                                        FROM core.roster_entry l
                                       WHERE l.season_id = r.season_id
                                         AND l.team_abbrev = r.team_abbrev)

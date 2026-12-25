@@ -51,14 +51,14 @@ def url(make_database):
                    signing_status, expiry_status, status, approved_by)
                VALUES (100, 20262027, 3, 9000000, 'UFA', 'UFA', 'active', 'ville')"""
         )
-        # Sent down a week ago: still on the team in core.player, but not on the roster.
+        # Gone since the roster was last read: still on the team in core.player, but not on the roster.
         conn.execute(
             """INSERT INTO core.player (player_id, first_name, last_name, position,
                    current_team_abbrev, is_active) VALUES (150, 'Test', 'P', 'C', 'TOR', true)"""
         )
         conn.execute(
             """INSERT INTO core.roster_entry (season_id, team_abbrev, player_id, last_seen_at)
-               VALUES (%s, 'TOR', 150, now() - interval '7 days')""",
+               VALUES (%s, 'TOR', 150, now() - interval '6 hours')""",
             (SEASON,),
         )
         now = datetime.now(UTC)
