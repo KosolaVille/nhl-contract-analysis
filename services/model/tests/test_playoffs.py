@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
@@ -9,6 +10,7 @@ from nhl_model.playoffs import (
     Chances,
     Fixture,
     Record,
+    goalie_rate,
     qualified,
     record_after,
     simulate,
@@ -33,12 +35,18 @@ def test_points_and_tie_breakers_of_a_finished_game():
     records: dict[str, Record] = {}
     day = date(2026, 12, 1)
     ot = gm.PlayedGame(1, 20262027, day, side("AAA", 3), side("BBB", 2), True)
-    record_after(records, ot, shootout=True)
+    record_after(records, replace(ot, shootout=True))
     assert records == {"AAA": Record(2, 0, 0), "BBB": Record(1, 0, 0)}
     record_after(records, ot)
     assert records["AAA"] == Record(4, 0, 1)
     record_after(records, gm.PlayedGame(2, 20262027, day, side("AAA", 0), side("BBB", 2), False))
     assert records == {"AAA": Record(4, 0, 1), "BBB": Record(4, 1, 1)}
+
+
+def test_two_goalies_share_the_games():
+    rates = {1: 0.05, 2: -0.03, 3: 0.2}
+    assert goalie_rate(rates, {1: 5, 2: 3, 3: 2}) == pytest.approx((5 * 0.05 - 3 * 0.03) / 8)
+    assert goalie_rate({}, {}) < 0
 
 
 def test_every_game_gives_two_or_three_points():

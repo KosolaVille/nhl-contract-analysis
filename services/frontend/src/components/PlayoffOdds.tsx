@@ -8,7 +8,7 @@ type Effects = [PlayoffEffect, PlayoffEffect];
 /** Plays the season on in short slices, so the page keeps answering meanwhile. */
 function useTradeEffect(data: SeasonOutlook | undefined, teams: [string, string], sends: [number[], number[]]) {
   const key = JSON.stringify([teams, sends]);
-  const [got, setGot] = useState<{ key: string; effects: Effects | null } | null>(null);
+  const [got, setGot] = useState<{ key: string; teams: string; traded: boolean; effects: Effects | null } | null>(null);
   useEffect(() => {
     if (!data) return;
     const steps = tradeEffect(data, teams, sends);
@@ -16,14 +16,16 @@ function useTradeEffect(data: SeasonOutlook | undefined, teams: [string, string]
       const end = performance.now() + 12;
       while (performance.now() < end) {
         const { done, value } = steps.next();
-        if (done) return setGot({ key, effects: value ?? null });
+        if (done) return setGot({ key, teams: teams.join(), traded: sends.some((s) => s.length > 0), effects: value ?? null });
       }
       timer = window.setTimeout(slice, 0);
     }, 150);
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, key]);
-  return { effects: got?.effects ?? null, stale: got !== null && got.key !== key, ready: got !== null };
+  // Until the new answer is ready the last one stays, unless it is about other teams.
+  const last = got?.teams === teams.join() ? got : null;
+  return { effects: last?.effects ?? null, traded: last?.traded ?? false, stale: last !== null && last.key !== key, ready: last !== null };
 }
 
 function Team({ name, effect, traded }: { name: string; effect: PlayoffEffect; traded: boolean }) {
@@ -49,11 +51,10 @@ function Team({ name, effect, traded }: { name: string; effect: PlayoffEffect; t
 export function PlayoffOdds({ trade, names, players }: { trade: Trade; names: [string, string]; players: Map<number, TradePlayer> }) {
   const outlook = useApi("season-outlook", () => getCached<SeasonOutlook>("/season-outlook"));
   const ids = trade.sends.map((ps) => ps.flatMap((p) => (p.kind === "player" ? [p.id] : []))) as [number[], number[]];
-  const { effects, stale, ready } = useTradeEffect(outlook.data, trade.teams, ids);
+  const { effects, traded, stale, ready } = useTradeEffect(outlook.data, trade.teams, ids);
   // Not built yet, or no games left: nothing to show.
   if (outlook.error instanceof ApiError && outlook.error.status === 404) return null;
   if (outlook.error || (ready && !effects)) return <p className="muted small">Playoff chances are not available right now.</p>;
-  const traded = trade.sends.some((s) => s.length > 0);
   const missing = outlook.data ? notCounted(outlook.data, ids.flat()).map((id) => players.get(id)?.last_name ?? String(id)) : [];
   return (
     <div className="po" aria-busy={!effects || stale}>

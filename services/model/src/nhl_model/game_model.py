@@ -68,6 +68,7 @@ class PlayedGame:
     home: Side
     away: Side
     past_regulation: bool
+    shootout: bool = False
 
 
 def seasons_before(season_id: int) -> list[int]:

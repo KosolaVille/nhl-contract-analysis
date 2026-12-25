@@ -13,7 +13,7 @@ on the seasons before. Three questions:
 
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from math import exp, log
@@ -30,7 +30,16 @@ from nhl_model.game_model import (
     player_quality,
     replay,
 )
-from nhl_model.playoffs import Chances, Fixture, Record, form, qualified, record_after, simulate
+from nhl_model.playoffs import (
+    Chances,
+    Fixture,
+    Record,
+    form,
+    goalie_rate,
+    qualified,
+    record_after,
+    simulate,
+)
 
 CUTOFFS = {"12-25": "Christmas", "01-25": "late January", "03-01": "trade deadline"}
 # Cut short, or played in other divisions: only questions 1 and 2.
@@ -81,8 +90,8 @@ def strength(
     last = state.lineup_value(t.last_skaters, quality)
     base = last if t.lineup_base is None else t.lineup_base
     v = base if usual else last
-    starts = list(t.starters)
-    rate = sum(state.goalie_rate(g, day) for g in starts) / len(starts) if starts else 0.0
+    starts = Counter(t.starters)
+    rate = goalie_rate({g: state.goalie_rate(g, day) for g in starts}, starts)
     return (
         form(state, model, team),
         c["lineup"] * v + c["lineup_change"] * (v - base),
@@ -256,7 +265,6 @@ def run(folder: Path, log_line: Callable[[str], None] = print) -> list[str]:
                 )
                 + f" | spread {spread(L):.3f}, at that slope {spread(L, b[0]):.3f}"
             )
-    p_ot = len(ot) / len(finished)
     for slope in (0.7, 0.85, 1.0):
         for sd in (0.0, 0.1, 0.15, 0.2, 0.25, 0.3):
             text = []
@@ -270,6 +278,8 @@ def run(folder: Path, log_line: Callable[[str], None] = print) -> list[str]:
                     mean = sum(s.values()) / len(s)
                     s = {t: mean + slope * (v - mean) for t, v in s.items()}
                     g = groups(season)
+                    before = [x for x in games if x.season_id < season]
+                    p_ot = sum(x.past_regulation for x in before) / len(before)
                     teams, _, key = simulate(
                         records, fixtures, s, sd, Chances(p_ot, 0.5, 0.35), RUNS
                     )

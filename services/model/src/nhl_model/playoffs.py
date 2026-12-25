@@ -17,6 +17,8 @@ import numpy as np
 
 from nhl_model.game_model import Fit, PlayedGame, State
 
+NO_GOALIE_RATE = -0.03  # a call-up when a team has no goalie left; a judgment, below average
+
 
 @dataclass(frozen=True)
 class Record:
@@ -66,7 +68,17 @@ def form(state: State, fit: Fit, team: str) -> float:
     )
 
 
-def record_after(records: dict[str, Record], g: PlayedGame, shootout: bool = False) -> None:
+def goalie_rate(rates: Mapping[int, float], starts: Mapping[int, int]) -> float:
+    """A team's goaltending in the games left: its two goalies with the most of the last ten
+    starts share them the same way. The simulator's goalieShares does the same."""
+    two = sorted(rates, key=lambda g: (-starts.get(g, 0), -rates[g]))[:2]
+    if not two:
+        return NO_GOALIE_RATE
+    n = sum(starts.get(g, 0) for g in two)
+    return sum(rates[g] * (starts.get(g, 0) / n if n else 1 / len(two)) for g in two)
+
+
+def record_after(records: dict[str, Record], g: PlayedGame) -> None:
     """Adds a finished game to the table."""
     home = g.home.goals > g.away.goals
     for side, won in ((g.home, home), (g.away, not home)):
@@ -74,7 +86,7 @@ def record_after(records: dict[str, Record], g: PlayedGame, shootout: bool = Fal
         records[side.team] = Record(
             r.points + (2 if won else int(g.past_regulation)),
             r.reg_wins + (won and not g.past_regulation),
-            r.row + (won and not shootout),
+            r.row + (won and not g.shootout),
         )
 
 

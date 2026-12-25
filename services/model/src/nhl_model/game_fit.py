@@ -180,7 +180,15 @@ def read_games(folder: Path) -> tuple[list[PlayedGame], dict[int, float]]:
                      keepers.get(key, {}), starters.get(key))
             )  # fmt: skip
         games.append(
-            PlayedGame(gid, season, date.fromisoformat(day), sides[0], sides[1], last != "REG")
+            PlayedGame(
+                gid,
+                season,
+                date.fromisoformat(day),
+                sides[0],
+                sides[1],
+                last != "REG",
+                last == "SO",
+            )
         )
     return games, shares
 

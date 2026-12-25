@@ -48,6 +48,12 @@ describe("shift", () => {
     expect(shift(a, [star], [depth], data).mid).toBeLessThan(0);
     expect(shift(b, [depth], [star], data).mid).toBeGreaterThan(0);
   });
+  it("does not count a man twice who is on the new team already", () => {
+    expect(shift(a, [], [star], data)).toEqual({ mid: 0, sd: 0 });
+  });
+  it("losing every goalie does not help", () => {
+    expect(shift(a, a.goalies.map((g) => g.player_id), [], data).mid).toBeLessThan(0);
+  });
   it("counts a goalie by his share of the games", () => {
     expect([...goalieShares(a.goalies).values()]).toEqual([0.7, 0.3]);
     // 1050 (rate .05, 7 starts) goes to a team whose starter has 7 too: half the games each

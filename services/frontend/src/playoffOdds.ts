@@ -6,6 +6,7 @@ const TEAM_HOURS = 5; // five skaters for sixty minutes
 // Who fills an empty place: a call-up at replacement level with fourth-line minutes.
 const FILL: Omit<OutlookSkater, "position"> = { player_id: 0, seconds: 660, gar60: 0, plays: true };
 export const RUNS = 5000;
+const NO_GOALIE_RATE = -0.03; // as in playoffs.py
 const SEED = 20262027;
 
 /** Goals above replacement per game, and each skater's hours. */
@@ -42,7 +43,10 @@ export interface Shift {
 }
 
 /** What a trade does to one team. `out` and `into`: player ids. */
-export function shift(team: OutlookTeam, out: number[], into: number[], data: SeasonOutlook): Shift {
+export function shift(team: OutlookTeam, out: number[], arriving: number[], data: SeasonOutlook): Shift {
+  // The outlook is from this morning: after a real trade he may be on the new team already.
+  const here = new Set([...team.skaters, ...team.goalies].map((p) => p.player_id));
+  const into = arriving.filter((id) => !here.has(id));
   const men = new Map(data.teams.flatMap((t) => t.skaters).map((p) => [p.player_id, p]));
   const keepers = new Map(data.teams.flatMap((t) => t.goalies).map((g) => [g.player_id, g]));
   const gone = new Set(out);
@@ -54,7 +58,7 @@ export function shift(team: OutlookTeam, out: number[], into: number[], data: Se
   const next = [...own.filter((g) => !gone.has(g.player_id)), ...into.flatMap((id) => keepers.get(id) ?? [])];
   const moved = [...out, ...into].some((id) => keepers.has(id));
   const [was, will] = [goalieShares(own), goalieShares(moved ? next : own)];
-  const rate = (shares: Map<number, number>) => [...shares].reduce((s, [id, x]) => s + x * keepers.get(id)!.rate, 0);
+  const rate = (shares: Map<number, number>) => (shares.size ? [...shares].reduce((s, [id, x]) => s + x * keepers.get(id)!.rate, 0) : NO_GOALIE_RATE);
   const goalies = moved ? data.coef.goalie * (rate(will) - rate(was)) : 0;
 
   // How wrong this can be: the weight of lineups as a whole, and each moved player's own estimate.

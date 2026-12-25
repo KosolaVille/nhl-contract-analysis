@@ -22,6 +22,7 @@ from nhl_model.playoffs import (
     Fixture,
     Record,
     form,
+    goalie_rate,
     qualified,
     record_after,
     simulate,
@@ -57,9 +58,7 @@ def team_side(now: SeasonState, team: str, day: date) -> dict | None:
         if p.position == "G"
     ]
     base = state.lineup_value(playing, now.quality) if t.lineup_base is None else t.lineup_base
-    # The goalies share the games left as they shared the last ten.
-    n = sum(g["starts"] for g in goalies)
-    rate = sum(g["rate"] * g["starts"] for g in goalies) / n if n else 0.0
+    rate = goalie_rate({g["player_id"]: g["rate"] for g in goalies}, starts)
     return {
         "team": team,
         # log-odds before any trade
@@ -81,11 +80,10 @@ def team_side(now: SeasonState, team: str, day: date) -> dict | None:
     }
 
 
-def _season(conn: psycopg.Connection, season_id: int) -> tuple[set[int], list[dict]]:
-    """Shootout games, and the games not yet finished."""
-    rows = conn.execute(
+def _season(conn: psycopg.Connection, season_id: int) -> list[dict]:
+    """Every regular-season game, and whether it is finished."""
+    return conn.execute(
         """SELECT game_id, game_date, trim(home_team) AS home, trim(away_team) AS away,
-                  last_period_type,
                   game_state IN ('OFF', 'FINAL') AND home_score IS NOT NULL
                   AND away_score IS NOT NULL AS done
              FROM core.game
@@ -93,12 +91,11 @@ def _season(conn: psycopg.Connection, season_id: int) -> tuple[set[int], list[di
             ORDER BY game_date, start_time_utc, game_id""",
         (season_id,),
     ).fetchall()
-    return {r["game_id"] for r in rows if r["last_period_type"] == "SO"}, rows
 
 
 def build(conn: psycopg.Connection, now: SeasonState, today: date) -> tuple[dict, dict] | None:
     """(what the browser gets, chance to make the playoffs by team)."""
-    shootouts, schedule = _season(conn, now.season_id)
+    schedule = _season(conn, now.season_id)
     teams = sorted({r[w] for r in schedule for w in ("home", "away")})
     groups = {
         r["team"]: (r["conference"], r["division"])
@@ -115,7 +112,7 @@ def build(conn: psycopg.Connection, now: SeasonState, today: date) -> tuple[dict
         return None
     records = {t: Record() for t in teams}
     for g in now.played:
-        record_after(records, g, g.game_id in shootouts)
+        record_after(records, g)
     fit = now.model.fit
     days = {(r[w], r["game_date"]) for r in schedule for w in ("home", "away")}
     yesterday = timedelta(days=1)
@@ -167,6 +164,9 @@ def run(conn: psycopg.Connection, now: SeasonState, today: date | None = None) -
     today = today or date.today()
     got = build(conn, now, today)
     if got is None:
+        # Season over or a team missing: an old outlook would look like today's.
+        conn.execute("DELETE FROM model.season_outlook WHERE season_id = %s", (now.season_id,))
+        conn.commit()
         return {"teams": 0, "games_left": 0}
     detail, chances = got
     conn.execute(

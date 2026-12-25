@@ -219,7 +219,13 @@ def _played(
         ]  # fmt: skip
         out.append(
             PlayedGame(
-                gid, season_id, r["game_date"], sides[0], sides[1], r["last_period_type"] != "REG"
+                gid,
+                season_id,
+                r["game_date"],
+                sides[0],
+                sides[1],
+                r["last_period_type"] != "REG",
+                r["last_period_type"] == "SO",
             )
         )
     return out

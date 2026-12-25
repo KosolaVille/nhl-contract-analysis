@@ -199,3 +199,10 @@ def test_season_outlook_from_database_to_api(url, reader_url_for, monkeypatch):
         logit = edge + tor["strength"] - bos["strength"]
         assert 1 / (1 + exp(-logit)) == pytest.approx(game["home_win"], abs=0.003)
     get_settings.cache_clear()
+
+    # Nothing left to play: yesterday's outlook must not stay up.
+    with connect(url) as conn:
+        conn.execute("UPDATE core.game SET game_state = 'OFF', home_score = 3, away_score = 2")
+        now = game_forecast.season_state(conn, SEASON)
+        assert season_outlook.run(conn, now, TODAY)["teams"] == 0
+        assert conn.execute("SELECT * FROM model.season_outlook").fetchall() == []
