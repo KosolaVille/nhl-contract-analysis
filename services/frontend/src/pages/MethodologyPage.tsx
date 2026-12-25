@@ -35,20 +35,28 @@ export function MethodologyPage() {
 
       <h2>3. Price per goal</h2>
       <p>
-        A price is fitted separately for forwards and for defensemen on UFA and RFA contracts (entry-level deals excluded): the share of the salary cap above the minimum paid per projected goal, at the moment of signing. Teams pay about twice as much per goal for a defenseman, partly because the model measures defensive play only in part; with one shared price nearly every defenseman read as overpaid.
-        An RFA term captures how much cheaper restricted free agents sign for; it is shown as the RFA saving.
+        A price is fitted separately for forwards and for defensemen on UFA and RFA contracts (entry-level deals excluded): the share of the salary cap above the minimum paid per projected goal, at the moment of signing.        An RFA term captures how much cheaper restricted free agents sign for; it is shown as the RFA saving.
+      </p>
+
+      <p>
+        <strong>Defensemen are also priced on their minutes.</strong> GAR sees little of what a defensive defenseman does, so
+        on goals alone many first-pair defenders read as worth the minimum. Their price therefore has two more terms, fitted on
+        the same contracts: even-strength time beyond the 14 minutes a game a third-pair defenseman gets, and short-handed
+        time. Tested on contracts the model had not seen, this cut the typical miss for defensemen by about a quarter. The
+        minutes show what coaches trust a player with, not how well he defends, so a player his coach overrates
+        is overrated here too. Forwards are priced on GAR alone.
       </p>
 
       <h2>4. Value, range and rating</h2>
       <p>
-        Value = league minimum + price × projected GAR. The 90% range comes from the projection error measured in the
-        backtest. Ratings compare each player with his own position:
+        Value = league minimum + price × projected GAR, plus the price of his projected minutes for a defenseman. The 90%
+        range comes from the projection errors measured in the backtest. Ratings compare each player with his own position:
       </p>
       <ul>
         <li><strong>Bargain</strong>: surplus in the top 10% of the position, at least $2M, and at least 60% likely to be worth the cap hit.</li>
         <li><strong>Good value</strong>: not in the top 10%, but a surplus of at least $2M that is at least 60% likely.</li>
         <li><strong>Overpay</strong>: surplus in the bottom 10% and at least 60% likely to be worth less than the cap hit.</li>
-        <li><strong>Dead money</strong>: at least 60 % likely to be at or below replacement level while paid more than twice the minimum.</li>
+        <li><strong>Dead money</strong>: at least 60 % likely to be at or below replacement level (for a defenseman, minutes included) while paid more than twice the minimum.</li>
         <li><strong>Fair</strong>: everything else.</li>
       </ul>
       <p>
@@ -66,7 +74,7 @@ export function MethodologyPage() {
 
       <h2>5. Break-even</h2>
       <p>
-        For every remaining season the model shows the GAR the contract needs to be fair (with official caps, then
+        For every remaining season the model shows the GAR the contract needs to be fair, for a defenseman on top of his minutes (with official caps, then
         +5% a year), the points, goals and assists that typically come with it, and the expected path along the
         league age curve. "Similar players" are skaters of the same position, within a year of age and two goals of
         GAR; the share is shown only when there are at least 10 of them.

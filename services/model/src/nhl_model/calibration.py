@@ -19,6 +19,10 @@ this module checks two other promises, with the seasons before the target only (
   term, because the question is what he signs for; the value on the site leaves it out. The baseline is the median earlier
   deal of the same position and status, which knows nothing about the player.
 
+With `jobs` (role.py) defencemen are priced as on the site, on GAR and minutes: price_test
+prices the deals that way, and `shown` for D compares GAR and job together, with the job's
+own error in the range.
+
 Not tested: the in-season ranges, which narrow as the season is played (no part-season
 history is stored) and the "Whole contract" range over several seasons. Goalies have their
 own model and test: goalie_calibration.py.
@@ -30,7 +34,8 @@ mostly long deals; players projected under 300 minutes are left out; and a playe
 from __future__ import annotations
 
 from collections import defaultdict
-from dataclasses import dataclass
+from collections.abc import Mapping
+from dataclasses import dataclass, replace
 from statistics import fmean, median
 
 from nhl_model.backtest import (
@@ -43,8 +48,12 @@ from nhl_model.backtest import (
 )
 from nhl_model.features import previous_seasons
 from nhl_model.gar import GarRow
+from nhl_model.role import Role, job_error, project_role
 from nhl_model.valuation import (
     MAX_CONTRACT_SHARE,
+    Z50,
+    Z90,
+    Market,
     MarketSample,
     Projection,
     fit_market,
@@ -107,6 +116,7 @@ def _histories(gar: GarBySeason, target: int) -> dict[int, list[GarRow]]:
     return out
 
 
+Jobs = Mapping[int, Mapping[int, Role]]  # player -> season -> job, complete seasons
 Hit = tuple[bool, bool, bool]  # inside the 50 % range, inside the 90 %, under the 90 %
 
 
@@ -123,11 +133,30 @@ def _coverage(hits: list[Hit]) -> Coverage:
     return Coverage(len(hits), *(fmean(h[i] for h in hits) for i in range(3)))
 
 
-def interval_coverage(gar: GarBySeason) -> IntervalTest:
+def _with_job(p: Projection, m: Market) -> Projection:
+    """The projection of GAR and job together, in goals, as the value is priced."""
+    level = p.gar + m.role_goals
+    sd = m.spread((p.gar_high50 - p.gar) / Z50)
+    return replace(
+        p,
+        gar=level,
+        gar_low=level - Z90 * sd,
+        gar_high=level + Z90 * sd,
+        gar_low50=level - Z50 * sd,
+        gar_high50=level + Z50 * sd,
+    )
+
+
+def interval_coverage(
+    gar: GarBySeason, jobs: Jobs | None = None, market_d: Market | None = None
+) -> IntervalTest:
     """Share of actual results inside the ranges the model would have shown at the time.
 
     The width comes from the errors of TARGET_SEASONS, as in production, so testing starts
-    from the season after the first of them. A season needs two before it for weights."""
+    from the season after the first of them. A season needs two before it for weights.
+
+    jobs, market_d: the defencemen's minutes and today's price of them against GAR. Only
+    that ratio is taken from later seasons; the errors are from earlier ones."""
     seasons = sorted(gar)
     can_width = [s for s in seasons[2:] if s in TARGET_SEASONS]
     past = walk_forward(gar)
@@ -148,6 +177,11 @@ def interval_coverage(gar: GarBySeason) -> IntervalTest:
         rel = reliability_before(gar, target)
         histories = _histories(gar, target)
         season_hits, season_shown = [], []
+        job_sd = (
+            job_error(gar, jobs, lambda r: market_d.for_role(r).role_pct, width_seasons)
+            if jobs and market_d
+            else 0.0
+        )
         for r in gar[target]:
             h = histories.get(r.player_id)
             p = project(h, target, rel, sigma.get(r.position_group, 0.0)) if h else None
@@ -156,7 +190,13 @@ def interval_coverage(gar: GarBySeason) -> IntervalTest:
                 continue
             hit = _hit(p, r.gar)
             total[r.position_group].append(hit)
-            season_shown.append(_hit(p, r.gar, floor=0.0))
+            seen, actual = p, r.gar
+            if jobs and market_d and r.position_group == "D":
+                his = jobs.get(r.player_id, {})
+                expected = project_role(his, target)
+                seen = _with_job(p, market_d.for_role(expected, job_sd))
+                actual += market_d.for_role(his.get(target)).role_goals
+            season_shown.append(_hit(seen, actual, floor=0.0))
             shown[r.position_group].append(season_shown[-1])
             season_hits.append(hit)
             if r.toi_all_sec >= MIN_TOI_SEC:
@@ -195,7 +235,10 @@ def _score(rows: list[tuple[float, float, float]]) -> PriceScore:
 
 
 def price_test(
-    gar: GarBySeason, contracts: list[dict], caps: dict[int, tuple[float, float]]
+    gar: GarBySeason,
+    contracts: list[dict],
+    caps: dict[int, tuple[float, float]],
+    jobs: Jobs | None = None,
 ) -> PriceTest:
     """Price every UFA/RFA deal with what was known before its signing season.
 
@@ -226,6 +269,9 @@ def price_test(
                 c["signing_status"] == "RFA",
                 (float(c["cap_hit"]) - minimum) / cap,
                 p.position_group,
+                role=project_role(jobs.get(c["player_id"], {}), s)
+                if jobs and p.position_group == "D"
+                else Role(),
             )
             deals[s].append((sample, minimum / cap))
 
@@ -235,14 +281,18 @@ def price_test(
             earlier = [d for t in deals if t < s for d, _ in deals[t] if d.position_group == pos]
             if len(earlier) < MIN_EARLIER_DEALS:
                 continue
-            market = fit_market(earlier)
+            market = fit_market(earlier, with_role=bool(jobs) and pos == "D")
             for d, min_share in deals[s]:
                 if d.position_group != pos:
                     continue
                 same = [e.cap_pct_above_min for e in earlier if e.is_rfa == d.is_rfa]
                 if not same:
                     continue
-                above = market.price_pct * d.projected_gar + market.rfa_discount_pct * d.is_rfa
+                above = (
+                    market.price_pct * d.projected_gar
+                    + market.for_role(d.role).role_pct
+                    + market.rfa_discount_pct * d.is_rfa
+                )
                 model = min(max(above, 0.0), MAX_CONTRACT_SHARE - min_share)
                 group = f"{pos} {'RFA' if d.is_rfa else 'UFA'}"
                 rows[(s, group)].append((model, median(same), d.cap_pct_above_min))
@@ -266,8 +316,14 @@ def _name(season: int) -> str:
     return f"{season // 10000}-{season % 100:02d}"
 
 
-def report(intervals: IntervalTest, prices: PriceTest, cap: float | None = None) -> str:
-    """Plain text for the terminal. cap: today's upper limit, to read shares as dollars."""
+def report(
+    intervals: IntervalTest,
+    prices: PriceTest,
+    cap: float | None = None,
+    gar_only: PriceTest | None = None,
+) -> str:
+    """Plain text for the terminal. cap: today's upper limit, to read shares as dollars.
+    gar_only: the same deals with defencemen priced without their minutes, to compare."""
 
     def error(share: float) -> str:
         return f"{share:6.2%} of the cap" + (f" ({share * cap / 1e6:.2f} M$)" if cap else "")
@@ -319,6 +375,9 @@ def report(intervals: IntervalTest, prices: PriceTest, cap: float | None = None)
     ]
     for g, x in prices.by_group.items():
         lines.append(f"     {g:<6} n={x.n:<4} model {x.mae:.2%}  baseline {x.mae_baseline:.2%}")
+    for g, x in (gar_only.by_group if gar_only else {}).items():
+        if g.startswith("D"):
+            lines.append(f"     {g:<6} n={x.n:<4} priced on GAR alone {x.mae:.2%}")
     for s, x in prices.by_season.items():
         lines.append(
             f"     {_name(s)}  n={x.n:<4} model {x.mae:.2%}  baseline {x.mae_baseline:.2%}"

@@ -59,6 +59,7 @@ from nhl_model.next_contract import (
     scales,
     split,
 )
+from nhl_model.role import Role, job_error, jobs_of, project_role
 from nhl_model.skater_next import (
     Sheets,
     Signed,
@@ -146,6 +147,7 @@ def run(
     progress: float | None = None,
     box: dict[tuple[int, int], tuple[int, float, float]] | None = None,
     facts: SkaterFacts | None = None,
+    price_job: bool = True,
 ) -> Run:
     """logics: accepted optional logics, from {"aging_curve", "aging_33plus", "trend",
     "old_toi_pace", "role_replacement", "season_noise", "position_base"}.
@@ -159,7 +161,11 @@ def run(
     contract ends after the target season (next_contracts, next_test).
 
     facts: with them the next contracts come from the second version (skater_next.py), if
-    it predicts signed deals better than the first (next_walk)."""
+    it predicts signed deals better than the first (next_walk).
+
+    price_job: with facts and a price per position, a defenceman's minutes are priced
+    beside his GAR (role.py). The next contracts do not use this price: Deserved has its
+    own, and the test that decides whether Likely is shown stays on GAR alone."""
     birth_dates = birth_dates or {}
     current: dict[int, GarRow] = {}
     under_way = progress is not None and 0 < progress < 1 and target in gar
@@ -234,6 +240,16 @@ def run(
             "old_toi_pace" in logics,
         )
 
+    # Defencemen's jobs by player and season; the season under way as played so far.
+    use_job = facts is not None and price_job and price_by_position
+    jobs = jobs_of(facts.box) if use_job else {}
+
+    def job(player_id: int, position_group: str, season: int) -> Role:
+        if position_group != "D" or player_id not in jobs:
+            return Role()
+        now = jobs[player_id].get(season) if season == target and under_way else None
+        return project_role(jobs[player_id], season, now, progress or 0.0)
+
     samples = []
     sample_ids: list[int] = []  # contract_id of each market sample
     sample_players: list[int] = []
@@ -252,6 +268,7 @@ def run(
                 (float(c["cap_hit"]) - minimum) / cap,
                 p.position_group,
                 youth(c["player_id"], s),
+                job(c["player_id"], p.position_group, s),
             )
         )
         sample_ids.append(c["contract_id"])
@@ -273,11 +290,29 @@ def run(
         )
         for pos in ("F", "D")
     }
+    gar_only = dict(by_pos)
+    if jobs:
+        by_pos["D"] = fit_market(
+            [s for s in samples if s.position_group == "D"],
+            with_base="position_base" in logics,
+            with_role=True,
+        )
 
     def _market_for(pos: str) -> Market:
         if price_by_position:
             return by_pos[pos]
         return market_d if pos == "D" else market
+
+    job_market = _market_for("D")
+    job_sd = job_error(gar, jobs, lambda r: job_market.for_role(r).role_pct) if jobs else 0.0
+    played = min(max(progress or 0.0, 0.0), 1.0) if under_way else 0.0
+
+    def _market_of(p: Projection) -> Market:
+        """His position's market with his own expected job this season in it."""
+        m = _market_for(p.position_group)
+        if p.position_group != "D":
+            return m
+        return m.for_role(job(p.player_id, "D", target), job_sd * (1 - played))
 
     cap, minimum = caps[target]
     year = target // 10000
@@ -290,9 +325,28 @@ def run(
         if p is None:
             skipped += 1
             continue
-        m = _market_for(p.position_group)
+        m = _market_of(p)
         v = value_contract(p, float(c["cap_hit"]), c["signing_status"], cap, minimum, m)
         valued.append((c, p, v))
+
+    def _played(p: Projection) -> dict[int, Role] | None:
+        """His job by season, this one as played so far. If the box score lags the GAR rows
+        this season's is the expected one, not none."""
+        if p.position_group != "D" or not jobs:
+            return None
+        his = dict(jobs.get(p.player_id, {}))
+        if played and p.realized_gar is not None:
+            his.setdefault(target, job(p.player_id, "D", target).times(played))
+        return his
+
+    def _season_market(p: Projection) -> Market:
+        """The same with this season's own job, at its pace."""
+        m = _market_for(p.position_group)
+        so_far = (_played(p) or {}).get(target)
+        if so_far is None or not played:
+            return m
+        # As wide as season_projection makes GAR: read from the played share alone.
+        return m.for_role(so_far.times(1 / played), job_sd * (1 - played) / sqrt(played))
 
     season_view = []
     noise = rate_noise(gar) if "season_noise" in logics else {}
@@ -305,20 +359,21 @@ def run(
                 noise.get(p.position_group) if "season_noise" in logics else None,
             )
             if sp is not None:
-                m = _market_for(sp.position_group)
+                m = _season_market(sp)
                 v = value_contract(sp, float(c["cap_hit"]), c["signing_status"], cap, minimum, m)
                 season_view.append((c, sp, v))
 
-    def _relative(rows: list[tuple[dict, Projection, Valuation]]):
+    def _relative(rows: list[tuple[dict, Projection, Valuation]], market_of):
         items = []
         for c, p, v in rows:
-            m = _market_for(p.position_group)
+            m = market_of(p)
             prob = prob_worth_cap_hit(p, float(c["cap_hit"]), cap, minimum, m)
             items.append((p.position_group, prob, float(c["cap_hit"]), v))
         new = relative_categories(items)
         return [(c, p, nv) for (c, p, _), nv in zip(rows, new, strict=True)]
 
     rows_by_key = {(r.player_id, r.season_id): r for rows in gar.values() for r in rows}
+
     to_date_view = []
     # A finished target season (its rows still in gar) counts as a completed season; one
     # under way counts by its share through the projection; one not begun not at all.
@@ -330,14 +385,20 @@ def run(
             for sid in (y * 10000 + y + 1 for y in range(first, last))
         ]
         t = contract_to_date(
-            float(c["cap_hit"]), past, caps, _market_for(p.position_group), p, progress or 0.0
+            float(c["cap_hit"]),
+            past,
+            caps,
+            _market_for(p.position_group),
+            p,
+            progress or 0.0,
+            _played(p),
         )
         if t is not None:
             to_date_view.append((c, t, to_date_valuation(t, float(c["cap_hit"]), minimum)))
 
     if relative_category:
-        valued = _relative(valued)
-        season_view = _relative(season_view)
+        valued = _relative(valued, _market_of)
+        season_view = _relative(season_view, _season_market)
         # Measured, not projected: "likely" is simply whether the surplus is positive.
         pos_of = {p.player_id: p.position_group for _, p, _ in valued}
         cats = relative_categories(
@@ -350,6 +411,32 @@ def run(
 
     stat_map = fit_stat_map(stat_samples or [])
     comps = comparables(gar, birth_dates)
+    # The job ages by the same method as GAR: what it is worth, season to season.
+    job_curve = (
+        aging_curve(
+            {
+                sid: [
+                    replace(r, gar=job_market.for_role(jobs[r.player_id].get(sid)).role_pct)
+                    for r in rows
+                    if r.position_group == "D" and r.player_id in jobs
+                ]
+                for sid, rows in gar.items()
+            },
+            birth_dates,
+        )
+        if jobs
+        else {}
+    )
+
+    def _later_job(p: Projection, season: int) -> Role:
+        his = job(p.player_id, p.position_group, target)
+        born = birth_dates.get(p.player_id)
+        worth = job_market.for_role(his).role_pct
+        if born is None or worth <= 0 or season == target:
+            return his
+        step = age_change(job_curve, "D", age_on(born, target), age_on(born, season))
+        return his.times(max(1 + step * p.toi_sec / 3600 / worth, 0.0))
+
     be = {}
     for c, p, _ in valued:
         m = _market_for(p.position_group)
@@ -363,6 +450,10 @@ def run(
             remaining=cap_path(caps, target, left),
             price_pct=m.price_pct,
             base_pct=m.base_pct,
+            role_pct={
+                sid: m.for_role(_later_job(p, sid)).role_pct
+                for sid, _, _ in cap_path(caps, target, left)
+            },
             curve=full_curve,
             birth_date=birth_dates.get(c["player_id"]),
             stat_map=stat_map,
@@ -386,6 +477,10 @@ def run(
                 y.expected_gar,
                 # This season: the projection's own (narrower) range; later: a full season.
                 (p.gar_high - p.gar) / Z90 if y.season_id == target else sig * hours,
+                _later_job(p, y.season_id) if p.position_group == "D" else None,
+                0.0
+                if p.position_group != "D"
+                else job_sd * (1 - played if y.season_id == target else 1),
             )
             for y in b.years
             if not (target in gar and y.season_id == target)
@@ -395,7 +490,13 @@ def run(
             (sid, rows_by_key.get((c["player_id"], sid)))
             for sid in (y * 10000 + y + 1 for y in range(first, last))
         ]
-        past = contract_to_date(float(c["cap_hit"]), done, caps, _market_for(p.position_group))
+        past = contract_to_date(
+            float(c["cap_hit"]),
+            done,
+            caps,
+            _market_for(p.position_group),
+            roles=_played(p),
+        )
         w = whole_contract(
             float(c["cap_hit"]), past, future, _market_for(p.position_group), v.factors
         )
@@ -428,7 +529,7 @@ def run(
             sample_ids=sample_ids,
             sample_players=sample_players,
             curve=full_curve,
-            market_for=_market_for,
+            market_for=gar_only.__getitem__ if price_by_position else _market_for,
             with_base="position_base" in logics,
             facts=facts,
             progress=progress,

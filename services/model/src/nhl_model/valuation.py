@@ -14,7 +14,8 @@ Decisions (Ville, 2026-12-09):
 
 The market fit, per contract signed at season s:
     cap_pct - min_pct(s) = price * projected_gar + rfa_discount * is_rfa
-where cap_pct is the cap hit as a share of the cap in s, and projected_gar is what the
+For defencemen the job is priced beside GAR (role.py): + ev x hours + sh x hours.
+Here cap_pct is the cap hit as a share of the cap in s, and projected_gar is what the
 player projected to at signing (seasons before s only). Least squares, no intercept:
 replacement level sits at the minimum by definition.
 """
@@ -23,11 +24,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 from datetime import date
+from math import hypot
 from statistics import NormalDist
 
 from nhl_model.backtest import Reliability, per60
 from nhl_model.features import SEASON_WEIGHTS, previous_seasons
 from nhl_model.gar import COMPONENTS, GarRow
+from nhl_model.role import Role
 
 Z90 = 1.645  # two-sided 90 % interval (shown)
 Z50 = 0.674  # two-sided 50 % interval (decides the category)
@@ -275,6 +278,7 @@ class MarketSample:
     cap_pct_above_min: float  # (cap hit - league minimum) / cap, at signing
     position_group: str = "F"
     youth: float = 0.0  # years under YOUTH_AGE at signing (0 for older players)
+    role: Role = Role()  # his job at signing; only read by a fit with_role
 
 
 YOUTH_AGE = 26  # teams pay young players for growth the projection cannot see yet
@@ -289,6 +293,29 @@ class Market:
     # Candidate "position_base" (Ville 2026-12-10): a share of the cap paid for the role,
     # whatever the GAR (an intercept). 0 = the line goes through the minimum.
     base_pct: float = 0.0
+    # Defencemen (role.py): share of the cap paid per hour of the job.
+    ev_pct: float = 0.0
+    sh_pct: float = 0.0
+    # One player's job at those prices, set by for_role; part of what he is worth.
+    role_pct: float = 0.0
+    role_sd_pct: float = 0.0  # how far off that forecast typically is
+
+    def for_role(self, role: Role | None, sd_pct: float = 0.0) -> Market:
+        """This market as it prices one player's season."""
+        pct = self.ev_pct * role.ev + self.sh_pct * role.sh if role else 0.0
+        return replace(self, role_pct=pct, role_sd_pct=sd_pct)
+
+    @property
+    def role_goals(self) -> float:
+        """The job in goals: the GAR that the league pays the same for."""
+        return self.role_pct / self.price_pct if self.price_pct > 0 else 0.0
+
+    def spread(self, gar_sd: float) -> float:
+        """The standard error of GAR and job together, in goals. The two are forecast
+        apart, and without the job's own error a 90 % range held 73 % of the time
+        (defencemen, 2020-21 to 2025-26; 88 % with it)."""
+        job = self.role_sd_pct / self.price_pct if self.price_pct > 0 else 0.0
+        return hypot(gar_sd, job)
 
 
 def _solve(a: list[list[float]], b: list[float]) -> list[float] | None:
@@ -308,7 +335,10 @@ def _solve(a: list[list[float]], b: list[float]) -> list[float] | None:
 
 
 def fit_market(
-    samples: list[MarketSample], with_youth: bool = False, with_base: bool = False
+    samples: list[MarketSample],
+    with_youth: bool = False,
+    with_base: bool = False,
+    with_role: bool = False,
 ) -> Market:
     """Least squares: y = price * gar + rfa * is_rfa [+ youth * years_under_26] [+ base];
     no intercept unless with_base.
@@ -316,6 +346,8 @@ def fit_market(
     with_base adds an intercept (base_pct): the market pays a defenceman's role something
     whatever his GAR, and forcing the line through the minimum steepened the price per
     goal until the top defencemen read as worth 17 M$.
+    with_role adds the hours of the job (role.py). More of the job never lowers a price: a
+    term that comes out negative is dropped.
     Terms whose column is all zero (no RFA deals, no young players) are dropped.
     """
     cols = [lambda s: s.projected_gar, lambda s: 1.0 if s.is_rfa else 0.0]
@@ -323,11 +355,16 @@ def fit_market(
         cols.append(lambda s: s.youth)
     else:
         cols.append(lambda s: 0.0)  # keeps the base at index 3
-    if with_base:
-        cols.append(lambda s: 1.0)
+    cols.append(lambda s: 1.0 if with_base else 0.0)
+    if with_role:
+        cols += [lambda s: s.role.ev, lambda s: s.role.sh]
     keep = [i for i, f in enumerate(cols) if any(f(s) for s in samples)]
     if 0 not in keep:
         return Market(0.0, 0.0, len(samples))
+    return _fit(samples, cols, keep)
+
+
+def _fit(samples: list[MarketSample], cols: list, keep: list[int]) -> Market:
     xs = [[cols[i](s) for i in keep] for s in samples]
     ys = [s.cap_pct_above_min for s in samples]
     k = len(keep)
@@ -339,8 +376,12 @@ def fit_market(
         sxy = sum(s.projected_gar * s.cap_pct_above_min for s in samples)
         return Market(sxy / sxx if sxx else 0.0, 0.0, len(samples))
     coef = dict(zip(keep, sol, strict=True))
+    negative = [i for i in (4, 5) if coef.get(i, 0.0) < 0]
+    if negative:
+        worst = min(negative, key=lambda i: coef[i])
+        return _fit(samples, cols, [i for i in keep if i != worst])
     return Market(
-        coef.get(0, 0.0), coef.get(1, 0.0), len(samples), coef.get(2, 0.0), coef.get(3, 0.0)
+        coef.get(0, 0.0), coef.get(1, 0.0), len(samples), *(coef.get(i, 0.0) for i in range(2, 6))
     )
 
 
@@ -354,7 +395,7 @@ def dollars(gar: float, cap: float, min_salary: float, market: Market) -> float:
 
     Bounded by what a contract can be (Ville 2026-12-10): no player is worth less than
     the league minimum, nor more than the maximum contract."""
-    raw = min_salary + market.base_pct * cap + market.price_pct * cap * gar
+    raw = min_salary + (market.base_pct + market.role_pct + market.price_pct * gar) * cap
     return min(max(raw, min_salary), MAX_CONTRACT_SHARE * cap)
 
 
@@ -377,12 +418,16 @@ class Valuation:
 DEAD_MONEY_MIN_PROB = 0.60
 
 
-def prob_below_replacement(p: Projection) -> float:
-    """P(GAR <= 0): normal error with the projection's own spread."""
+def prob_below_replacement(p: Projection, market: Market | None = None) -> float:
+    """P(GAR + job <= 0): normal error with the projection's own spread. The job
+    is in `market` (for_role): a coach's top pair is not replaceable for the minimum just
+    because GAR cannot see what it does."""
+    level = p.gar + (market.role_goals if market else 0.0)
     sd = (p.gar_high50 - p.gar) / Z50
+    sd = market.spread(sd) if market else sd
     if sd <= 0:
-        return 1.0 if p.gar <= 0 else 0.0
-    return NormalDist(p.gar, sd).cdf(0.0)
+        return 1.0 if level <= 0 else 0.0
+    return NormalDist(level, sd).cdf(0.0)
 
 
 def category(
@@ -404,6 +449,16 @@ def category(
     return "Fair"
 
 
+def top_factors(parts: dict[str, float], n: int) -> list[tuple[str, float]]:
+    """The n largest by size. A defenceman's job is always among them: the site's text needs
+    it to tell where the value of one with little GAR comes from."""
+    ranked = sorted(parts.items(), key=lambda kv: abs(kv[1]), reverse=True)
+    top = ranked[:n]
+    if "role" in parts and all(k != "role" for k, _ in top):
+        top[-1:] = [("role", parts["role"])]
+    return top
+
+
 def value_contract(
     p: Projection,
     cap_hit: float,
@@ -414,13 +469,16 @@ def value_contract(
     n_factors: int = 4,
 ) -> Valuation:
     v = dollars(p.gar, cap, min_salary, market)
-    lo = dollars(p.gar_low, cap, min_salary, market)
-    hi = dollars(p.gar_high, cap, min_salary, market)
-    lo50 = dollars(p.gar_low50, cap, min_salary, market)
-    hi50 = dollars(p.gar_high50, cap, min_salary, market)
+    ends = (p.gar_low, p.gar_high, p.gar_low50, p.gar_high50)
+    if market.role_sd_pct:
+        sd = market.spread((p.gar_high50 - p.gar) / Z50)
+        ends = tuple(p.gar + z * sd for z in (-Z90, Z90, -Z50, Z50))
+    lo, hi, lo50, hi50 = (dollars(g, cap, min_salary, market) for g in ends)
     parts = dict(p.components)
     parts["replacement"] = -p.replacement
-    factors = sorted(parts.items(), key=lambda kv: abs(kv[1]), reverse=True)[:n_factors]
+    if market.role_pct:
+        parts["role"] = market.role_goals
+    factors = top_factors(parts, n_factors)
     return Valuation(
         value=round(v),
         value_low=round(lo),
@@ -428,7 +486,14 @@ def value_contract(
         value_low50=round(lo50),
         value_high50=round(hi50),
         surplus=round(v - cap_hit),
-        category=category(cap_hit, p.gar, lo50, hi50, min_salary, prob_below_replacement(p)),
+        category=category(
+            cap_hit,
+            p.gar,
+            lo50,
+            hi50,
+            min_salary,
+            prob_below_replacement(p, market),
+        ),
         rfa_saving=round(-market.rfa_discount_pct * cap) if signing_status == "RFA" else None,
         factors=[(k, round(g, 2)) for k, g in factors],
     )
@@ -453,8 +518,9 @@ def prob_worth_cap_hit(
     """P(value > cap hit): normal GAR error with the projection's own spread."""
     if market.price_pct <= 0:
         return 0.5
-    need = (cap_hit - min_salary - market.base_pct * cap) / (market.price_pct * cap)
-    sd = (p.gar_high50 - p.gar) / Z50
+    paid = (market.base_pct + market.role_pct) * cap
+    need = (cap_hit - min_salary - paid) / (market.price_pct * cap)
+    sd = market.spread((p.gar_high50 - p.gar) / Z50)
     if sd <= 0:
         return 1.0 if p.gar > need else 0.0
     return 1 - NormalDist(p.gar, sd).cdf(need)
@@ -505,6 +571,7 @@ class ToDate:
     cap_paid: float  # cap hit charged over the same seasons, $
     seasons: float  # completed seasons + the share of this one
     components: dict[str, float]
+    role: float = 0.0  # a defenceman's job over the same seasons, in goals
 
     @property
     def surplus(self) -> float:
@@ -514,6 +581,10 @@ class ToDate:
     def gar_per_season(self) -> float:
         return self.gar / self.seasons if self.seasons else 0.0
 
+    @property
+    def level_per_season(self) -> float:
+        return (self.gar + self.role) / self.seasons if self.seasons else 0.0
+
 
 def contract_to_date(
     cap_hit: float,
@@ -522,8 +593,10 @@ def contract_to_date(
     market: Market,
     now: Projection | None = None,
     progress: float = 0.0,
+    roles: dict[int, Role] | None = None,
 ) -> ToDate | None:
-    """past: (season, GAR row or None) for each completed season under the contract. A
+    """roles: a defenceman's job by season, as played (this season so far, not its pace).
+    past: (season, GAR row or None) for each completed season under the contract. A
     season with no NHL row (out injured all year, usually on LTIR, whose cap relief the
     team gets) is left out, value and cap hit alike, like decision C: a player is not
     judged on the games he missed (Barkov 2025-26, eye test 2026-12-10).
@@ -534,12 +607,15 @@ def contract_to_date(
     past = [(sid, r) for sid, r in past if sid in caps and r is not None]
     if not past:
         return None
-    gar = value = paid = seasons = 0.0
+    gar = value = paid = seasons = job = 0.0
+    roles = roles or {}
     comps: dict[str, float] = {}
     for sid, r in past:
         cap, minimum = caps[sid]
+        m = market.for_role(roles.get(sid))
         gar += r.gar
-        value += dollars(r.gar, cap, minimum, market)
+        job += m.role_goals
+        value += dollars(r.gar, cap, minimum, m)
         paid += cap_hit
         seasons += 1
         for c, x in r.components.items():
@@ -553,13 +629,16 @@ def contract_to_date(
         and now.target in caps
     ):
         cap, minimum = caps[now.target]
+        role = roles.get(now.target)
+        m = market.for_role(role.times(1 / progress) if role else None)
         gar += now.realized_gar
-        value += progress * dollars(now.realized_gar / progress, cap, minimum, market)
+        job += progress * m.role_goals
+        value += progress * dollars(now.realized_gar / progress, cap, minimum, m)
         paid += progress * cap_hit
         seasons += progress
         for c, x in now.realized_components.items():
             comps[c] = comps.get(c, 0.0) + x
-    return ToDate(gar, value, paid, seasons, comps)
+    return ToDate(gar, value, paid, seasons, comps, job)
 
 
 # Q2 (Ville 2026-12-10): measured play has no interval, so a season just under replacement
@@ -573,8 +652,9 @@ def to_date_valuation(t: ToDate, cap_hit: float, min_salary: float, n_factors: i
     It is measured, not projected, so its range is the value itself."""
     per = t.value / t.seasons
     surplus = t.surplus / t.seasons
-    factors = sorted(t.components.items(), key=lambda kv: abs(kv[1]), reverse=True)
-    dead = t.gar_per_season <= TO_DATE_DEAD_GAR and cap_hit > 2 * min_salary
+    parts = t.components | ({"role": t.role} if t.role else {})
+    factors = top_factors(parts, n_factors)
+    dead = t.level_per_season <= TO_DATE_DEAD_GAR and cap_hit > 2 * min_salary
     return Valuation(
         value=round(per),
         value_low=round(per),
@@ -584,7 +664,7 @@ def to_date_valuation(t: ToDate, cap_hit: float, min_salary: float, n_factors: i
         surplus=round(surplus),
         category="Dead money" if dead else "Fair",
         rfa_saving=None,
-        factors=[(k, round(g, 2)) for k, g in factors[:n_factors]],
+        factors=[(k, round(g, 2)) for k, g in factors],
     )
 
 
@@ -598,6 +678,8 @@ class FutureYear:
     minimum: float
     gar: float  # expected GAR that season
     sd: float  # its standard error, GAR
+    role: Role | None = None  # a defenceman's expected job that season
+    role_sd_pct: float = 0.0  # its standard error, share of the cap
 
 
 @dataclass(frozen=True)
@@ -622,10 +704,13 @@ def whole_contract(
         return None
     seasons = len(future) + (int(past.seasons) if past else 0)
     gar = (past.gar if past else 0.0) + sum(y.gar for y in future)
+    priced = [(y, market.for_role(y.role, y.role_sd_pct)) for y in future]
+    job = (past.role if past else 0.0) + sum(m.role_goals for _, m in priced)
     value = (past.value if past else 0.0) + sum(
-        dollars(y.gar, y.cap, y.minimum, market) for y in future
+        dollars(y.gar, y.cap, y.minimum, m) for y, m in priced
     )
-    sd_dollars = sum(market.price_pct * y.cap * y.sd for y in future) / seasons
+    sd_dollars = sum(m.price_pct * y.cap * m.spread(y.sd) for y, m in priced) / seasons
+    sd_level = sum(m.spread(y.sd) for y, m in priced) / seasons
     sd_gar = sum(y.sd for y in future) / seasons
     per = value / seasons
     gar_per = gar / seasons
@@ -633,7 +718,8 @@ def whole_contract(
         prob = 1 - NormalDist(per, sd_dollars).cdf(cap_hit)
     else:
         prob = 1.0 if per > cap_hit else 0.0
-    prob_dead = NormalDist(gar_per, sd_gar).cdf(0.0) if sd_gar > 0 else float(gar_per <= 0)
+    level = (gar + job) / seasons
+    prob_dead = NormalDist(level, sd_level).cdf(0.0) if sd_level > 0 else float(level <= 0)
     minimum = future[0].minimum
     dead = prob_dead >= DEAD_MONEY_MIN_PROB and cap_hit > 2 * minimum
     # The range stays within what a contract can be, averaged like the value.

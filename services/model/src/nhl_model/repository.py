@@ -593,6 +593,7 @@ def load_valued_rows(
 BASELINE_PARAMS = {
     "logics": [],
     "price_by_position": True,  # Ville 2026-12-10
+    "price_job": True,  # defencemen's minutes priced beside GAR, 2026-12-25
     "d_price_mult": 1.0,
     "gar_params": {},
 }
@@ -1047,6 +1048,8 @@ def save_forecast(
                             "price_pct": m.price_pct,
                             "rfa_discount_pct": m.rfa_discount_pct,
                             "base_pct": m.base_pct,
+                            "ev_pct": m.ev_pct,
+                            "sh_pct": m.sh_pct,
                         }
                         for pos, m in (markets or {}).items()
                     }

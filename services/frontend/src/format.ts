@@ -61,6 +61,7 @@ const FACTOR_LABELS: Record<string, string> = {
   hd_defense: "High-danger defense",
   blocks: "Shot blocks",
   usage: "Tough minutes",
+  role: "Minutes he is trusted with",
   shooting: "Own shot quality",
   playmaking: "Primary assists",
   aging: "Age curve",
