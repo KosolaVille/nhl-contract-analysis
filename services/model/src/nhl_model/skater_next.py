@@ -231,6 +231,7 @@ class Signed:
     profile: Profile
     stayed: bool | None = None  # signed with the team he was on; None: not known
     bonus: float = 0.0  # the most he can earn in performance bonuses, share of the same cap
+    dated: bool = True  # False: no signing date on file, `signed` is an assumption
 
     @property
     def pay(self) -> float:
@@ -405,6 +406,17 @@ def by_team(
 
 
 @dataclass(frozen=True)
+class PredictedDeal:
+    """One deal of the walk-forward test. Prices are shares of deal.cap, like deal.pay."""
+
+    deal: Signed
+    predicted: float
+    predicted_term: int
+    known_term: float  # the price given the length he really signed for
+    first: float  # the first version's
+
+
+@dataclass(frozen=True)
 class WalkForward:
     """Every deal since TEST_FROM predicted from deals signed in earlier months. Dollars."""
 
@@ -416,6 +428,7 @@ class WalkForward:
     mae_term: float
     low: float  # half of the deals ended up between low and high times the prediction
     high: float
+    deals: tuple[PredictedDeal, ...] = ()
 
     @property
     def passed(self) -> bool:
@@ -426,7 +439,7 @@ def walk_forward(deals: list[Signed], first_version) -> WalkForward | None:
     """first_version(deal, earlier deals) -> cap share, or None."""
     start = date(TEST_FROM // 10000, 7, 1)
     months = sorted({(d.signed.year, d.signed.month) for d in deals if d.signed >= start})
-    rows = []
+    rows: list[PredictedDeal] = []
     for y, m in months:
         now = date(y, m, 1)
         past = [d for d in deals if d.signed < now]
@@ -442,19 +455,20 @@ def walk_forward(deals: list[Signed], first_version) -> WalkForward | None:
             t = fit.years(d.profile, d.rfa)
             got = fit.share(d.profile, d.rfa, t, d.floor, now)
             known = fit.share(d.profile, d.rfa, d.term, d.floor, now)
-            rows.append((d, got, known, old, abs(t - d.term)))
+            rows.append(PredictedDeal(d, got, t, known, old))
     if not rows:
         return None
-    low, high = np.quantile([d.pay / got for d, got, *_ in rows], [0.25, 0.75])
+    low, high = np.quantile([r.deal.pay / r.predicted for r in rows], [0.25, 0.75])
     return WalkForward(
         n=len(rows),
-        mae=fmean(abs(got - d.pay) * d.cap for d, got, *_ in rows),
-        mae_known_term=fmean(abs(k - d.pay) * d.cap for d, _, k, *_ in rows),
-        mae_first=fmean(abs(o - d.pay) * d.cap for d, _, _, o, _ in rows),
-        bias=fmean((got - d.pay) * d.cap for d, got, *_ in rows),
-        mae_term=fmean(t for *_, t in rows),
+        mae=fmean(abs(r.predicted - r.deal.pay) * r.deal.cap for r in rows),
+        mae_known_term=fmean(abs(r.known_term - r.deal.pay) * r.deal.cap for r in rows),
+        mae_first=fmean(abs(r.first - r.deal.pay) * r.deal.cap for r in rows),
+        bias=fmean((r.predicted - r.deal.pay) * r.deal.cap for r in rows),
+        mae_term=fmean(abs(r.predicted_term - r.deal.term) for r in rows),
         low=float(low),
         high=float(high),
+        deals=tuple(rows),
     )
 
 

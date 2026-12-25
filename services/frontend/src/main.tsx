@@ -9,6 +9,7 @@ import { MethodologyPage } from "./pages/MethodologyPage";
 import { NotFound } from "./pages/NotFound";
 import { PrivacyPage } from "./pages/PrivacyPage";
 import { AboutPage } from "./pages/AboutPage";
+import { AccuracyPage } from "./pages/AccuracyPage";
 import { PlayerPage } from "./pages/PlayerPage";
 import { StandingsPage } from "./pages/StandingsPage";
 import { FreeAgentsPage } from "./pages/FreeAgentsPage";
@@ -27,6 +28,7 @@ import "./theme.css";
 import "./values.css";
 import "./cards.css";
 import "./trades.css";
+import "./accuracy.css";
 import "./qa.css";
 
 createRoot(document.getElementById("root")!).render(
@@ -44,6 +46,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="compare" element={<ComparePage />} />
           <Route path="cards" element={<CardsPage />} />
           <Route path="methodology" element={<MethodologyPage />} />
+          <Route path="accuracy" element={<AccuracyPage />} />
           <Route path="privacy" element={<PrivacyPage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="*" element={<NotFound />} />

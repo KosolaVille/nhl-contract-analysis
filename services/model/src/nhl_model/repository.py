@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from collections.abc import Mapping
 
 import psycopg
 from psycopg.types.json import Jsonb
 
 from nhl_model.backtest import Comparison
 from nhl_model.breakeven import BreakEven, StatSample
+from nhl_model.calibration import Coverage
 from nhl_model.evaluate import ValuedRow
 from nhl_model.features import (
     RATE_FEATURES,
@@ -1034,8 +1036,15 @@ def save_forecast(
     with conn.transaction():
         run_id = conn.execute(
             """INSERT INTO model.forecast_run (season_id, git_sha, params, season_progress, cap,
-                                               market)
-               VALUES (%s, %s, %s, %s, %s, %s) RETURNING run_id""",
+                                               market, likely_shown)
+               VALUES (%s, %s, %s, %s, %s, %s,
+                       -- as the API decides it (routes._likely_shown)
+                       CASE WHEN EXISTS (SELECT FROM model.next_contract_test
+                                          WHERE season_id = %s AND passed)
+                            THEN ARRAY['F', 'D'] ELSE '{}'::text[] END
+                       || CASE WHEN EXISTS (SELECT FROM model.next_contract_goalie_test
+                                             WHERE season_id = %s AND passed)
+                               THEN ARRAY['G'] ELSE '{}'::text[] END) RETURNING run_id""",
             (
                 season_id,
                 git_sha,
@@ -1054,6 +1063,8 @@ def save_forecast(
                         for pos, m in (markets or {}).items()
                     }
                 ),
+                season_id,
+                season_id,
             ),
         ).fetchone()["run_id"]
         n = conn.execute(
@@ -1101,6 +1112,59 @@ def save_forecast(
         ).rowcount
     conn.commit()
     return run_id, n, n_next
+
+
+# ---------------------------------------------------------------- accuracy page (2026-12-25)
+
+
+def save_accuracy(
+    conn: psycopg.Connection,
+    season_id: int,
+    walk: WalkForward | None,
+    ranges: Mapping[str, Mapping[int, Coverage]],
+) -> int:
+    """Replace the season's tested deals and range results. ranges: by player type
+    ("skater", "goalie"), then tested season. Deals without a signing date are left out: which
+    deals came before them is unknown."""
+    deals = [t for t in walk.deals if t.deal.dated] if walk else []
+    with conn.transaction(), conn.cursor() as cur:
+        cur.execute("DELETE FROM model.deal_test WHERE season_id = %s", (season_id,))
+        cur.execute("DELETE FROM model.range_test WHERE season_id = %s", (season_id,))
+        cur.executemany(
+            """INSERT INTO model.deal_test
+                   (season_id, contract_id, player_id, signed, position_group, fa_status, term,
+                    paid, predicted, predicted_term, predicted_known_term, simple_guess)
+               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
+            [
+                (
+                    season_id,
+                    t.deal.contract_id,
+                    t.deal.player_id,
+                    t.deal.signed,
+                    "D" if t.deal.profile.defence else "F",
+                    "RFA" if t.deal.rfa else "UFA",
+                    t.deal.term,
+                    round(t.deal.pay * t.deal.cap),
+                    round(t.predicted * t.deal.cap),
+                    t.predicted_term,
+                    round(t.known_term * t.deal.cap),
+                    round(t.first * t.deal.cap),
+                )
+                for t in deals
+            ],
+        )
+        cur.executemany(
+            """INSERT INTO model.range_test
+                   (season_id, player_type, tested_season, n, within50, within90, below90)
+               VALUES (%s, %s, %s, %s, %s, %s, %s)""",
+            [
+                (season_id, kind, tested, c.n, c.within50, c.within90, c.below90)
+                for kind, by_season in ranges.items()
+                for tested, c in by_season.items()
+            ],
+        )
+    conn.commit()
+    return len(deals)
 
 
 # ---------------------------------------------------------------- goalies (2026-12-11)

@@ -8,8 +8,11 @@ export interface Highlight {
   status: string;
 }
 
-export interface Dot {
-  row: ContractValueRow;
+/** What a dot needs besides its place: a key, a name for its label and a signed size to rank it by. */
+export type DotRow = Pick<ContractValueRow, "contract_id" | "first_name" | "last_name" | "surplus">;
+
+export interface Dot<R extends DotRow = ContractValueRow> {
+  row: R;
   x: number;
   y: number;
 }
@@ -49,8 +52,8 @@ export function placeDots(rows: ContractValueRow[], box: PlotBox, xHi: number, y
 }
 
 /** The dot closest to the pointer, or null when none is within `reach` pixels. */
-export function nearestDot(dots: Dot[], x: number, y: number, reach: number): Dot | null {
-  let best: Dot | null = null;
+export function nearestDot<R extends DotRow>(dots: Dot<R>[], x: number, y: number, reach: number): Dot<R> | null {
+  let best: Dot<R> | null = null;
   let bestD = reach * reach;
   for (const d of dots) {
     const dist = (d.x - x) ** 2 + (d.y - y) ** 2;
@@ -81,9 +84,9 @@ const CHAR_W = 6.6;
 const overlaps = (a: Rect, b: Rect) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
 
 /** Best, worst, second best, second worst, ...: both sides of the line get names. */
-function fromBothEnds(dots: Dot[]): Dot[] {
+function fromBothEnds<R extends DotRow>(dots: Dot<R>[]): Dot<R>[] {
   const sorted = [...dots].sort((a, b) => Number(b.row.surplus) - Number(a.row.surplus));
-  const out: Dot[] = [];
+  const out: Dot<R>[] = [];
   for (let i = 0, j = sorted.length - 1; i <= j; i++, j--) {
     out.push(sorted[i]);
     if (i < j) out.push(sorted[j]);
@@ -93,7 +96,7 @@ function fromBothEnds(dots: Dot[]): Dot[] {
 
 /** Last names for the largest surpluses and overpays ("Q. Hughes" when two share a name). A name that would cover another name or
  * a dot is moved to another side of its dot, and left out if no side is free. */
-export function layoutLabels(dots: Dot[], box: PlotBox, max: number, r: number): DotLabel[] {
+export function layoutLabels<R extends DotRow>(dots: Dot<R>[], box: PlotBox, max: number, r: number): DotLabel[] {
   const seen = new Map<string, number>();
   for (const d of dots) seen.set(d.row.last_name, (seen.get(d.row.last_name) ?? 0) + 1);
   const taken: Rect[] = [];

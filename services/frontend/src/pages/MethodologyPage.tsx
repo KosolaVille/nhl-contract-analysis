@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { getCached, useApi, type ModelInfo } from "../api";
 import { season } from "../format";
 
@@ -10,6 +11,7 @@ export function MethodologyPage() {
       <p className="muted">
         The model asks one question: what is this player's on-ice impact worth, at the price the league usually pays
         for that impact? It is a transparent, explainable regression model, rebuilt whenever new contracts or stats arrive.
+        How close it gets is on <Link to="/accuracy">How accurate is the model?</Link>
       </p>
 
       <h2>1. Goals above replacement (GAR)</h2>

@@ -66,6 +66,7 @@ from nhl_model.repository import (
     load_skater_seasons,
     load_stat_samples,
     load_valued_rows,
+    save_accuracy,
     save_backtest,
     save_eval,
     save_features,
@@ -287,6 +288,23 @@ def _value_goalies(conn, args, caps, progress, r):
         },
     )
     return g
+
+
+def _save_accuracy(conn, season: int, r, use_job: bool, goalies_shown: bool) -> None:
+    """The "How accurate is the model?" page (Ville, 2026-12-25): the likely contract's test
+    deal by deal, and how often the ranges held in past seasons."""
+    gar = complete_seasons_only(conn, load_gar(conn))
+    jobs = jobs_of(load_skater_facts(conn).box) if use_job else None
+    market_d = r.market_by_position.get("D") if use_job else None
+    ranges = {"skater": interval_coverage(gar, jobs, market_d).shown_by_season}
+    if goalies_shown:
+        goalies = complete_seasons_only(conn, load_goalie_seasons(conn))
+        ranges["goalie"] = goalie_interval_coverage(goalies).shown_by_season
+    n = save_accuracy(conn, season, r.next_walk, ranges)
+    print(
+        f"accuracy page: {n} tested deals, ranges tested on "
+        + ", ".join(f"{len(by)} {kind} seasons" for kind, by in ranges.items())
+    )
 
 
 def _goalie_next(conn, season: int, caps, progress) -> goalie_list.GoalieList | None:
@@ -863,11 +881,12 @@ def main(argv: list[str] | None = None) -> int:
             # Goalies are listed only while the goalie projection passes its backtest.
             gn = _goalie_next(conn, args.season, caps, progress) if shown else None
             _report_next_contracts(conn, args.season, r, gn)
+            use_job = args.price_job and args.price_by_position
             params = {
                 "d_price_mult": args.d_price_mult,
                 "logics": sorted(logics),
                 "price_by_position": args.price_by_position,
-                "price_job": args.price_job and args.price_by_position,
+                "price_job": use_job,
                 "gar_params": load_gar_params(conn),
             }
             markets = (
@@ -891,6 +910,8 @@ def main(argv: list[str] | None = None) -> int:
             )
             print(f"forecast history: run {run_id}, {n_kept} contracts, {n_next} next contracts")
             _run_eval(conn, args.season, params)
+            # Last of the saved results: display only, so a failure here costs nothing else.
+            _save_accuracy(conn, args.season, r, use_job, shown is not None)
             mults = [float(x) for x in args.compare_d_price.split(",") if x.strip()]
             if mults:
                 _compare_d_price(conn, args, caps, logics, progress, mults)

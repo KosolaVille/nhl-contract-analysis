@@ -7,7 +7,7 @@ import { DocumentTitle } from "./DocumentTitle";
 import { PlayerSearch } from "./PlayerSearch";
 import { ScrollToTop } from "./ScrollToTop";
 
-const NAV = [
+const NAV: { to: string; label: string; end?: boolean; menuOnly?: boolean }[] = [
   { to: "/", label: "Players", end: true },
   { to: "/cards", label: "Cards" },
   { to: "/compare", label: "Compare" },
@@ -16,7 +16,9 @@ const NAV = [
   { to: "/trade-board", label: "Trade board" },
   { to: "/standings", label: "Standings" },
   { to: "/methodology", label: "Methodology" },
-  { to: "/about", label: "About" },
+  { to: "/accuracy", label: "Accuracy" },
+  // In the footer and the phone menu; the desktop bar has no room for a tenth link.
+  { to: "/about", label: "About", menuOnly: true },
 ];
 
 export function Layout() {
@@ -47,7 +49,7 @@ export function Layout() {
           </NavLink>
           <nav id="site-nav" aria-label="Main">
             {NAV.map((n) => (
-              <NavLink key={n.to} to={n.to} end={n.end}>{n.label}</NavLink>
+              <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => [isActive && "active", n.menuOnly && "menu-only"].filter(Boolean).join(" ")}>{n.label}</NavLink>
             ))}
           </nav>
           {pathname !== "/" && <PlayerSearch compact />}
@@ -105,6 +107,7 @@ export function Layout() {
                 </li>
               )}
               <li><Link to="/methodology">How it works</Link></li>
+              <li><Link to="/accuracy">How accurate it is</Link></li>
             </ul>
           </div>
         </div>

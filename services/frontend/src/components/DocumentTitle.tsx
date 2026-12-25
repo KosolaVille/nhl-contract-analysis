@@ -10,6 +10,7 @@ const STATIC: Record<string, string> = {
   "/trade-board": "Trade board",
   "/standings": "Standings",
   "/methodology": "How the model works",
+  "/accuracy": "How accurate is the model?",
   "/about": "About",
   "/privacy": "Privacy",
 };

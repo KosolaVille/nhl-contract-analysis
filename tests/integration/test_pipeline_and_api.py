@@ -54,6 +54,7 @@ def test_migrations_are_recorded(database_url):
         "0025_goalie_next_contract",
         "0026_forecast_history",
         "0027_next_contract_v2",
+        "0028_accuracy",
     ]
 
 
