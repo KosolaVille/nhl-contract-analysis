@@ -12,11 +12,12 @@ import os
 import subprocess
 import sys
 from dataclasses import asdict
+from pathlib import Path
 
 from nhl_core.config import get_settings
 from nhl_core.db import connect
 
-from nhl_model import rapm
+from nhl_model import goalie_list, goalie_report, rapm
 from nhl_model.aging import candidates
 from nhl_model.backtest import (
     compare,
@@ -75,6 +76,7 @@ from nhl_model.repository import (
     save_values,
     season_progress,
 )
+from nhl_model.valuation import Market
 
 # Defencemen Ville watches when the D price is compared (2026-12-10).
 WATCH_D = (
@@ -187,6 +189,33 @@ def _run_eval(conn, season: int, params: dict, save: bool = True) -> None:
         save_eval(conn, season, now, params, _git_sha())
 
 
+def _goalie_study(conn, season: int, folder: Path | None, save_fade: Path | None) -> None:
+    db, contracts, caps = load_goalie_seasons(conn), load_contracts(conn), load_caps(conn)
+    if not db:
+        print("no MoneyPuck goalie rows")
+        return
+    ids, progress = load_goalie_players(conn), season_progress(conn, season)
+    # The price per goal as `value` fits it; no fallback price, so say which one was used.
+    run = run_goalies(db, contracts, ids, caps, season, Market(0.0, 0.0, 0), progress)
+    if folder is None:
+        print("no --history: retired goalies' ages are missing, so older ages read too well")
+    study = goalie_report.report(
+        db,
+        goalie_report.read_history(folder) if folder else ({}, {}, {}),
+        load_birth_dates(conn),
+        load_names(conn, sorted(ids)),
+        run,
+        contracts,
+        ids,
+        caps,
+        season,
+        progress,
+    )
+    if save_fade is not None:
+        save_fade.write_text(goalie_list.dump_study(study), encoding="utf-8")
+        print(f"fade saved to {save_fade}")
+
+
 def _value_goalies(conn, args, caps, progress, r):
     """Goalie contracts (Ville 2026-12-09 round 3: GSAx by danger, strongly shrunk).
     The backtest decides whether they are saved; its result is saved either way."""
@@ -257,12 +286,34 @@ def _value_goalies(conn, args, caps, progress, r):
     return g
 
 
-def _report_next_contracts(conn, season: int, r) -> None:
+def _goalie_next(conn, season: int, caps, progress) -> goalie_list.GoalieList | None:
+    """Goalies for the upcoming free agents list (Ville, 2026-12-22)."""
+    study = goalie_list.load_study()
+    if study is None:
+        print("goalie next contracts: no goalie_fade.json, skipped")
+        return None
+    ids = load_goalie_players(conn)
+    got = goalie_list.goalie_next_contracts(
+        load_goalie_seasons(conn),
+        [c for c in load_contracts(conn) if c["player_id"] in ids],
+        load_birth_dates(conn),
+        caps,
+        season,
+        progress,
+        study,
+    )
+    print(f"goalie next contracts (fade fitted through {study.last_season}):")
+    goalie_report.print_deal_test(got, caps[season][0])
+    return got
+
+
+def _report_next_contracts(conn, season: int, r, goalies: goalie_list.GoalieList | None) -> None:
     """Save and print the upcoming RFA/UFA predictions and their Q7 test."""
-    n = save_next_contracts(conn, season, r.next_contracts, r.next_test)
+    n = save_next_contracts(conn, season, r.next_contracts, r.next_test, goalies)
     t = r.next_test
+    n_g = len(goalies.rows) if goalies else 0
     ext = sum(1 for x in r.next_contracts if x.extension)
-    print(f"next contracts: {n} expiring skaters ({ext} already extended)")
+    print(f"next contracts: {n - n_g} expiring skaters ({ext} already extended), {n_g} goalies")
     if t is not None:
         print(
             f"  likely-contract test (leave one out, n={t.n}): comparables MAE "
@@ -417,6 +468,17 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser(
         "backtest-impact",
         help="GAR definitions (individual offence grid) vs next season's actual on-ice impact",
+    )
+    gst = sub.add_parser(
+        "goalie-study",
+        help="Goalies by age, swing, data needed and next contracts (prints; never writes the database)",
+    )
+    gst.add_argument("--season", type=int, default=20262027)
+    gst.add_argument("--history", type=Path, help="folder with mp_goalies_YYYY.csv and births.csv")
+    gst.add_argument(
+        "--save-fade",
+        type=Path,
+        help="write the fitted fade to this file (goalie_fade.json, used by `value`)",
     )
     sub.add_parser(
         "calibrate",
@@ -639,6 +701,10 @@ def main(argv: list[str] | None = None) -> int:
                 conn, "d_offence_floor", "reliability_shrinkage(impact,D)", res, asdict(params)
             )
             _impact_rapm(conn, gar, raw, impact, base)
+        elif args.cmd == "goalie-study":
+            conn.execute("SET default_transaction_read_only = on")
+            conn.commit()
+            _goalie_study(conn, args.season, args.history, args.save_fade)
         elif args.cmd == "calibrate":
             conn.read_only = True  # the database refuses any write from here on
             rows, caps = load_gar(conn), load_caps(conn)
@@ -739,7 +805,9 @@ def main(argv: list[str] | None = None) -> int:
                 f"valued {n} contracts ({n_g} goalies), skipped {r.skipped - n_gc} skaters "
                 f"without NHL history" + (f" and {n_gc - n_g} goalies" if n_gc - n_g else "")
             )
-            _report_next_contracts(conn, args.season, r)
+            # Goalies are listed only while the goalie projection passes its backtest.
+            gn = _goalie_next(conn, args.season, caps, progress) if shown else None
+            _report_next_contracts(conn, args.season, r, gn)
             _run_eval(
                 conn,
                 args.season,

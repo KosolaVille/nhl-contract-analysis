@@ -28,6 +28,7 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
   const best = n.deserved_term;
   const maxAav = Math.max(...n.deserved_by_term.map((t) => Number(t.aav)), 1);
   const gap = n.gap === null ? null : Number(n.gap);
+  const goalie = n.goalie_basis;
   return (
     <section className="card next-contract">
       <div className="card-head">
@@ -47,24 +48,28 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
 
       <div className="next-pair">
         <div className="next-box deserved">
-          <span className="next-label" title="What his projected play is worth, aging curve included, at the price the league pays per goal">Deserved</span>
+          <span className="next-label" title={goalie ? "What his projected play is worth, fading year by year, at the price goalie deals pay per goal" : "What his projected play is worth, aging curve included, at the price the league pays per goal"}>Deserved</span>
           <span className="next-aav">{money(n.deserved_aav)}</span>
           <span className="next-term">× {years(best)}</span>
-          <span className="muted small">Projected play, aging curve, no RFA discount</span>
+          <span className="muted small">
+            {goalie ? `Roughly ${money(goalie.low)} to ${money(goalie.high)}` : "Projected play, aging curve, no RFA discount"}
+          </span>
         </div>
         <div className={`next-box likely ${n.likely_status !== "public" ? "pending" : ""}`}>
-          <span className="next-label" title="What signed players of a similar age, status and production got, scaled to next season's cap">Likely</span>
+          <span className="next-label" title={goalie ? "What signed goalie deals say about his workload, level, age and status, at next season's cap" : "What signed players of a similar age, status and production got, scaled to next season's cap"}>Likely</span>
           {n.likely_aav !== null ? (
             <>
               <span className="next-aav">{money(n.likely_aav)}</span>
               <span className="next-term">× {years(n.likely_term)}</span>
-              <span className="muted small">From the {n.n_comparables} most similar signed deals</span>
+              <span className="muted small">
+                {goalie ? "From signed goalie deals: workload, level and age" : `From the ${n.n_comparables} most similar signed deals`}
+              </span>
             </>
           ) : (
             <>
               <span className="next-aav muted">–</span>
               <span className="muted small">
-                {n.likely_status === "none" ? "Too little NHL data to find comparables" : "Comparable-player estimate is still being tested"}
+                {n.likely_status === "none" ? "Too little NHL data to find comparables" : goalie ? "The market guess for goalies is still being tested" : "Comparable-player estimate is still being tested"}
               </span>
             </>
           )}
@@ -74,6 +79,14 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
       {gap !== null && (
         <p className={`next-gap ${gap >= 0 ? "pos" : "neg"}`}>
           {gapText(gap, n.fa_status)}
+        </p>
+      )}
+
+      {goalie && (
+        <p className="muted small">
+          Based on {goalie.games} NHL {goalie.games === 1 ? "game" : "games"} over this season and the last three. Goalie results
+          are mostly luck over that many games, so his own count {Math.round(goalie.signal * 100)}% and the league average
+          the rest. About half of goalies like him end up worth something inside the range above.
         </p>
       )}
 
@@ -88,7 +101,9 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
         ))}
       </ol>
       <p className="muted small">
-        Highlighted: the longest term whose last year is still worth at least three quarters of the average (as a share of the cap), ending by age 37.
+        {goalie
+          ? "Highlighted: the longest term the model would offer. Goalies get at most three years, or five if they are under 27 and better than average, because a goalie's level today says little about him after that."
+          : "Highlighted: the longest term whose last year is still worth at least three quarters of the average (as a share of the cap), ending by age 37."}
       </p>
 
       {n.comparables.length > 0 && (

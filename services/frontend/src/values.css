@@ -95,6 +95,7 @@
   .contract-table .hide-sm { display: none; }
   .contract-table th, .contract-table td { padding-left: 0.4rem; padding-right: 0.4rem; }
   .contract-table .tag { display: none; }
+  .contract-table .tag.few-games { display: inline-block; } /* a warning, kept on phones */
   .surplus-dot { display: inline-block; }
   .surplus-wrap { gap: 0.4rem; }
   .surplus-num { min-width: 0; }

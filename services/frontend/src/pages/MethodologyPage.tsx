@@ -81,7 +81,7 @@ export function MethodologyPage() {
 
       <h2 id="next-contract">7. Next contract (upcoming free agents)</h2>
       <p>
-        For every skater whose contract ends this season the model gives two numbers. <em>Deserved</em> is what his
+        For every player whose contract ends this season the model gives two numbers; this is how they are made for skaters. <em>Deserved</em> is what his
         play is worth: the full-season projection moved along the age curve for each year of a new deal, priced at
         the league's price per goal at next season's cap (official, then +5% a year), with no RFA discount. The model
         works out the average annual value for every term from one to seven years, the longest a team can re-sign its
@@ -102,7 +102,24 @@ export function MethodologyPage() {
         from the same player's deals), and the error has to be smaller than the market model's.
       </p>
 
-      <h2>7. Goalies</h2>
+      <h3>Goalies on the list</h3>
+      <p>
+        Goalies need their own rules, because most of the swing in a goalie's results from one season to
+        the next is chance. <em>Deserved</em> starts from his results over this season and the last three, pulled toward the league
+        average by how little they predict. From there two things fade year by year, as they have for goalies since
+        2008-09: how much he plays (goalies who lost their job count as zero) and how much his level still tells. The
+        price per goal comes from signed goalie deals. The model offers a goalie at most three years, or five if he is
+        under 27 in the first season and projected above average. Those limits are a judgement, not a fitted number.
+      </p>
+      <p>
+        <em>Likely</em> for a goalie is a formula fitted to signed goalie deals: workload, level, age and RFA status. It
+        is shown only while it predicts each goalie's deal, from the other goalies' deals, better than the average deal
+        of his status and better than a price per goal. It still misses by well over a million dollars a year on
+        average, so treat it as a rough guess. The aging of goalies on this list is separate from the contract values elsewhere on
+        the site, which keep a goalie's projection flat.
+      </p>
+
+      <h2>8. Goalies</h2>
       <p>
         A goalie is measured on goals saved above expected (GSAx): the expected goals of the shots he faced minus the
         goals he allowed, split into low-, medium- and high-danger shots. Replacement level is the goalies outside each
@@ -115,7 +132,7 @@ export function MethodologyPage() {
 
       <h2>Limits</h2>
       <p>
-        Goalies have no age curve yet: their projection stays flat over the contract. Players without NHL history are not valued. Contracts come from team
+        In contract values goalies have no age curve yet: their projection stays flat over the contract. Players without NHL history are not valued. Contracts come from team
         announcements and news reports and are reviewed by hand before they are used.
       </p>
 

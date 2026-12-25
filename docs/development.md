@@ -47,8 +47,20 @@ See [decisions/0003](decisions/0003-human-approval-for-contracts.md).
 docker compose --profile tools run --rm model nhl-model gar --to-season 20262027
 docker compose --profile tools run --rm model nhl-model value --season 20262027
 docker compose --profile tools run --rm model nhl-model backtest
+docker compose --profile tools run --rm -v /path/to/history:/history:ro model nhl-model goalie-study --history /history
 docker compose --profile tools run --rm model nhl-model calibrate   # read-only: do the 90 % ranges hold
 ```
+
+`goalie-study` only reads and prints: goalies by age, season-to-season swing, how much data a
+verdict needs, and next contracts for goalies. `/history` holds MoneyPuck's older
+`goalies.csv` files as `mp_goalies_YYYY.csv` (2008-2014) and `births.csv` (player_id, name,
+birth_date) for retired goalies. It never writes the database.
+
+`nhl-model value` puts goalies on the upcoming free agents list with the fade in
+`services/model/src/nhl_model/goalie_fade.json`, because the database lacks those older seasons and
+birth dates. Refit it once a year, when a season is complete, with
+`goalie-study --history /history --save-fade /out/goalie_fade.json` (add a second, writable mount
+`-v /path/to/out:/out`), and commit the file. Until then the latest fit in the file is used.
 
 Details: [model-gar.md](model-gar.md).
 

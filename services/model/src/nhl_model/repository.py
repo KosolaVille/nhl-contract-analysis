@@ -19,6 +19,7 @@ from nhl_model.features import (
     previous_seasons,
 )
 from nhl_model.gar import COMPONENTS, GarRow, SituationRow, SkaterSeason
+from nhl_model.goalie_list import GoalieList
 from nhl_model.goalies import DANGERS, GoalieSeason, GoalieTest
 from nhl_model.next_contract import SHOWN, LooTest, NextContract
 from nhl_model.rapm import EventIn, GameIn, ShiftIn, ShotIn
@@ -759,9 +760,16 @@ def load_box(conn: psycopg.Connection) -> dict[tuple[int, int], tuple[int, float
 
 
 def save_next_contracts(
-    conn: psycopg.Connection, season_id: int, rows: list[NextContract], test: LooTest | None
+    conn: psycopg.Connection,
+    season_id: int,
+    rows: list[NextContract],
+    test: LooTest | None,
+    goalies: GoalieList | None = None,
 ) -> int:
-    """Replace the season's next-contract predictions and their test (Q1-Q8, 2026-12-11)."""
+    """Replace the season's next-contract predictions and their tests (Q1-Q8, 2026-12-11;
+    goalies 2026-12-22)."""
+    basis = {g.contract.player_id: g.basis for g in goalies.rows} if goalies else {}
+    rows = rows + [g.contract for g in goalies.rows] if goalies else rows
     ids = sorted(
         {n.player_id for n in rows}
         | {nb.deal.player_id for n in rows if n.likely for nb in n.likely.neighbours}
@@ -780,8 +788,8 @@ def save_next_contracts(
                    (player_id, season_id, contract_id, position_group, fa_status, age,
                     deserved_aav, deserved_term, deserved_by_term, deserved_years,
                     likely_aav, likely_term, likely_cap_pct, comparables, n_comparables,
-                    extension)
-               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
+                    extension, goalie_basis)
+               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
             [
                 (
                     n.player_id,
@@ -846,6 +854,16 @@ def save_next_contracts(
                     )
                     if n.extension
                     else None,
+                    Jsonb(
+                        {
+                            "games": b.games,
+                            "signal": round(b.signal, 3),
+                            "low": round(b.low),
+                            "high": round(b.high),
+                        }
+                    )
+                    if (b := basis.get(n.player_id))
+                    else None,
                 )
                 for n in rows
             ],
@@ -870,6 +888,25 @@ def save_next_contracts(
                     # term error in years: plain match, age-weighted match
                     | {"term_years": [test.n, round(test.mae_term, 3), round(test.mae_term_age, 3)]}
                 ),
+            ),
+        )
+    # No fresh goalie test (too few deals, backtest failed): no old one left standing.
+    conn.execute("DELETE FROM model.next_contract_goalie_test WHERE season_id = %s", (season_id,))
+    if goalies is not None and (g := goalies.test) is not None:
+        conn.execute(
+            """INSERT INTO model.next_contract_goalie_test
+                   (season_id, n_deals, mae_guess, mae_price, mae_status, mae_term,
+                    mae_term_status, passed)
+               VALUES (%s, %s, %s, %s, %s, %s, %s, %s)""",
+            (
+                season_id,
+                g.n,
+                round(g.mae_fit, 5),
+                round(g.mae_price, 5),
+                round(g.mae_mean, 5),
+                round(g.mae_term, 3),
+                round(g.mae_term_mean, 3),
+                g.passed,
             ),
         )
     conn.commit()

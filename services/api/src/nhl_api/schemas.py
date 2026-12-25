@@ -444,6 +444,7 @@ class NextContractRow(BaseModel):
     likely_term: int | None = None
     gap: Decimal | None = None  # deserved - likely
     extended: bool = False
+    nhl_games: int | None = None  # goalies: games the numbers stand on
 
 
 class NextContractTest(BaseModel):
@@ -455,6 +456,15 @@ class NextContractTest(BaseModel):
     mae_market: float
     passed: bool
     built_at: datetime
+
+
+class GoalieBasis(BaseModel):
+    """What a goalie's deserved contract stands on (2026-12-22)."""
+
+    games: int
+    signal: float  # the weight his own results get; the rest goes to the league average
+    low: Decimal  # about half of such goalies end up worth between low and high
+    high: Decimal
 
 
 class PlayerNextContract(NextContractRow):
@@ -469,3 +479,4 @@ class PlayerNextContract(NextContractRow):
     comparables: list[NextContractComparable] = []
     n_comparables: int = 0
     extension: NextContractExtension | None = None
+    goalie_basis: GoalieBasis | None = None
