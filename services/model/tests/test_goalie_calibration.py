@@ -109,9 +109,9 @@ def test_a_season_is_judged_without_seeing_it_or_later_ones(monkeypatch):
     def fits(seasons):
         seen = {}
 
-        def spy(h, target, sh, sigma, work_sd):
-            seen[target] = (sh, sigma, work_sd)
-            return project_goalie(h, target, sh, sigma, work_sd=work_sd)
+        def spy(h, target, sh, sigma, work_sd, work):
+            seen[target] = (sh, sigma, work_sd, work)
+            return project_goalie(h, target, sh, sigma, work_sd=work_sd, work=work)
 
         monkeypatch.setattr(goalie_calibration, "project_goalie", spy)
         return interval_coverage(seasons), seen
@@ -124,6 +124,9 @@ def test_a_season_is_judged_without_seeing_it_or_later_ones(monkeypatch):
     (a, fit_a), (b, fit_b) = fits(seasons), fits(wild)
     assert {t: f for t, f in fit_a.items() if t <= s} == {t: f for t, f in fit_b.items() if t <= s}
     assert fit_a[20232024] != fit_b[20232024]
+    # The fitted workload is used as soon as there are seasons to fit it on, and only those.
+    assert fit_a[s][3] is not None
+    assert all(max(f[3].team_xg) < t for t, f in fit_a.items() if f[3])
     assert {t: c for t, c in a.by_season.items() if t < s} == {
         t: c for t, c in b.by_season.items() if t < s
     }
@@ -175,6 +178,20 @@ def test_a_deal_is_priced_from_earlier_signings_and_seasons_only():
         assert a[20242025] != b[20242025]
 
 
+def test_deals_are_priced_on_the_workload_fitted_before_signing(monkeypatch):
+    seen = {}
+
+    def spy(h, target, sh, sigma, work):
+        seen[target] = work
+        return project_goalie(h, target, sh, sigma, work=work)
+
+    monkeypatch.setattr(goalie_calibration, "project_goalie", spy)
+    seasons = league()
+    price_test(seasons, deals(seasons, paid_for_play(seasons)), set(STARTERS), CAPS)
+    assert sorted(seen) == SEASONS[5:]
+    assert all(work is not None and max(work.team_xg) < t for t, work in seen.items())
+
+
 def test_rfas_are_priced_and_compared_as_rfas():
     seasons = league(talent_sd=0.3)
     contracts = [
@@ -200,7 +217,9 @@ def paid_for_projection(seasons):
 
     def pay(pid, s):
         h = goalie_calibration._histories(seasons, s)[pid]
-        p = project_goalie(h, s, *goalie_calibration._fit_before(seasons, s)[:2])
+        p = project_goalie(
+            h, s, *(fit := goalie_calibration._fit_before(seasons, s))[:2], work=fit[3]
+        )
         return 0.8e6 + 0.001 * 90e6 * max(p.gar, 0.0)
 
     return pay

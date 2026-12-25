@@ -9,8 +9,10 @@ from nhl_model.goalies import (
     Shrinkage,
     backtest,
     fit_shrinkage,
+    fit_workload,
     gar_row,
     project_goalie,
+    recent_toi,
     replacement_rates,
     season_sd,
     workload_error,
@@ -138,6 +140,129 @@ def test_the_range_widens_with_workload_error_but_the_value_does_not_move():
     assert season_sd(20, 100, 1.0, 40, left=0.0) == 0.0
     # A goalie at replacement level: how much he plays does not matter.
     assert season_sd(0.0, 100, 1.0, 40) == pytest.approx(10.0)
+
+
+def moving_league(short=(), seed=2, last=2025):
+    """32 teams x 3 goalies whose share of the team's 200 expected goals drifts toward a third
+    each season, with noise: next = 1/6 + half of now. Seasons in short last half as long."""
+    rng = random.Random(seed)
+    share = {t * 10 + g + 1: (0.6, 0.3, 0.1)[g] for t in range(32) for g in range(3)}
+    out = {}
+    for y in range(2012, last + 1):
+        sid = y * 10001 + 1
+        size = 0.5 if sid in short else 1.0
+        out[sid] = [
+            even(pid, sid, f"T{pid // 10}", 200 * s * size, 0.0, toi=300_000 * s * size)
+            for pid, s in share.items()
+        ]
+        moved = {p: max(0.02, 1 / 6 + s / 2 + rng.gauss(0, 0.05)) for p, s in share.items()}
+        for t in range(32):  # a team's shots are shared out in full
+            team = [t * 10 + g + 1 for g in range(3)]
+            total = sum(moved[p] for p in team)
+            share |= {p: moved[p] / total for p in team}
+    return out
+
+
+def test_workload_learns_how_busy_goalies_lose_work_and_others_gain_it():
+    seasons = moving_league()
+    work = fit_workload(seasons)
+    assert work.coef[0] == pytest.approx(1 / 6, abs=0.04)
+    assert work.coef[1] == pytest.approx(0.5, abs=0.08)
+    sh = Shrinkage(*(dict.fromkeys(DANGERS, v) for v in (0.0, 1.0, -0.1)))
+    for share, moves in ((0.7, -1), (0.1, 1)):
+        hist = [even(999, s, "T1", 200 * share, 0.0, toi=300_000 * share) for s in sorted(seasons)]
+        plain = project_goalie(hist, 20262027, sh, 1.0)
+        p = project_goalie(hist, 20262027, sh, 1.0, work=work)
+        assert (p.toi_sec - plain.toi_sec) * moves > 0
+        assert (p.gar - plain.gar) * moves > 0
+        # The same rate over replacement on more or fewer shots.
+        assert p.gar / p.toi_sec == pytest.approx(plain.gar / plain.toi_sec, rel=1e-3)
+
+
+def test_one_relief_appearance_does_not_make_a_backup():
+    work = fit_workload(moving_league())
+    sh = Shrinkage(*(dict.fromkeys(DANGERS, v) for v in (0.0, 1.0, -0.1)))
+
+    def games(minutes):
+        toi = minutes * 60.0
+        h = [even(999, 20252026, "T1", toi / 1500, 0.0, toi=toi)]
+        return project_goalie(h, 20262027, sh, 1.0, work=work).toi_sec / 3600
+
+    assert games(10) < 1
+    # No jump where the fit takes over in full (300 minutes).
+    assert games(299) == pytest.approx(games(301), rel=0.02)
+    assert games(10) < games(100) < games(299)
+    empty = [even(999, 20252026, "T1", 0.0, 0.0, toi=30.0)]
+    assert project_goalie(empty, 20262027, sh, 1.0, work=work).toi_sec == 30
+
+
+def test_run_goalies_values_and_prices_on_the_fitted_workload():
+    seasons = moving_league()
+    for sid, rows in seasons.items():
+        rows.append(even(999, sid, "T1", 4.0, 0.0, toi=9_000.0))  # hardly plays
+        # Goalies outside the top two concede more, so work is worth something.
+        seasons[sid] = [
+            r
+            if r.toi_sec > 60_000
+            else even(r.player_id, sid, r.team, x := sum(r.xg.values()), -0.2 * x, r.toi_sec)
+            for r in rows
+        ]
+    ids = {r.player_id for r in seasons[20252026]}
+    # Pay follows last season's work, so a goalie price can be fitted.
+    paid = {r.player_id: 1e6 + 5 * r.toi_sec for r in seasons[20242025]}
+    contracts = [contract(pid, paid[pid]) for pid in sorted(ids)]
+    r = run_goalies(seasons, contracts, ids, CAPS, 20262027, Market(0.01, 0.0, 100))
+    assert r.workload == fit_workload(seasons)
+    # He is valued but not in the price fit: too little ice time behind him, whatever is
+    # projected.
+    assert r.market_source == "goalies"
+    assert (len(r.valued), r.market.n) == (97, 96)
+    for c, p, _ in r.valued:
+        hist = [x for rows in seasons.values() for x in rows if x.player_id == c["player_id"]]
+        used = goalies._used(hist, 20262027)
+        assert p.toi_sec == pytest.approx(r.workload.project(used, 20262027)[1], abs=0.1)
+
+
+def test_a_shortened_season_is_not_read_as_less_work():
+    short = 20242025
+    whole, cut = fit_workload(moving_league()), fit_workload(moving_league(short={short}))
+    assert cut.coef == pytest.approx(whole.coef, abs=1e-6)
+    used = [(0.5, even(1, short, "T0", 50.0, 0.0))]  # half of a 100-xG team
+    assert cut.share(used, 20252026) == pytest.approx(cut.coef[0] + cut.coef[1] / 2)
+    # He is projected for a full season although the last one was short.
+    assert cut.full_season(20252026) == pytest.approx((200, 300_000), rel=1e-6)
+
+
+def test_workload_needs_the_three_seasons_before_and_enough_goalies():
+    seasons = moving_league()
+    first = dict(sorted(seasons.items())[:3])
+    assert fit_workload(first) is None and fit_workload({}) is None
+    few = {s: [r for r in rows if r.player_id < 20] for s, rows in seasons.items() if s < 20182019}
+    assert fit_workload(few) is None
+
+
+def test_goalies_who_did_not_play_do_not_pull_the_workload_down():
+    seasons = moving_league()
+    gone = {s: [r for r in rows if s < 20252026 or r.player_id > 20] for s, rows in seasons.items()}
+    assert fit_workload(gone).coef == pytest.approx(fit_workload(seasons).coef, abs=0.03)
+
+
+def test_workload_error_never_sees_the_season_it_judges(monkeypatch):
+    seen = []
+    real = goalies.fit_workload
+    monkeypatch.setattr(goalies, "fit_workload", lambda s: seen.append(max(s)) or real(s))
+    err = workload_error(moving_league(), [20232024, 20242025])
+    assert seen == [20222023, 20232024]
+    assert 5 < err < 15  # a share noise of 0.05 on 200 expected goals
+
+
+def test_recent_toi_is_what_he_played_not_what_is_projected():
+    hist = [even(1, 20252026, "T0", 5.0, 0.0, toi=9_000.0)]
+    assert recent_toi(hist, 20262027) == 9_000
+    now = even(1, 20262027, "T0", 5.0, 0.0, toi=9_000.0)
+    assert recent_toi(hist, 20262027, now, 0.5) == pytest.approx(13_500)
+    assert recent_toi([], 20262027, now, 0.5) == 18_000
+    assert recent_toi([], 20262027) == 0
 
 
 def test_backtest_passes_with_real_talent_and_fails_without():

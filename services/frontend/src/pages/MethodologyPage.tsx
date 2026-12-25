@@ -172,7 +172,9 @@ export function MethodologyPage() {
           goals he allowed, split into low-, medium- and high-danger shots. Replacement level is the goalies outside each
           team's top two by ice time, so GAR is what he saved beyond them on the same shots. Save rates are noisy, so each
           danger level is pulled strongly toward the league rate: the pull is worth as many shots as the spread of save
-          rates beyond chance implies, and its strength is chosen in the backtest. Goalies get their own price per goal from
+          rates beyond chance implies, and its strength is chosen in the backtest. How much he will play is projected
+          from his share of a team's shots in each of the last three seasons, fitted on how much goalies went on to play:
+          busy starters tend to lose some work, and goalies who played little tend to gain some. Goalies get their own price per goal from
           goalie contracts (the forwards' price if there are too few). Wins are shown at about six goals a win. Their range also covers how much a goalie will play, which is hard to foresee. Goalie values are published only while the goalie
           projection beats the league rate in at least 5 of the 8 backtest seasons.
         </p>
