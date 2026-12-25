@@ -92,7 +92,7 @@ export function CapValuePage() {
           {estimated > 0 && (
             <li><strong>{estimated === 1 ? "One player is" : `${estimated} players are`} estimated.</strong> Most are young players whose contract terms are not public. We count {money(EST_CAP_HIT)} for a contract that is not on file. A skater's worth is a rough estimate from his own play. Goalies, and skaters who have hardly played, count as worth what they cost. "Est." after a team says how many it has.</li>
           )}
-          <li><strong>How it differs from the contract grade.</strong> The grade on the team pages uses the same players and estimates, but ranks teams by total surplus instead of worth per dollar.</li>
+          <li><strong>How it differs from the contract grade.</strong> The grade on the team pages also counts players without a contract on file, but it ranks teams by total surplus instead of worth per dollar.</li>
           <li><strong>What is not counted.</strong> Buyouts, retained salary and other cap charges for players who are no longer on the team. A few signed players in the minors are counted, so the cap hits can differ a little from the official ones.</li>
         </ul>
         <p className="source"><Link to="/methodology">How the model values a player</Link> · <Link to="/accuracy">How accurate it is</Link></p>

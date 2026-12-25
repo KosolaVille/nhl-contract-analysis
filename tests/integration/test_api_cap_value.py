@@ -16,7 +16,7 @@ PLAYERS = [
     (4, "G", "SJS", None, None, None),  # goalie: no rough value, worth what he costs
     (5, "C", "SJS", 1_000_000, "UFA", None),  # contract without a model value, no play either
     (6, "R", "SJS", None, None, None),  # left the roster: not counted
-    (7, "R", "BOS", 3_000_000, "UFA", 2_000_000),
+    (7, "R", "BOS", 3_000_000, "UFA", 7_500_000),
     (8, "R", None, 3_000_000, "UFA", 2_000_000),  # no team
 ]
 
@@ -110,10 +110,12 @@ def test_contracts_on_file_use_the_model(players):
 def test_grades_count_players_without_a_contract_on_file(client):
     sjs, bos = client.get("/api/v1/teams/grades").json()
     assert (sjs["team_abbrev"], sjs["n_valued"], sjs["n_estimated"]) == ("SJS", 2, 2)
-    # +1.0 and +3.05 on file, +1.1 from the rough value of player 3, nothing from the goalie
-    assert float(sjs["total_surplus"]) == 1_000_000 + 3_050_000 + 1_100_000
+    # +1.0 and +3.05 on file, less than Boston's +4.5; +6.6 from the rough value of player 3 puts
+    # San Jose first, and the goalie adds nothing
+    assert float(sjs["total_surplus"]) == 1_000_000 + 3_050_000 + 6_600_000
+    assert (sjs["rank"], bos["rank"]) == (1, 2)
     assert sjs["best_name"] == "Test P2"  # best and worst contract: only those on file
-    assert (bos["n_estimated"], float(bos["total_surplus"])) == (0, -1_000_000)
+    assert (bos["n_estimated"], float(bos["total_surplus"])) == (0, 4_500_000)
 
 
 def test_missing_contracts_are_estimated_and_marked(players):
@@ -121,6 +123,6 @@ def test_missing_contracts_are_estimated_and_marked(players):
     assert [players[i]["on_file"] for i in (1, 3, 4, 5)] == [True, False, False, True]
     assert float(players[3]["value_margin"]) == 3_100_000
     # The rough value comes from the valued forwards, here the median of players 1, 7 and 8.
-    assert (float(players[3]["cap_hit"]), float(players[3]["value"])) == (900_000, 2_000_000)
+    assert (float(players[3]["cap_hit"]), float(players[3]["value"])) == (900_000, 7_500_000)
     assert float(players[4]["value"]) == float(players[4]["cap_hit"]) == 900_000
     assert float(players[5]["value"]) == float(players[5]["cap_hit"]) == 1_000_000
