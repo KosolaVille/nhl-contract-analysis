@@ -709,11 +709,13 @@ def player_next_contract(
 # forecast was made is no forecast; candidate runs (`value --with`) were never on the site.
 PUBLISHED_SQL = f"""
     SELECT {PLAYER_SUMMARY_COLS}, c.contract_id, f.run_at::date AS forecast_on,
-           c.signing_date AS signed, c.length_years AS term, c.cap_hit, f.likely_aav, f.likely_term
+           c.signing_date AS signed, c.length_years AS term, c.cap_hit, f.likely_aav, f.likely_term,
+           coalesce(t.paid, c.cap_hit) AS paid, f.reported
       FROM contracts.contract c
       JOIN core.player p USING (player_id)
       JOIN LATERAL (
-            SELECT r.run_at, n.likely_aav, n.likely_term
+            SELECT r.run_at, n.likely_aav, n.likely_term,
+                   n.likely_reported IS NOT NULL AS reported
               FROM model.forecast_next_contract n
               JOIN model.forecast_run r USING (run_id)
              WHERE n.player_id = c.player_id
@@ -722,7 +724,11 @@ PUBLISHED_SQL = f"""
                AND c.start_season > r.season_id
                AND coalesce(r.params -> 'logics', '[]') = '[]'
                AND NOT n.extended AND n.likely_aav IS NOT NULL
+               AND (r.likely_shown IS NULL OR n.position_group = ANY(r.likely_shown))
              ORDER BY r.run_at DESC LIMIT 1) f ON true
+      -- The test knows the bonuses that count as pay; one row at most, the newest season's.
+      LEFT JOIN model.deal_test t
+        ON t.contract_id = c.contract_id AND t.season_id = %s
      WHERE c.status <> 'voided' AND c.signing_status IN ('RFA', 'UFA')
      ORDER BY c.signing_date DESC, c.contract_id
 """
@@ -762,12 +768,12 @@ def accuracy(conn: Conn):
     return {
         "season_id": season_id,
         "built_at": test["built_at"],
-        "in_use": bool((test["walk_forward"] or {}).get("passed")),
+        "in_use": test["passed"] and bool((test["walk_forward"] or {}).get("passed")),
         "deals": deals,
         "ranges": ranges,
         "goalies": goalies,
         "published_since": since,
-        "published": conn.execute(PUBLISHED_SQL).fetchall(),
+        "published": conn.execute(PUBLISHED_SQL, (season_id,)).fetchall(),
     }
 
 

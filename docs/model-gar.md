@@ -216,7 +216,8 @@ first version is used. Goalies are not affected.
 - `model.range_test`: `calibrate`'s coverage in dollars per past season, skaters and goalies.
 
 The page also lists forecasts from `forecast_next_contract` against contracts signed later: the
-newest baseline run before the signing day, reported talks included. Rows need a new contract
+newest baseline run before the signing day whose number the site showed
+(`forecast_run.likely_shown`), reported talks included. Deals without a signing date are left out. Rows need a new contract
 record with its signing date, so a prediction shows up once the contract is approved.
 
 # 5v5 RAPM (Ville 2026-12-10)

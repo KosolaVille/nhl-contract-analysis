@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
-  averageMoney, biggestMisses, errorByKind, errorBySize, miss, rangeHeld, roundMoney, summarize, type GroupError,
+  averageMoney, biggestMisses, errorByKind, errorBySize, miss, rangeHeld, roundMoney, SHORT_SEASONS, summarize, type GroupError,
 } from "../accuracy";
 import { getCached, useApi, type Accuracy, type PublishedForecast, type RangeTest, type TestedDeal } from "../api";
 import { AccuracyChart } from "../components/AccuracyChart";
@@ -71,6 +71,7 @@ function GroupBars({ title, groups, max }: { title: string; groups: GroupError[]
 function RangeColumns({ title, rows }: { title: string; rows: RangeTest[] }) {
   const all = rangeHeld(rows);
   if (!all) return null;
+  const full = rangeHeld(rows.filter((r) => !SHORT_SEASONS.includes(r.tested_season)));
   return (
     <div>
       <h3>{title}</h3>
@@ -88,7 +89,8 @@ function RangeColumns({ title, rows }: { title: string; rows: RangeTest[] }) {
         ))}
       </ol>
       <p className="muted small">
-        The dashed line is 90%. Of the misses, {pct(all.above)} of players ended up better than the range and {pct(all.below)} worse.
+        The dashed line is 90%. {pct(all.above)} of all players ended up better than the range and {pct(all.below)} worse.
+        {full && full.n < all.n && <> Without the shortened 2019-20 and 2020-21 seasons, {pct(full.within)} landed inside.</>}
       </p>
     </div>
   );
@@ -113,13 +115,14 @@ function Published({ rows, since }: { rows: PublishedForecast[]; since: string |
                 <tr key={p.contract_id}>
                   <td><Link to={`/players/${p.player_id}`}>{p.first_name} {p.last_name}</Link></td>
                   <td>{day(p.signed)}</td>
-                  <td className="num">{roundMoney(p.likely_aav)}{p.likely_term ? ` × ${p.likely_term}` : ""}</td>
-                  <td className="num">{roundMoney(p.cap_hit)} × {p.term}</td>
-                  <td className="num">{signedMoneyShort(Number(p.cap_hit) - Number(p.likely_aav))}</td>
+                  <td className="num">{roundMoney(p.likely_aav)}{p.likely_term ? ` × ${p.likely_term}` : ""}{p.reported && "*"}</td>
+                  <td className="num">{roundMoney(p.paid)} × {p.term}</td>
+                  <td className="num">{signedMoneyShort(Number(p.paid) - Number(p.likely_aav))}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+          {rows.some((p) => p.reported) && <p className="muted small">* The prediction took reported contract talks into account.</p>}
         </div>
       )}
     </section>
@@ -175,8 +178,8 @@ export function AccuracyPage() {
       {head}
       {!a.in_use && (
         <p className="card acc-warning" role="note">
-          In the latest run the model did not beat a simple guess, so the site shows the simple guess as the likely
-          contract for now. The numbers below are the model's.
+          In the latest run the model did not beat a simpler guess, so the site does not use it for the likely contract
+          for now. The numbers below are the model's.
         </p>
       )}
       <section className="acc-tiles" aria-label="In short">
@@ -238,7 +241,7 @@ export function AccuracyPage() {
           Bars show the average miss a year. The length is off by {all.termError.toFixed(1)} years on average; if the real
           length were known in advance, the average miss would be {averageMoney(all.knownTermError)}.
           {a.goalies && (
-            <> Goalies have a rougher formula of their own: tested on {a.goalies.n_deals} contracts, it misses by{" "}
+            <> Goalies have a rougher formula of their own: tested on {a.goalies.n_deals} contracts, each predicted from all the others, later ones included, it misses by{" "}
             {averageMoney(a.goalies.mae_guess * Number(a.goalies.cap))} a year at today's cap, against{" "}
             {averageMoney(a.goalies.mae_status * Number(a.goalies.cap))} for simply guessing the average goalie contract.</>
           )}
@@ -251,7 +254,7 @@ export function AccuracyPage() {
           <p className="acc-lead muted">
             Next to a player's value the site shows a 90% range. If it is honest, about nine players in ten end up inside
             it. For each past season the ranges were rebuilt from earlier seasons only and compared with how the players
-            really did. The 2019-20 and 2020-21 seasons were shortened, so totals fell short and those two years flatter the test.
+            really did.
           </p>
           <div className={goalies.length > 0 ? "acc-two" : undefined}>
             <RangeColumns title="Skaters" rows={skaters} />
@@ -270,7 +273,7 @@ export function AccuracyPage() {
             the model itself was built in 2026 and compared on this same test, so expect a slightly larger miss on new ones.
           </li>
           <li>
-            <strong>Some contracts are missing.</strong> The test covers contracts on this site for skaters with enough NHL games. Most
+            <strong>Some contracts are missing.</strong> The test covers contracts on this site with a known signing date, for skaters with enough NHL games. Most
             that have already run out are not on file, so short deals from 2024 are few.
           </li>
           <li>
@@ -279,11 +282,13 @@ export function AccuracyPage() {
           </li>
           <li>
             <strong>Bonuses count.</strong> For one-year deals with performance bonuses, three quarters of the bonuses are added to
-            the pay, because the cap hit leaves them out.
+            the pay, because the cap hit leaves them out. The simple guess does not know about them.
           </li>
           <li>
-            <strong>The range test covers one season ahead</strong>, for players who played that season. It does not test the range for a
-            whole contract or the narrower range during a season.
+            <strong>The range test covers one season ahead</strong>, for players who were expected to play at least 300 minutes and did
+            play that season. It is measured in dollars, where nobody is worth less than the league minimum, so a very bad season
+            seldom counts as a miss. For defensemen the weight of ice time comes from today's prices. The range
+            for a whole contract and the narrower range during a season are not tested.
           </li>
         </ul>
         <p>The method is explained in <Link to="/methodology">How the contract value model works</Link>.</p>

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 
 import psycopg
@@ -37,9 +38,9 @@ def _walk(contract_id: int, player: int) -> WalkForward:
 
 def _forecast(conn, at: str, player: int, contract_id: int, likely: int, **kw) -> None:
     run = conn.execute(
-        "INSERT INTO model.forecast_run (season_id, run_at, params) VALUES (%s, %s, %s) "
-        "RETURNING run_id",
-        (SEASON, at, Jsonb({"logics": kw.get("logics", [])})),
+        "INSERT INTO model.forecast_run (season_id, run_at, params, likely_shown) "
+        "VALUES (%s, %s, %s, %s) RETURNING run_id",
+        (SEASON, at, Jsonb({"logics": kw.get("logics", [])}), kw.get("shown")),
     ).fetchone()["run_id"]
     conn.execute(
         """INSERT INTO model.forecast_next_contract
@@ -110,6 +111,9 @@ def test_tested_deals_and_ranges(setup):
     assert (float(d["predicted_known_term"]), float(d["simple_guess"])) == (4.5e6, 2e6)
     (r,) = got["ranges"]
     assert (r["tested_season"], r["n"], r["within90"]) == (20242025, 500, 0.9)
+    undated = replace(_walk(ids[1], 1).deals[0].deal, dated=False)
+    walk = replace(_walk(ids[1], 1), deals=(PredictedDeal(undated, 0.05, 3, 0.045, 0.02),))
+    assert save_accuracy(conn, SEASON, walk, ranges) == 0
     save_accuracy(conn, SEASON, None, {})
     assert client.get("/api/v1/accuracy").json()["deals"] == []
 
@@ -118,11 +122,12 @@ def test_published_forecasts_count_only_what_was_said_before_signing(setup):
     client, conn, ids = setup
     _add_next(conn, ids[1], passed=False)
     _forecast(conn, "2026-12-25 02:00+00", 1, ids[1], 5_000_000)
-    _forecast(conn, "2027-01-05 02:00+00", 1, ids[1], 6_000_000)
+    _forecast(conn, "2027-01-05 02:00+00", 1, ids[1], 6_000_000, shown=["F", "D"])
     _forecast(conn, "2027-01-06 02:00+00", 1, ids[1], 9_000_000, logics=["trend"])  # a candidate
+    _forecast(conn, "2027-01-07 02:00+00", 1, ids[1], 8_000_000, shown=["G"])  # hidden
     _forecast(conn, "2027-01-10 02:00+00", 1, ids[1], 7_000_000)  # the day he signed
     _forecast(conn, "2027-01-05 02:00+00", 2, ids[2], 3_000_000, extended=True)
-    _contract(conn, 1, "2027-01-10", 20272028, 6_500_000)
+    new = _contract(conn, 1, "2027-01-10", 20272028, 6_500_000)
     _contract(conn, 2, "2027-01-10", 20272028, 3_000_000)
     conn.commit()
     got = client.get("/api/v1/accuracy").json()
@@ -130,4 +135,8 @@ def test_published_forecasts_count_only_what_was_said_before_signing(setup):
     assert got["published_since"] == "2026-12-25"
     (p,) = got["published"]
     assert (p["player_id"], p["forecast_on"], p["signed"]) == (1, "2027-01-05", "2027-01-10")
-    assert (float(p["likely_aav"]), float(p["cap_hit"])) == (6e6, 6.5e6)
+    assert (float(p["likely_aav"]), float(p["paid"])) == (6e6, 6.5e6)
+    assert not p["reported"]
+    save_accuracy(conn, SEASON, _walk(new, 1), {})  # now with its bonuses
+    (p,) = client.get("/api/v1/accuracy").json()["published"]
+    assert (float(p["cap_hit"]), float(p["paid"])) == (6.5e6, 5.5e6)

@@ -777,6 +777,7 @@ def _second_version(
                 profile=p,
                 stayed=c.get("stayed"),
                 bonus=bonuses.get((c["player_id"], c["start_season"]), 0.0) / cap,
+                dated=c["signing_date"] is not None,
             )
         )
     if len(signed) < skater_next.MIN_FIT_DEALS:

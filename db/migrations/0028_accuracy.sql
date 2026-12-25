@@ -32,4 +32,8 @@ CREATE TABLE model.range_test (
     PRIMARY KEY (season_id, player_type, tested_season)
 );
 
+-- Position groups whose likely contract the site showed after the run: a hidden number is not a
+-- published forecast. NULL: runs before this column (2026-12-25), when all three were shown.
+ALTER TABLE model.forecast_run ADD COLUMN likely_shown text[];
+
 GRANT SELECT ON model.deal_test, model.range_test TO nhl_readonly;

@@ -95,6 +95,9 @@ export const errorByKind = (deals: TestedDeal[]): GroupError[] =>
     group(label, deals.filter((d) => d.position_group === pos && d.fa_status === status)),
   );
 
+/** About 70 and 56 games: totals fall short of a projection for 82. */
+export const SHORT_SEASONS = [20192020, 20202021];
+
 /** Share of all tested player seasons inside the 90% range. */
 export function rangeHeld(ranges: RangeTest[]): { n: number; within: number; below: number; above: number } | null {
   const n = ranges.reduce((a, r) => a + r.n, 0);

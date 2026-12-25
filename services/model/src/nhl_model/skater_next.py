@@ -231,6 +231,7 @@ class Signed:
     profile: Profile
     stayed: bool | None = None  # signed with the team he was on; None: not known
     bonus: float = 0.0  # the most he can earn in performance bonuses, share of the same cap
+    dated: bool = True  # False: no signing date on file, `signed` is an assumption
 
     @property
     def pay(self) -> float:

@@ -415,8 +415,11 @@ export interface PublishedForecast {
   signed: string;
   term: number;
   cap_hit: string;
+  paid: string;
   likely_aav: string;
   likely_term: number | null;
+  /** The forecast took reported contract talks into account. */
+  reported: boolean;
 }
 export interface Accuracy {
   season_id: number;

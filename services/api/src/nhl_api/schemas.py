@@ -609,14 +609,16 @@ class PublishedForecast(PlayerSummary):
     signed: date
     term: int
     cap_hit: Decimal
+    paid: Decimal  # cap hit + bonuses counted as pay, once the model has read the deal
     likely_aav: Decimal
     likely_term: int | None
+    reported: bool  # the forecast took reported contract talks into account
 
 
 class Accuracy(BaseModel):
     season_id: int
     built_at: datetime
-    in_use: bool  # False: the test was lost, so the site shows the simple guess instead
+    in_use: bool  # False: a test was lost, so the site does not show this model's likely contract
     deals: list[PredictedDeal] = []
     ranges: list[RangeTest] = []
     goalies: GoalieDealTest | None = None

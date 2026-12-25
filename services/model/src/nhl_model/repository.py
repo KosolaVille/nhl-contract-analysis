@@ -1036,8 +1036,15 @@ def save_forecast(
     with conn.transaction():
         run_id = conn.execute(
             """INSERT INTO model.forecast_run (season_id, git_sha, params, season_progress, cap,
-                                               market)
-               VALUES (%s, %s, %s, %s, %s, %s) RETURNING run_id""",
+                                               market, likely_shown)
+               VALUES (%s, %s, %s, %s, %s, %s,
+                       -- as the API decides it (routes._likely_shown)
+                       CASE WHEN EXISTS (SELECT FROM model.next_contract_test
+                                          WHERE season_id = %s AND passed)
+                            THEN ARRAY['F', 'D'] ELSE '{}'::text[] END
+                       || CASE WHEN EXISTS (SELECT FROM model.next_contract_goalie_test
+                                             WHERE season_id = %s AND passed)
+                               THEN ARRAY['G'] ELSE '{}'::text[] END) RETURNING run_id""",
             (
                 season_id,
                 git_sha,
@@ -1056,6 +1063,8 @@ def save_forecast(
                         for pos, m in (markets or {}).items()
                     }
                 ),
+                season_id,
+                season_id,
             ),
         ).fetchone()["run_id"]
         n = conn.execute(
@@ -1115,8 +1124,9 @@ def save_accuracy(
     ranges: Mapping[str, Mapping[int, Coverage]],
 ) -> int:
     """Replace the season's tested deals and range results. ranges: by player type
-    ("skater", "goalie"), then tested season."""
-    deals = walk.deals if walk else ()
+    ("skater", "goalie"), then tested season. Deals without a signing date are left out: which
+    deals came before them is unknown."""
+    deals = [t for t in walk.deals if t.deal.dated] if walk else []
     with conn.transaction(), conn.cursor() as cur:
         cur.execute("DELETE FROM model.deal_test WHERE season_id = %s", (season_id,))
         cur.execute("DELETE FROM model.range_test WHERE season_id = %s", (season_id,))

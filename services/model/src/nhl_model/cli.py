@@ -882,7 +882,6 @@ def main(argv: list[str] | None = None) -> int:
             gn = _goalie_next(conn, args.season, caps, progress) if shown else None
             _report_next_contracts(conn, args.season, r, gn)
             use_job = args.price_job and args.price_by_position
-            _save_accuracy(conn, args.season, r, use_job, shown is not None)
             params = {
                 "d_price_mult": args.d_price_mult,
                 "logics": sorted(logics),
@@ -911,6 +910,8 @@ def main(argv: list[str] | None = None) -> int:
             )
             print(f"forecast history: run {run_id}, {n_kept} contracts, {n_next} next contracts")
             _run_eval(conn, args.season, params)
+            # Last of the saved results: display only, so a failure here costs nothing else.
+            _save_accuracy(conn, args.season, r, use_job, shown is not None)
             mults = [float(x) for x in args.compare_d_price.split(",") if x.strip()]
             if mults:
                 _compare_d_price(conn, args, caps, logics, progress, mults)
