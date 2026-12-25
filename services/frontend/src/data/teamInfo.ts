@@ -52,7 +52,7 @@ export function paintStyle(abbrev: string | null | undefined): CSSProperties {
   return { "--paint": paint, "--ink": ink } as CSSProperties;
 }
 
-/** Perceived distance of two colours (CIE76): under about 20 they look the same side by side. */
+/** Perceived distance of two colours (CIE76), black to white is 100. */
 export function colorDistance(a: string, b: string): number {
   const lab = (hex: string) => {
     const [r, g, bl] = [1, 3, 5].map((i) => {
@@ -69,10 +69,13 @@ export function colorDistance(a: string, b: string): number {
   return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
 }
 
+/** CIE76 overstates the gap between strong reds: Carolina and Minnesota are 34 apart and still look alike. */
+export const MIN_GAME_DISTANCE = 35;
+
 /** Two teams side by side, like jerseys: the home team keeps its colour and the visitor changes when they clash. */
 export function gameColors(away: string, home: string): { away: string; home: string } {
   const h = accentColor(home);
   const t = TEAM_INFO[away];
   const options = [accentColor(away), ...(t ? [t.primary, t.secondary].filter((c) => luminance(c) >= 0.06) : []), "#eaf4ff", "#2f6fb0"];
-  return { away: options.find((c) => colorDistance(c, h) >= 30) ?? "#eaf4ff", home: h };
+  return { away: options.find((c) => colorDistance(c, h) >= MIN_GAME_DISTANCE) ?? "#eaf4ff", home: h };
 }

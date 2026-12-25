@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { accentColor, colorDistance, contrast, gameColors, TEAM_INFO, teamPaint } from "./teamInfo";
+import { accentColor, colorDistance, contrast, gameColors, MIN_GAME_DISTANCE, TEAM_INFO, teamPaint } from "./teamInfo";
 
 describe("teamPaint", () => {
   it.each(Object.keys(TEAM_INFO))("%s: text reads on the team colour", (abbrev) => {
@@ -26,7 +26,7 @@ describe("gameColors", () => {
     for (const home of teams) {
       for (const away of teams.filter((t) => t !== home)) {
         const c = gameColors(away, home);
-        expect(colorDistance(c.away, c.home), `${away} at ${home}`).toBeGreaterThanOrEqual(30);
+        expect(colorDistance(c.away, c.home), `${away} at ${home}`).toBeGreaterThanOrEqual(MIN_GAME_DISTANCE);
       }
     }
   });
@@ -36,5 +36,20 @@ describe("gameColors", () => {
     const reds = gameColors("DET", "CHI");
     expect(reds.home).toBe(accentColor("CHI"));
     expect(reds.away).toBe("#FFFFFF");
+  });
+
+  it("does not put Carolina and Minnesota's reds next to each other", () => {
+    expect(gameColors("CAR", "MIN").away).not.toBe(accentColor("CAR"));
+    expect(gameColors("MIN", "CAR").away).not.toBe(accentColor("MIN"));
+  });
+
+  it("copes with unknown teams", () => {
+    const c = gameColors("XXX", "YYY");
+    expect(colorDistance(c.away, c.home)).toBeGreaterThanOrEqual(MIN_GAME_DISTANCE);
+  });
+
+  it("measures distance on the usual scale", () => {
+    expect(colorDistance("#000000", "#ffffff")).toBeCloseTo(100, 0);
+    expect(colorDistance("#cc0000", "#cc0000")).toBe(0);
   });
 });
