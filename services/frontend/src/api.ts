@@ -281,6 +281,11 @@ export interface NextContractRow {
   gap: string | null; // deserved - likely
   likely_low: string | null; // half of such deals end up between low and high; null for goalies
   likely_high: string | null;
+  // The likely deal if he stays, and with a new team (RFA: an offer sheet, null if he is not worth one).
+  likely_stay_aav: string | null;
+  likely_stay_term: number | null;
+  likely_new_aav: string | null;
+  likely_new_term: number | null;
   extended: boolean;
   nhl_games: number | null; // goalies only: games the numbers stand on
 }

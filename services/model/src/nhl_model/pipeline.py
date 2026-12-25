@@ -48,6 +48,7 @@ from nhl_model.next_contract import (
     Likely,
     LooTest,
     NextContract,
+    Offer,
     SeasonLine,
     deserved,
     fa_status,
@@ -671,6 +672,7 @@ def _second_version(
                 floor=caps[s][1] / caps[s][0],
                 cap=cap,
                 profile=p,
+                stayed=c.get("stayed"),
             )
         )
     if len(signed) < skater_next.MIN_FIT_DEALS:
@@ -711,7 +713,7 @@ def _second_version(
     seasons = {d.league for d in signed} | {first_new}
     leagues = {sid: skater_next.league(sheets, ahead, sid) for sid in seasons}
     prices = price(signed)
-    fit = skater_next.fit_likely(signed)
+    fit, team = skater_next.fit_likely(signed), skater_next.fit_team(signed)
     out = []
     for n in first:
         p = skater_next.profile(sheets, n.player_id, first_new)
@@ -719,10 +721,11 @@ def _second_version(
             out.append(n)
             continue
         # His own signed extension must not help to predict itself (Q8).
-        own, (worth, star) = fit, prices
+        own, side, (worth, star) = fit, team, prices
         if n.extension:
             others = [d for d in signed if d.player_id != n.player_id]
-            own, (worth, star) = skater_next.fit_likely(others), price(others)
+            own, side = skater_next.fit_likely(others), skater_next.fit_team(others)
+            worth, star = price(others)
         rfa = n.status == "RFA"
         shares = {
             t: own.share(p, rfa, t, minimum / new_cap, own.newest) for t in range(1, len(path) + 1)
@@ -730,6 +733,10 @@ def _second_version(
         term = own.years(p, rfa, len(path))
         aav = shares[term] * new_cap
         limits = (minimum, MAX_CONTRACT_SHARE * new_cap)
+        stay, new = (
+            Offer(o.aav * new_cap, o.term) if o else None
+            for o in skater_next.by_team(own, side, p, rfa, minimum / new_cap, own.newest)
+        )
         lk = Likely(
             cap_pct=shares[term],
             aav=aav,
@@ -738,6 +745,8 @@ def _second_version(
             aav_by_term={t: s * new_cap for t, s in shares.items()},
             low=min(max(aav * walk.low, limits[0]), aav),
             high=max(min(aav * walk.high, limits[1]), aav),
+            stay=stay,
+            new=new,
         )
         d = n.deserved
         if p.defence in worth:

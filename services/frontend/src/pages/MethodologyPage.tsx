@@ -110,6 +110,15 @@ export function MethodologyPage() {
         is likely to over- or underpay; for an RFA a positive difference is the RFA discount.
       </p>
       <p>
+        <em>Same team</em> and <em>new team</em> split the likely deal in two. For a UFA the difference comes from comparing
+        signed deals of similar players of the same length: those who stayed took a few percent less a year and signed for
+        longer. A new team can offer six years at most. The difference is an average, and knowing the team does not make the
+        likely number itself more accurate, so one player's discount can be much bigger or nothing at all. An RFA almost
+        always signs with his own team, so for him that is the likely deal. The <em>offer sheet</em> number is a rough guess:
+        it has to beat what his own team is willing to match, so it is set 30% above the likely deal, from the very few signed
+        in recent years. It is shown only for players likely to get at least 4% of the cap.
+      </p>
+      <p>
         The likely number is tested the way it is used: every deal signed since the summer of 2024 is predicted only from
         deals signed in earlier months. If that does not beat the average of the ten most similar deals, both numbers
         fall back to the older, simpler version, and the likely number is hidden if even the similar deals lose to a plain market price. The rough range on the player page is where half of the tested deals landed. The typical miss is about a million dollars a year, and stars are the hardest, because few deals of

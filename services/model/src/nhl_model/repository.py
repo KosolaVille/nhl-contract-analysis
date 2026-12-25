@@ -21,7 +21,7 @@ from nhl_model.features import (
 from nhl_model.gar import COMPONENTS, GarRow, SituationRow, SkaterSeason
 from nhl_model.goalie_list import GoalieList
 from nhl_model.goalies import DANGERS, GoalieSeason, GoalieTest
-from nhl_model.next_contract import SHOWN, LooTest, NextContract
+from nhl_model.next_contract import SHOWN, LooTest, NextContract, Offer
 from nhl_model.rapm import EventIn, GameIn, ShiftIn, ShotIn
 from nhl_model.skater_next import Line, SkaterFacts, WalkForward
 from nhl_model.valuation import Z90, Market, Projection, ToDate, Valuation, WholeContract
@@ -311,11 +311,19 @@ def load_birth_dates(conn: psycopg.Connection) -> dict:
 
 
 def load_contracts(conn: psycopg.Connection) -> list[dict]:
-    """Approved, non-voided contracts."""
+    """Approved, non-voided contracts. stayed: signed with the team he was already on, as the
+    approved proposal says; None if it does not."""
     return conn.execute(
-        """SELECT contract_id, player_id, signing_date, start_season, length_years,
-                  cap_hit, signing_status, expiry_status, years
-             FROM contracts.contract WHERE status <> 'voided'"""
+        """SELECT c.contract_id, c.player_id, c.signing_date, c.start_season, c.length_years,
+                  c.cap_hit, c.signing_status, c.expiry_status, c.years, r.stayed
+             FROM contracts.contract c
+             LEFT JOIN LATERAL (
+                 SELECT (proposed ->> 're_signed_with_own_team')::boolean AS stayed
+                   FROM contracts.review_item
+                  WHERE contract_id = c.contract_id AND status = 'approved'
+                  ORDER BY review_item_id DESC LIMIT 1
+             ) r ON true
+            WHERE c.status <> 'voided'"""
     ).fetchall()
 
 
@@ -798,6 +806,10 @@ def load_skater_facts(conn: psycopg.Connection) -> SkaterFacts:
     )
 
 
+def _offer(o: Offer | None) -> tuple[int | None, int | None]:
+    return (round(o.aav), o.term) if o else (None, None)
+
+
 def save_next_contracts(
     conn: psycopg.Connection,
     season_id: int,
@@ -829,9 +841,10 @@ def save_next_contracts(
                     deserved_aav, deserved_term, deserved_by_term, deserved_years,
                     likely_aav, likely_term, likely_cap_pct, comparables, n_comparables,
                     extension, goalie_basis, likely_by_term, likely_low, likely_high,
-                    deserved_star)
+                    deserved_star, likely_stay_aav, likely_stay_term, likely_new_aav,
+                    likely_new_term)
                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s,
-                       %s, %s, %s, %s)""",
+                       %s, %s, %s, %s, %s, %s, %s, %s)""",
             [
                 (
                     n.player_id,
@@ -917,6 +930,8 @@ def save_next_contracts(
                     round(n.likely.low) if n.likely and n.likely.low is not None else None,
                     round(n.likely.high) if n.likely and n.likely.high is not None else None,
                     round(n.deserved.star),
+                    *_offer(n.likely and n.likely.stay),
+                    *_offer(n.likely and n.likely.new),
                 )
                 for n in rows
             ],
@@ -1052,11 +1067,13 @@ def save_forecast(
                    (run_id, player_id, contract_id, position_group, fa_status, deserved_aav,
                     deserved_term, deserved_by_term, deserved_years, likely_aav, likely_term,
                     likely_cap_pct, goalie_basis, extended, likely_by_term, likely_low,
-                    likely_high, deserved_star)
+                    likely_high, deserved_star, likely_stay_aav, likely_stay_term,
+                    likely_new_aav, likely_new_term)
                SELECT %s, player_id, contract_id, position_group, fa_status, deserved_aav,
                       deserved_term, deserved_by_term, deserved_years, likely_aav, likely_term,
                       likely_cap_pct, goalie_basis, extension IS NOT NULL, likely_by_term,
-                      likely_low, likely_high, deserved_star
+                      likely_low, likely_high, deserved_star, likely_stay_aav,
+                      likely_stay_term, likely_new_aav, likely_new_term
                  FROM model.next_contract WHERE season_id = %s""",
             (run_id, season_id),
         ).rowcount

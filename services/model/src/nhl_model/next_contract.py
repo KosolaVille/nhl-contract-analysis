@@ -202,6 +202,12 @@ def weighted_median(values: list[float], weights: list[float]) -> float:
 
 
 @dataclass(frozen=True)
+class Offer:
+    aav: float  # skater_next.by_team gives a share of the cap, Likely holds dollars
+    term: int
+
+
+@dataclass(frozen=True)
 class Likely:
     cap_pct: float
     aav: float
@@ -212,6 +218,8 @@ class Likely:
     aav_by_term: dict[int, float] | None = None
     low: float | None = None
     high: float | None = None
+    stay: Offer | None = None  # with the team he is on
+    new: Offer | None = None  # with another team; an offer sheet for an RFA
 
 
 def likely_term(neighbours: list[Neighbour]) -> int:

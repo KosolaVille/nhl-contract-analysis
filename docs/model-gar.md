@@ -145,6 +145,14 @@ first version is used. Goalies are not affected.
 
 - Likely: ridge regression for the length, then for log(cap hit / cap of the first season)
   given the length. `likely_low`/`likely_high` are the middle half of actual/predicted.
+- Same team / new team (`likely_stay_*`, `likely_new_*`): Likely's regressions plus a 0/1 for
+  "signed with his own team" (`re_signed_with_own_team` of the approved proposal), UFA deals
+  only. Its two effects, price at the same length and years, move Likely to both sides. Likely
+  itself does not use it: knowing the team did not lower the walk-forward error (1.05 against
+  1.04 M$, 2026-12-25). Lengths end at 7 and 6 years. Under 30 deals on a side: no estimate.
+- RFA with a new team = offer sheet: Likely at up to 6 years times `OFFER_FACTOR`, a judgement
+  on two offer sheets. Look at it again when new ones are signed.
+- Likely's length: at most two years from 37.5 and one from 39.5 (`OLD_AGE_TERM`).
 - Deserved: GAR forecast directly for each season ahead, priced with ice time (even strength
   above a fringe role, and short-handed) by position. Ice time does not improve the GAR
   forecast; it is in the price because GAR misses most of a defenceman's defending.

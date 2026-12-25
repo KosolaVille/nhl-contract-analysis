@@ -105,6 +105,69 @@ def test_a_longer_deal_costs_more_and_a_better_player_too():
     assert fit.share(p, False, 4, 0.008, date(2030, 7, 1)) == fit.share(p, False, 4, 0.008, on)
 
 
+def team_deals(discount=0.9, longer=1):
+    """UFA deals in pairs of like players: one stays for less a year and for longer."""
+    s, level, rnd = league()
+    out = []
+    for i, d in enumerate(signed_deals(s, level, rnd)):
+        stays = i % 8 < 4 or d.rfa
+        term = min(d.term, 6) + (longer if stays else 0)
+        out.append(
+            replace(d, stayed=stays, term=term, share=d.share * (discount if stays else 1.0))
+        )
+    return s, level, out
+
+
+def test_staying_is_cheaper_and_longer():
+    s, level, deals = team_deals()
+    team, fit = sn.fit_team(deals), sn.fit_likely(deals)
+    assert team.n == sum(not d.rfa for d in deals)
+    assert -0.2 < team.price < 0 and team.years > 0
+    best = max(level, key=level.get)
+    p, on = sn.profile(s, best, 20272028), fit.newest
+    stay, new = sn.by_team(fit, team, p, False, 0.008, on)
+    assert 1 <= new.term <= 6 and new.term <= stay.term <= MAX_TERM
+    # At the same length Likely lies between the two.
+    (cheap, _), (dear, _) = team.move(True), team.move(False)
+    assert cheap < 1 < dear and dear / cheap == pytest.approx(2.718281828**-team.price)
+    assert stay.aav == pytest.approx(fit.share(p, False, stay.term, 0.008, on) * cheap)
+
+
+def test_old_players_sign_short_deals():
+    s, level, deals = team_deals()
+    fit, team = sn.fit_likely(deals), sn.fit_team(deals)
+    p = sn.profile(s, max(level, key=level.get), 20272028)
+    for age, longest in ((38.0, 2), (41.0, 1)):
+        old = replace(p, age=age)
+        assert fit.years(old, False, MAX_TERM, 20.0) == longest
+        assert all(o.term <= longest for o in sn.by_team(fit, team, old, False, 0.008, fit.newest))
+    assert fit.years(p, False, MAX_TERM, 20.0) == MAX_TERM
+
+
+def test_no_team_estimate_without_deals_on_both_sides():
+    s, _, deals = team_deals()
+    assert sn.fit_team([replace(d, stayed=True) for d in deals]) is None
+    assert sn.fit_team([replace(d, stayed=None) for d in deals]) is None
+    p = sn.profile(s, 1, 20272028)
+    fit = sn.fit_likely(deals)
+    assert sn.by_team(fit, None, p, False, 0.008, fit.newest) == (None, None)
+
+
+def test_an_rfa_leaves_only_on_an_offer_sheet():
+    s, level, deals = team_deals()
+    fit = sn.fit_likely(deals)
+    best, worst = max(level, key=level.get), min(level, key=level.get)
+    good, small = (sn.profile(s, x, 20272028) for x in (best, worst))
+    stay, sheet = sn.by_team(fit, None, good, True, 0.008, fit.newest)
+    t = fit.years(good, True, MAX_TERM)
+    assert (stay.aav, stay.term) == (fit.share(good, True, t, 0.008, fit.newest), t)
+    assert sheet.term == min(t, 6) and sheet.aav <= 0.2
+    normal = fit.share(good, True, sheet.term, 0.008, fit.newest)
+    assert sheet.aav == pytest.approx(min(normal * sn.OFFER_FACTOR, 0.2))
+    stay, sheet = sn.by_team(fit, None, small, True, 0.008, fit.newest)
+    assert stay.aav < sn.OFFER_FROM and sheet is None
+
+
 def test_walk_forward_uses_only_earlier_deals():
     s, level, rnd = league()
     deals = signed_deals(s, level, rnd)
@@ -240,6 +303,7 @@ def _setup(stars=0):
             "cap_hit": d.share * 100e6 + (6e6 if d.player_id <= stars else 0),
             "signing_status": "RFA" if d.rfa and d.player_id > stars else "UFA",
             "expiry_status": "UFA",
+            "stayed": d.player_id % 5 < 3,
         }
         for d in deals
     ]
@@ -283,6 +347,9 @@ def test_pipeline_uses_the_second_version_when_it_wins():
     assert n.likely.aav == pytest.approx(n.likely.aav_by_term[n.likely.term])
     assert n.likely.low <= n.likely.aav <= n.likely.high
     assert n.likely.neighbours == old.next_contracts[0].likely.neighbours
+    ufa = next(x for x in new.next_contracts if x.status == "UFA")
+    assert ufa.likely.stay.aav >= 0.9e6 and 1 <= ufa.likely.new.term <= 6
+    assert all(x.likely.stay is None and x.likely.new is None for x in old.next_contracts)
 
 
 def test_a_signed_extension_does_not_price_itself():
@@ -300,6 +367,7 @@ def test_a_signed_extension_does_not_price_itself():
             "cap_hit": cap_hit,
             "signing_status": "UFA",
             "expiry_status": "UFA",
+            "stayed": True,
         }
         args, kw, facts = base
         r = run(args[0], [*args[1], deal], *args[2:], facts=facts, **kw)
@@ -310,6 +378,7 @@ def test_a_signed_extension_does_not_price_itself():
     assert small.extension.cap_hit != large.extension.cap_hit
     assert small.deserved.aav == pytest.approx(large.deserved.aav)
     assert small.likely.aav_by_term == pytest.approx(large.likely.aav_by_term)
+    assert (small.likely.stay, small.likely.new) == (large.likely.stay, large.likely.new)
 
 
 def test_star_premium_in_the_pipeline(monkeypatch):

@@ -459,6 +459,12 @@ class NextContractRow(BaseModel):
     # Half of such deals end up between these (2026-12-25); None for goalies.
     likely_low: Decimal | None = None
     likely_high: Decimal | None = None
+    # The likely deal if he stays with his team and if he leaves: a new team's offer to a UFA,
+    # an offer sheet to an RFA (None when he is not worth one). None for goalies.
+    likely_stay_aav: Decimal | None = None
+    likely_stay_term: int | None = None
+    likely_new_aav: Decimal | None = None
+    likely_new_term: int | None = None
     extended: bool = False
     nhl_games: int | None = None  # goalies: games the numbers stand on
 

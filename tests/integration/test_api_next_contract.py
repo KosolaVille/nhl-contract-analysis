@@ -9,6 +9,7 @@ import psycopg
 import pytest
 from fastapi.testclient import TestClient
 from nhl_model.gar import COMPONENTS, GarRow
+from nhl_model.next_contract import Offer
 from nhl_model.pipeline import run
 from nhl_model.repository import (
     load_birth_dates,
@@ -88,7 +89,14 @@ def setup(make_database, reader_url_for):
             replace(
                 n,
                 deserved=replace(n.deserved, star=3e6),
-                likely=replace(n.likely, aav_by_term={1: 1.0e6, 2: 1.5e6}, low=1.2e6, high=1.8e6),
+                likely=replace(
+                    n.likely,
+                    aav_by_term={1: 1.0e6, 2: 1.5e6},
+                    low=1.2e6,
+                    high=1.8e6,
+                    stay=Offer(1.4e6, 3),
+                    new=Offer(1.6e6, 2),
+                ),
             )
             if n.player_id == 4
             else n
@@ -160,12 +168,43 @@ def test_likely_by_length_and_its_range(setup):
     assert [(t["term"], float(t["aav"])) for t in card["likely_by_term"]] == [(1, 1e6), (2, 1.5e6)]
     assert float(card["deserved_star"]) == 3e6
     assert (float(card["likely_low"]), float(card["likely_high"])) == (1.2e6, 1.8e6)
+    assert (float(card["likely_stay_aav"]), card["likely_stay_term"]) == (1.4e6, 3)
+    assert (float(card["likely_new_aav"]), card["likely_new_term"]) == (1.6e6, 2)
+    rows = client.get("/api/v1/next-contracts", params={"limit": 100}).json()
+    assert {r["player_id"] for r in rows if r["likely_stay_aav"] is not None} == {4}
     first = client.get("/api/v1/players/10/next-contract").json()
     assert float(first["deserved_star"]) == 0
     assert first["likely_by_term"] == [] and first["likely_low"] is None
     _set_passed(url, False)
     card = client.get("/api/v1/players/4/next-contract").json()
     assert card["likely_by_term"] == [] and card["likely_low"] is None
+    assert card["likely_stay_aav"] is None and card["likely_new_term"] is None
     with psycopg.connect(url) as conn:
         got = conn.execute("SELECT walk_forward FROM model.next_contract_test").fetchone()[0]
     assert got["passed"] and got["n"] == 422 and got["mae"] == 1_000_000
+
+
+def test_contracts_say_whether_he_stayed(setup):
+    """From the approved proposal; a pending or rejected one says nothing."""
+    _, url = setup
+    with psycopg.connect(url, row_factory=dict_row) as conn:
+        ids = [r["contract_id"] for r in load_contracts(conn)[:3]]
+        for cid, status, stayed in zip(
+            ids, ("approved", "approved", "rejected"), (True, False, True), strict=True
+        ):
+            conn.execute(
+                """INSERT INTO contracts.review_item
+                       (proposed, status, reviewer, reviewed_at, contract_id)
+                   VALUES (jsonb_build_object('re_signed_with_own_team', %s::boolean), %s,
+                           'ville', now(), %s)""",
+                (stayed, status, cid),
+            )
+        got = {r["contract_id"]: r["stayed"] for r in load_contracts(conn)}
+        assert [got[i] for i in ids] == [True, False, None]
+        assert (
+            len(got)
+            == conn.execute(
+                "SELECT count(*) AS n FROM contracts.contract WHERE status <> 'voided'"
+            ).fetchone()["n"]
+        )
+        conn.rollback()

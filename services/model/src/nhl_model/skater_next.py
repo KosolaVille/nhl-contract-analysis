@@ -12,6 +12,10 @@ Likely: the length first, then the price of a deal of that length.
   which is most of what the first version read as noise. The price of the best players has
   climbed since the cap started to jump in 2025; `year` lets it, up to the newest deal.
 
+Same team or a new one (Ville, 2026-12-25): the same fit plus one 0/1 for "signed with his
+own team", from which a UFA's two prices are moved off Likely. See fit_team. An RFA can only
+move on an offer sheet, which is priced apart: see OFFER_PREMIUM.
+
 Deserved: what his play and his job are worth.
 - GAR: his next seasons are forecast directly, one regression per season ahead, on what
   players like him did next (a season not played counts as zero). Shrinking and aging come
@@ -40,8 +44,10 @@ import numpy as np
 from nhl_model.features import AGE_REFERENCE
 from nhl_model.next_contract import (
     LAST_YEAR_SHARE,
+    MAX_TERM,
     Deserved,
     DeservedYear,
+    Offer,
     longest_term,
 )
 from nhl_model.valuation import MAX_CONTRACT_SHARE
@@ -67,6 +73,18 @@ STAR_YEARS = 3  # his standing is his forecast over this many seasons
 STAR_FADE = (32.0, 34.0)  # full premium up to the first age, none from the second
 MIN_STAR_TERM = 3  # shorter deals say little: McDavid's two years were a favour
 MIN_STAR_DEALS = 8  # fewer above STAR_FROM: no premium
+MIN_TEAM_DEALS = 30  # UFA deals needed on both sides to compare staying with leaving
+MAX_TERM_NEW_TEAM = 6  # CBA from 2026-09-16; MAX_TERM is for his own team
+# An offer sheet has to be more than his team wants to match. The two since 2019 for players
+# above OFFER_FROM paid 0.95 (Aho) and 1.6 (Carlsson) times Likely at the same length. The
+# three for smaller players paid 2 to 4 times it, which says nothing about a typical one.
+# A judgement on two deals, not a fit.
+OFFER_FACTOR = 1.3
+OFFER_FROM = 0.04  # share of the cap; below it no estimate
+# (age, longest deal). Of the 24 deals since 2005 we know of that were signed at 38 or older,
+# one was over two years (Marleau) and one from the age of 40 over one (Whitney). The
+# regression alone gave Doughty (38) three or four.
+OLD_AGE_TERM = ((39.5, 1), (37.5, 2))
 
 
 @dataclass(frozen=True)
@@ -196,6 +214,7 @@ class Signed:
     floor: float  # league minimum as a share of the cap at signing
     cap: float  # of the deal's first season
     profile: Profile
+    stayed: bool | None = None  # signed with the team he was on; None: not known
 
 
 # ---------------------------------------------------------------- regression
@@ -261,9 +280,10 @@ class LikelyFit:
     smear: float  # mean of exp(residual): the average, not the median, of the log fit
     newest: date  # the market is not projected past the newest deal
 
-    def years(self, p: Profile, rfa: bool, max_term: int = OLD_CBA_TERM) -> int:
-        t = float(self.length(np.array([_length_row(p, rfa)]))[0])
-        return min(max(round(t), 1), max_term)
+    def years(self, p: Profile, rfa: bool, max_term: int = OLD_CBA_TERM, shift: float = 0.0) -> int:
+        t = float(self.length(np.array([_length_row(p, rfa)]))[0]) + shift
+        oldest = next((n for age, n in OLD_AGE_TERM if p.age >= age), max_term)
+        return min(max(round(t), 1), max_term, oldest)
 
     def share(self, p: Profile, rfa: bool, term: int, floor: float, on: date) -> float:
         row = _price_row(p, rfa, term, min(on, self.newest))
@@ -280,6 +300,72 @@ def fit_likely(deals: list[Signed]) -> LikelyFit:
     return LikelyFit(
         length, price, float(np.exp(y - price(px)).mean()), max(d.signed for d in deals)
     )
+
+
+@dataclass(frozen=True)
+class TeamFit:
+    """UFA deals signed with the player's own team against those signed with a new one."""
+
+    price: float  # log of the price of staying / leaving, same player and length
+    years: float  # how much longer the deal of one who stays is
+    stay_share: float  # of UFA deals; Likely is the average over both kinds
+    n: int
+
+    def move(self, stays: bool) -> tuple[float, float]:
+        """(factor on Likely's price at the same length, shift in years)."""
+        off = (1.0 if stays else 0.0) - self.stay_share
+        return float(np.exp(self.price * off)), self.years * off
+
+
+def fit_team(deals: list[Signed]) -> TeamFit | None:
+    """Likely's own regressions with one more column. RFA deals are kept for the other
+    columns, but all of them are with the own team, so they say nothing about this one."""
+    known = [d for d in deals if d.rfa or d.stayed is not None]
+    ufa = [d for d in known if not d.rfa]
+    stay = sum(bool(d.stayed) for d in ufa)
+    if min(stay, len(ufa) - stay) < MIN_TEAM_DEALS:
+        return None
+    share = stay / len(ufa)
+    side = [share if d.rfa else float(bool(d.stayed)) for d in known]
+    lx = [[*_length_row(d.profile, d.rfa), o] for d, o in zip(known, side, strict=True)]
+    px = [
+        [*_price_row(d.profile, d.rfa, d.term, d.signed), o]
+        for d, o in zip(known, side, strict=True)
+    ]
+    years = np.array([min(d.term, OLD_CBA_TERM) for d in known], float)
+    length = ridge(np.array(lx), years, RIDGE)
+    price = ridge(np.array(px), np.log([d.share for d in known]), RIDGE)
+    return TeamFit(
+        price=float(price.coef[-1] / price.sd[-1]),
+        years=float(length.coef[-1] / length.sd[-1]),
+        stay_share=share,
+        n=len(ufa),
+    )
+
+
+def by_team(
+    fit: LikelyFit, team: TeamFit | None, p: Profile, rfa: bool, floor: float, on: date
+) -> tuple[Offer | None, Offer | None]:
+    """(with his own team, with a new team), as shares of the cap; None: no estimate."""
+    if rfa:
+        t = fit.years(p, rfa, MAX_TERM)
+        stay = Offer(fit.share(p, rfa, t, floor, on), t)
+        if stay.aav < OFFER_FROM:
+            return stay, None
+        t = min(t, MAX_TERM_NEW_TEAM)
+        got = fit.share(p, rfa, t, floor, on) * OFFER_FACTOR
+        return stay, Offer(min(got, MAX_CONTRACT_SHARE), t)
+    if team is None:
+        return None, None
+
+    def offer(stays: bool, longest: int) -> Offer:
+        factor, shift = team.move(stays)
+        t = fit.years(p, rfa, longest, shift)
+        return Offer(
+            min(max(fit.share(p, rfa, t, floor, on) * factor, floor), MAX_CONTRACT_SHARE), t
+        )
+
+    return offer(True, MAX_TERM), offer(False, MAX_TERM_NEW_TEAM)
 
 
 @dataclass(frozen=True)

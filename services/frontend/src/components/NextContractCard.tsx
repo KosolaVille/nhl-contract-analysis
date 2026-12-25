@@ -98,6 +98,18 @@ export function NextContractCard({ n }: { n: PlayerNextContract }) {
         </div>
       </div>
 
+      {n.likely_stay_aav !== null && (
+        <p className="next-gap">
+          If he stays with his team: <strong>{money(n.likely_stay_aav)}</strong> × {years(n.likely_stay_term)}.{" "}
+          {n.likely_new_aav !== null && (
+            <>
+              {n.fa_status === "RFA" ? "On an offer sheet from another team, roughly" : "With a new team"}:{" "}
+              <strong>{money(n.likely_new_aav)}</strong> × {years(n.likely_new_term)}.
+            </>
+          )}
+        </p>
+      )}
+
       {gap !== null && (
         <p className={`next-gap ${gap >= 0 ? "pos" : "neg"}`}>
           {gapText(gap, n.fa_status)}

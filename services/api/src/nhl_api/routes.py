@@ -576,7 +576,9 @@ NEXT_COLS = """
     n.player_id, p.first_name, p.last_name, p.position, n.position_group,
     trim(p.current_team_abbrev) AS team_abbrev, p.headshot_url, n.fa_status, n.age,
     c.cap_hit AS current_cap_hit, n.deserved_aav, n.deserved_term, n.likely_aav,
-    n.likely_term, n.likely_cap_pct, n.likely_low, n.likely_high, n.extension IS NOT NULL AS extended,
+    n.likely_term, n.likely_cap_pct, n.likely_low, n.likely_high,
+    n.likely_stay_aav, n.likely_stay_term, n.likely_new_aav, n.likely_new_term,
+    n.extension IS NOT NULL AS extended,
     (n.goalie_basis ->> 'games')::int AS nhl_games
 """
 
@@ -608,8 +610,7 @@ def _next_season_id(conn: psycopg.Connection, season_id: int | None) -> int | No
 def _likely(row: dict, show: bool) -> dict:
     """Likely is public only once it beats the market fit (Q7); else experimental."""
     if not show:
-        hidden = ("likely_aav", "likely_term", "likely_cap_pct", "likely_low", "likely_high")
-        row = {**row, **dict.fromkeys(hidden)}
+        row = {**row, **dict.fromkeys(k for k in row if k.startswith("likely_"))}
     gap = None
     if row["likely_aav"] is not None:
         gap = row["deserved_aav"] - row["likely_aav"]
