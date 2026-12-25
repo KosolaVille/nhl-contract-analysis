@@ -7,7 +7,7 @@ export const ROSTER_MAX = 23; // the most players an NHL team can carry before t
 export interface Price {
   aav: number;
   term: number;
-  basis: "likely" | "deserved"; // deserved only when the model has no likely deal for him
+  basis: "likely" | "deserved" | "custom"; // deserved only when the model has no likely deal, custom = set by the visitor
 }
 
 /** What a player costs: the likely deal with his own team or with a new one. Goalies have one
@@ -23,6 +23,7 @@ export function priceFor(r: NextContractRow, own: boolean): Price {
 export interface Option extends Price {
   row: NextContractRow;
   own: boolean;
+  model?: Deal; // the model's deal, when basis is custom
 }
 
 /** Can the next season be simulated: its cap is known and the model's free agents are those of
@@ -54,14 +55,60 @@ export function buildOptions(rows: NextContractRow[], outlook: CapOutlook): { ow
   return { own: all.filter((o) => o.own), market: all.filter((o) => !o.own && o.row.fa_status === "UFA") };
 }
 
-/** "8480800,8475883" from the address bar; anything that is not a player id is dropped. */
-export function parseIds(param: string | null): number[] {
-  const ids = (param ?? "").split(",").map(Number).filter((n) => Number.isInteger(n) && n > 0);
-  return [...new Set(ids)];
+export interface Deal {
+  aav: number;
+  term: number;
 }
 
-export function toggleId(ids: number[], id: number): number[] {
-  return ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id];
+/** What a visitor may type: from the league minimum (2027-28) to 20% of the cap, the most one
+ * player can get; seven years with his own team, six with a new one. */
+export function dealLimits(cap: number, own: boolean) {
+  return { min: 900_000, max: Math.floor((cap * 0.2) / 1000) * 1000, maxTerm: own ? 7 : 6 };
+}
+export type DealLimits = ReturnType<typeof dealLimits>;
+
+const inLimits = (d: Deal, l: DealLimits) => d.aav >= l.min && d.aav <= l.max && d.term >= 1 && d.term <= l.maxTerm;
+
+/** "19.5" or "19,5", in millions, as dollars to the nearest thousand; null when it is not an
+ * amount a contract can have. */
+export function parseMillions(text: string, limits: DealLimits): number | null {
+  const t = text.trim().replace(",", ".");
+  if (!/^(\d+(\.\d*)?|\.\d+)$/.test(t)) return null;
+  const aav = Math.round(Number(t) * 1000) * 1000;
+  return aav >= limits.min && aav <= limits.max ? aav : null;
+}
+
+export interface Pick {
+  id: number;
+  deal: Deal | null; // the visitor's own deal; null = the model's
+}
+
+/** The address bar's "8480800,8475883_19500x6": player ids, each with the visitor's own deal
+ * (thousands of dollars x years) if he set one. Anything else is dropped. */
+export function parsePicks(param: string | null): Pick[] {
+  const picks = new Map<number, Pick>();
+  for (const part of (param ?? "").split(",")) {
+    const m = /^(\d+)(?:_(\d+)x(\d))?$/.exec(part);
+    const id = Number(m?.[1]);
+    if (!m || !id || picks.has(id)) continue;
+    picks.set(id, { id, deal: m[2] ? { aav: Number(m[2]) * 1000, term: Number(m[3]) } : null });
+  }
+  return [...picks.values()];
+}
+
+export function formatPicks(picks: Pick[]): string {
+  return picks.map((p) => (p.deal ? `${p.id}_${Math.round(p.deal.aav / 1000)}x${p.deal.term}` : String(p.id))).join(",");
+}
+
+/** Signs the player, or changes the deal of one already signed, in his place on the list. */
+export function setPick(picks: Pick[], pick: Pick): Pick[] {
+  return picks.some((p) => p.id === pick.id) ? picks.map((p) => (p.id === pick.id ? pick : p)) : [...picks, pick];
+}
+
+/** The option at the visitor's own price. A deal outside the limits (an edited address) is ignored. */
+export function withDeal(o: Option, deal: Deal | null | undefined, cap: number): Option {
+  if (!deal || !inLimits(deal, dealLimits(cap, o.own))) return o;
+  return { ...o, ...deal, basis: "custom", model: { aav: o.aav, term: o.term } };
 }
 
 export interface Plan {

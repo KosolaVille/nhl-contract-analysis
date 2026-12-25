@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { CapOutlook, NextContractRow } from "./api";
-import { buildOptions, canSimulate, countUnpriced, matchesName, parseIds, plan, priceFor, toggleId } from "./capSimulator";
+import {
+  buildOptions, canSimulate, countUnpriced, dealLimits, formatPicks, matchesName, parseMillions, parsePicks, plan,
+  priceFor, setPick, withDeal,
+} from "./capSimulator";
 
 const fa = (id: number, over: Partial<NextContractRow> = {}): NextContractRow => ({
   player_id: id, first_name: "A", last_name: `P${id}`, position: "C", position_group: "F", team_abbrev: "MIN",
@@ -64,14 +67,43 @@ describe("canSimulate", () => {
   });
 });
 
-describe("ids in the address", () => {
-  it("reads ids once each and drops junk", () => {
-    expect(parseIds("12,x,12,-3,,7")).toEqual([12, 7]);
-    expect(parseIds(null)).toEqual([]);
+describe("picks in the address", () => {
+  it("reads ids and own deals once each and drops junk", () => {
+    expect(parsePicks("12,x,12_5000x2,-3,,7_19500x6,8_5x,0")).toEqual([
+      { id: 12, deal: null }, { id: 7, deal: { aav: 19_500_000, term: 6 } },
+    ]);
+    expect(parsePicks(null)).toEqual([]);
   });
-  it("adds and removes", () => {
-    expect(toggleId([1, 2], 1)).toEqual([2]);
-    expect(toggleId([1], 2)).toEqual([1, 2]);
+  it("writes what it reads", () => {
+    expect(formatPicks(parsePicks("12,7_19500x6"))).toBe("12,7_19500x6");
+  });
+  it("signs a new player and changes the deal of a signed one in place", () => {
+    const picks = parsePicks("1,2");
+    expect(formatPicks(setPick(picks, { id: 1, deal: { aav: 2e6, term: 3 } }))).toBe("1_2000x3,2");
+    expect(formatPicks(setPick(picks, { id: 3, deal: null }))).toBe("1,2,3");
+  });
+});
+
+describe("own deals", () => {
+  const cap = 113.5e6;
+  it("reads millions with a point or a comma, inside the limits only", () => {
+    const l = dealLimits(cap, true);
+    expect(l).toEqual({ min: 900_000, max: 22_700_000, maxTerm: 7 });
+    expect(parseMillions("19.5", l)).toBe(19_500_000);
+    expect(parseMillions(" 19,5 ", l)).toBe(19_500_000);
+    expect(parseMillions("0.9", l)).toBe(900_000);
+    expect(parseMillions("22.7", l)).toBe(22_700_000);
+    for (const bad of ["", "0.5", "22.8", "19500000", "abc", "1e1", "-3", "."]) expect(parseMillions(bad, l)).toBeNull();
+  });
+  it("replaces the model's deal but remembers it", () => {
+    const { own, market } = buildOptions([fa(1), fa(2, { team_abbrev: "BOS" })], outlook());
+    const mine = withDeal(own[0], { aav: 5e6, term: 7 }, cap);
+    expect(mine).toMatchObject({ aav: 5e6, term: 7, basis: "custom", model: { aav: 7.5e6, term: 7 } });
+    expect(plan(outlook(), [mine])!.own).toBe(5e6);
+    // Seven years is only for a player's own team, and nobody gets more than the maximum.
+    expect(withDeal(market[0], { aav: 5e6, term: 7 }, cap)).toBe(market[0]);
+    expect(withDeal(own[0], { aav: 99e6, term: 1 }, cap)).toBe(own[0]);
+    expect(withDeal(own[0], null, cap)).toBe(own[0]);
   });
 });
 
