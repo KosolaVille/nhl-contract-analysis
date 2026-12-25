@@ -149,6 +149,10 @@ Every `nhl-model value` run therefore also adds a copy of them, never replaced:
 
 - `model.forecast_run`: when, which model version (`git_sha`), the options, the share of the
   season played, the cap and the market fit by position.
+  `params.model_version` (from 2026-12-26) is a fingerprint of the files in `services/model/src`,
+  data files such as `reported_talks.json` and print-only code included. Two runs with the same
+  one, the same options and the same `gar_params` used the same model, so their values differ
+  because of the data; `git_sha` also changes when only the site did.
 - `model.forecast_value`: GAR, value, their 90 % ranges, surplus and category per contract and
   view. `view = 'projection'` is the forecast of the season's final GAR (with later years in
   `future_gar`; goalies have none, their later years are `gar_full`, else `gar`); `season`, `contract` and `to_date` are the site's three views.
@@ -158,6 +162,19 @@ Every `nhl-model value` run therefore also adds a copy of them, never replaced:
 A candidate run (`--with ...`) is kept too; filter on `forecast_run.params`. A day can have
 several runs; use the last one of each day. Leave out runs with `season_progress = 1`: a
 finished season is not a forecast.
+
+## Risers and fallers of the week (Ville 2026-12-25)
+
+`/api/v1/movers` and the site's `/movers` page add up the changes in the whole-contract value
+between consecutive runs of the last seven days (`services/api/src/nhl_api/movers.py`). A step
+counts only when both runs have the same `model_version`, options, `gar_params` and cap and no
+price moved more than 2 %; the drift below that is taken out of the change. A step where nearly
+everyone who moved went the same way is left out too (a later season's cap, corrected old
+statistics, `gar` rebuilt after `value` with new code), and so is a contract whose length was
+corrected. The page says how many steps were left out. The reasons are the changes in the
+projection's components; ice time is the replacement credit plus, for defencemen, the minutes
+(the part of the value that GAR does not explain). Not recognised: a correction to a few players'
+old statistics, which would show as their move.
 
 # Next contract, second version (Ville 2026-12-25)
 

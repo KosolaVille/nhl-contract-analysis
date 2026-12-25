@@ -9,6 +9,7 @@ import { GamePage } from "./pages/GamePage";
 import { GamesPage } from "./pages/GamesPage";
 import { Home } from "./pages/Home";
 import { MethodologyPage } from "./pages/MethodologyPage";
+import { MoversPage } from "./pages/MoversPage";
 import { NotFound } from "./pages/NotFound";
 import { PrivacyPage } from "./pages/PrivacyPage";
 import { AboutPage } from "./pages/AboutPage";
@@ -36,6 +37,7 @@ import "./accuracy.css";
 import "./games.css";
 import "./lineup.css";
 import "./capvalue.css";
+import "./movers.css";
 import "./qa.css";
 import "./unify.css";
 
@@ -57,6 +59,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="standings" element={<StandingsPage />} />
           <Route path="compare" element={<ComparePage />} />
           <Route path="cards" element={<CardsPage />} />
+          <Route path="movers" element={<MoversPage />} />
           <Route path="methodology" element={<MethodologyPage />} />
           <Route path="accuracy" element={<AccuracyPage />} />
           <Route path="privacy" element={<PrivacyPage />} />

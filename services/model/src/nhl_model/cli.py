@@ -90,6 +90,7 @@ from nhl_model.repository import (
 )
 from nhl_model.role import jobs_of
 from nhl_model.valuation import Market
+from nhl_model.version import model_version
 
 # Defencemen Ville watches when the D price is compared (2026-12-10).
 WATCH_D = (
@@ -939,7 +940,11 @@ def main(argv: list[str] | None = None) -> int:
             run_id, n_kept, n_next = save_forecast(
                 conn,
                 args.season,
-                params | {"interval_category": args.interval_category},
+                params
+                | {
+                    "interval_category": args.interval_category,
+                    "model_version": model_version(),
+                },
                 _git_sha(),
                 progress,
                 cap,

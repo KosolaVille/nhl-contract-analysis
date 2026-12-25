@@ -454,8 +454,9 @@ class TeamGrade(BaseModel):
     name: str
     grade: str  # A-F
     rank: int  # 1 = most surplus
-    total_surplus: Decimal
+    total_surplus: Decimal  # the estimated players included
     n_valued: int
+    n_estimated: int  # on the roster without a contract on file: assumed cap hit, rough value
     n_unvalued: int  # approved contracts in force the model could not value
     bargains: int
     good_value: int = 0
@@ -816,6 +817,31 @@ class Accuracy(BaseModel):
     goalies: GoalieDealTest | None = None
     published_since: date | None = None  # the first saved forecast
     published: list[PublishedForecast] = []
+
+
+class Mover(PlayerSummary):
+    """A contract whose value moved because of games played."""
+
+    contract_id: int
+    cap_hit: Decimal
+    value: Decimal  # now, whole-contract view, a season
+    surplus: Decimal
+    category: str
+    change: Decimal  # dollars a season
+    games: int | None = None  # he played in the days counted; None: no boxscores for them
+    team_games: int | None = None  # his team's, on the same days
+    toi_per_game_sec: float | None = None
+    reasons: list[tuple[str, float]] = []  # parts of his game, change in season goals
+
+
+class Movers(BaseModel):
+    season_id: int
+    since: datetime | None = None  # the first run compared; None: nothing to compare yet
+    until: datetime | None = None
+    nights: int = 0  # days of games counted
+    left_out: int = 0  # runs in the week not compared: more than the games had changed
+    risers: list[Mover] = []
+    fallers: list[Mover] = []
 
 
 # ---------------------------------------------------------------- lineups
