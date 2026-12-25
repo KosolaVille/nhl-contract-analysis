@@ -25,4 +25,6 @@ echo "=== morning $(date -u +%FT%TZ), season $SEASON"
 timeout 30m "${COMPOSE[@]}" run --rm -T ingest nhl-ingest run --skip-player-stats
 timeout 30m "${COMPOSE[@]}" run --rm -T ingest nhl-ingest moneypuck-shots --from-season "$SEASON" --to-season "$SEASON"
 timeout 30m "${COMPOSE[@]}" run --rm -T model nhl-model game-forecast --season "$SEASON"
+# Settles the night's paper bets; new ones are decided in odds.sh.
+timeout 10m "${COMPOSE[@]}" run --rm -T model nhl-model paper-bets --season "$SEASON"
 echo "=== morning done $(date -u +%FT%TZ)"

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "a1", "sport_key": "icehockey_nhl", "sport_title": "NHL",
+    "commence_time": "2026-12-27T00:10:00Z",
+    "home_team": "Toronto Maple Leafs", "away_team": "Montréal Canadiens",
+    "bookmakers": [
+      {"key": "pinnacle", "title": "Pinnacle", "last_update": "2026-12-26T09:00:00Z", "markets": [
+        {"key": "h2h", "outcomes": [
+          {"name": "Montréal Canadiens", "price": 2.3}, {"name": "Toronto Maple Leafs", "price": 1.68}]},
+        {"key": "spreads", "outcomes": [
+          {"name": "Montréal Canadiens", "price": 1.6, "point": 1.5},
+          {"name": "Toronto Maple Leafs", "price": 2.45, "point": -1.5}]},
+        {"key": "totals", "outcomes": [
+          {"name": "Over", "price": 1.95, "point": 6.5}, {"name": "Under", "price": 1.93, "point": 6.5}]}]},
+      {"key": "regulation_book", "title": "Three-way", "last_update": "2026-12-26T09:00:00Z", "markets": [
+        {"key": "h2h", "outcomes": [
+          {"name": "Montréal Canadiens", "price": 3.0}, {"name": "Toronto Maple Leafs", "price": 2.1},
+          {"name": "Draw", "price": 4.2}]},
+        {"key": "outrights", "outcomes": []},
+        {"key": "totals", "outcomes": [{"name": "Over", "price": 1.9, "point": 6.5}]}]}
+    ]
+  },
+  {
+    "id": "a2", "sport_key": "icehockey_nhl", "sport_title": "NHL",
+    "commence_time": "2026-12-27T01:00:00Z",
+    "home_team": "Team Finland", "away_team": "Utah Mammoth", "bookmakers": []
+  }
+]

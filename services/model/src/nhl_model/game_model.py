@@ -26,7 +26,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter, deque
-from collections.abc import Container, Iterable, Mapping, Sequence
+from collections.abc import Callable, Container, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import date
 from math import exp, log
@@ -362,11 +362,12 @@ def shot_totals(
 
 def replay(
     games: Iterable[PlayedGame], gar: Mapping[int, Mapping[int, tuple[float, float]]],
-    state: State | None = None,
+    state: State | None = None, before: Callable[[State, PlayedGame], None] | None = None,
 ) -> tuple[State, list[tuple[PlayedGame, dict[str, float], dict[str, float], bool]]]:  # fmt: skip
     """Walk through finished games in order. For each: the features with the lineup that
     played, and those a morning forecast had (last game's skaters, the likely starter), and
-    whether that starter was right. Games without lineups are only used to update."""
+    whether that starter was right. Games without lineups are only used to update.
+    `before` is called with the state just before each of the games returned."""
     state = state or State()
     out = []
     quality: dict[int, float] = {}
@@ -382,5 +383,7 @@ def replay(
             last = tuple(state.team(s.team).last_skaters or tuple(s.skaters) for s in (h, a))
             m = state.features(g.day, *who, last, guess, quality)  # type: ignore[arg-type]
             out.append((g, x, m, guess == (h.starter, a.starter)))
+            if before is not None:
+                before(state, g)
         state.update(g, quality)
     return state, out

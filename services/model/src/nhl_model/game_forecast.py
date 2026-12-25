@@ -18,6 +18,8 @@ from importlib import resources
 import psycopg
 from psycopg.types.json import Jsonb
 
+from nhl_model import paper_bets
+from nhl_model.bet_model import total_features
 from nhl_model.game_model import (
     DEFAULT_TOI,
     GameModel,
@@ -312,18 +314,21 @@ def run(
     """Forecast every game of the next days. Rows of games that have started are not touched."""
     today = today or date.today()
     now = now or season_state(conn, season_id)
+    bets = paper_bets.load_model()
     saved = skipped = 0
     for game in _coming(conn, season_id, today):
         got = forecast(now.model, now.state, game, now.quality, now.rosters)
         if got is None:
             skipped += 1
             continue
+        # For the paper bets on total goals; not on the page.
+        goals = bets.mean_goals(total_features(now.state, game.home, game.away))
         conn.execute(
             """INSERT INTO model.game_forecast (game_id, season_id, home_win, detail)
                VALUES (%s, %s, %s, %s)
                ON CONFLICT (game_id) DO UPDATE SET season_id = EXCLUDED.season_id,
                    home_win = EXCLUDED.home_win, detail = EXCLUDED.detail, built_at = now()""",
-            (game.game_id, season_id, round(got[0], 4), Jsonb(got[1])),
+            (game.game_id, season_id, round(got[0], 4), Jsonb(got[1] | {"goals": round(goals, 3)})),
         )
         saved += 1
     conn.commit()

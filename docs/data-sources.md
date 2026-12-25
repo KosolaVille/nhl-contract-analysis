@@ -157,3 +157,21 @@ not show several players ("and", "&", "vs"). Otherwise the card shows the headsh
 kept with the reason in `commons_rejected`. The card credits the author and licence of a
 Commons photo. Commons throttles after about 100 calls, so the client waits 3 s between
 calls and honours `Retry-After`. A failed lookup is due again on the next run.
+
+## The Odds API
+
+`nhl-ingest odds` reads bookmakers' odds of the coming games into `core.game_odds`, for the
+[paper bets](paper-bets.md) only.
+
+| Source | Endpoint | Table |
+| --- | --- | --- |
+| The Odds API | `/v4/sports/icehockey_nhl/odds?regions=eu&markets=h2h,spreads,totals` | `core.odds_fetch`, `core.game_odds` |
+
+Terms (the-odds-api.com/terms-and-conditions.html, read 2026-12-25): storing the data, showing it
+on a site and training models are allowed; reselling it or passing it on as an API, feed or
+download is not. So the raw odds must not get an endpoint of their own in `services/api`.
+The free plan has 500 credits a month and no past odds. The format in the code follows the
+documentation and has not yet been checked against a live answer.
+
+Left out: Kalshi (its terms forbid storing the data and using it in models), odds collected from
+Flashscore (forbidden), old archives without a licence, and paid services.

@@ -8,12 +8,14 @@ from datetime import timedelta
 from nhl_core.config import Settings, get_settings
 from nhl_core.db import connect
 
-from nhl_ingest import boxscores, games, images, reports, repository
+from nhl_ingest import boxscores, games, images, odds, reports, repository
 from nhl_ingest.backfill import MoneyPuckClient, run_moneypuck_import, run_stats_backfill
 from nhl_ingest.client import NhlApiClient
 from nhl_ingest.pipeline import run_ingest
 
 log = logging.getLogger("nhl.ingest.cli")
+
+ODDS_NOT_NOW = 3  # deploy/odds.sh: nothing new, so no bets to decide
 
 
 def exit_code(status: str, strict: bool = False) -> int:
@@ -116,8 +118,24 @@ def main(argv: list[str] | None = None) -> int:
         help="Mark an action-shot hash as an arena placeholder (repeatable)",
     )
 
+    od = sub.add_parser(
+        "odds",
+        help="Bookmaker odds for the paper bets, when it is time to ask (exit 3 = not now).",
+    )
+    od.add_argument("--force", action="store_true", help="Ask now; costs 3 of 500 monthly credits")
+
     args = parser.parse_args(argv)
     settings = get_settings()
+
+    if args.command == "odds":
+        if not settings.odds_api_key:
+            print("odds: ODDS_API_KEY is not set")
+            return ODDS_NOT_NOW
+        with (
+            odds.OddsClient(settings.odds_api_base_url, settings.odds_api_key) as client,
+            connect(settings.database_url) as conn,
+        ):
+            return 0 if odds.run_odds(conn, client, force=args.force) else ODDS_NOT_NOW
 
     if args.command == "images":
         with images.WebImageSource() as source, connect(settings.database_url) as conn:

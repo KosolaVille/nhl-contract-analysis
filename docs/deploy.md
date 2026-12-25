@@ -23,6 +23,7 @@ visitor ── HTTPS ── Cloudflare (DNS, cache, DDoS, Access for admin.) ─
 | `deploy/backup.sh` | `pg_dump` to `/var/backups/nhl`, keeps 14 |
 | `deploy/nightly.sh` + `deploy/systemd/` | Nightly backup, ingest (NHL, season reports, MoneyPuck) and model run at 04:00 Finnish time |
 | `deploy/morning.sh` | Once a day after 08:00 UTC, when the night's games are over: results, box scores, shots and game forecasts. Started by `auto-deploy.sh`, so it needs no timer of its own |
+| `deploy/odds.sh` | Paper bets: bookmaker odds five times a day, then the bets. Also started by `auto-deploy.sh`; does nothing without `ODDS_API_KEY` in `.env` |
 | `deploy/server-setup.sh` | One-time server setup (Docker, firewall, SSH keys only, auto updates) |
 | `deploy/auto-deploy.sh` + `nhl-autodeploy.timer` | Every 5 min: deploys a new commit on `main` once all its GitHub checks are green; a failed commit is not retried |
 
@@ -92,6 +93,8 @@ an agent with SSH access.
 - Nightly job: `systemctl list-timers nhl-nightly.timer`, log `/var/log/nhl/nightly.log`.
 - Morning job (game forecasts): log `/var/log/nhl/morning.log`. To run it again the same day, delete
   `/opt/nhl/morning-date`.
+- Paper bets ([paper-bets.md](paper-bets.md)): log `/var/log/nhl/odds.log`, with the running result after
+  every call. To stop them, empty `ODDS_API_KEY` in `.env`.
 - Migrations must stay additive: a rollback restores old code, not the old schema.
 - Deploys, the nightly job and the morning job share a lock, so they never run at the same time. A deploy can wait
   a few minutes for the morning job.
