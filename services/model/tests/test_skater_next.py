@@ -4,6 +4,7 @@ from dataclasses import replace
 from datetime import date
 from random import Random
 
+import numpy as np
 import pytest
 from nhl_model import pipeline
 from nhl_model import skater_next as sn
@@ -105,6 +106,60 @@ def test_a_longer_deal_costs_more_and_a_better_player_too():
     assert 1 <= fit.years(p, False, 7) <= 7
     # The market is held at the newest deal.
     assert fit.share(p, False, 4, 0.008, date(2030, 7, 1)) == fit.share(p, False, 4, 0.008, on)
+
+
+def star_priced_deals(spread_low=0.5):
+    """Small deals scatter around the fit, large ones follow it."""
+    s, level, rnd = league(n=300)
+    deals = []
+    for d in signed_deals(s, level, rnd):
+        spread = 0.02 if d.share >= 0.08 else spread_low
+        deals.append(replace(d, share=d.share * float(np.exp(rnd.gauss(0, spread)))))
+    return deals
+
+
+def test_the_stars_have_their_own_step_back_to_dollars():
+    deals = star_priced_deals()
+    fit = sn.fit_likely(deals)
+    assert fit.star_smear < fit.smear
+    common = replace(fit, star_smear=fit.smear)
+    start, full = sn.STAR_PRICE
+    seen = {"below": 0, "above": 0}
+    for d in deals:
+        args = (d.profile, d.rfa, d.term, d.floor, d.signed)
+        before, after = common.share(*args), fit.share(*args)
+        if before <= start:
+            assert after == before
+            seen["below"] += 1
+        elif full <= before < sn.MAX_CONTRACT_SHARE:
+            assert after == pytest.approx(before * fit.star_smear / fit.smear)
+            seen["above"] += 1
+    assert min(seen.values()) >= 10
+
+
+def test_few_star_deals_share_the_common_factor():
+    deals = [d for d in star_priced_deals() if d.share < 0.06]
+    fit = sn.fit_likely(deals)
+    assert fit.star_smear == fit.smear
+
+
+def test_the_star_factor_only_takes_away():
+    fitted, actual = np.full(20, 0.12), np.full(20, 0.15)
+    assert sn._star_smear(fitted, actual, 1.03) == 1.03
+    assert sn._star_smear(fitted, np.full(20, 0.11), 1.03) == pytest.approx(0.11 / 0.12)
+
+
+def test_a_higher_price_stays_higher_with_the_largest_star_cut():
+    deals = star_priced_deals()
+    fit = sn.fit_likely(deals)
+    fit = replace(fit, star_smear=sn._star_smear(np.full(20, 0.12), np.full(20, 0.05), fit.smear))
+    common = replace(fit, star_smear=fit.smear)
+    pairs = sorted(
+        (common.share(*a), fit.share(*a))
+        for a in ((d.profile, d.rfa, d.term, d.floor, d.signed) for d in deals)
+    )
+    after = [b for _, b in pairs]
+    assert after == sorted(after)
 
 
 def team_deals(discount=0.9, longer=1):
