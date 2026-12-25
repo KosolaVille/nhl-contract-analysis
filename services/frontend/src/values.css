@@ -228,6 +228,11 @@
 /* ---------- Cap simulator on the team page ---------- */
 .cap-sim { scroll-margin-top: 5rem; --sim-committed: #3b82f6; --sim-own: #fbbf24; --sim-market: #c084fc; }
 .seg-committed { background: var(--sim-committed); }
+/* Players without a contract on file: hatched, because the amount is assumed. */
+.seg-est { background: repeating-linear-gradient(135deg, rgb(148 163 184 / 0.85) 0 3px, rgb(148 163 184 / 0.3) 3px 6px); }
+.capbar-est { height: 100%; }
+.cap-est { margin: 0 0 0.8rem; }
+.cap-est i { display: inline-block; width: 0.65rem; height: 0.65rem; margin-right: 0.4rem; border-radius: 3px; }
 .seg-own { background: var(--sim-own); }
 .seg-market { background: var(--sim-market); }
 .cap-sim h2:focus { outline: none; }
