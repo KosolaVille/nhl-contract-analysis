@@ -137,3 +137,8 @@ def test_teams_already_strong_there_are_not_suggested():
         "SEL", None, True, dict.fromkeys(teams, 1.0), {}, {t: int(t[1:]) for t in teams}, [], n=32
     )
     assert min(r["rank"] for r in rows) == 9
+
+
+def test_scale_steps_land_on_their_own_label():
+    points = [s["points"] for s in tp.scale()]
+    assert [tp.step(p) for p in points] == list(range(len(tp.LADDER)))

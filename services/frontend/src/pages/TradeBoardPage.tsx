@@ -14,6 +14,7 @@ function stats(p: TradeCandidate): string {
 
 function Candidate({ p, teams }: { p: TradeCandidate; teams?: Team[] }) {
   const name = (abbrev: string) => teams?.find((t) => t.team_abbrev === abbrev);
+  const buyer = p.linked[0] ?? p.fits[0]?.team_abbrev;
   return (
     <li className="card tb-card" id={`p${p.player_id}`}>
       <div className="tb-top">
@@ -100,6 +101,7 @@ function Candidate({ p, teams }: { p: TradeCandidate; teams?: Team[] }) {
           )}
         </details>
       )}
+      <Link className="btn-ghost tb-build" to={`/trade-simulator?a=${p.team}&as=${p.player_id}${buyer ? `&b=${buyer}` : ""}`} aria-label={`Build a trade for ${p.first_name} ${p.last_name}`}>Build a trade</Link>
       <p className="source tb-source">
         {shortDate(p.as_of)} ·{" "}
         {p.sources.map((s, i) => (
@@ -163,6 +165,7 @@ export function TradeBoardPage() {
           <p className="muted">
             Players the press expects could move before the deadline, with our estimates of the chance of a trade,
             the price and the teams that could suit. The reports are rumours.
+            Or build your own trade in the <Link to="/trade-simulator">trade simulator</Link>.
           </p>
         </div>
         {board.data && (

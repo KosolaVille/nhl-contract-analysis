@@ -850,8 +850,9 @@ TEAM_STRENGTH_SQL = """
      GROUP BY team, pos
 """
 
-# Cap room now. A roster player without a contract on file is assumed to cost 0.9M, as on the
-# team page (EST_CAP_HIT in the frontend's capOutlook.ts).
+# A roster player without a contract on file is assumed to cost this much, as on the team page
+# (EST_CAP_HIT in the frontend's capOutlook.ts).
+NO_CONTRACT_CAP_HIT = 900_000
 TEAM_SPACE_SQL = """
     WITH hits AS (
         SELECT trim(p.current_team_abbrev) AS team, c.player_id, c.cap_hit
@@ -867,7 +868,7 @@ TEAM_SPACE_SQL = """
     ), costs AS (
         SELECT team, cap_hit FROM hits
         UNION ALL
-        SELECT team, 900000 FROM roster r
+        SELECT team, %(assumed)s::numeric FROM roster r
          WHERE last_seen_at >= latest - interval '1 day'
            AND NOT EXISTS (SELECT 1 FROM hits h WHERE h.player_id = r.player_id)
     )
@@ -877,6 +878,19 @@ TEAM_SPACE_SQL = """
       FROM costs
      GROUP BY team
 """
+
+
+def _trade_form(conn: psycopg.Connection, seasons: list[int], ids: list[int]) -> dict:
+    """(player, season) -> (games, points, minutes per game)."""
+    return {
+        (r["player_id"], r["season_id"]): (r["games"], r["points"], r["minutes"])
+        for r in conn.execute(TRADE_FORM_SQL, {"seasons": seasons, "ids": ids}).fetchall()
+    }
+
+
+def _team_space(conn: psycopg.Connection, season_id: int) -> dict[str, Decimal | None]:
+    params = {"season_id": season_id, "assumed": NO_CONTRACT_CAP_HIT}
+    return {r["team"]: r["space"] for r in conn.execute(TEAM_SPACE_SQL, params).fetchall()}
 
 
 def _position_group(position: str | None) -> str | None:
@@ -904,21 +918,13 @@ def trade_board_list(conn: Conn):
         ).fetchall()
     }
     last_season = _season_after(season_id, -1)
-    form = {
-        (r["player_id"], r["season_id"]): (r["games"], r["points"], r["minutes"])
-        for r in conn.execute(
-            TRADE_FORM_SQL, {"seasons": [season_id, last_season], "ids": ids}
-        ).fetchall()
-    }
+    form = _trade_form(conn, [season_id, last_season], ids)
     ranks: dict[str, dict[str, int]] = {}
     for r in conn.execute(
         TEAM_STRENGTH_SQL, {"season_id": season_id, "model_season": model_season}
     ).fetchall():
         ranks.setdefault(r["pos"], {})[r["team"]] = r["rank"]
-    spaces = {
-        r["team"]: r["space"]
-        for r in conn.execute(TEAM_SPACE_SQL, {"season_id": season_id}).fetchall()
-    }
+    spaces = _team_space(conn, season_id)
     playoff = trade_board.playoff_share(standings(conn))
     players, settled = [], []
     for entry in board["players"]:
@@ -973,6 +979,76 @@ def trade_board_list(conn: Conn):
         "updated": board["updated"],
         "players": players,
         "settled": settled,
+    }
+
+
+TRADE_ASSETS_SQL = f"""
+    SELECT {PLAYER_SUMMARY_COLS}, con.cap_hit, con.end_season, con.has_nmc,
+           coalesce(con.end_season = %(season_id)s AND con.expiry_status = 'UFA'
+                      AND ext.extension IS NULL, false)
+             AS pending_ufa,
+           ext.extension IS NOT NULL AS extended, v.value, v.surplus
+      FROM core.player p
+      LEFT JOIN LATERAL (
+        SELECT contract_id, cap_hit, expiry_status, has_nmc,
+               (start_season / 10000 + length_years - 1) * 10000
+                 + (start_season / 10000 + length_years) AS end_season
+          FROM contracts.contract c
+         WHERE c.player_id = p.player_id AND status = 'active'
+           AND years @> (%(season_id)s / 10000)
+         ORDER BY cap_hit DESC LIMIT 1
+      ) con ON true
+      {EXTENSION_JOIN}
+      LEFT JOIN model.contract_value v
+        ON v.contract_id = con.contract_id AND v.season_id = %(model_season)s
+     WHERE p.current_team_abbrev IS NOT NULL
+       AND (con.contract_id IS NOT NULL OR EXISTS (
+             SELECT 1 FROM core.roster_entry r
+              WHERE r.player_id = p.player_id AND r.season_id = %(season_id)s
+                AND r.team_abbrev = p.current_team_abbrev
+                AND r.last_seen_at >= (SELECT max(l.last_seen_at) - interval '1 day'
+                                         FROM core.roster_entry l
+                                        WHERE l.team_abbrev = r.team_abbrev
+                                          AND l.season_id = r.season_id)))
+     ORDER BY con.cap_hit DESC NULLS LAST, p.last_name, p.first_name
+"""
+
+
+@router.get("/trade-assets", response_model=schemas.TradeAssets, tags=["trades"])
+def trade_assets(conn: Conn):
+    """For the trade simulator: every team's cap room, its players with their estimated trade
+    value, and what picks and prospects count for on the same scale (nhl_api/trade_price.py)."""
+    season_id = _current_season(conn)
+    last_season = _season_after(season_id, -1)
+    params = {"season_id": season_id, "model_season": _model_season(conn, required=False)}
+    rows = conn.execute(TRADE_ASSETS_SQL, params).fetchall()
+    form = _trade_form(conn, [season_id, last_season], [r["player_id"] for r in rows])
+    players = []
+    for r in rows:
+        pid, rental = r["player_id"], r["pending_ufa"]
+        pace = trade_price.blend(form.get((pid, season_id)), form.get((pid, last_season)))
+        priced = pace and r["position"] != "G" and r["end_season"]
+        players.append(
+            r
+            | {
+                "has_nmc": bool(r["has_nmc"]),
+                "market": round(trade_price.estimate(*pace, r["position"] == "D", rental), 1)
+                if priced
+                else None,
+                "dear_contract": trade_price.dear_contract(rental, r["surplus"]),
+            }
+        )
+    return {
+        "season_id": season_id,
+        "no_contract_cap_hit": NO_CONTRACT_CAP_HIT,
+        "picks": trade_price.PICKS,
+        "prospects": trade_price.PROSPECTS,
+        "scale": trade_price.scale(),
+        "teams": [
+            {"team_abbrev": t, "space": space}
+            for t, space in sorted(_team_space(conn, season_id).items())
+        ],
+        "players": players,
     }
 
 

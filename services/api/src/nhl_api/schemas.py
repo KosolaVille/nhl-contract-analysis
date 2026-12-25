@@ -575,6 +575,42 @@ class TradeBoard(BaseModel):
     settled: list[SettledCandidate] = []
 
 
+class TradeAsset(PlayerSummary):
+    """A player as a trade piece. market: estimated return on the scale of TradeAssets.picks."""
+
+    cap_hit: Decimal | None = None
+    end_season: int | None = None
+    pending_ufa: bool = False  # False when he has already signed an extension
+    extended: bool = False
+    has_nmc: bool = False
+    value: Decimal | None = None  # this season's projection
+    market: float | None = None  # None: goalie, too few games or no contract on file
+    dear_contract: bool = False
+
+
+class TradeTeam(BaseModel):
+    team_abbrev: str
+    space: Decimal | None = None  # cap room now; 0.9M assumed per player without a contract
+
+
+class TradeScaleStep(BaseModel):
+    label: str
+    points: int
+    below: int | None  # the step covers totals under this; None for the last one
+
+
+class TradeAssets(BaseModel):
+    """Everything the trade simulator needs."""
+
+    season_id: int
+    no_contract_cap_hit: int  # assumed cap hit of a player without a contract on file
+    picks: dict[int, int]  # round -> points
+    prospects: dict[str, int]  # A (about a 1st), B (a 2nd), C (a 4th) -> points
+    scale: list[TradeScaleStep]
+    teams: list[TradeTeam]
+    players: list[TradeAsset]
+
+
 class PlayerNextContract(NextContractRow):
     """The player-page card (Q2-Q6, Q8)."""
 

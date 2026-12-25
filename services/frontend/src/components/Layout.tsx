@@ -14,6 +14,7 @@ const NAV: { to: string; label: string; end?: boolean; menuOnly?: boolean }[] = 
   { to: "/teams", label: "Teams" },
   { to: "/free-agents", label: "Free agents" },
   { to: "/trade-board", label: "Trade board" },
+  { to: "/trade-simulator", label: "Trade simulator", menuOnly: true }, // linked from the trade board
   { to: "/standings", label: "Standings" },
   { to: "/methodology", label: "Methodology" },
   { to: "/accuracy", label: "Accuracy" },

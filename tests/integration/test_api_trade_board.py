@@ -83,6 +83,14 @@ def client(make_database, reader_url_for):
                VALUES (1, 20262027, 2, %s, %s, 'T', %s, 5, 5, %s, 1020)""",
             [("NHL", 1, 20, 12), ("NHL", 2, 10, 3), ("AHL", 3, 5, 9)],
         )
+        conn.execute(
+            """INSERT INTO core.player (player_id, first_name, last_name, position,
+                   current_team_abbrev) VALUES (9, 'Test', 'P9', 'C', 'TOR')"""
+        )
+        conn.execute(
+            """INSERT INTO core.roster_entry (season_id, team_abbrev, player_id, last_seen_at)
+               VALUES (20262027, 'TOR', 9, now() - interval '7 days')"""
+        )
         # Boston is a playoff team without a centre as good as Toronto's.
         conn.execute(
             """INSERT INTO core.player (player_id, first_name, last_name, position,
@@ -156,3 +164,22 @@ def test_price_and_fitting_teams(client):
     assert by_id[1]["fits"][0]["room"] == "retained"  # 3M of space, a 5M cap hit
     assert by_id[2]["price"] is None  # no games
     assert by_id[5]["price"] is None  # goalie
+
+
+def test_trade_assets(client):
+    data = client.get("/api/v1/trade-assets").json()
+    players = {p["player_id"]: p for p in data["players"]}
+    rental = players[1]
+    assert rental["pending_ufa"] is True and rental["cap_hit"] == "5000000"
+    assert 15 < rental["market"] < 40
+    # His contract ends this season, but he has signed an extension: not a rental.
+    assert players[4]["extended"] is True and players[4]["pending_ufa"] is False
+    assert 9 not in players  # left the roster last week, no contract on file
+    assert players[8]["dear_contract"] is False and players[8]["has_nmc"] is False
+    assert players[2]["market"] is None and players[2]["end_season"] == 20292030  # no games
+    assert players[5]["market"] is None and players[5]["cap_hit"] is None  # goalie, no contract
+    space = {t["team_abbrev"]: float(t["space"]) for t in data["teams"]}
+    assert space["MTL"] == 3_000_000
+    # Two contracts and extension aside, the goalie without a contract counts at 0.9M.
+    assert space["TOR"] == 104_000_000 - 5_000_000 - 7_000_000 - 3_000_000 - 900_000
+    assert data["picks"]["1"] == 100 and len(data["scale"]) == 9
