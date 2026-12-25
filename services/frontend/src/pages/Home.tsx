@@ -2,11 +2,14 @@ import { Link, useSearchParams } from "react-router-dom";
 import { getCached, getJson, useApi, type ContractValueRow, type CurrentContract, type ModelInfo, type Team } from "../api";
 import { ContractTable } from "../components/ContractTable";
 import { NhlMap } from "../components/NhlMap";
+import { PayValueChart } from "../components/PayValueChart";
 import { PlayerSearch } from "../components/PlayerSearch";
 import { Status } from "../components/Status";
 import { ValueTable } from "../components/ValueTable";
 import { Avatar } from "../components/RowCells";
 import { SurplusBadge } from "../components/SurplusCell";
+import { categoryClass } from "../format";
+import { countAbove, isHighlighted, type Highlight } from "../payValue";
 
 type Tab = "best" | "worst" | "cap";
 const POSITION_LABEL: Record<string, string> = { F: "Forwards", D: "Defense", G: "Goalies" };
@@ -18,6 +21,7 @@ const VIEWS: { id: View; label: string; title: string }[] = [
   { id: "season", label: "This season", title: "Only this season's own play, at its pace, against this season's cap hit" },
   { id: "to_date", label: "Contract so far", title: "The seasons played under this contract, as they happened, per season" },
 ];
+const CATEGORIES = ["Bargain", "Good value", "Fair", "Overpay", "Dead money"];
 const SIZES = [25, 50, 100];
 const TABS: { id: Tab; label: string }[] = [
   { id: "best", label: "Best value" },
@@ -37,7 +41,7 @@ export function Home() {
   const size = SIZES.includes(Number(params.get("top"))) ? Number(params.get("top")) : 25;
   const position = pick("pos", ["", "F", "D", "G"], "");
   const team = params.get("team") ?? "";
-  const category = pick("rating", ["", "Bargain", "Good value", "Fair", "Overpay", "Dead money"], "");
+  const category = pick("rating", ["", ...CATEGORIES], "");
   const status = pick("signed", ["", "UFA", "RFA"], "");
   const includeElc = params.get("elc") === "1";
   const set = (key: string, value: string | number | boolean) => {
@@ -106,6 +110,16 @@ export function Home() {
         <NhlMap />
       </section>
 
+      <PayVsValue
+        view={view}
+        highlight={{ position, team, category, status }}
+        includeElc={includeElc}
+        teams={teams.data ?? []}
+        set={set}
+        filtered={Boolean(position || team || category || status)}
+        onClear={clearFilters}
+      />
+
       <section className="card" id="rankings" tabIndex={-1}>
         <div className="card-head">
           <div className="tabs" role="tablist">
@@ -146,11 +160,7 @@ export function Home() {
                 </select>
                 <select value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Rating">
                   <option value="">All ratings</option>
-                  <option>Bargain</option>
-                  <option>Good value</option>
-                  <option>Fair</option>
-                  <option>Overpay</option>
-                  <option>Dead money</option>
+                  {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
                 </select>
                 <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Signed as">
                   <option value="">UFA + RFA</option>
@@ -204,6 +214,78 @@ export function Home() {
         )}
       </section>
     </>
+  );
+}
+
+/** Every valued contract in one chart. It shares its settings with the ranking below: what the
+ * list filters to, the chart highlights. */
+function PayVsValue({ view, highlight, includeElc, teams, set, filtered, onClear }: {
+  view: View;
+  highlight: Highlight;
+  includeElc: boolean;
+  teams: Team[];
+  set: (key: string, value: string) => void;
+  filtered: boolean;
+  onClear: () => void;
+}) {
+  const all = useApi(`values:all:${view}:${includeElc}`, () =>
+    getJson<ContractValueRow[]>("/values", { view, include_elc: includeElc, limit: 1000 }),
+  );
+  const lit = (all.data ?? []).filter((r) => isHighlighted(r, highlight));
+  const teamName = highlight.team && (teams.find((t) => t.team_abbrev === highlight.team)?.name ?? highlight.team);
+  const parts = [teamName, POSITION_LABEL[highlight.position], highlight.category, highlight.status].filter(Boolean);
+  return (
+    <section className="card" aria-labelledby="pay-value-title">
+      <div className="card-head">
+        <h2 id="pay-value-title">Pay vs. value</h2>
+        <div className="filters">
+          <div className="segmented" role="radiogroup" aria-label="Value view">
+            {VIEWS.map((v) => (
+              <button key={v.id} role="radio" aria-checked={view === v.id} title={v.title} className={view === v.id ? "active" : ""} onClick={() => set("view", v.id)}>
+                {v.label}
+              </button>
+            ))}
+          </div>
+          <select value={highlight.team} onChange={(e) => set("team", e.target.value)} aria-label="Highlight a team">
+            <option value="">All teams</option>
+            {[...teams].sort((a, b) => a.name.localeCompare(b.name)).map((t) => (
+              <option key={t.team_abbrev} value={t.team_abbrev}>{t.name}</option>
+            ))}
+          </select>
+          <select value={highlight.position} onChange={(e) => set("pos", e.target.value)} aria-label="Highlight a position">
+            <option value="">All positions</option>
+            <option value="F">Forwards</option>
+            <option value="D">Defense</option>
+            <option value="G">Goalies</option>
+          </select>
+        </div>
+      </div>
+      <p className="muted">Each dot is a contract. Above the line the player is worth more than the cap hit, below it less. Pick a dot to open the player.</p>
+      <Status loading={all.loading && !all.data} error={all.error} lines={8} />
+      {all.data && (
+        <>
+          <div className="list-summary">
+            <p aria-live="polite">
+              <strong>{lit.length} {lit.length === 1 ? "contract" : "contracts"}</strong>
+              {parts.map((p) => <span key={p}> · {p}</span>)}
+              {lit.length > 0 && <span> · {countAbove(lit)} above the line</span>}
+              {filtered && <button type="button" className="btn-link" onClick={onClear}>Clear filters</button>}
+            </p>
+          </div>
+          <PayValueChart rows={all.data} highlight={highlight} view={view} stale={all.loading} />
+          <div className="pv-legend" role="group" aria-label="Highlight a rating">
+            {CATEGORIES.map((c) => (
+              <button key={c} type="button" className={categoryClass(c)} aria-pressed={highlight.category === c} onClick={() => set("rating", highlight.category === c ? "" : c)}>
+                <span className="pv-key" aria-hidden="true" />{c}
+              </button>
+            ))}
+          </div>
+          <p className="source">
+            {includeElc ? "" : "Entry-level deals are left out. "}The filters here also apply to the ranking below.
+          </p>
+        </>
+      )}
+    </section>
   );
 }
 

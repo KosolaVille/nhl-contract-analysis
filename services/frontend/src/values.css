@@ -194,3 +194,33 @@
 .explain { margin: 0.3rem 0 1.1rem; line-height: 1.55; max-width: 68ch; }
 .explain strong { font-weight: 600; }
 .value-line .pos, .value-line .neg { white-space: nowrap; }
+
+/* Pay vs. value chart (front page): every contract as a dot, coloured by its rating. */
+.pv-chart { position: relative; margin-top: 0.4rem; border-radius: 10px; transition: opacity 0.15s; }
+.pv-chart.stale { opacity: 0.5; }
+.pv-chart svg { display: block; width: 100%; height: auto; }
+.pv-chart svg a { cursor: pointer; outline: none; }
+.pv-zone-up { fill: rgb(74 222 128 / 0.045); }
+.pv-zone-down { fill: rgb(248 113 113 / 0.045); }
+.pv-even { stroke: rgb(234 244 255 / 0.55); stroke-width: 1.5; }
+.pv-zone { fill: var(--muted); font: 500 12px Inter, system-ui, sans-serif; }
+.pv-dot { fill: var(--c); fill-opacity: 0.85; stroke: var(--panel-solid); stroke-width: 1; }
+/* The two greens are close for colour-blind eyes, so Good value is also a ring. */
+.pv-dot.cat-good { fill: var(--panel-solid); fill-opacity: 1; stroke: var(--c); stroke-width: 1.75; }
+.pv-key.cat-good, .cat-good > .pv-key { background: transparent; box-shadow: inset 0 0 0 2px var(--c); }
+.pv-dot.pv-dim { fill: #5b7390; fill-opacity: 0.28; stroke: none; }
+.pv-dot.pv-active { fill-opacity: 1; stroke: var(--text); stroke-width: 2; }
+.pv-label {
+  fill: var(--text); font: 600 11px Inter, system-ui, sans-serif; pointer-events: none;
+  paint-order: stroke; stroke: var(--panel-solid); stroke-width: 3px; stroke-linejoin: round;
+}
+.pv-tip.touch { pointer-events: auto; }
+.pv-tip .pv-tip-cat { background: none; color: var(--text); display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.2rem; }
+.pv-key { width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex: none; }
+.pv-legend { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 0; }
+.pv-legend button {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.7rem; border-radius: 999px; cursor: pointer;
+  font-size: 0.85rem; color: var(--muted); background: transparent; border: 1px solid var(--border);
+}
+.pv-legend button:hover { color: var(--text); border-color: var(--border-strong); }
+.pv-legend button[aria-pressed="true"] { color: var(--text); border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
