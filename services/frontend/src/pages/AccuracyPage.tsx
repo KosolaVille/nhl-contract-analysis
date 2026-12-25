@@ -35,7 +35,7 @@ function Misses({ title, rows, kind }: { title: string; rows: TestedDeal[]; kind
             <span className="acc-who">
               <Link to={`/players/${d.player_id}`}>{d.first_name} {d.last_name}</Link>
               <span className="muted">
-                {d.position} · {d.fa_status} · {day(d.signed)}
+                {d.position} · {d.fa_status} · {day(d.signed)}{d.paid !== d.cap_hit && " · with bonuses"}
               </span>
             </span>
             <span className="acc-deal">
