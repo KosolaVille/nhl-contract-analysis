@@ -47,7 +47,8 @@ def client(make_database, reader_url_for):
     with psycopg.connect(url) as conn:
         conn.execute(
             "INSERT INTO core.team (team_abbrev, name, conference) VALUES "
-            "('TOR', 'Toronto', 'Eastern'), ('BOS', 'Boston', 'Eastern')"
+            "('TOR', 'Toronto', 'Eastern'), ('BOS', 'Boston', 'Eastern'), "
+            "('MTL', 'Montréal', 'Eastern')"
         )
         for pid, pos, team in [
             (1, "C", "TOR"), (2, "D", "TOR"), (3, "L", "BOS"), (4, "R", "TOR"), (5, "G", "TOR"),
@@ -77,9 +78,27 @@ def client(make_database, reader_url_for):
             )
         conn.cursor().executemany(
             """INSERT INTO core.skater_season_stats (player_id, season_id, game_type, league,
-                   sequence, team_name, games_played, goals, assists, points)
-               VALUES (1, 20262027, 2, %s, %s, 'T', %s, 5, 5, %s)""",
+                   sequence, team_name, games_played, goals, assists, points, toi_per_game_sec)
+               VALUES (1, 20262027, 2, %s, %s, 'T', %s, 5, 5, %s, 1020)""",
             [("NHL", 1, 20, 12), ("NHL", 2, 10, 3), ("AHL", 3, 5, 9)],
+        )
+        # Boston is a playoff team without a centre as good as Toronto's.
+        conn.execute(
+            """INSERT INTO core.player (player_id, first_name, last_name, position,
+                   current_team_abbrev)
+               VALUES (6, 'Test', 'P6', 'C', 'BOS'), (7, 'Test', 'P7', 'C', 'MTL')"""
+        )
+        conn.execute(
+            """INSERT INTO model.skater_gar (player_id, season_id, position_group, toi_sec,
+                   components, total, replacement, gar)
+               SELECT id, 20262027, 'F', 1, '{}', gar, 0, gar
+                 FROM (VALUES (1, 9), (6, 3), (7, 5)) v (id, gar)"""
+        )
+        conn.cursor().executemany(
+            """INSERT INTO core.team_standing (snapshot_date, team_abbrev, season_id, games_played, wins,
+                   losses, ot_losses, points, goals_for, goals_against)
+               VALUES ('2026-12-24', %s, 20262027, 40, 20, 20, 0, 40, 100, 100)""",
+            [("TOR",), ("BOS",), ("MTL",)],
         )
         conn.execute(
             """INSERT INTO core.goalie_season_stats (player_id, season_id, game_type, league,
@@ -122,3 +141,16 @@ def test_traded_and_extended_players_leave_the_board(client):
     settled = {p["player_id"]: p for p in client.get("/api/v1/trade-board").json()["settled"]}
     assert settled[3]["outcome"] == "traded" and settled[3]["current_team_abbrev"] == "BOS"
     assert settled[4]["outcome"] == "extended" and settled[4]["extension"]["cap_hit"] == "6000000"
+
+
+def test_price_and_fitting_teams(client):
+    by_id = {p["player_id"]: p for p in client.get("/api/v1/trade-board").json()["players"]}
+    # 15 points in 30 games at 17 minutes, a rental.
+    price = by_id[1]["price"]
+    assert (price["low"], price["high"]) == ("a 3rd-round pick", "a 2nd-round pick plus a prospect")
+    assert len(price["similar"]) == 2 and price["similar"][0]["received"]
+    # Boston is linked in the reports, so only Montréal is ours to suggest.
+    assert [f["team_abbrev"] for f in by_id[1]["fits"]] == ["MTL"]
+    assert by_id[1]["fits"][0]["rank"] == 2
+    assert by_id[2]["price"] is None  # no games
+    assert by_id[5]["price"] is None  # goalie

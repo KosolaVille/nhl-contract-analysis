@@ -1,0 +1,109 @@
+season,player,position,from_team,to_team,rental,points_82,toi_min,picks,prospects,received
+2022-23,Bo Horvat,F,VAN,NYI,1,69.1,20.3,1,A,"1st, Aatu Räty and Anthony Beauvillier"
+2022-23,Vladimir Tarasenko,F,STL,NYR,1,70.1,16.8,1 4,C,"1st, conditional 4th, Hunter Skinner and Sammy Blais (Niko Mikkola also went to New York)"
+2022-23,Ryan O'Reilly,F,STL,TOR,1,52.6,18.4,1 2 3,C,"1st, 2nd, 3rd, Mikhail Abramov and Adam Gaudette (Noel Acciari also went to Toronto)"
+2022-23,Dmitry Orlov,D,WSH,BOS,1,42.2,22.0,1 2 3,,"1st, 2nd, 3rd and Craig Smith (Garnet Hathaway also went to Boston)"
+2022-23,Nino Niederreiter,F,NSH,WPG,0,44.7,15.8,2,,2nd
+2022-23,Timo Meier,F,SJS,NJD,0,73.2,19.3,1 1,A B C,"two 1sts, Shakir Mukhamadullin, Fabian Zetterlund, Nikita Okhotiuk and Andreas Johnsson"
+2022-23,Tanner Jeannot,F,NSH,TBL,0,27.1,14.9,1 2 3 4 5,C,"1st, 2nd, 3rd, 4th, 5th and Cal Foote"
+2022-23,Jake McCabe,D,CHI,TOR,0,26.0,19.7,1 2,C,"1st, 2nd, Joey Anderson and Pavel Gogolev (Sam Lafferty also went to Toronto)"
+2022-23,Marcus Johansson,F,WSH,MIN,1,43.3,16.4,3,,3rd
+2022-23,Pierre Engvall,F,TOR,NYI,1,33.9,13.5,3,,3rd
+2022-23,Luke Schenn,D,VAN,TOR,1,24.3,16.6,3,,3rd
+2022-23,Mattias Ekholm,D,NSH,EDM,0,33.6,22.1,1 4,A,"1st, 4th, Reid Schaefer and Tyson Barrie"
+2022-23,Gustav Nyquist,F,CBJ,MIN,1,47.7,17.7,5,,5th
+2022-23,Patrick Kane,F,CHI,NYR,1,75.4,20.2,2 4,,conditional 2nd and 4th
+2022-23,Vladislav Gavrikov,D,CBJ,LAK,1,26.0,22.1,1 3,,"conditional 1st, 3rd and Jonathan Quick (Joonas Korpisalo also went to Los Angeles)"
+2022-23,Lars Eller,F,WSH,COL,1,26.3,15.2,2,,2nd
+2022-23,Filip Hronek,D,DET,VAN,0,46.2,21.8,1 2,,1st and 2nd
+2022-23,Shayne Gostisbehere,D,ARI,CAR,1,47.0,21.3,3,,3rd
+2022-23,Jakob Chychrun,D,ARI,OTT,0,49.9,22.8,1 2 2,,"1st, conditional 2nd and 2nd"
+2022-23,Teddy Blueger,F,PIT,VGK,1,25.8,13.6,3,C,3rd and Peter DiLiberatore
+2022-23,Mikael Granlund,F,NSH,PIT,0,50.3,18.7,2,,2nd
+2022-23,Tyler Bertuzzi,F,DET,BOS,1,59.5,17.9,1 4,,1st and 4th
+2022-23,Nick Bjugstad,F,ARI,EDM,1,27.3,14.6,3,C,3rd and Michael Kesselring
+2022-23,Max Domi,F,CHI,DAL,1,53.4,16.3,2,,2nd and Anton Khudobin
+2022-23,Curtis Lazar,F,VAN,NJD,0,12.7,12.0,4,,4th
+2022-23,Vladislav Namestnikov,F,SJS,WPG,1,28.6,13.3,4,,4th
+2022-23,Jordan Greenway,F,MIN,BUF,0,21.6,13.9,2 5,,2nd and 5th
+2022-23,Oskar Sundqvist,F,DET,MIN,1,33.6,13.9,4,,4th
+2022-23,John Klingberg,D,ANA,MIN,1,44.5,21.2,4,C,"4th, Nikita Nesterenko and Andrej Šustr"
+2022-23,Dmitry Kulikov,D,ANA,PIT,1,21.5,19.0,3,,3rd and Brock McGinn
+2022-23,Jaycob Megna,D,SJS,SEA,0,17.3,18.9,4,,4th
+2022-23,Ivan Barbashev,F,STL,VGK,1,50.2,16.6,,B,Zach Dean
+2022-23,Rasmus Sandin,D,TOR,WSH,0,36.5,18.7,1,,1st and Erik Gustafsson
+2023-24,Elias Lindholm,F,CGY,VAN,1,54.2,19.3,1 4,B C,"1st, conditional 4th, Hunter Brzustewicz, Joni Jurmo and Andrei Kuzmenko"
+2023-24,Sean Monahan,F,MTL,WPG,1,58.0,18.0,1,,1st
+2023-24,Chris Tanev,D,CGY,DAL,1,19.5,19.8,2,B,2nd and Artem Grushnikov
+2023-24,Ilya Lyubushkin,D,ANA,TOR,1,11.4,16.5,3,,3rd
+2023-24,Anthony Mantha,F,WSH,VGK,1,43.9,14.2,2 4,,2nd and 4th
+2023-24,Vladimir Tarasenko,F,OTT,FLA,1,59.4,16.1,3 4,,3rd and conditional 4th
+2023-24,Sean Walker,D,PHI,COL,1,25.1,17.9,1,,1st and Ryan Johansen
+2023-24,Adam Henrique,F,ANA,EDM,1,50.8,17.2,1 5,,1st and conditional 5th (Sam Carrick also went to Edmonton)
+2023-24,Alex Wennberg,F,SEA,NYR,1,33.5,18.2,2 4,,2nd and conditional 4th
+2023-24,Noah Hanifin,D,CGY,VGK,1,44.9,23.3,1 3,C,"conditional 1st, conditional 3rd and Daniil Miromanov"
+2023-24,Joel Edmundson,D,WSH,TOR,1,12.3,17.7,3 5,,3rd and 5th
+2023-24,Troy Stecher,D,ARI,EDM,1,12.1,17.4,4,,4th
+2023-24,Brandon Duhaime,F,MIN,COL,1,14.0,10.8,3,,3rd
+2023-24,Yakov Trenin,F,NSH,COL,1,20.8,14.8,3,C,3rd and Jeremy Hanzel
+2023-24,Anthony Beauvillier,F,CHI,NSH,1,30.0,14.7,5,,5th
+2023-24,Anthony Duclair,F,SJS,TBL,1,45.9,15.7,3,C,3rd and Jack Thompson
+2023-24,Jake Guentzel,F,PIT,CAR,1,87.8,20.1,2,B B C,"conditional 2nd, Ville Koivunen, Vasili Ponomarev, Cruz Lucius and Michael Bunting"
+2023-24,Evgeny Kuznetsov,F,WSH,CAR,0,40.8,17.8,3,,3rd
+2023-24,Jason Zucker,F,ARI,NSH,1,42.5,14.5,6,,6th
+2023-24,Tyler Toffoli,F,NJD,WPG,1,62.5,16.8,2 3,,2nd and 3rd
+2023-24,Erik Johnson,D,BUF,PHI,1,8.3,15.4,4,,4th
+2023-24,Matt Dumba,D,ARI,TBL,1,13.5,20.3,5,,5th
+2023-24,Jack Roslovic,F,CBJ,NYR,1,44.6,15.9,4,,conditional 4th
+2023-24,Tomas Hertl,F,SJS,VGK,0,61.0,20.0,1,A,1st and David Edstrom
+2023-24,Colin Miller,D,NJD,WPG,1,18.7,16.2,4,,4th
+2023-24,Connor Dewar,F,MIN,TOR,0,20.1,11.4,4,C,4th and Dmitry Ovchinnikov
+2023-24,Andrew Peeke,D,CBJ,BOS,0,17.3,18.9,3,,3rd and Jakub Zboril
+2024-25,J.T. Miller,F,VAN,NYR,0,88.6,18.7,1,B,"1st, Victor Mancini and Filip Chytil"
+2024-25,Ryan Lindgren,D,NYR,COL,1,22.7,19.6,2 4,C,"conditional 2nd, conditional 4th, Juuso Pärssinen and Calvin de Haan"
+2024-25,Gustav Nyquist,F,NSH,MIN,1,44.9,17.2,2,,2nd
+2024-25,Brian Dumoulin,D,ANA,NJD,1,20.5,18.7,2,C,2nd and Herman Träff
+2024-25,Nico Sturm,F,SJS,FLA,1,18.0,11.8,4,,4th
+2024-25,Reilly Smith,F,NYR,VGK,1,42.1,15.7,3,C,3rd and Brendan Brisson
+2024-25,Carson Soucy,D,VAN,NYR,0,13.8,17.8,3,,3rd
+2024-25,Brock Nelson,F,NYI,COL,1,61.3,18.6,1 3,A,"1st, conditional 3rd, Calum Ritchie and Oliver Kylington"
+2024-25,Jake Walman,D,SJS,EDM,0,42.9,21.8,1,C,1st and Carl Berglund
+2024-25,Anthony Beauvillier,F,PIT,WSH,1,24.7,13.1,2,,2nd
+2024-25,Andrei Kuzmenko,F,PHI,LAK,1,48.2,15.4,3,,3rd
+2024-25,Luke Schenn,D,PIT,WPG,0,8.0,15.7,2 4,,2nd and 4th
+2024-25,Brandon Tanev,F,SEA,WPG,1,22.0,13.6,2,,2nd
+2024-25,Scott Laughton,F,PHI,TOR,0,34.2,15.0,1,B,1st and Nikita Grebenkin
+2024-25,Mikko Rantanen,F,CAR,DAL,1,94.1,21.8,1 1 3 3,A A,"two 1sts, two 3rds and Logan Stankoven"
+2024-25,Charlie Coyle,F,BOS,COL,0,43.0,17.3,2,B,"2nd, Will Zellers and Casey Mittelstadt"
+2024-25,Luke Kunin,F,SJS,CBJ,1,19.5,15.0,4,,4th
+2024-25,Mark Jankowski,F,NSH,CAR,1,26.4,12.6,5,,5th
+2024-25,Daniel Sprong,F,SEA,NJD,1,34.4,12.1,7,,7th
+2024-25,Henri Jokiharju,D,BUF,BOS,1,16.9,18.3,4,,4th
+2024-25,Brandon Carlo,D,BOS,TOR,0,12.9,19.2,1 4,A,"1st, 4th and Fraser Minten"
+2024-25,Brad Marchand,F,BOS,FLA,1,61.9,18.6,2,,conditional 2nd
+2024-25,Seth Jones,D,CHI,FLA,0,43.8,24.9,1,A,1st and Spencer Knight
+2025-26,Rasmus Andersson,D,CGY,VGK,1,42.2,23.5,1 2,C,"1st, conditional 2nd, Abram Wiebe and Zach Whitecloud"
+2025-26,Kiefer Sherwood,F,VAN,SJS,1,41.4,16.4,2 2,C,two 2nds and Cole Clayton
+2025-26,Carson Soucy,D,NYR,NYI,1,13.4,17.0,3,,3rd
+2025-26,Artemi Panarin,F,NYR,LAK,1,89.3,20.5,3,A,conditional 3rd and Liam Greentree
+2025-26,Connor Murphy,D,CHI,EDM,1,19.1,18.5,2,,2nd
+2025-26,Michael McCarron,F,NSH,MIN,1,17.0,13.9,2,,2nd
+2025-26,Cole Smith,F,NSH,VGK,1,15.0,13.4,3,C,3rd and Christoffer Sedoff
+2025-26,Tyler Myers,D,VAN,DAL,0,17.4,19.9,2 4,,2nd and 4th
+2025-26,Nick Blankenburg,D,NSH,COL,1,28.8,17.7,5,,5th
+2025-26,MacKenzie Weegar,D,CGY,UTA,0,35.3,23.0,2 2 2,B,"three 2nds, Jonathan Castagna and Olli Määttä"
+2025-26,Nic Dowd,F,WSH,VGK,0,24.4,14.8,2 3,C,"2nd, 3rd and Jesper Vikman"
+2025-26,Nicolas Roy,F,TOR,COL,0,30.3,14.7,1 5,,1st and 5th
+2025-26,Michael Bunting,F,NSH,DAL,1,38.1,14.8,3,,3rd
+2025-26,David Perron,F,OTT,DET,1,34.1,13.7,4,,conditional 4th
+2025-26,Conor Garland,F,VAN,CBJ,0,42.7,17.7,2 3,,2nd and 3rd
+2025-26,John Carlson,D,WSH,ANA,1,63.4,23.3,1 3,,1st and 3rd
+2025-26,Sam Carrick,F,NYR,BUF,0,18.9,11.0,3 6,,3rd and 6th
+2025-26,Corey Perry,F,LAK,TBL,1,37.9,13.0,2,,2nd
+2025-26,Bobby McMann,F,TOR,SEA,1,44.9,15.5,2 4,,2nd and 4th
+2025-26,Brayden Schenn,F,STL,NYI,0,43.4,17.0,1 3,C,"1st, 3rd, Marcus Gidlöf and Jonathan Drouin"
+2025-26,Justin Faulk,D,STL,DET,0,39.2,22.2,1 3,B,"1st, 3rd, Dmitri Buchelnikov and Justin Holl"
+2025-26,David Kampf,F,VAN,WSH,1,14.7,13.7,6,,6th
+2025-26,Timothy Liljegren,D,SJS,WSH,1,19.7,19.6,4,,4th
+2025-26,Nazem Kadri,F,CGY,COL,0,58.0,19.1,1 2,C,"1st, 2nd, Max Curran and Victor Olofsson"
+2025-26,Scott Laughton,F,TOR,LAK,1,28.0,14.4,3,,conditional 3rd

@@ -41,6 +41,16 @@ by himself. The trade chance is computed in `trade_board.py`; its base rates com
 `services/api/tests/trade_board_history.csv`, four earlier boards (Daily Faceoff 2023-01-03 and
 2025-01-07, TSN 2023-12-08, The Fourth Period 2026-01-19) checked against the season's trades.
 
+`services/api/src/nhl_api/trade_prices.csv` holds 108 trades made between mid-January and the
+deadline, 2022-23 to 2025-26, one main player each: teams, rental or not, his pace and ice time
+(that season, plus the one before at half weight; full-season totals, so a few weeks after the
+trade are included) and what came back. Deals and returns are from Wikipedia's transaction lists
+for each season, completed from general knowledge where a list was unclear; player numbers are
+from our own database, and from Hockey-Reference for 21 players no longer in it. Swaps of
+established players and goalie trades are left out. The grades in `prospects` (A about a 1st-round
+pick, B a 2nd, C a 4th) are our own judgement. `trade_price.py` turns them into the price range
+and picks the teams that could suit a player.
+
 ## Historical backfill
 
 `nhl-ingest backfill` loads four season reports from the NHL stats REST API

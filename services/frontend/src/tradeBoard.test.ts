@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { TradeCandidate } from "./api";
-import { boardTeams, daysTo, filterBoard, likelihoodClass, shortDate } from "./tradeBoard";
+import { boardTeams, daysTo, filterBoard, fitReason, likelihoodClass, shortDate } from "./tradeBoard";
 
 const p = (over: Partial<TradeCandidate>) => ({ position: "C", team: "PIT", linked: [], pending_ufa: false, ...over }) as TradeCandidate;
 const board = [
@@ -25,6 +25,13 @@ describe("trade board", () => {
     expect(daysTo("2027-03-01", new Date(2026, 11, 25, 23, 59))).toBe(66);
     expect(daysTo("2027-03-01", new Date(2027, 2, 1, 8))).toBe(0);
     expect(daysTo("2027-03-01", new Date(2027, 2, 2))).toBe(-1);
+  });
+  it("says why a team fits", () => {
+    const fit = { team_abbrev: "OTT", room: "full" as const, rank: 23, playoff_share: 1 };
+    expect(fitReason(fit, "D")).toBe("is in a playoff spot, ranks 23rd on defense and has the cap room");
+    expect(fitReason({ ...fit, rank: 12, playoff_share: 0, room: "retained" }, "L")).toBe(
+      "is out of the playoffs now, ranks 12th on the wing and has the cap room if his team keeps part of the salary",
+    );
   });
   it("formats dates and levels", () => {
     expect(shortDate("2026-12-01")).toBe("Dec 1");
