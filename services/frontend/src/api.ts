@@ -501,6 +501,66 @@ export interface PlayerCard extends PlayerSummary {
   image_page_url: string | null;
 }
 
+export interface GameForecast {
+  game_id: number;
+  season_id: number;
+  game_date: string;
+  start_time_utc: string | null;
+  home_team: string;
+  away_team: string;
+  home_score: number | null;
+  away_score: number | null;
+  game_state: string | null;
+  last_period_type: string | null;
+  home_win: number;
+  built_at: string;
+}
+
+export interface GameForecasts {
+  games: GameForecast[];
+  /** Forecasts of this season's finished games, and how often the favourite won. */
+  record: { games: number; favourite_won: number };
+}
+
+interface ForecastPerson {
+  player_id: number;
+  first_name: string;
+  last_name: string;
+  headshot_url: string | null;
+  cap_hit: string | null;
+  value: string | null;
+}
+
+export interface ForecastSkater extends ForecastPerson {
+  position: string;
+  group: "F" | "D";
+  seconds: number;
+  gar60: number;
+  plays: boolean;
+}
+
+export interface ForecastGoalie extends ForecastPerson {
+  rate: number;
+}
+
+export interface ForecastSide {
+  team: string;
+  base: number;
+  starter: number | null;
+  skaters: ForecastSkater[];
+  goalies: ForecastGoalie[];
+}
+
+/** Log-odds of a home win = ice + form + rest + what the players add (gameForecast.ts). */
+export interface GameForecastDetail extends GameForecast {
+  home: ForecastSide;
+  away: ForecastSide;
+  coef: { lineup: number; lineup_change: number; goalie: number };
+  ice: number;
+  form: number;
+  rest: number;
+}
+
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
     super(message);

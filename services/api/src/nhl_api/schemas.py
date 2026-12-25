@@ -1,5 +1,6 @@
 from datetime import date, datetime
 from decimal import Decimal
+from typing import Literal
 
 from pydantic import BaseModel
 
@@ -107,6 +108,73 @@ class Game(BaseModel):
     away_score: int | None
     game_state: str | None
     last_period_type: str | None
+
+
+class GameForecast(Game):
+    home_win: float  # overtime and shootout wins included
+    built_at: datetime
+
+
+class ForecastRecord(BaseModel):
+    """How the forecasts saved before this season's games turned out."""
+
+    games: int
+    favourite_won: int
+
+
+class GameForecasts(BaseModel):
+    games: list[GameForecast]
+    record: ForecastRecord
+
+
+class ForecastSkater(BaseModel):
+    player_id: int
+    first_name: str
+    last_name: str
+    position: str
+    headshot_url: str | None
+    cap_hit: Decimal | None
+    value: Decimal | None  # what the contract model says he is worth
+    group: Literal["F", "D"]
+    seconds: float  # ice time he usually gets
+    gar60: float  # goals above replacement per hour, seasons before this one
+    plays: bool
+
+
+class ForecastGoalie(BaseModel):
+    player_id: int
+    first_name: str
+    last_name: str
+    headshot_url: str | None
+    cap_hit: Decimal | None
+    value: Decimal | None
+    rate: float  # goals saved above expected per expected goal
+
+
+class ForecastSide(BaseModel):
+    team: str
+    base: float  # the lineup this team has usually had, goals above replacement per game
+    starter: int | None
+    skaters: list[ForecastSkater]
+    goalies: list[ForecastGoalie]
+
+
+class ForecastCoef(BaseModel):
+    lineup: float
+    lineup_change: float
+    goalie: float
+
+
+class GameForecastDetail(GameForecast):
+    """Everything the page needs to redo the sum when a visitor changes a lineup:
+    log-odds of a home win = ice + form + rest + what the players add."""
+
+    home: ForecastSide
+    away: ForecastSide
+    coef: ForecastCoef
+    ice: float
+    form: float
+    rest: float
 
 
 class IngestRun(BaseModel):

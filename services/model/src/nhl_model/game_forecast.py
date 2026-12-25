@@ -182,7 +182,7 @@ def _played(
         """SELECT p.game_id, trim(p.team_abbrev) AS team, p.player_id, p.position, p.toi_sec,
                   p.starter
              FROM core.game_player p JOIN core.game g USING (game_id)
-            WHERE g.season_id = %s AND g.game_type = 2 AND NOT p.scratched""",
+            WHERE g.season_id = %s AND g.game_type = 2""",
         (season_id,),
     ).fetchall():
         key = (r["game_id"], r["team"])

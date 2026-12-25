@@ -1377,6 +1377,84 @@ def list_games(
     ).fetchall()
 
 
+FORECAST_COLS = """
+    g.game_id, g.season_id, g.game_type, g.game_date, g.start_time_utc,
+    trim(g.home_team) AS home_team, trim(g.away_team) AS away_team,
+    g.home_score, g.away_score, g.game_state, g.last_period_type, f.home_win, f.built_at
+"""
+FINISHED = "g.game_state IN ('OFF', 'FINAL') AND g.home_score <> g.away_score"
+
+
+@router.get("/game-forecasts", response_model=schemas.GameForecasts, tags=["games"])
+def game_forecasts(conn: Conn, days_back: Annotated[int, Query(ge=0, le=30)] = 3):
+    """Coming games and those of the last days, with the home team's chance to win."""
+    season_id = _current_season(conn)
+    games = conn.execute(
+        f"""SELECT {FORECAST_COLS}
+              FROM model.game_forecast f JOIN core.game g USING (game_id)
+             WHERE g.season_id = %s AND g.game_date >= current_date - %s::int
+             ORDER BY g.game_date, g.start_time_utc, g.game_id""",
+        (season_id, days_back),
+    ).fetchall()
+    record = conn.execute(
+        f"""SELECT count(*) AS games,
+                   count(*) FILTER (WHERE (g.home_score > g.away_score) = (f.home_win >= 0.5))
+                     AS favourite_won
+              FROM model.game_forecast f JOIN core.game g USING (game_id)
+             WHERE g.season_id = %s AND {FINISHED}""",
+        (season_id,),
+    ).fetchone()
+    return {"games": games, "record": record}
+
+
+@router.get("/game-forecasts/{game_id}", response_model=schemas.GameForecastDetail, tags=["games"])
+def game_forecast(conn: Conn, game_id: int):
+    row = conn.execute(
+        f"""SELECT {FORECAST_COLS}, f.detail
+              FROM model.game_forecast f JOIN core.game g USING (game_id)
+             WHERE f.game_id = %s""",
+        (game_id,),
+    ).fetchone()
+    if row is None:
+        raise HTTPException(404, f"no forecast for game {game_id}")
+    detail = row.pop("detail")
+    sides = [detail["home"], detail["away"]]
+    ids = [p["player_id"] for s in sides for p in s["skaters"] + s["goalies"]]
+    people = {
+        p["player_id"]: p
+        for p in conn.execute(
+            """SELECT p.player_id, p.first_name, p.last_name, p.position, p.headshot_url,
+                      con.cap_hit, v.value
+                 FROM core.player p
+                 LEFT JOIN LATERAL (
+                   SELECT contract_id, cap_hit FROM contracts.contract c
+                    WHERE c.player_id = p.player_id AND status = 'active'
+                      AND years @> (%(season_id)s / 10000)
+                    ORDER BY cap_hit DESC LIMIT 1
+                 ) con ON true
+                 LEFT JOIN model.contract_value v
+                   ON v.contract_id = con.contract_id AND v.season_id = %(model_season)s
+                WHERE p.player_id = ANY(%(ids)s)""",
+            {
+                "season_id": row["season_id"],
+                "model_season": _model_season(conn, required=False),
+                "ids": ids,
+            },
+        ).fetchall()
+    }
+    for s in sides:
+        # "position" in the saved row is the group the model counts him in
+        s["skaters"] = [
+            {**p, "group": p["position"], **people[p["player_id"]]}
+            for p in s["skaters"]
+            if p["player_id"] in people
+        ]
+        s["goalies"] = [
+            {**p, **people[p["player_id"]]} for p in s["goalies"] if p["player_id"] in people
+        ]
+    return {**row, **detail}
+
+
 @router.get("/ingest/runs", response_model=list[schemas.IngestRun], tags=["ops"])
 def ingest_runs(conn: Conn, limit: Annotated[int, Query(ge=1, le=100)] = 20):
     return conn.execute(
