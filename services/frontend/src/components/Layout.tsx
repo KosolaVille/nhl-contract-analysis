@@ -11,6 +11,7 @@ const NAV: { to: string; label: string; end?: boolean; menuOnly?: boolean; also?
   { to: "/", label: "Players", end: true },
   { to: "/games", label: "Games" },
   { to: "/cards", label: "Cards" },
+  { to: "/movers", label: "Weekly movers", menuOnly: true }, // linked from the front page
   { to: "/compare", label: "Compare" },
   { to: "/teams", label: "Teams", also: "/cap-value" },
   { to: "/cap-value", label: "Value for the cap", menuOnly: true }, // linked from the teams list

@@ -1,0 +1,16 @@
+/* Risers and fallers of the week (Ville 2026-12-25). */
+.mv-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 2.4rem; }
+.mv-two h3 { margin: 0.2rem 0 0.4rem; }
+.mv-up { color: var(--good); }
+.mv-down { color: var(--bad); }
+.mv-list { list-style: none; margin: 0; padding: 0; }
+.mv-list li { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.65rem 0; border-bottom: 1px solid var(--border); }
+.mv-list li:last-child { border-bottom: 0; }
+.mv-list .row-avatar { width: 38px; height: 38px; flex: none; }
+.mv-who { flex: 1; min-width: 0; display: grid; line-height: 1.4; font-size: 0.9rem; }
+.mv-who a { color: var(--text); font-size: 1rem; font-weight: 600; }
+.mv-who a:hover { color: var(--ice); }
+.mv-who .muted, .mv-num .muted { font-size: 0.8rem; }
+.mv-num { display: grid; text-align: right; line-height: 1.4; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mv-num strong { font: 700 1.35rem/1.15 var(--display); }
+@media (max-width: 800px) { .mv-two { grid-template-columns: minmax(0, 1fr); } }

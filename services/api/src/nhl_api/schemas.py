@@ -758,6 +758,31 @@ class Accuracy(BaseModel):
     published: list[PublishedForecast] = []
 
 
+class Mover(PlayerSummary):
+    """A contract whose value moved because of games played."""
+
+    contract_id: int
+    cap_hit: Decimal
+    value: Decimal  # now, whole-contract view, a season
+    surplus: Decimal
+    category: str
+    change: Decimal  # dollars a season
+    games: int | None = None  # he played in the days counted; None: no boxscores for them
+    team_games: int | None = None  # his team's, on the same days
+    toi_per_game_sec: float | None = None
+    reasons: list[tuple[str, float]] = []  # parts of his game, change in season goals
+
+
+class Movers(BaseModel):
+    season_id: int
+    since: datetime | None = None  # the first run compared; None: nothing to compare yet
+    until: datetime | None = None
+    nights: int = 0  # days of games counted
+    left_out: int = 0  # runs in the week not compared: more than the games had changed
+    risers: list[Mover] = []
+    fallers: list[Mover] = []
+
+
 # ---------------------------------------------------------------- lineups
 class LineupPlayer(PlayerSummary):
     """One place in a lineup. position is his listed one, slot where he plays here."""

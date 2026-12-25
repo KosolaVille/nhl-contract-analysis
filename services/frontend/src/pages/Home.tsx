@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { getCached, getJson, useApi, type ContractValueRow, type CurrentContract, type ModelInfo, type Team } from "../api";
 import { ContractTable } from "../components/ContractTable";
+import { MoversTeaser } from "../components/MoverList";
 import { NhlMap } from "../components/NhlMap";
 import { PayValueChart } from "../components/PayValueChart";
 import { PlayerSearch } from "../components/PlayerSearch";
@@ -120,6 +121,8 @@ export function Home() {
         onClear={clearFilters}
         sharesList={tab !== "cap"}
       />
+
+      <MoversTeaser />
 
       <section className="card" id="rankings" tabIndex={-1}>
         <div className="card-head">

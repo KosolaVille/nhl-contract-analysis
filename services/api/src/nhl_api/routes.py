@@ -6,7 +6,7 @@ from typing import Annotated
 import psycopg
 from fastapi import APIRouter, Depends, HTTPException, Query
 
-from nhl_api import lineups, schemas, trade_board, trade_price
+from nhl_api import lineups, movers, schemas, trade_board, trade_price
 from nhl_api.db import get_conn
 
 router = APIRouter(prefix="/api/v1")
@@ -774,6 +774,165 @@ def accuracy(conn: Conn):
         "goalies": goalies,
         "published_since": since,
         "published": conn.execute(PUBLISHED_SQL, (season_id,)).fetchall(),
+    }
+
+
+MOVE_VALUES_SQL = """
+    SELECT f.run_id, f.contract_id, f.value, f.gar, f.seasons,
+           coalesce(upper(c.years) - r.season_id / 10000, 1) AS seasons_left,
+           CASE WHEN p.position IN ('D', 'G') THEN p.position ELSE 'F' END AS position_group
+      FROM model.forecast_value f
+      JOIN model.forecast_run r USING (run_id)
+      JOIN core.player p USING (player_id)
+      LEFT JOIN contracts.contract c ON c.contract_id = f.contract_id
+     WHERE f.run_id = ANY(%s) AND f.view = 'contract'
+"""
+
+MOVER_SQL = f"""
+    SELECT v.contract_id, {PLAYER_SUMMARY_COLS}, v.cap_hit, v.value, v.surplus, v.category
+      FROM model.forecast_value v
+      JOIN contracts.contract c ON c.contract_id = v.contract_id AND c.status = 'active'
+      JOIN core.player p ON p.player_id = v.player_id
+     WHERE v.run_id = %(last)s AND v.view = 'contract' AND v.contract_id = ANY(%(ids)s)
+       AND (%(position)s::text IS NULL
+            OR CASE WHEN p.position IN ('D', 'G') THEN p.position ELSE 'F' END = %(position)s)
+"""
+
+# The projection's parts, change in goals over the counted steps. `role` is what a defenceman's
+# minutes moved: the part of his value that GAR does not explain. At the minimum or maximum pay
+# the split is not known.
+MOVE_PARTS_SQL = """
+    WITH step AS (
+        SELECT * FROM unnest(%(a)s::bigint[], %(b)s::bigint[]) AS s (a, b)
+    ), pair AS (
+        SELECT a.contract_id, a.components AS was, b.components AS now,
+               CASE WHEN p.position = 'D' AND (r.market -> 'D' ->> 'price_pct')::numeric > 0
+                     AND least(a.value, b.value) > 1000000
+                     AND greatest(a.value, b.value) < 0.2 * r.cap
+                    THEN (b.value - a.value) / ((r.market -> 'D' ->> 'price_pct')::numeric * r.cap)
+                         - (b.gar - a.gar)
+                         -- what a drift in the price of a goal did is not his minutes
+                         - b.gar * (1 - (q.market -> 'D' ->> 'price_pct')::numeric
+                                        / (r.market -> 'D' ->> 'price_pct')::numeric)
+                         -- nor what a drift in the price of an hour did
+                         - greatest(0, (b.value - %(minimum)s)
+                                       / ((r.market -> 'D' ->> 'price_pct')::numeric * r.cap)
+                                       - b.gar)
+                           * coalesce(1 - (q.market -> 'D' ->> 'ev_pct')::numeric
+                                          / nullif((r.market -> 'D' ->> 'ev_pct')::numeric, 0), 0)
+                    END AS role
+          FROM step
+          JOIN model.forecast_run q ON q.run_id = step.a
+          JOIN model.forecast_run r ON r.run_id = step.b
+          JOIN model.forecast_value a ON a.run_id = step.a AND a.view = 'projection'
+          JOIN model.forecast_value b ON b.run_id = step.b AND b.view = 'projection'
+                                     AND b.contract_id = a.contract_id
+          JOIN core.player p ON p.player_id = b.player_id
+         WHERE a.contract_id = ANY(%(ids)s)
+    )
+    SELECT contract_id, key, sum(goals)::float AS goals
+      FROM (SELECT contract_id, k.key,
+                   k.value::numeric - coalesce((was ->> k.key)::numeric, 0) AS goals
+              FROM pair, jsonb_each_text(now) k
+            UNION ALL
+            SELECT contract_id, 'role', role FROM pair WHERE role IS NOT NULL) parts
+     GROUP BY contract_id, key
+"""
+
+# His games on the days counted, for whichever team, and his present team's.
+MOVE_GAMES_SQL = """
+    WITH game AS (
+        SELECT DISTINCT g.game_id, g.home_team, g.away_team
+          FROM unnest(%(from)s::date[], %(to)s::date[]) AS d (first, stop)
+          JOIN core.game g ON g.game_date >= d.first AND g.game_date < d.stop
+         WHERE g.season_id = %(season_id)s AND g.game_type = 2
+           AND g.game_state IN ('FINAL', 'OFF')
+           AND EXISTS (SELECT FROM core.game_player x WHERE x.game_id = g.game_id)
+    )
+    SELECT p.player_id,
+           (SELECT count(*) FROM game
+             WHERE p.current_team_abbrev IN (home_team, away_team))::int AS team_games,
+           count(gp.game_id)::int AS games, avg(gp.toi_sec)::float AS toi_per_game_sec
+      FROM core.player p
+      LEFT JOIN (core.game_player gp JOIN game USING (game_id))
+        ON gp.player_id = p.player_id AND gp.toi_sec > 0
+     WHERE p.player_id = ANY(%(players)s)
+     GROUP BY p.player_id
+"""
+
+
+@router.get("/movers", response_model=schemas.Movers, tags=["model"])
+def week_movers(
+    conn: Conn,
+    position: str | None = Query(None, pattern="^(F|D|G)$"),
+    limit: int = Query(10, ge=1, le=50),
+):
+    """Whose whole-contract value rose or fell most in the last seven days of model runs, and
+    why. Runs are compared only when the same model made both, so a change to the model never
+    shows as a player's rise or fall (Ville, 2026-12-25)."""
+    season_id = _model_season(conn)
+    runs = conn.execute(
+        """SELECT run_id, season_id, run_at, params, cap, market FROM model.forecast_run
+            WHERE season_id = %(s)s AND params ? 'model_version'
+              AND coalesce(params -> 'logics', '[]') = '[]'
+              AND run_at >= (SELECT max(run_at) FROM model.forecast_run WHERE season_id = %(s)s)
+                            - interval '8 days'
+            ORDER BY run_at, run_id""",
+        {"s": season_id},
+    ).fetchall()
+    steps, left_out = movers.week_steps(runs)
+    values: dict[int, dict[int, dict]] = {}
+    for r in conn.execute(
+        MOVE_VALUES_SQL, (list({r["run_id"] for step in steps for r in step}),)
+    ).fetchall():
+        values.setdefault(r["run_id"], {})[r["contract_id"]] = r
+    n = len(steps)
+    steps, changes = movers.add_up(steps, values)
+    out = {"season_id": season_id, "left_out": left_out + n - len(steps)}
+    if not steps:
+        return out
+    days = [(movers.game_days(a["run_at"]), movers.game_days(b["run_at"])) for a, b in steps]
+    ids = {"a": [a["run_id"] for a, _ in steps], "b": [b["run_id"] for _, b in steps]}
+    moved = [cid for cid, change in changes.items() if abs(change) >= movers.MIN_CHANGE]
+    rows = conn.execute(
+        MOVER_SQL, {"last": runs[-1]["run_id"], "ids": moved, "position": position}
+    ).fetchall()
+    for r in rows:
+        r["change"] = round(changes[r["contract_id"]])
+    rows.sort(key=lambda r: (-r["change"], r["contract_id"]))
+    risers = [r for r in rows if r["change"] > 0][:limit]
+    fallers = [r for r in reversed(rows) if r["change"] < 0][:limit]
+    shown = risers + fallers
+    parts: dict[int, dict[str, float]] = {}
+    for r in conn.execute(
+        MOVE_PARTS_SQL,
+        ids | {"ids": [r["contract_id"] for r in shown], "minimum": movers.LEAGUE_MINIMUM},
+    ).fetchall():
+        parts.setdefault(r["contract_id"], {})[r["key"]] = r["goals"]
+    games = {
+        r.pop("player_id"): r
+        for r in conn.execute(
+            MOVE_GAMES_SQL,
+            {
+                "from": [d for d, _ in days],
+                "to": [d for _, d in days],
+                "season_id": season_id,
+                "players": [r["player_id"] for r in shown],
+            },
+        ).fetchall()
+    }
+    for r in shown:
+        r["reasons"] = movers.reasons(float(r["change"]), parts.get(r["contract_id"], {}))
+        played = games.get(r["player_id"])
+        # A team without a game that has a boxscore: nothing is known, not "did not play".
+        if played and (played["team_games"] or played["games"]):
+            r |= played
+    return out | {
+        "since": steps[0][0]["run_at"],
+        "until": steps[-1][1]["run_at"],
+        "nights": sum((stop - first).days for first, stop in days),
+        "risers": risers,
+        "fallers": fallers,
     }
 
 

@@ -529,6 +529,42 @@ export interface Accuracy {
   published: PublishedForecast[];
 }
 
+/** A contract whose value moved because of games played. */
+export interface Mover {
+  contract_id: number;
+  player_id: number;
+  first_name: string;
+  last_name: string;
+  position: string | null;
+  current_team_abbrev: string | null;
+  headshot_url: string | null;
+  cap_hit: string;
+  /** Now, whole-contract view, a season. */
+  value: string;
+  surplus: string;
+  category: Category;
+  /** Dollars a season. */
+  change: string;
+  /** Null: no boxscores for those days. */
+  games: number | null;
+  team_games: number | null;
+  toi_per_game_sec: number | null;
+  /** Parts of his game, change in goals over the season. */
+  reasons: [string, number][];
+}
+export interface Movers {
+  season_id: number;
+  /** The first run compared; null: nothing to compare yet. */
+  since: string | null;
+  until: string | null;
+  /** Days of games counted. */
+  nights: number;
+  /** Runs in the week left out because the model or its contracts changed. */
+  left_out: number;
+  risers: Mover[];
+  fallers: Mover[];
+}
+
 /** Regular-season NHL totals: skaters fill the skater fields, goalies the goalie fields. */
 export interface CardStats {
   games_played: number | null;

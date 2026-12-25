@@ -12,7 +12,7 @@ const MIN_FACTOR = 0.5;
 /** A gap to the cap hit under this reads as "about the same". */
 const CLOSE = 500_000;
 
-const FACTOR_WORDS: Record<string, string> = {
+export const FACTOR_WORDS: Record<string, string> = {
   ev_offense: "the team's attack with him on the ice",
   ev_defense: "the team's defending with him on the ice",
   finishing: "finishing",
