@@ -9,6 +9,7 @@ import pytest
 from nhl_model import cli
 from nhl_model.gar import COMPONENTS, GarRow
 from nhl_model.repository import save_forecast, save_gar
+from nhl_model.version import model_version
 from psycopg.rows import dict_row
 
 SEASON = 20262027
@@ -135,6 +136,7 @@ def test_each_run_is_kept(url, reader_url_for):
         assert runs[0]["cap"] == 104_000_000 and runs[0]["market"]["F"]["price_pct"] > 0
         assert runs[0]["season_progress"] == Decimal("0.5")
         assert [r["params"]["interval_category"] for r in runs] == [False, True]
+        assert {r["params"]["model_version"] for r in runs} == {model_version()}
         future = {
             r["length_years"]: r["future_gar"]
             for r in conn.execute(

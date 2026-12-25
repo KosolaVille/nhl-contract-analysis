@@ -149,6 +149,9 @@ Every `nhl-model value` run therefore also adds a copy of them, never replaced:
 
 - `model.forecast_run`: when, which model version (`git_sha`), the options, the share of the
   season played, the cap and the market fit by position.
+  `params.model_version` (from 2026-12-26) is a fingerprint of the files in `services/model/src`.
+  Two runs with the same one used the same model, so their values differ because of the data;
+  `git_sha` also changes when only the site did.
 - `model.forecast_value`: GAR, value, their 90 % ranges, surplus and category per contract and
   view. `view = 'projection'` is the forecast of the season's final GAR (with later years in
   `future_gar`; goalies have none, their later years are `gar_full`, else `gar`); `season`, `contract` and `to_date` are the site's three views.
