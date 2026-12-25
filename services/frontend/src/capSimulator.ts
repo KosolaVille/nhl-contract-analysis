@@ -1,6 +1,6 @@
 // Summer cap simulator helpers (team page). Pure, unit-tested in capSimulator.test.ts.
 import type { CapOutlook, NextContractRow } from "./api";
-import { POSITION_GROUPS } from "./capOutlook";
+import { NO_ESTIMATE, POSITION_GROUPS, type Estimate } from "./capOutlook";
 
 export const ROSTER_MAX = 23; // the most players an NHL team can carry before the trade deadline
 
@@ -114,6 +114,7 @@ export function withDeal(o: Option, deal: Deal | null | undefined, cap: number):
 export interface Plan {
   cap: number;
   committed: number; // already under contract next season
+  estimated: number; // assumed for roster players without a contract on file
   own: number; // added by re-signing
   market: number; // added by free agents
   total: number;
@@ -124,8 +125,9 @@ export interface Plan {
   positions: { key: string; label: string; n: number }[];
 }
 
-/** Next season's books with the picked players added, or null if its cap is not known. */
-export function plan(outlook: CapOutlook, picked: Option[]): Plan | null {
+/** Next season's books with the picked players added, or null if its cap is not known. Players
+ * without a contract on file are assumed to stay at the estimated cost. */
+export function plan(outlook: CapOutlook, picked: Option[], estimate: Estimate = NO_ESTIMATE): Plan | null {
   const next = outlook.seasons[1];
   if (!next || next.salary_cap_upper === null) return null;
   const sum = (own: boolean) => picked.filter((o) => o.own === own).reduce((s, o) => s + o.aav, 0);
@@ -133,16 +135,16 @@ export function plan(outlook: CapOutlook, picked: Option[]): Plan | null {
   const committed = Number(next.committed);
   const own = sum(true);
   const market = sum(false);
-  const total = committed + own + market;
+  const total = committed + estimate.amount + own + market;
   const space = cap - total;
-  const roster = next.n_contracts + picked.length;
+  const roster = next.n_contracts + estimate.n + picked.length;
   const openSpots = Math.max(0, ROSTER_MAX - roster);
   const codes = [
     ...outlook.players.filter((p) => p.cap_hits[1] != null).map((p) => p.position),
     ...picked.map((o) => o.row.position),
   ];
   return {
-    cap, committed, own, market, total, space, roster, openSpots,
+    cap, committed, estimated: estimate.amount, own, market, total, space, roster, openSpots,
     perSpot: openSpots > 0 && space > 0 ? space / openSpots : null,
     positions: POSITION_GROUPS.map((g) => ({
       key: g.key, label: g.label, n: codes.filter((c) => (g.codes as readonly string[]).includes(c ?? "")).length,

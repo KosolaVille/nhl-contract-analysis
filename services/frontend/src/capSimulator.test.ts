@@ -115,6 +115,10 @@ describe("plan", () => {
     expect(p.perSpot).toBeCloseTo(37.5e6 / 19);
     expect(p.positions.map((g) => [g.key, g.n])).toEqual([["F", 2], ["D", 2], ["G", 0]]);
   });
+  it("adds the estimate for players without a contract on file, and their roster spots", () => {
+    const p = plan(outlook(), own, { n: 2, amount: 1.8e6 })!;
+    expect(p).toMatchObject({ committed: 60e6, estimated: 1.8e6, total: 69.3e6, space: 44.2e6, roster: 5, openSpots: 18 });
+  });
   it("goes over the cap with no money per spot, and counts no open spots on a full roster", () => {
     const over = plan(outlook({ committed: "110000000" }), own)!;
     expect(over.space).toBe(-4e6);

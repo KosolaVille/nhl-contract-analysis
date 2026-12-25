@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CapOutlookPlayer } from "./api";
-import { cellFor, groupByPosition, groupTotals } from "./capOutlook";
+import { cellFor, estimateMissing, groupByPosition, groupTotals } from "./capOutlook";
 
 const seasons = [20262027, 20272028, 20282029, 20292030];
 const p = (position: string, cap_hits: (string | null)[], end_season: number, expiry_status: string | null = "UFA"): CapOutlookPlayer => ({
@@ -31,6 +31,15 @@ describe("groupByPosition", () => {
     const groups = groupByPosition([p("D", [], 0), p("L", [], 0), p("C", [], 0)]);
     expect(groups.map((g) => g.label)).toEqual(["Forwards", "Defense"]);
     expect(groups[0].rows.map((r) => r.position)).toEqual(["L", "C"]);
+  });
+});
+
+describe("estimateMissing", () => {
+  it("counts $0.9M for each player without a contract, not for one whose extension has started", () => {
+    const signedNext = { ...p("C", [null, "8000000"], 20322033), player_id: 7 };
+    expect(estimateMissing([7, 8], [signedNext], 0)).toEqual({ n: 2, amount: 1_800_000 });
+    expect(estimateMissing([7, 8], [signedNext], 1)).toEqual({ n: 1, amount: 900_000 });
+    expect(estimateMissing([], [signedNext], 0)).toEqual({ n: 0, amount: 0 });
   });
 });
 

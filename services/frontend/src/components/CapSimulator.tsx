@@ -5,6 +5,7 @@ import {
   buildOptions, canSimulate, countUnpriced, dealLimits, formatPicks, matchesName, parseMillions, parsePicks, plan,
   ROSTER_MAX, setPick, withDeal, type Deal, type DealLimits, type Option, type Pick, type Plan,
 } from "../capSimulator";
+import { EST_CAP_HIT, type Estimate } from "../capOutlook";
 import { money, season } from "../format";
 import { talksText } from "./NextContractCard";
 import { Avatar } from "./RowCells";
@@ -101,12 +102,14 @@ function Summary({ p, seasonId }: { p: Plan; seasonId: number }) {
       </div>
       <div className="sim-bar" role="img" aria-label={`${money(p.total)} of the ${money(p.cap)} cap used in ${season(seasonId)}`}>
         <div className="seg-committed" style={width(p.committed)} />
+        <div className="seg-est" style={width(p.estimated)} />
         <div className="seg-own" style={width(p.own)} />
         <div className="seg-market" style={width(p.market)} />
         {over && <div className="sim-cap-mark" style={{ left: `${(p.cap / scale) * 100}%` }} />}
       </div>
       <ul className="sim-legend">
         <li><i className="seg-committed" />Under contract <b>{money(p.committed)}</b></li>
+        {p.estimated > 0 && <li><i className="seg-est" />No contract data (est.) <b>~{money(p.estimated)}</b></li>}
         <li><i className="seg-own" />Re-signed <b>{money(p.own)}</b></li>
         <li><i className="seg-market" />Free agents <b>{money(p.market)}</b></li>
         <li className="sim-cap">Cap <b>{money(p.cap)}</b></li>
@@ -117,7 +120,7 @@ function Summary({ p, seasonId }: { p: Plan; seasonId: number }) {
 
 /** Next summer on the team's books: re-sign its own expiring players and sign free agents at the
  * likely price, and see the cap space left. The picks live in the address, so a plan can be shared. */
-export function CapSimulator({ outlook, noContract }: { outlook: CapOutlook; noContract: number }) {
+export function CapSimulator({ outlook, estimate }: { outlook: CapOutlook; estimate: Estimate }) {
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState("");
   const [position, setPosition] = useState("");
@@ -153,7 +156,7 @@ export function CapSimulator({ outlook, noContract }: { outlook: CapOutlook; noC
   const market = options.market.map(priced);
   const unpriced = countUnpriced(outlook, own);
   const isPicked = (o: Option) => picks.some((k) => k.id === o.row.player_id);
-  const p = plan(outlook, [...own, ...market].filter(isPicked));
+  const p = plan(outlook, [...own, ...market].filter(isPicked), estimate);
   if (!p) return null;
 
   const save = (list: Pick[], focus: string) => {
@@ -202,7 +205,7 @@ export function CapSimulator({ outlook, noContract }: { outlook: CapOutlook; noC
       </p>
       <Summary p={p} seasonId={next.season_id} />
       <p className="sim-positions muted small">
-        {p.positions.map((g) => `${g.n} ${g.key === "D" || g.n !== 1 ? g.label.toLowerCase() : g.label.toLowerCase().slice(0, -1)}`).join(" · ")} signed for {season(next.season_id)}
+        {p.positions.map((g) => `${g.n} ${g.key === "D" || g.n !== 1 ? g.label.toLowerCase() : g.label.toLowerCase().slice(0, -1)}`).join(" · ")} signed for {season(next.season_id)}{estimate.n > 0 && `, plus ${estimate.n} without contract data`}
       </p>
       <div className="sim-cols">
         <div>
@@ -230,11 +233,11 @@ export function CapSimulator({ outlook, noContract }: { outlook: CapOutlook; noC
         Prices are the model's likely deals unless marked “your deal”: same team for your own players, new team for free agents, and one price for
         both for goalies. A player without a likely price gets the deal he deserves, marked “deserved”. They are estimates,
         and stars are the hardest to guess. A skater's one-year deal at 35 or older includes performance bonuses. Other teams' restricted free agents are left out, because their teams can match an offer.
-        {noContract > 0 && (
-          <> {noContract} {noContract === 1 ? "player" : "players"} on the roster {noContract === 1 ? "has" : "have"} no contract on
-            file and {noContract === 1 ? "is" : "are"} not counted, so the real space may be smaller.</>
+        {estimate.n > 0 && (
+          <> {estimate.n} {estimate.n === 1 ? "player" : "players"} on the roster {estimate.n === 1 ? "has" : "have"} no contract on
+            file: the simulator assumes {estimate.n === 1 ? "he stays" : "they stay"} at {money(EST_CAP_HIT)} {estimate.n === 1 ? "" : "each"}. A young star due a new deal would cost much more.</>
         )}{" "}
-        Buyouts and salary kept in trades are not counted either.
+        Buyouts and salary kept in trades are not counted.
         {next.cap_projected && <> The {season(next.season_id)} cap is not announced yet; this is an estimate.</>}{" "}
         <Link to="/methodology#next-contract">How the prices are made</Link>
       </p>
