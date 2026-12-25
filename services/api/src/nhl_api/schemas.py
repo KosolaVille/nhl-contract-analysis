@@ -507,6 +507,47 @@ class GoalieBasis(BaseModel):
     high: Decimal
 
 
+class TradeBoardRow(PlayerSummary):
+    """A player named in trade reports: the reports, and our own numbers on him."""
+
+    team: str  # his team when the report was written
+    stance: str  # shopping | listening | mentioned | resisting
+    linked: list[str] = []  # teams named as interested or as a fit
+    note: str
+    asking_price: str | None = None  # only when reported
+    clause: str | None = None  # as reported, not from the contract record
+    as_of: date
+    sources: list[TalksSource] = []
+    games_played: int | None = None
+    points: int | None = None
+    save_pct: Decimal | None = None
+    cap_hit: Decimal | None = None
+    end_season: int | None = None
+    expiry_status: str | None = None
+    extension: Extension | None = None
+    value: Decimal | None = None  # this season's projection
+    surplus: Decimal | None = None
+    category: str | None = None
+
+
+class TradeCandidate(TradeBoardRow):
+    pending_ufa: bool
+    playoff_share: float  # 0 = well out of the playoffs, 1 = well in
+    likelihood: int  # %, traded by the deadline, to the nearest 5
+
+
+class SettledCandidate(TradeBoardRow):
+    outcome: str  # traded | extended
+
+
+class TradeBoard(BaseModel):
+    season_id: int
+    deadline: date
+    updated: date
+    players: list[TradeCandidate] = []
+    settled: list[SettledCandidate] = []
+
+
 class PlayerNextContract(NextContractRow):
     """The player-page card (Q2-Q6, Q8)."""
 

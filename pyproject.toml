@@ -29,7 +29,7 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["libs/nhl-core/tests", "services/ingest/tests", "services/contracts/tests", "services/admin/tests", "services/model/tests", "tests"]
+testpaths = ["libs/nhl-core/tests", "services/ingest/tests", "services/contracts/tests", "services/api/tests", "services/admin/tests", "services/model/tests", "tests"]
 addopts = "-ra"
 
 [tool.ruff]

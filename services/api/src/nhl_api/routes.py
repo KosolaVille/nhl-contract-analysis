@@ -6,7 +6,7 @@ from typing import Annotated
 import psycopg
 from fastapi import APIRouter, Depends, HTTPException, Query
 
-from nhl_api import schemas
+from nhl_api import schemas, trade_board
 from nhl_api.db import get_conn
 
 router = APIRouter(prefix="/api/v1")
@@ -703,6 +703,97 @@ def player_next_contract(
         out["likely_by_term"] = []
     out["rfa_discount"] = out["gap"] if row["fa_status"] == "RFA" else None
     return out
+
+
+TRADE_BOARD_SQL = f"""
+    WITH sk AS (
+        SELECT player_id, sum(games_played)::int AS games_played, sum(points)::int AS points
+          FROM core.skater_season_stats
+         WHERE league = 'NHL' AND game_type = 2 AND season_id = %(season_id)s
+           AND player_id = ANY(%(ids)s)
+         GROUP BY player_id
+    ), gk AS (
+        SELECT player_id, sum(games_played)::int AS games_played,
+               round(1 - sum(goals_against)::numeric / nullif(sum(shots_against), 0), 3) AS save_pct
+          FROM core.goalie_season_stats
+         WHERE league = 'NHL' AND game_type = 2 AND season_id = %(season_id)s
+           AND player_id = ANY(%(ids)s)
+         GROUP BY player_id
+    ), con AS (
+        SELECT DISTINCT ON (player_id) contract_id, player_id, cap_hit, expiry_status,
+               (start_season / 10000 + length_years - 1) * 10000
+                 + (start_season / 10000 + length_years) AS end_season
+          FROM contracts.contract
+         WHERE status = 'active' AND years @> (%(season_id)s / 10000)
+           AND player_id = ANY(%(ids)s)
+         ORDER BY player_id, cap_hit DESC
+    )
+    SELECT {PLAYER_SUMMARY_COLS},
+           coalesce(gk.games_played, sk.games_played) AS games_played, sk.points, gk.save_pct,
+           con.cap_hit, con.end_season, con.expiry_status, ext.extension,
+           v.value, v.surplus, v.category
+      FROM core.player p
+      LEFT JOIN sk USING (player_id)
+      LEFT JOIN gk USING (player_id)
+      LEFT JOIN con USING (player_id)
+      {EXTENSION_JOIN}
+      LEFT JOIN model.contract_value v
+        ON v.contract_id = con.contract_id AND v.season_id = %(model_season)s
+     WHERE p.player_id = ANY(%(ids)s)
+"""
+
+
+@router.get("/trade-board", response_model=schemas.TradeBoard, tags=["trades"])
+def trade_board_list(conn: Conn):
+    """Players the press expects may move before the deadline, most likely first. The reports
+    are rumours (nhl_api/trade_board.json); contracts, value and standings are our own data."""
+    board = trade_board.load_board()
+    season_id = _current_season(conn)
+    rows = {
+        r["player_id"]: r
+        for r in conn.execute(
+            TRADE_BOARD_SQL,
+            {
+                "season_id": season_id,
+                "model_season": _model_season(conn, required=False),
+                "ids": [e["player_id"] for e in board["players"]],
+            },
+        ).fetchall()
+    }
+    playoff = trade_board.playoff_share(standings(conn))
+    players, settled = [], []
+    for entry in board["players"]:
+        row = rows.get(entry["player_id"])
+        if row is None:  # not in our database
+            continue
+        out = {**row, **{k: v for k, v in entry.items() if k != "name"}}
+        now = row["current_team_abbrev"]
+        expiring = row["end_season"] == season_id
+        if now and now != entry["team"]:
+            settled.append(out | {"outcome": "traded"})
+        elif expiring and row["extension"]:
+            settled.append(out | {"outcome": "extended"})
+        else:
+            pending_ufa = expiring and row["expiry_status"] == "UFA"
+            share = playoff.get(entry["team"], 0.5)
+            p = trade_board.likelihood(entry["stance"], pending_ufa, share)
+            players.append(
+                out
+                | {
+                    "pending_ufa": pending_ufa,
+                    "playoff_share": round(share, 2),
+                    "likelihood": trade_board.rounded_pct(p),
+                    "_p": p,
+                }
+            )
+    players.sort(key=lambda r: (-r["_p"], -(r["value"] or 0), r["last_name"]))
+    return {
+        "season_id": season_id,
+        "deadline": board["deadline"],
+        "updated": board["updated"],
+        "players": players,
+        "settled": settled,
+    }
 
 
 def _scoped(expr: str, scope: str) -> str:
