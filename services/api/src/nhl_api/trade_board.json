@@ -14,11 +14,15 @@
         "EDM",
         "OTT"
       ],
-      "note": "Teams have called, and he would prefer a Stanley Cup contender. Pittsburgh carries $10M of his cap hit and may keep up to half of it.",
+      "note": "Carolina is expected to push for him, and he is said to prefer Ottawa, Carolina or Dallas. Pittsburgh carries $10M of his cap hit and may keep up to half of it. A deal looks more likely in February.",
       "asking_price": "At least a 1st and a 3rd-round pick",
       "clause": "Full no-movement clause",
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-24",
       "sources": [
+        {
+          "publisher": "NHL Trade Rumors",
+          "url": "https://www.nhltraderumors.me/2026/12/hurricanes-erik-karlsson-trade-penguins-lebrun.html"
+        },
         {
           "publisher": "TSN",
           "url": "https://www.tsn.ca/nhl/article/insider-trading-leafs-arent-ready-for-a-coaching-change/"
@@ -42,11 +46,15 @@
         "FLA",
         "MIN"
       ],
-      "note": "He has not asked for a trade. He owes the team a list of three trade destinations by January 15. The linked teams are the writer's idea, not reported talks.",
+      "note": "He has not asked for a trade. He owes the team a list of three trade destinations by January 15. One Pittsburgh writer guesses a return of a 1st-round pick and a mid-level prospect. The linked teams are a writer's idea, not reported talks.",
       "asking_price": null,
       "clause": "No-movement clause, three-team list due January 15",
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-24",
       "sources": [
+        {
+          "publisher": "NHL Trade Rumors",
+          "url": "https://www.nhltraderumors.me/2026/12/penguins-evgeni-malkin-trade-price-kingerski.html"
+        },
         {
           "publisher": "Pittsburgh Hockey Now",
           "url": "https://pittsburghhockeynow.com/pittsburgh-penguins-trade-talk-contract-twist-adds-incentive-for-malkin-deal/"
@@ -85,13 +93,21 @@
       "player_id": 8476434,
       "name": "John Gibson",
       "team": "DET",
-      "stance": "listening",
+      "stance": "shopping",
       "linked": [],
-      "note": "Teams are calling Detroit about him, and he is said not to stand in the way of a move to a contender.",
+      "note": "Detroit has told teams that he, Montembeault and Tarasov are available, and wants to move at least one. It could keep about half of his cap hit.",
       "asking_price": null,
       "clause": "Ten-team no-trade list",
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-24",
       "sources": [
+        {
+          "publisher": "HockeyFeed",
+          "url": "https://sports.yahoo.com/nhl/articles/red-wings-three-goalies-available-172259141.html"
+        },
+        {
+          "publisher": "NHL Trade Rumors",
+          "url": "https://www.nhltraderumors.me/2026/12/red-wings-inform-teams-of-3-specific.html"
+        },
         {
           "publisher": "TSN",
           "url": "https://www.tsn.ca/nhl/article/insider-trading-leafs-arent-ready-for-a-coaching-change/"
@@ -102,13 +118,28 @@
       "player_id": 8478470,
       "name": "Samuel Montembeault",
       "team": "DET",
-      "stance": "listening",
-      "linked": [],
-      "note": "Teams have asked about him too, though less than about Gibson. He is on a conditioning stint.",
+      "stance": "shopping",
+      "linked": [
+        "OTT",
+        "UTA"
+      ],
+      "note": "Detroit has told teams he is available. He is close to returning from injury and has not played this season. The linked teams are fits suggested by insiders.",
       "asking_price": null,
       "clause": null,
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-24",
       "sources": [
+        {
+          "publisher": "Inside The Rink",
+          "url": "https://insidetherink.com/red-wings-trade-rumors-montembeault-senators-mammoth/"
+        },
+        {
+          "publisher": "HockeyFeed",
+          "url": "https://sports.yahoo.com/nhl/articles/red-wings-three-goalies-available-172259141.html"
+        },
+        {
+          "publisher": "NHL Trade Rumors",
+          "url": "https://www.nhltraderumors.me/2026/12/red-wings-inform-teams-of-3-specific.html"
+        },
         {
           "publisher": "TSN",
           "url": "https://www.tsn.ca/nhl/article/insider-trading-leafs-arent-ready-for-a-coaching-change/"
@@ -246,13 +277,18 @@
       "stance": "listening",
       "linked": [
         "ANA",
+        "BUF",
         "NYR"
       ],
-      "note": "Joel Hofer has taken his job. The Rangers and Ducks have asked, but his numbers this season hurt his value.",
+      "note": "Joel Hofer has taken his job. The Rangers and Ducks have asked, but his numbers this season hurt his value. Buffalo is one insider's suggestion.",
       "asking_price": null,
       "clause": "Limited no-trade clause",
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-24",
       "sources": [
+        {
+          "publisher": "NHL Trade Rumors",
+          "url": "https://www.nhltraderumors.me/2026/12/atlantic-division-team-strongly-urged.html"
+        },
         {
           "publisher": "Spector's Hockey",
           "url": "https://www.spectorshockey.net/2026/12/nhl-rumor-mill-december-18-2026/"
@@ -267,7 +303,7 @@
       "player_id": 8481716,
       "name": "Dmitri Voronkov",
       "team": "CBJ",
-      "stance": "listening",
+      "stance": "shopping",
       "linked": [
         "CHI",
         "NSH",
@@ -276,11 +312,15 @@
         "SEA",
         "VAN"
       ],
-      "note": "Columbus has been talking to teams about him, and could add him to a bigger deal.",
+      "note": "He argued with an assistant coach on the bench and was then scratched. Teams expect him to leave Columbus, perhaps soon after the roster freeze ends on December 28.",
       "asking_price": null,
       "clause": "No trade protection",
-      "as_of": "2026-12-20",
+      "as_of": "2026-12-24",
       "sources": [
+        {
+          "publisher": "NHL Trade Rumors",
+          "url": "https://www.nhltraderumors.me/2026/12/report-voronkovs-stay-with-blue-jackets.html"
+        },
         {
           "publisher": "The Fourth Period",
           "url": "https://www.thefourthperiod.com/trade-watch-list-dec-2026"
@@ -364,13 +404,18 @@
       "stance": "listening",
       "linked": [
         "ANA",
-        "DAL"
+        "DAL",
+        "EDM"
       ],
       "note": "Seen as a prime candidate to move if the Flyers sell. The linked teams are fits suggested by insiders.",
       "asking_price": null,
       "clause": "No trade protection",
       "as_of": "2026-12-24",
       "sources": [
+        {
+          "publisher": "HEAVY",
+          "url": "https://sports.yahoo.com/nhl/articles/philadelphia-flyers-projected-trade-25-185255667.html"
+        },
         {
           "publisher": "ClutchPoints",
           "url": "https://sports.yahoo.com/nhl/articles/nhl-rumors-flyers-rasmus-ristolainen-205323441.html"
@@ -505,12 +550,22 @@
       "name": "Jared McCann",
       "team": "SEA",
       "stance": "listening",
-      "linked": [],
-      "note": "Seattle is debating whether to trade him. He has just returned from a long injury.",
+      "linked": [
+        "BOS",
+        "BUF",
+        "EDM",
+        "LAK",
+        "OTT"
+      ],
+      "note": "Seattle is debating whether to trade him. He has just returned from a long injury. The linked teams are looking for a top-six forward.",
       "asking_price": null,
       "clause": "Limited no-trade clause",
       "as_of": "2026-12-22",
       "sources": [
+        {
+          "publisher": "The Sporting News",
+          "url": "https://sports.yahoo.com/nhl/articles/nhl-rumor-report-erik-karlsson-175317705.html"
+        },
         {
           "publisher": "NHL Trade Rumors",
           "url": "https://www.nhltraderumors.me/2026/12/kraken-jared-mccann-trade-rumors-friedman.html"
@@ -742,11 +797,15 @@
         "PHI",
         "TOR"
       ],
-      "note": "League sources say the Blues are looking to trade him to make room for their own free agents.",
+      "note": "The Blues are taking calls and are said to be looking to trade him to make room for their own free agents. The linked teams showed interest earlier.",
       "asking_price": null,
       "clause": "No trade protection until 2029-30",
-      "as_of": "2026-12-24",
+      "as_of": "2026-12-25",
       "sources": [
+        {
+          "publisher": "The Hockey News",
+          "url": "https://sports.yahoo.com/nhl/articles/mctavish-mcmichael-trade-rumors-raise-150043527.html"
+        },
         {
           "publisher": "Daily Faceoff",
           "url": "https://www.dailyfaceoff.com/news/will-the-bruins-move-pavel-zacha-before-the-trade-deadline"
@@ -763,11 +822,15 @@
       "team": "STL",
       "stance": "shopping",
       "linked": [],
-      "note": "League sources say the Blues are looking to trade him to make room for their own free agents.",
+      "note": "The Blues are taking calls and are said to be looking to trade him to make room for their own free agents.",
       "asking_price": null,
       "clause": "No trade protection until 2028-29",
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-25",
       "sources": [
+        {
+          "publisher": "The Hockey News",
+          "url": "https://sports.yahoo.com/nhl/articles/mctavish-mcmichael-trade-rumors-raise-150043527.html"
+        },
         {
           "publisher": "Daily Faceoff",
           "url": "https://www.dailyfaceoff.com/news/will-the-bruins-move-pavel-zacha-before-the-trade-deadline"
@@ -892,16 +955,130 @@
       "player_id": 8476853,
       "name": "Morgan Rielly",
       "team": "TOR",
-      "stance": "mentioned",
-      "linked": [],
-      "note": "His name has come up again, without reports of talks.",
+      "stance": "listening",
+      "linked": [
+        "ANA",
+        "DAL",
+        "EDM"
+      ],
+      "note": "Toronto has been listening to offers on several players, and he could be one of them. He gave the team a short list of destinations last summer. The linked teams have shown interest before.",
       "asking_price": null,
       "clause": "Full no-movement clause",
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-21",
       "sources": [
+        {
+          "publisher": "NHL Trade Rumors",
+          "url": "https://www.nhltraderumors.me/2026/12/nhltr-maple-leafs-involving-morgan.html"
+        },
         {
           "publisher": "The Fourth Period",
           "url": "https://www.thefourthperiod.com/trade-watch-list-dec-2026"
+        }
+      ]
+    },
+    {
+      "player_id": 8480193,
+      "name": "Daniil Tarasov",
+      "team": "DET",
+      "stance": "shopping",
+      "linked": [],
+      "note": "Detroit has told teams that he, Gibson and Montembeault are available, and wants to move at least one. His small cap hit makes him the easiest to trade.",
+      "asking_price": null,
+      "clause": null,
+      "as_of": "2026-12-24",
+      "sources": [
+        {
+          "publisher": "HockeyFeed",
+          "url": "https://sports.yahoo.com/nhl/articles/red-wings-three-goalies-available-172259141.html"
+        },
+        {
+          "publisher": "NHL Trade Rumors",
+          "url": "https://www.nhltraderumors.me/2026/12/red-wings-inform-teams-of-3-specific.html"
+        }
+      ]
+    },
+    {
+      "player_id": 8476931,
+      "name": "Jake McCabe",
+      "team": "TOR",
+      "stance": "listening",
+      "linked": [],
+      "note": "Toronto has been listening on several players, and one insider says he could be discussed.",
+      "asking_price": null,
+      "clause": null,
+      "as_of": "2026-12-21",
+      "sources": [
+        {
+          "publisher": "NHL Trade Rumors",
+          "url": "https://www.nhltraderumors.me/2026/12/nhltr-maple-leafs-involving-morgan.html"
+        },
+        {
+          "publisher": "The Leafs Nation",
+          "url": "https://theleafsnation.com/news/around-the-nhl-5-teams-trade-market-post-holiday-roster-freeze"
+        }
+      ]
+    },
+    {
+      "player_id": 8479398,
+      "name": "Samuel Girard",
+      "team": "PIT",
+      "stance": "mentioned",
+      "linked": [],
+      "note": "His name is part of the trade talk around Pittsburgh. No interested teams have been reported.",
+      "asking_price": null,
+      "clause": "Nine-team no-trade list",
+      "as_of": "2026-12-21",
+      "sources": [
+        {
+          "publisher": "The Leafs Nation",
+          "url": "https://theleafsnation.com/news/around-the-nhl-5-teams-trade-market-post-holiday-roster-freeze"
+        },
+        {
+          "publisher": "The Fourth Period",
+          "url": "https://www.thefourthperiod.com/dec-2026/penguins-trade-talks-continue-as-rumours-swirl"
+        }
+      ]
+    },
+    {
+      "player_id": 8481481,
+      "name": "Blake Lizotte",
+      "team": "PIT",
+      "stance": "mentioned",
+      "linked": [],
+      "note": "His name is part of the trade talk around Pittsburgh. No interested teams have been reported.",
+      "asking_price": null,
+      "clause": "No trade protection",
+      "as_of": "2026-12-13",
+      "sources": [
+        {
+          "publisher": "The Fourth Period",
+          "url": "https://www.thefourthperiod.com/dec-2026/penguins-trade-talks-continue-as-rumours-swirl"
+        }
+      ]
+    },
+    {
+      "player_id": 8478458,
+      "name": "Jack Roslovic",
+      "team": "TOR",
+      "stance": "mentioned",
+      "linked": [
+        "EDM",
+        "NYI",
+        "OTT",
+        "UTA"
+      ],
+      "note": "Named as a possible trade piece if Toronto keeps losing. The linked teams are fits suggested by a writer, not reported talks.",
+      "asking_price": null,
+      "clause": "No trade protection",
+      "as_of": "2026-12-23",
+      "sources": [
+        {
+          "publisher": "HEAVY",
+          "url": "https://sports.yahoo.com/nhl/articles/toronto-maple-leafs-8-million-203808662.html"
+        },
+        {
+          "publisher": "NHL Trade Rumors",
+          "url": "https://www.nhltraderumors.me/2026/12/report-maple-leafs-open-to-trading.html"
         }
       ]
     }
