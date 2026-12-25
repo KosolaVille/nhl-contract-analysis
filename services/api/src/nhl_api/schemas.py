@@ -438,6 +438,23 @@ class NextContractExtension(BaseModel):
     cap_pct: float
 
 
+class TalksSource(BaseModel):
+    publisher: str
+    url: str
+
+
+class ReportedTalks(BaseModel):
+    """What the press has reported of a player's contract talks (Ville, 2026-12-25)."""
+
+    refused: Decimal  # the most he has turned down, a season
+    asked: Decimal | None = None
+    years: int | None = None
+    as_of: date
+    sources: list[TalksSource] = []
+    model_aav: Decimal  # the likely deal without these reports
+    model_term: int
+
+
 class NextContractRow(BaseModel):
     """An upcoming RFA or UFA (Ville 2026-12-11): deserved vs likely next contract."""
 
@@ -456,6 +473,16 @@ class NextContractRow(BaseModel):
     likely_aav: Decimal | None = None  # None while the comparables have not passed Q7
     likely_term: int | None = None
     gap: Decimal | None = None  # deserved - likely
+    # Half of such deals end up between these (2026-12-25); None for goalies.
+    likely_low: Decimal | None = None
+    likely_high: Decimal | None = None
+    # The likely deal if he stays with his team and if he leaves: a new team's offer to a UFA,
+    # an offer sheet to an RFA (None when he is not worth one). None for goalies.
+    likely_stay_aav: Decimal | None = None
+    likely_stay_term: int | None = None
+    likely_new_aav: Decimal | None = None
+    likely_new_term: int | None = None
+    likely_reported: ReportedTalks | None = None  # already in the likely numbers
     extended: bool = False
     nhl_games: int | None = None  # goalies: games the numbers stand on
 
@@ -487,7 +514,9 @@ class PlayerNextContract(NextContractRow):
     likely_status: str  # public | experimental | none
     likely_cap_pct: float | None = None
     rfa_discount: Decimal | None = None  # RFA only: deserved - likely
+    deserved_star: Decimal = Decimal(0)  # superstar premium within deserved_aav
     deserved_by_term: list[NextContractTerm] = []
+    likely_by_term: list[NextContractTerm] = []  # empty for goalies
     deserved_years: list[NextContractYear] = []
     comparables: list[NextContractComparable] = []
     n_comparables: int = 0

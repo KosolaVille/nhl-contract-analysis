@@ -1,0 +1,62 @@
+{
+  "about": "Contract talks reported by the press, for unsigned free agents (Ville, 2026-12-25). Offers and asks attributed to a team, a player's camp or a named insider only; a writer's own projection does not belong here. Dollars a season. These are rumours, not contract records: nothing here goes into contracts.contract. refused: the most he has turned down. asked: the least he has asked for. years: only when both sides have named the same length. An entry stops counting when he signs. See docs/model-gar.md.",
+  "talks": [
+    {
+      "player_id": 8476453,
+      "name": "Nikita Kucherov",
+      "season_id": 20272028,
+      "refused": 15000000,
+      "asked": 20000000,
+      "years": 6,
+      "as_of": "2026-11-03",
+      "sources": [
+        {
+          "publisher": "TSN",
+          "url": "https://www.tsn.ca/nhl/article/robust-market-forming-for-kucherov-despite-six-year-20m-aav-ask-on-next-deal/"
+        },
+        {
+          "publisher": "theScore",
+          "url": "https://www.thescore.com/nhl/news/3641541/report-lightning-offered-kucherov-extension-with-15-m-aav"
+        }
+      ]
+    },
+    {
+      "player_id": 8480800,
+      "name": "Quinn Hughes",
+      "season_id": 20272028,
+      "refused": 20400000,
+      "asked": null,
+      "years": null,
+      "as_of": "2026-12-12",
+      "sources": [
+        {
+          "publisher": "House of Hockey",
+          "url": "https://www.houseofhockey.net/nhl-team/minnesota-wild/quinn-hughes-reportedly-turns-down-a-historic-contract-from-the-wild"
+        },
+        {
+          "publisher": "Heavy",
+          "url": "https://heavy.com/sports/nhl/minnesota-wild/quinn-hughes-contract-extension-update-insider/"
+        }
+      ]
+    },
+    {
+      "player_id": 8480027,
+      "name": "Jason Robertson",
+      "season_id": 20272028,
+      "refused": 15000000,
+      "asked": null,
+      "years": null,
+      "as_of": "2026-12-16",
+      "sources": [
+        {
+          "publisher": "TSN",
+          "url": "https://www.tsn.ca/nhl/article/kucherov-hughes-robertson-and-debrincat-headline-potential-2027-ufas/"
+        },
+        {
+          "publisher": "The Hockey News",
+          "url": "https://thehockeynews.com/nhl/dallas-stars/latest-news/nhl-insider-reports-stars-reopen-extension-talks-with-jason-robertson"
+        }
+      ]
+    }
+  ]
+}

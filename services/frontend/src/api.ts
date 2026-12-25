@@ -262,6 +262,17 @@ export interface ModelInfo {
   price_pct: string;
 }
 
+/** Contract talks reported by the press, already taken into account in the likely numbers. */
+export interface ReportedTalks {
+  refused: string; // the most he has turned down, a season
+  asked: string | null;
+  years: number | null;
+  as_of: string;
+  sources: { publisher: string; url: string }[];
+  model_aav: string; // the likely deal without these reports
+  model_term: number;
+}
+
 /** Upcoming RFA/UFA (Ville 2026-12-11): the contract he deserves vs the one he will likely get. */
 export interface NextContractRow {
   player_id: number;
@@ -279,6 +290,14 @@ export interface NextContractRow {
   likely_aav: string | null; // null until the comparables pass the test
   likely_term: number | null;
   gap: string | null; // deserved - likely
+  likely_low: string | null; // half of such deals end up between low and high; null for goalies
+  likely_high: string | null;
+  // The likely deal if he stays, and with a new team (RFA: an offer sheet, null if he is not worth one).
+  likely_stay_aav: string | null;
+  likely_stay_term: number | null;
+  likely_new_aav: string | null;
+  likely_new_term: number | null;
+  likely_reported: ReportedTalks | null;
   extended: boolean;
   nhl_games: number | null; // goalies only: games the numbers stand on
 }
@@ -308,7 +327,9 @@ export interface PlayerNextContract extends NextContractRow {
   likely_status: "public" | "experimental" | "none";
   likely_cap_pct: number | null;
   rfa_discount: string | null;
+  deserved_star: string; // superstar premium within deserved_aav, "0" for almost everyone
   deserved_by_term: { term: number; aav: string }[];
+  likely_by_term: { term: number; aav: string }[]; // empty for goalies
   deserved_years: { season_id: number; cap: string; gar: number; value: string }[];
   comparables: NextContractComparable[];
   n_comparables: number;

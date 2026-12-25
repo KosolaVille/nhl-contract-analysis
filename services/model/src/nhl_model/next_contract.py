@@ -30,11 +30,15 @@ from math import sqrt
 from statistics import fmean, pstdev
 
 from nhl_model.aging import Curve, age_change
+from nhl_model.talks import Talks
 from nhl_model.valuation import MAX_CONTRACT_SHARE, Market, dollars
 
 # CBA from 2026-09-16: 7 years with the player's own team, 6 with a new one (was 8 and 7).
 MAX_TERM = 7
 LAST_YEAR_SHARE = 0.75
+# Share of the cap -> years: about four in five signed deals of that size are no longer
+# (2024-26 signings). Minimum-salary players read "1.0 M$ x 7" without it (2026-12-25).
+LENGTH_BY_SIZE = ((0.02, 2), (0.03, 3), (0.045, 4), (0.07, 6))
 MAX_END_AGE = 37  # the suggested term ends by the season he plays at this age (2026-12-11)
 K = 10
 SHOWN = 5  # comparables shown on the player page (Q5)
@@ -66,6 +70,16 @@ class SeasonLine:
     toi_sec: float
     offence: float  # GAR from OFFENCE components
     defence: float  # GAR from DEFENCE components
+
+
+def longest_term(first_share: float, floor: float, age: float | None, years: int) -> int:
+    """The longest deal to offer: by size, by age, and one year at replacement level.
+    first_share, floor: his first season's worth and the minimum, as shares of the cap."""
+    if first_share <= floor:
+        return 1
+    size = next((n for top, n in LENGTH_BY_SIZE if first_share < top), MAX_TERM)
+    by_age = years if age is None else int(MAX_END_AGE - age) + 1
+    return max(1, min(years, size, by_age))
 
 
 def split(components: dict[str, float]) -> tuple[float, float]:
@@ -189,11 +203,27 @@ def weighted_median(values: list[float], weights: list[float]) -> float:
 
 
 @dataclass(frozen=True)
+class Offer:
+    aav: float  # skater_next.by_team gives a share of the cap, Likely holds dollars
+    term: int
+
+
+@dataclass(frozen=True)
 class Likely:
     cap_pct: float
     aav: float
     term: int
     neighbours: list[Neighbour]
+    # Second version only (skater_next.py): the price at each length, and the range half of
+    # such deals end up in.
+    aav_by_term: dict[int, float] | None = None
+    low: float | None = None
+    high: float | None = None
+    stay: Offer | None = None  # with the team he is on
+    new: Offer | None = None  # with another team; an offer sheet for an RFA
+    # What the press has reported of his talks, and what the model alone said (talks.py).
+    talks: Talks | None = None
+    model: Offer | None = None
 
 
 def likely_term(neighbours: list[Neighbour]) -> int:
@@ -233,6 +263,7 @@ class Deserved:
     years: list[DeservedYear]  # MAX_TERM seasons from the first of the new deal
     aav_by_term: dict[int, float]  # term -> AAV
     best_term: int
+    star: float = 0.0  # the superstar premium in the AAV at best_term (skater_next.Star)
 
     @property
     def aav(self) -> float:
@@ -268,10 +299,8 @@ def deserved(
     # Judged in share of the cap, so cap growth alone cannot keep a declining player's
     # last year "worth it"; and no deal runs past MAX_END_AGE (32-39-year-olds read 8 years).
     shares = [y.value / y.cap for y in years]
-    age_first = age_at(path[0][0])
-    longest = len(years)
-    if age_first is not None:
-        longest = max(1, min(longest, int(MAX_END_AGE - age_first) + 1))
+    floor = path[0][2] / path[0][1]
+    longest = longest_term(shares[0], floor, age_at(path[0][0]), len(years))
     best = max(
         n for n in range(1, longest + 1) if shares[n - 1] >= LAST_YEAR_SHARE * fmean(shares[:n])
     )

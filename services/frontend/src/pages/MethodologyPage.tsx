@@ -81,25 +81,58 @@ export function MethodologyPage() {
 
       <h2 id="next-contract">7. Next contract (upcoming free agents)</h2>
       <p>
-        For every player whose contract ends this season the model gives two numbers; this is how they are made for skaters. <em>Deserved</em> is what his
-        play is worth: the full-season projection moved along the age curve for each year of a new deal, priced at
-        the league's price per goal at next season's cap (official, then +5% a year), with no RFA discount. The model
-        works out the average annual value for every term from one to seven years, the longest a team can re-sign its
+        For every player whose contract ends this season the model gives two numbers; this is how they are made for skaters.{" "}
+        <em>Deserved</em> is what his play and his job are worth. The model forecasts his GAR for each of the next
+        seasons from what players of his age, level, production and health did next, counting a missed season as zero.
+        It then prices that GAR, and the minutes his coach gives him at even strength and short-handed, at what signed
+        deals pay for them, with no RFA discount. Ice time is included because GAR misses much of what a defensive
+        defenseman does; points are left out of the price.
+      </p>
+      <p>
+        The very best players get a <strong>superstar premium</strong> on top. Free agents who stand far above both their own
+        position and the whole league have been paid more than a straight price per goal explains, because one lineup spot
+        can hold only one player. The premium starts at one and a half standard deviations above both groups, grows from there
+        at the rate signed stars were paid, and never goes past the best star in those deals. It is full up to age 32
+        and gone at 34. Restricted free agents can get it too, because deserved never counts an RFA discount. Everyone below that line keeps exactly the number he would have without it.
+      </p>
+      <p>
+        The average annual value is worked out for every term from one to seven years, the longest a team can re-sign its
         own player for since September 2026 (six with a new team), never above the maximum contract (20% of the first
-        season's cap). It suggests the longest term whose last year is still worth at least three quarters of the
-        average, measured as a share of each season's cap, and that ends by the season he plays at 37.
+        season's cap). The model suggests the longest term whose last year is still worth at least three quarters of the
+        average, measured as a share of each season's cap, and that ends by the season he plays at 37. Smaller deals are
+        kept shorter: a player worth about the minimum gets one year. Those limits are a judgement, not a fitted number.
       </p>
       <p>
-        <em>Likely</em> is what the market will probably pay. It takes the ten signed UFA or RFA deals (matching his
-        status and position) closest to him in age at signing, points per 82 games, ice time per game, and offensive
-        and defensive GAR per 60 over the three seasons before the deal. Closer deals count more. Their share of the cap
-        is scaled to next season's cap, and the term is their weighted median, at most seven years. Points are part of the match because
-        teams pay for points more than for GAR. The difference between the two is what the market is likely to over- or
-        underpay; for an RFA a positive difference is the RFA discount.
+        <em>Likely</em> is what the market will probably pay. It is fitted to signed UFA and RFA deals in two steps: first the
+        length players of his age, production, role, health and status sign for, then the price of a deal of that
+        length, as a share of the cap in its first season. Players of about 38 get at most two years and those of 40 one,
+        because longer deals at that age hardly exist. Longer deals cost more a year, and the best players' prices
+        have climbed since the cap started to jump in 2025. The difference between the two numbers is what the market
+        is likely to over- or underpay; for an RFA a positive difference is the RFA discount.
       </p>
       <p>
-        Before the likely number is shown it must pass a test: every signed deal is predicted from the others (never
-        from the same player's deals), and the error has to be smaller than the market model's.
+        <em>Same team</em> and <em>new team</em> split the likely deal in two. For a UFA the difference comes from comparing
+        signed deals of similar players of the same length: those who stayed took a few percent less a year and signed for
+        longer. A new team can offer six years at most. The difference is an average, and knowing the team does not make the
+        likely number itself more accurate, so one player's discount can be much bigger or nothing at all. A
+        team that cannot agree with an RFA usually trades him while his rights are worth something: about a quarter of RFA
+        deals were signed with a team that had just traded for him, for about the same money, so the likely deal holds
+        there too. The <em>offer sheet</em> number is a rough guess:
+        it has to beat what his own team is willing to match, so it is set 40% above the likely deal of the same length (never above the maximum contract), from the very few signed
+        in recent years. It is shown only for players likely to get at least 4% of the cap.
+      </p>
+      <p>
+        <em>Reported talks</em>. Signed deals cannot know that a star has already said no to an offer. When the press reports
+        what a player has turned down, his likely deal is the model's guess with everything below that offer ruled out, and
+        everything above his own ask or the maximum contract. If both sides have named the same length, that length is
+        used. The rule is the same for everyone, the sources are on the player page, and the reports are rumours, not
+        contracts. They never touch the deserved number or the model's test.
+      </p>
+      <p>
+        The likely number is tested the way it is used: every deal signed since the summer of 2024 is predicted only from
+        deals signed in earlier months. If that does not beat the average of the ten most similar deals, both numbers
+        fall back to the older, simpler version, and the likely number is hidden if even the similar deals lose to a plain market price. The rough range on the player page is where half of the tested deals landed. The typical miss is about a million dollars a year, and stars are the hardest, because few deals of
+        their size exist. The similar deals on the player page are there for context.
       </p>
 
       <h3>Goalies on the list</h3>

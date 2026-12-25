@@ -2,6 +2,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { getCached, getJson, useApi, type ModelInfo, type NextContractRow } from "../api";
 import { Avatar, RankCell, TeamCellLink } from "../components/RowCells";
 import { Empty, Status } from "../components/Status";
+import { talksText } from "../components/NextContractCard";
 import { money, num, signedMoney } from "../format";
 
 type FaStatus = "UFA" | "RFA";
@@ -14,6 +15,11 @@ const ORDERS: { id: Order; label: string }[] = [
   { id: "gap", label: "Market underpays most" },
   { id: "overpay", label: "Market overpays most" },
 ];
+
+function Deal({ aav, term }: { aav: string | null | undefined; term: number | null | undefined }) {
+  if (aav == null) return <span className="muted">–</span>;
+  return <>{money(aav)} <span className="muted">× {term}</span></>;
+}
 
 /** Upcoming free agents (Ville 2026-12-11): deserved vs likely next contract, RFA and UFA tabs. */
 export function FreeAgentsPage() {
@@ -39,6 +45,7 @@ export function FreeAgentsPage() {
   const year = model.data ? Math.floor(model.data.season_id / 10000) + 1 : null;
   const likelyShown = rows.data?.some((r) => r.likely_aav !== null) ?? false;
 
+  const byTeam = rows.data?.some((r) => r.likely_stay_aav != null) ?? false;
   const goalies = rows.data?.some((r) => r.position_group === "G") ?? false;
 
   return (
@@ -47,8 +54,8 @@ export function FreeAgentsPage() {
         <p className="eyebrow">Next contracts</p>
         <h1>Free agents{year ? ` ${year}` : ""}</h1>
         <p className="muted">
-          Every player whose contract ends this season: the deal his play deserves, and the deal players like him have
-          signed. Players who have already extended are left out.
+          Every player whose contract ends this season: the deal his play deserves, and the deal the market will
+          likely give him. Players who have already extended are left out.
         </p>
       </header>
 
@@ -93,6 +100,12 @@ export function FreeAgentsPage() {
                   <th className="num hide-sm">Cap hit now</th>
                   <th className="num">Deserved</th>
                   <th className="num">Likely</th>
+                  {byTeam && <th className="num" title="The likely deal if he signs again with the team he is on, for up to 7 years">Same team</th>}
+                  {byTeam && (
+                    status === "UFA"
+                      ? <th className="num" title="The likely deal on the open market, for up to 6 years">New team</th>
+                      : <th className="num" title="A rough guess at what another team would have to offer. His own team can match it.">Offer sheet</th>
+                  )}
                   <th className="num"><span className="label-full">Deserved − Likely</span><span className="label-short" aria-hidden="true">Gap</span></th>
                 </tr>
               </thead>
@@ -105,6 +118,9 @@ export function FreeAgentsPage() {
                         <Avatar url={r.headshot_url} first={r.first_name} last={r.last_name} />
                         <span>{r.first_name} {r.last_name}</span>
                       </Link>
+                      {r.likely_reported && (
+                        <span className="tag few-games" title={talksText(r.likely_reported)}>Talks</span>
+                      )}
                       {r.nhl_games !== null && r.nhl_games < FEW_GAMES && (
                         <span className="tag few-games" title="Very little NHL data behind this goalie's numbers">
                           {r.nhl_games} NHL {r.nhl_games === 1 ? "game" : "games"}
@@ -116,7 +132,9 @@ export function FreeAgentsPage() {
                     <td className="num hide-sm">{r.age ? num(r.age, 0) : "–"}</td>
                     <td className="num hide-sm">{money(r.current_cap_hit)}</td>
                     <td className="num"><strong>{money(r.deserved_aav)}</strong> <span className="muted">× {r.deserved_term}</span></td>
-                    <td className="num">{r.likely_aav !== null ? <>{money(r.likely_aav)} <span className="muted">× {r.likely_term}</span></> : <span className="muted">–</span>}</td>
+                    <td className="num"><Deal aav={r.likely_aav} term={r.likely_term} /></td>
+                    {byTeam && <td className="num"><Deal aav={r.likely_stay_aav} term={r.likely_stay_term} /></td>}
+                    {byTeam && <td className="num"><Deal aav={r.likely_new_aav} term={r.likely_new_term} /></td>}
                     <td className={`num ${r.gap === null ? "muted" : Number(r.gap) >= 0 ? "pos" : "neg"}`}>{r.gap === null ? "–" : signedMoney(r.gap)}</td>
                   </tr>
                 ))}
@@ -127,9 +145,26 @@ export function FreeAgentsPage() {
         <p className="source">
           {position !== "G" && (
             <>
-              {goalies ? "Skaters: deserved" : "Deserved"} is projected play along the aging curve, priced at what the league
-              pays per goal above replacement, at the term where the last year still earns its keep. Likely is the ten most
-              similar signed {status} deals by age, points, ice time and playing style, scaled to next season's cap.{" "}
+              {goalies ? "Skaters: deserved" : "Deserved"} is his projected play and ice time, priced at what signed deals
+              pay for them, at the longest term whose last year still earns its keep. Likely is fitted to signed deals: the
+              length players of his age, role and production sign for, then the price of a deal that long, at next season's
+              cap. In testing about half of deals landed within 25% of it. Players tagged “Talks” have turned
+              down an offer according to the press, and their likely deal is above it.{" "}
+            </>
+          )}
+          {byTeam && status === "UFA" && (
+            <>
+              Same team and new team split the likely deal in two: for a deal of the same length, players who stay
+              have taken a little less a year, but they sign for longer, and longer deals cost more a year. A new team can
+              offer six years at most, his own team seven.{" "}
+            </>
+          )}
+          {byTeam && status === "RFA" && (
+            <>
+              A team that cannot agree with an RFA usually trades him while his rights are worth something: about a
+              quarter of RFA deals were signed with a team that had just traded for him, for about the same money. So
+              same team is also the likely deal after a trade. The offer sheet is a rough guess from
+              the few signed since 2019, shown for players likely to get at least 4% of the cap.{" "}
             </>
           )}
           {goalies && (

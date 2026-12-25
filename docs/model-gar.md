@@ -135,6 +135,48 @@ A candidate run (`--with ...`) is kept too; filter on `forecast_run.params`. A d
 several runs; use the last one of each day. Leave out runs with `season_progress = 1`: a
 finished season is not a forecast.
 
+# Next contract, second version (Ville 2026-12-25)
+
+`skater_next.py` replaces the first version (ten nearest signed deals) for skaters when it
+wins the walk-forward test, which `nhl-model value` runs and prints every time: each deal
+signed since 2024-07 is predicted from deals signed in earlier months only. The result is in
+`model.next_contract_test.walk_forward`. With under 150 signed deals, or a lost test, the
+first version is used. Goalies are not affected.
+
+- Likely: ridge regression for the length, then for log(cap hit / cap of the first season)
+  given the length. `likely_low`/`likely_high` are the middle half of actual/predicted.
+- Same team / new team (`likely_stay_*`, `likely_new_*`): Likely's regressions plus a 0/1 for
+  "signed with his own team" (`re_signed_with_own_team` of the approved proposal), UFA deals
+  only. Its two effects, price at the same length and years, move Likely to both sides. Likely
+  itself does not use it: knowing the team did not lower the walk-forward error (1.05 against
+  1.04 M$, 2026-12-25). Lengths end at 7 and 6 years. Under 30 deals on a side: no estimate.
+- RFA with a new team = offer sheet: Likely at up to 6 years times `OFFER_FACTOR`, a judgement
+  on three offer sheets. Look at it again when new ones are signed. The other way out is a
+  trade: 60 of 240 RFA deals were signed with a team he had joined since the last season
+  began, 4% (standard error 3%) dearer at the same length than the rest, so it has no number.
+- Reported talks (`talks.py`, `reported_talks.json`, `likely_reported`): an offer a player has
+  turned down is a floor and his ask (or the maximum contract) a ceiling; Likely is the mean of
+  the model's lognormal (sd 0.2, from the walk-forward test) between them. The length is used
+  only when both sides have named the same one. Rumours, so never in `contracts.contract`, and
+  never in the walk-forward test. Update the file by pull request when news change; entries of
+  players who have signed do nothing. Only named reports of offers and asks, no projections.
+- Tried for stars and leverage on 2026-12-25 and left out, since none lowered the walk-forward
+  error (1.04 M$): a premium for stars over 31, a jump in RFA prices after the Carlsson offer
+  sheet of July 2026 (removes a bias of 0.4 M$ but not the error, and would lift Snuggerud
+  and Quinn past what is reported), RFAs a year from free agency, a steeper top end.
+- Likely's length: at most two years from 37.5 and one from 39.5 (`OLD_AGE_TERM`).
+- Deserved: GAR forecast directly for each season ahead, priced with ice time (even strength
+  above a fringe role, and short-handed) by position. Ice time does not improve the GAR
+  forecast; it is in the price because GAR misses most of a defenceman's defending.
+- Star premium: a second step after the price, so nobody below the line moves. Standing = the
+  smaller of GAR against the position and price against all skaters, in standard deviations.
+  Fitted on UFA deals of 3+ years signed by age 32 above 1.5; capped at the best standing in
+  them; fades out at 34. Without 8 such deals there is none. `deserved_star` is its size.
+- Length limits by size, age 37 and one year at the minimum: `next_contract.longest_term`.
+- Test new ideas with the walk-forward test, never leave-one-out: the latter hides that the
+  first version cannot follow a rising market. The version was picked on the same deals the
+  test uses, so expect a slightly larger error on new ones.
+
 # 5v5 RAPM (Ville 2026-12-10)
 
     uv run nhl-model rapm --from-season 20152016 --to-season 20262027

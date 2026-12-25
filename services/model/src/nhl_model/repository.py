@@ -21,8 +21,9 @@ from nhl_model.features import (
 from nhl_model.gar import COMPONENTS, GarRow, SituationRow, SkaterSeason
 from nhl_model.goalie_list import GoalieList
 from nhl_model.goalies import DANGERS, GoalieSeason, GoalieTest
-from nhl_model.next_contract import SHOWN, LooTest, NextContract
+from nhl_model.next_contract import SHOWN, Likely, LooTest, NextContract, Offer
 from nhl_model.rapm import EventIn, GameIn, ShiftIn, ShotIn
+from nhl_model.skater_next import Line, SkaterFacts, WalkForward
 from nhl_model.valuation import Z90, Market, Projection, ToDate, Valuation, WholeContract
 
 
@@ -310,11 +311,19 @@ def load_birth_dates(conn: psycopg.Connection) -> dict:
 
 
 def load_contracts(conn: psycopg.Connection) -> list[dict]:
-    """Approved, non-voided contracts."""
+    """Approved, non-voided contracts. stayed: signed with the team he was already on, as the
+    approved proposal says; None if it does not."""
     return conn.execute(
-        """SELECT contract_id, player_id, signing_date, start_season, length_years,
-                  cap_hit, signing_status, expiry_status, years
-             FROM contracts.contract WHERE status <> 'voided'"""
+        """SELECT c.contract_id, c.player_id, c.signing_date, c.start_season, c.length_years,
+                  c.cap_hit, c.signing_status, c.expiry_status, c.years, r.stayed
+             FROM contracts.contract c
+             LEFT JOIN LATERAL (
+                 SELECT (proposed ->> 're_signed_with_own_team')::boolean AS stayed
+                   FROM contracts.review_item
+                  WHERE contract_id = c.contract_id AND status = 'approved'
+                  ORDER BY review_item_id DESC LIMIT 1
+             ) r ON true
+            WHERE c.status <> 'voided'"""
     ).fetchall()
 
 
@@ -759,12 +768,72 @@ def load_box(conn: psycopg.Connection) -> dict[tuple[int, int], tuple[int, float
     }
 
 
+def load_skater_facts(conn: psycopg.Connection) -> SkaterFacts:
+    """Ice time by strength, career games, height and position, for the next contracts."""
+    box = {
+        (r["player_id"], r["season_id"]): Line(
+            games=int(r["games_played"]),
+            goals=float(r["goals"] or 0),
+            points=float(r["points"] or 0),
+            toi=float(r["toi_sec"] or 0),
+            ev_toi=float(r["ev_toi_sec"] or 0),
+            pp_toi=float(r["pp_toi_sec"] or 0),
+            sh_toi=float(r["sh_toi_sec"] or 0),
+            gar=0.0,
+        )
+        for r in conn.execute(
+            """SELECT player_id, season_id, games_played, goals, points, toi_sec, ev_toi_sec,
+                      pp_toi_sec, sh_toi_sec
+                 FROM core.nhl_skater_season
+                WHERE game_type = 2 AND games_played > 0 AND ev_toi_sec IS NOT NULL"""
+        ).fetchall()
+    }
+    career: dict[int, dict[int, int]] = {}
+    for r in conn.execute(
+        """SELECT player_id, season_id, sum(games_played)::int AS games
+             FROM core.skater_season_stats
+            WHERE league = 'NHL' AND game_type = 2 GROUP BY player_id, season_id"""
+    ).fetchall():
+        career.setdefault(r["player_id"], {})[r["season_id"]] = r["games"] or 0
+    players = conn.execute(
+        "SELECT player_id, position, height_cm FROM core.player WHERE position <> 'G'"
+    ).fetchall()
+    return SkaterFacts(
+        box=box,
+        career=career,
+        height_cm={r["player_id"]: float(r["height_cm"]) for r in players if r["height_cm"]},
+        centres={r["player_id"] for r in players if r["position"] == "C"},
+    )
+
+
+def _offer(o: Offer | None) -> tuple[int | None, int | None]:
+    return (round(o.aav), o.term) if o else (None, None)
+
+
+def _reported(lk: Likely | None) -> Jsonb | None:
+    if lk is None or lk.talks is None or lk.model is None:
+        return None
+    t = lk.talks
+    return Jsonb(
+        {
+            "refused": round(t.refused),
+            "asked": round(t.asked) if t.asked else None,
+            "years": t.years,
+            "as_of": t.as_of.isoformat(),
+            "sources": t.sources,
+            "model_aav": round(lk.model.aav),
+            "model_term": lk.model.term,
+        }
+    )
+
+
 def save_next_contracts(
     conn: psycopg.Connection,
     season_id: int,
     rows: list[NextContract],
     test: LooTest | None,
     goalies: GoalieList | None = None,
+    walk: WalkForward | None = None,
 ) -> int:
     """Replace the season's next-contract predictions and their tests (Q1-Q8, 2026-12-11;
     goalies 2026-12-22)."""
@@ -788,8 +857,11 @@ def save_next_contracts(
                    (player_id, season_id, contract_id, position_group, fa_status, age,
                     deserved_aav, deserved_term, deserved_by_term, deserved_years,
                     likely_aav, likely_term, likely_cap_pct, comparables, n_comparables,
-                    extension, goalie_basis)
-               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
+                    extension, goalie_basis, likely_by_term, likely_low, likely_high,
+                    deserved_star, likely_stay_aav, likely_stay_term, likely_new_aav,
+                    likely_new_term, likely_reported)
+               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s,
+                       %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
             [
                 (
                     n.player_id,
@@ -864,6 +936,20 @@ def save_next_contracts(
                     )
                     if (b := basis.get(n.player_id))
                     else None,
+                    Jsonb(
+                        [
+                            {"term": t, "aav": round(a)}
+                            for t, a in sorted(n.likely.aav_by_term.items())
+                        ]
+                    )
+                    if n.likely and n.likely.aav_by_term
+                    else None,
+                    round(n.likely.low) if n.likely and n.likely.low is not None else None,
+                    round(n.likely.high) if n.likely and n.likely.high is not None else None,
+                    round(n.deserved.star),
+                    *_offer(n.likely and n.likely.stay),
+                    *_offer(n.likely and n.likely.new),
+                    _reported(n.likely),
                 )
                 for n in rows
             ],
@@ -871,12 +957,14 @@ def save_next_contracts(
     if test is not None:
         conn.execute(
             """INSERT INTO model.next_contract_test
-                   (season_id, n_deals, mae_comparables, mae_market, passed, by_group)
-               VALUES (%s, %s, %s, %s, %s, %s)
+                   (season_id, n_deals, mae_comparables, mae_market, passed, by_group,
+                    walk_forward)
+               VALUES (%s, %s, %s, %s, %s, %s, %s)
                ON CONFLICT (season_id) DO UPDATE SET n_deals = EXCLUDED.n_deals,
                    mae_comparables = EXCLUDED.mae_comparables,
                    mae_market = EXCLUDED.mae_market, passed = EXCLUDED.passed,
-                   by_group = EXCLUDED.by_group, built_at = now()""",
+                   by_group = EXCLUDED.by_group, walk_forward = EXCLUDED.walk_forward,
+                   built_at = now()""",
             (
                 season_id,
                 test.n,
@@ -888,6 +976,19 @@ def save_next_contracts(
                     # term error in years: plain match, age-weighted match
                     | {"term_years": [test.n, round(test.mae_term, 3), round(test.mae_term_age, 3)]}
                 ),
+                Jsonb(
+                    {
+                        "n": walk.n,
+                        "mae": round(walk.mae),
+                        "mae_known_term": round(walk.mae_known_term),
+                        "mae_first": round(walk.mae_first),
+                        "bias": round(walk.bias),
+                        "mae_term": round(walk.mae_term, 2),
+                        "passed": walk.passed,
+                    }
+                )
+                if walk
+                else None,
             ),
         )
     # No fresh goalie test (too few deals, backtest failed): no old one left standing.
@@ -983,10 +1084,15 @@ def save_forecast(
             """INSERT INTO model.forecast_next_contract
                    (run_id, player_id, contract_id, position_group, fa_status, deserved_aav,
                     deserved_term, deserved_by_term, deserved_years, likely_aav, likely_term,
-                    likely_cap_pct, goalie_basis, extended)
+                    likely_cap_pct, goalie_basis, extended, likely_by_term, likely_low,
+                    likely_high, deserved_star, likely_stay_aav, likely_stay_term,
+                    likely_new_aav, likely_new_term, likely_reported)
                SELECT %s, player_id, contract_id, position_group, fa_status, deserved_aav,
                       deserved_term, deserved_by_term, deserved_years, likely_aav, likely_term,
-                      likely_cap_pct, goalie_basis, extension IS NOT NULL
+                      likely_cap_pct, goalie_basis, extension IS NOT NULL, likely_by_term,
+                      likely_low, likely_high, deserved_star, likely_stay_aav,
+                      likely_stay_term, likely_new_aav, likely_new_term,
+                      likely_reported
                  FROM model.next_contract WHERE season_id = %s""",
             (run_id, season_id),
         ).rowcount
