@@ -151,7 +151,8 @@ def goalie_blend(
     """(games per 82-game season, saves above the league's per 1,000 shots) from (games, save
     percentage less the league's) this season and last, last season at half weight.
 
-    season_share: how much of this season has been played, 0-1."""
+    season_share: how much of this season has been played, 0-1. At 0 last season stands alone, so
+    a goalie who took over the net last season counts as a full starter until games are played."""
     parts = [(s, w) for s, w in ((now, 1.0), (last, 0.5)) if s and s[0]]
     games = sum(s[0] * w for s, w in parts)
     # Weighted games as if this season were complete, which is how the past trades are measured.

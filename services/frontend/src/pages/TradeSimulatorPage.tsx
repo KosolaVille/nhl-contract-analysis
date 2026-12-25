@@ -246,7 +246,7 @@ export function TradeSimulatorPage() {
         </p>
         <p>
           <strong>Goalies</strong> are priced from 27 goalie trades since the summer of 2022, by how much they play and how their save percentage
-          compares with the league's. Only the picks and prospects that came back are counted, not the players. The
+          compares with the league's. Only the picks and prospects that came back are counted, not the players, and picks the seller added count against it. The
           trade board does not price goalies. With so few trades behind it, treat a
           goalie's value as rougher than a skater's.
         </p>
