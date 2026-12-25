@@ -52,12 +52,26 @@ jobs:
       - uses: actions/checkout@v4
       - run: docker compose build
 
+  migrations:
+    # An applied migration must never change; add a new one instead.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # A pull request is checked out as a merge commit, so HEAD^1 is the tip of main.
+      # A push to main is compared with what main was before the push.
+      - run: tools/check-migrations.sh "${BASE:-HEAD^1}"
+        env:
+          # `before` is also set when a pull request is updated, so use it for pushes only.
+          BASE: ${{ github.event_name == 'push' && github.event.before || '' }}
+
   deploy-config:
     # Checks the production setup without a server: scripts, nginx, Caddy and compose.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: shellcheck deploy/*.sh
+      - run: shellcheck deploy/*.sh tools/*.sh
       - name: nginx config
         run: >-
           docker run --rm --add-host api:127.0.0.1
