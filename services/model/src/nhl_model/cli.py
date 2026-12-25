@@ -247,6 +247,14 @@ def _value_goalies(conn, args, caps, progress, r):
     for sid, n, m, b in t.seasons:
         print(f"  {sid}: n={n:<3} SSE model {m:8.1f}  league rate {b:8.1f}")
     print(f"  range: save rate sigma {t.sigma}, workload sd {t.work_sd} xG faced")
+    if g.workload:
+        base, *past = g.workload.coef
+        print(
+            f"  workload, share of a team's xG: {base:.3f} + "
+            + " + ".join(f"{c:.3f} x {n}" for c, n in zip(past, ("last", "-2", "-3"), strict=True))
+        )
+    else:
+        print("  workload: too few seasons to fit, plain average of past seasons")
     print(
         "  prior K (xG faced): "
         + ", ".join(f"{d} {k:.0f}" for d, k in g.shrinkage.k.items())

@@ -124,6 +124,9 @@ def test_a_season_is_judged_without_seeing_it_or_later_ones(monkeypatch):
     (a, fit_a), (b, fit_b) = fits(seasons), fits(wild)
     assert {t: f for t, f in fit_a.items() if t <= s} == {t: f for t, f in fit_b.items() if t <= s}
     assert fit_a[20232024] != fit_b[20232024]
+    # The fitted workload is used as soon as there are seasons to fit it on, and only those.
+    assert fit_a[s][3] is not None
+    assert all(max(f[3].team_xg) < t for t, f in fit_a.items() if f[3])
     assert {t: c for t, c in a.by_season.items() if t < s} == {
         t: c for t, c in b.by_season.items() if t < s
     }

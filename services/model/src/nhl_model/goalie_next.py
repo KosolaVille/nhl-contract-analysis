@@ -128,7 +128,8 @@ def level(
     if tot <= 0:
         return None
     # Seasons missed while in the league's reach count as no work only if he played before:
-    # like the saved projection, the average runs over the seasons he has.
+    # the average runs over the seasons he has. fit_fade then corrects the workload; the saved
+    # projection does it in one step instead (goalies.Workload).
     share = (
         sum(w * sum(r.xg.values()) / team[r.season_id] for w, r in used) / sum(w for w, _ in used)
         if used

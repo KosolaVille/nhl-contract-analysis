@@ -54,7 +54,8 @@ PASS_SEASONS = 5
 # Shown beside GAR (Ville: goals, with wins small). A common rule of thumb in hockey
 # analytics; display only.
 GOALS_PER_WIN = 6.0
-# A projection needs at least this much expected ice time to enter the market fit.
+# A goalie needs at least this much ice time behind him (recent_toi) to enter the market fit
+# and the tests; below it his workload is only partly the fitted one (Workload.project).
 MIN_FIT_TOI_SEC = 18_000
 # Goalie seasons to learn from before the workload is fitted; one complete season has 80-120.
 MIN_WORKLOAD_ROWS = 60
@@ -226,7 +227,8 @@ class Workload:
     coef[0] + coef[1..3] * his share one, two and three seasons before (0 = did not play).
 
     Shares, not expected goals, so shortened seasons and league-wide changes in shot quality
-    do not read as changes in his role."""
+    do not read as changes in his role. A full season is the 82 games of the seasons it is
+    fitted on."""
 
     coef: tuple[float, ...]
     team_xg: dict[int, float]  # season -> expected goals an average team faced
@@ -248,13 +250,21 @@ class Workload:
     def project(
         self, used: list[tuple[float, GoalieSeason]], target: int
     ) -> tuple[dict[str, float], float]:
-        """(expected goals faced per danger on his own mix of shots, ice time)."""
+        """(expected goals faced per danger on his own mix of shots, ice time).
+
+        A goalie with under MIN_FIT_TOI_SEC behind him moves from the plain average toward
+        the fit as his ice time grows: the fit has learnt from goalies who got to play, and
+        one relief appearance does not make a backup."""
+        mix = projected_workload(used)
+        toi = sum(w * r.toi_sec for w, r in used) / sum(w for w, _ in used)
+        total = sum(mix.values())
+        if total <= 0:
+            return mix, toi
         share = self.share(used, target)
         team_xg, team_toi = self.full_season(target)
-        mix = projected_workload(used)
-        total = sum(mix.values())
-        scale = share * team_xg / total if total else 0.0
-        return {d: v * scale for d, v in mix.items()}, share * team_toi
+        known = min(toi / MIN_FIT_TOI_SEC, 1.0)
+        scale = known * share * team_xg / total + 1 - known
+        return {d: v * scale for d, v in mix.items()}, known * share * team_toi + (1 - known) * toi
 
 
 def _histories(seasons: GoalieBySeason, target: int) -> dict[int, list[GoalieSeason]]:
@@ -269,8 +279,9 @@ def fit_workload(seasons: GoalieBySeason) -> Workload | None:
     """Least squares over every season that has the three before it on file; None when there
     are too few. seasons: complete seasons only.
 
-    Goalies who did not play at all in a season are left out of it: nearly all of them had
-    retired or left the league, while the goalies valued are under contract."""
+    Goalies who did not play at all in a season are left out of it. Most of them never came
+    back to the league, while the goalies valued are under contract: of the 61 contract
+    holders with NHL seasons behind them, 57 had played by December 2026."""
     team_xg, team_toi = {}, {}
     for sid, rows in seasons.items():
         teams = len({r.team for r in rows})

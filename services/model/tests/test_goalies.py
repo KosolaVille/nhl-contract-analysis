@@ -179,6 +179,50 @@ def test_workload_learns_how_busy_goalies_lose_work_and_others_gain_it():
         assert p.gar / p.toi_sec == pytest.approx(plain.gar / plain.toi_sec, rel=1e-3)
 
 
+def test_one_relief_appearance_does_not_make_a_backup():
+    work = fit_workload(moving_league())
+    sh = Shrinkage(*(dict.fromkeys(DANGERS, v) for v in (0.0, 1.0, -0.1)))
+
+    def games(minutes):
+        toi = minutes * 60.0
+        h = [even(999, 20252026, "T1", toi / 1500, 0.0, toi=toi)]
+        return project_goalie(h, 20262027, sh, 1.0, work=work).toi_sec / 3600
+
+    assert games(10) < 1
+    # No jump where the fit takes over in full (300 minutes).
+    assert games(299) == pytest.approx(games(301), rel=0.02)
+    assert games(10) < games(100) < games(299)
+    empty = [even(999, 20252026, "T1", 0.0, 0.0, toi=30.0)]
+    assert project_goalie(empty, 20262027, sh, 1.0, work=work).toi_sec == 30
+
+
+def test_run_goalies_values_and_prices_on_the_fitted_workload():
+    seasons = moving_league()
+    for sid, rows in seasons.items():
+        rows.append(even(999, sid, "T1", 4.0, 0.0, toi=9_000.0))  # hardly plays
+        # Goalies outside the top two concede more, so work is worth something.
+        seasons[sid] = [
+            r
+            if r.toi_sec > 60_000
+            else even(r.player_id, sid, r.team, x := sum(r.xg.values()), -0.2 * x, r.toi_sec)
+            for r in rows
+        ]
+    ids = {r.player_id for r in seasons[20252026]}
+    # Pay follows last season's work, so a goalie price can be fitted.
+    paid = {r.player_id: 1e6 + 5 * r.toi_sec for r in seasons[20242025]}
+    contracts = [contract(pid, paid[pid]) for pid in sorted(ids)]
+    r = run_goalies(seasons, contracts, ids, CAPS, 20262027, Market(0.01, 0.0, 100))
+    assert r.workload == fit_workload(seasons)
+    # He is valued but not in the price fit: too little ice time behind him, whatever is
+    # projected.
+    assert r.market_source == "goalies"
+    assert (len(r.valued), r.market.n) == (97, 96)
+    for c, p, _ in r.valued:
+        hist = [x for rows in seasons.values() for x in rows if x.player_id == c["player_id"]]
+        used = goalies._used(hist, 20262027)
+        assert p.toi_sec == pytest.approx(r.workload.project(used, 20262027)[1], abs=0.1)
+
+
 def test_a_shortened_season_is_not_read_as_less_work():
     short = 20242025
     whole, cut = fit_workload(moving_league()), fit_workload(moving_league(short={short}))
