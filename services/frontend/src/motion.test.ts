@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rowMoves } from "./motion";
+import { dotMoves, rowMoves } from "./motion";
 
 const at = (...ids: string[]) => new Map(ids.map((id, i) => [id, i * 40]));
 
@@ -26,5 +26,24 @@ describe("rowMoves", () => {
   it("does nothing on the first load or when the lists share no row", () => {
     expect(rowMoves(new Map(), at("a", "b"), () => 40)).toEqual({ moved: new Map(), added: [] });
     expect(rowMoves(at("a"), at("x", "y"), () => 40)).toEqual({ moved: new Map(), added: [] });
+  });
+});
+
+describe("dotMoves", () => {
+  const at = (o: Record<string, [number, number]>) => new Map(Object.entries(o).map(([id, [x, y]]) => [id, { x, y }]));
+
+  it("gives the way from the old place to the new one", () => {
+    const { moved, added } = dotMoves(at({ a: [10, 50], b: [20, 20] }), at({ a: [10, 30], b: [20, 20.4] }));
+    expect([...moved]).toEqual([["a", { x: 0, y: 20 }]]);
+    expect(added.size).toBe(0);
+  });
+
+  it("marks a contract that was not in the last view as new", () => {
+    expect([...dotMoves(at({ a: [1, 1] }), at({ a: [1, 1], c: [5, 5] })).added]).toEqual(["c"]);
+  });
+
+  it("does nothing on the first draw", () => {
+    const { moved, added } = dotMoves(new Map(), at({ a: [1, 1] }));
+    expect(moved.size + added.size).toBe(0);
   });
 });

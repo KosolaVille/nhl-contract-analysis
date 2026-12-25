@@ -56,6 +56,60 @@ export function useRowMoves(rows: unknown): RefObject<HTMLTableSectionElement | 
   return body;
 }
 
+type Point = { x: number; y: number };
+
+/** How far each kept dot has to travel (old place minus new place), and which dots are new. */
+export function dotMoves(prev: ReadonlyMap<string, Point>, next: ReadonlyMap<string, Point>) {
+  const moved = new Map<string, Point>();
+  const added = new Set<string>();
+  let kept = 0;
+  for (const [id, to] of next) {
+    const from = prev.get(id);
+    if (!from) {
+      added.add(id);
+      continue;
+    }
+    kept++;
+    const by = { x: from.x - to.x, y: from.y - to.y };
+    if (Math.hypot(by.x, by.y) >= 1) moved.set(id, by);
+  }
+  return kept === 0 ? { moved, added: new Set<string>() } : { moved, added };
+}
+
+/**
+ * Dots with a `data-dot` id glide to their new place when `rows` changes, and `data-dot-label` texts come in
+ * once the dots are nearly there. Entry-level deals switched on are new rows, so they fade in. A new width
+ * or highlight (`layout` alone) redraws without motion.
+ */
+export function useDotMoves(rows: unknown, layout: unknown): RefObject<SVGSVGElement | null> {
+  const svg = useRef<SVGSVGElement>(null);
+  const places = useRef<Map<string, Point>>(new Map());
+  const shown = useRef(rows);
+  useLayoutEffect(() => {
+    const dots = [...(svg.current?.querySelectorAll<SVGCircleElement>("circle[data-dot]") ?? [])];
+    const next = new Map(dots.map((c) => [c.dataset.dot!, { x: c.cx.baseVal.value, y: c.cy.baseVal.value }]));
+    const { moved, added } = dotMoves(places.current, next);
+    places.current = next;
+    const sameRows = shown.current === rows;
+    shown.current = rows;
+    if (sameRows || reducedMotion() || moved.size + added.size === 0) return;
+    const running: Animation[] = [];
+    for (const c of dots) {
+      const by = moved.get(c.dataset.dot!);
+      if (by) {
+        running.push(c.animate([{ transform: `translate(${by.x}px, ${by.y}px)` }, { transform: "none" }], { duration: 450, easing: EASE }));
+      } else if (added.has(c.dataset.dot!)) {
+        running.push(c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: "ease-out" }));
+      }
+    }
+    for (const label of svg.current?.querySelectorAll("[data-dot-label]") ?? []) {
+      running.push(label.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, delay: 300, fill: "backwards" }));
+    }
+    return () => running.forEach((a) => a.cancel());
+  }, [rows, layout]);
+  return svg;
+}
+
 /** "wait" until the element is on screen, then "go". "still" for visitors who ask for less motion. */
 export function useOnSeen(ref: RefObject<Element | null>): "still" | "wait" | "go" {
   const [phase, setPhase] = useState<"still" | "wait" | "go">(() =>
