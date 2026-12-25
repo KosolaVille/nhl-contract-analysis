@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { OutlookSkater, SeasonOutlook } from "./api";
-import { effectText, finish, goalieShares, lineupAfter, notCounted, percent, playoffChances, shift, tradeEffect } from "./playoffOdds";
+import { effectText, finish, goalieShares, lineupAfter, notCounted, notPlaying, percent, playoffChances, shift, tradeEffect } from "./playoffOdds";
 import saved from "./testdata/season.json";
 
 const data = saved as unknown as SeasonOutlook & { expected: number[] };
@@ -79,6 +79,9 @@ describe("tradeEffect", () => {
   });
   it("names players it does not know", () => {
     expect(notCounted(data, [star, 5])).toEqual([5]);
+  });
+  it("names skaters who did not play last time", () => {
+    expect(notPlaying(data, [star, 1012])).toEqual([1012]);
   });
 });
 

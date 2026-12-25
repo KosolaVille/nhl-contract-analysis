@@ -16,6 +16,7 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
+from datetime import date
 from math import exp, log
 from pathlib import Path
 
@@ -118,6 +119,11 @@ def quality_error(gar, seasons: Sequence[int]) -> tuple[float, float]:
     return max(0.0, float(b[0])) ** 0.5, float(b[1])
 
 
+def held_key(r: Record, games: int) -> float:
+    """Orders teams on a day of the season: points per game, regulation wins, ROW."""
+    return round(r.points / max(1, games), 6) * 1e8 + r.reg_wins * 1e2 + r.row
+
+
 def goalie_error(rates: Sequence[tuple[float, float, float]]) -> tuple[float, float]:
     """The same for a goalie's rate. `rates`: (estimate, expected goals faced later, goals)."""
     x = np.array([[1.0, 1 / xg] for _, xg, _ in rates])
@@ -180,15 +186,20 @@ def run(folder: Path, log_line: Callable[[str], None] = print) -> list[str]:
         # The season at hand is not finished: nothing to compare with.
         model = (
             fit([x for _, x, _, _ in train], [int(g.home.goals > g.away.goals) for g, *_ in train])
-            if FIRST_TEST <= season < last
+            if season >= FIRST_TEST and plan[-1].day >= date(season // 10_000 + 1, 4, 1)
             else None
         )
         records: dict[str, Record] = {t: Record() for g in plan for t in (g.home.team, g.away.team)}
         final = dict(records)
         for g in plan:
             record_after(final, g)
-        due = dict(CUTOFFS) if model else {}
         y0 = season // 10_000
+        # 2020-21 began in January: no cutoff before its first game.
+        due = {
+            k: v
+            for k, v in CUTOFFS.items()
+            if model and plan[0].day.isoformat() < f"{y0 if k > '08' else y0 + 1}-{k}"
+        }
         for i, g in enumerate(plan):
             for mmdd in list(due):
                 day = f"{y0 if mmdd > '08' else y0 + 1}-{mmdd}"
@@ -315,7 +326,7 @@ def run(folder: Path, log_line: Callable[[str], None] = print) -> list[str]:
                     )
                     chance = qualified(teams, key, g).mean(axis=0)
                     now = np.array(
-                        [[records[t].points / max(1, played[(season, cut, t)]) for t in teams]]
+                        [[held_key(records[t], played[(season, cut, t)]) for t in teams]]
                     )
                     end = np.array(
                         [[final[t].points * 1e4 + final[t].reg_wins * 1e2 + final[t].row

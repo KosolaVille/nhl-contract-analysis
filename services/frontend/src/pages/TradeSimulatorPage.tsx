@@ -265,14 +265,14 @@ export function TradeSimulatorPage() {
         <p>
           <strong>Playoff chance</strong> comes from playing the rest of the season thousands of times with our <Link to="/games">game
           forecasts</Link>, as if the trade were made today. We tested the
-          chances on six past seasons, at Christmas, in late January and at the deadline. Teams we gave a 70 to 90% chance made it 80% of the time,
-          and teams under 10% made it 5% of the time. When lineups changed later in those seasons, results moved about as much as the model says.
+          chances on six past seasons, at Christmas, in late January and at the deadline: teams we gave a 70 to 90% chance made it 80% of the
+          time, and teams under 10% made it 5% of the time. Some settings were chosen on the same seasons, so this flatters the model a little.
         </p>
         <p>
           The range shows how unsure we are about the players and about how much a lineup matters: four times in five the change should fall inside
-          it. One player moves a team's results only a little, so most trades change the chance by a few percentage points at most. Picks and
+          it. In past seasons results did move when lineups changed, injuries included, but how much is known only roughly. Picks and
           prospects do not count here, because they help later. We assume a traded player is healthy and plays if he usually gets more ice time than the last man in the lineup, and
-          that a call-up fills an empty place. New goalies share the games by their last ten starts. The tests could not show how much a new goalie changes a team, so his range is wide.
+          that a call-up fills an empty place. New goalies share the games by their last ten starts. Our tests could not show that a new goalie changes a team's results over the rest of a season, so his range includes no effect at all.
         </p>
       </section>
     </>

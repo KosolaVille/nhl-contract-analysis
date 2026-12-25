@@ -56,7 +56,7 @@ matchups, stars against depth, line continuity, boosted trees, a separate overti
 - A new man plays if he usually gets more ice time than the last man in; a replacement-level
   call-up fills an empty place. The two goalies with the most of the last ten starts share the
   games. Picks and prospects change nothing.
-- The range is 80%: the weight of lineups (30% standard error, goalies 50%) and each moved
+- The range is 80%: the weight of lineups (30% standard error, goalies 80%, so no effect is inside it) and each moved
   player's own estimate.
 
 ## Test
@@ -79,12 +79,16 @@ before. 2018-19 and 2021-22 to 2025-26, 573 team chances; 2019-20 and 2020-21 on
 | 70-90% | 69 | 82% | 80% |
 | over 90% | 174 | 98% | 98% |
 
-- Of 288 playoff teams 251 had a chance over 50%; 247 held a spot on that day. The model adds
+- Of 288 playoff teams 251 had a chance over 50%; 244 held a spot on that day. The model adds
   little to who makes it, more to how sure that is.
 - Lineup changes after the cutoff moved results 1.17 times what the model says (standard error
-  0.30) from the deadline on, 1.23 (0.22) from Christmas. These are all changes, injuries too, not
+  0.30) from the deadline on, 1.41 (0.24) from Christmas. These are all changes, injuries too, not
   trades alone. The page uses 1.
-- Goalies: 0.69 (0.79) from the deadline, 0.00 (0.54) from Christmas. Not shown to matter over
+- Goalies: 0.64 (0.80) from the deadline, -0.34 (0.61) from Christmas. Not shown to matter over
   the rest of a season, so their range is wide.
 - The three dates of a season share teams, so 573 is far fewer independent cases. `SPREAD` and the
-  overtime numbers were chosen on these same seasons.
+  overtime numbers were chosen on these same seasons, as were the game model's inputs, so the
+  tables flatter the model. Without `SPREAD` the 70-90% group made it only 72% of the time.
+- 2020-21 began in January, so it has only the deadline.
+- Past regulation the favourite keeps about 0.4 of his edge (`CHANCES`). A skater's GAR per hour
+  ends up 0.3 (`SKATER_SD`) from the estimate, luck of the season taken out.

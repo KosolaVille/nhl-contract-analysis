@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ApiError, getCached, useApi, type SeasonOutlook, type TradePlayer } from "../api";
-import { effectText, notCounted, percent, tradeEffect, type PlayoffEffect } from "../playoffOdds";
+import { effectText, notCounted, notPlaying, percent, tradeEffect, type PlayoffEffect } from "../playoffOdds";
 import type { Trade } from "../tradeSim";
 
 type Effects = [PlayoffEffect, PlayoffEffect];
@@ -55,7 +55,9 @@ export function PlayoffOdds({ trade, names, players }: { trade: Trade; names: [s
   // Not built yet, or no games left: nothing to show.
   if (outlook.error instanceof ApiError && outlook.error.status === 404) return null;
   if (outlook.error || (ready && !effects)) return <p className="muted small">Playoff chances are not available right now.</p>;
-  const missing = outlook.data ? notCounted(outlook.data, ids.flat()).map((id) => players.get(id)?.last_name ?? String(id)) : [];
+  const named = (list: number[]) => list.map((id) => players.get(id)?.last_name ?? String(id)).join(", ");
+  const missing = outlook.data ? named(notCounted(outlook.data, ids.flat())) : "";
+  const sitting = outlook.data ? named(notPlaying(outlook.data, ids.flat())) : "";
   return (
     <div className="po" aria-busy={!effects || stale}>
       <h3>Chance to make the playoffs</h3>
@@ -66,7 +68,9 @@ export function PlayoffOdds({ trade, names, players }: { trade: Trade; names: [s
       ) : (
         <p className="muted">Playing the rest of the season…</p>
       )}
-      {missing.length > 0 && <p className="muted small">Not counted, because not on an NHL roster now: {missing.join(", ")}.</p>}
+      {missing && <p className="muted small">Not counted, because not on an NHL roster now: {missing}.</p>}
+      {sitting && <p className="muted small">Not in the last lineup, so losing him does not count against his old team: {sitting}.</p>}
+      {outlook.data && <p className="muted small">Standings and lineups as of {new Date(outlook.data.built_at).toLocaleDateString("en-US", { month: "long", day: "numeric" })}.</p>}
     </div>
   );
 }

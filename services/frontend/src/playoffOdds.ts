@@ -198,6 +198,12 @@ export function* tradeEffect(data: SeasonOutlook, teams: [string, string], sends
   }) as [PlayoffEffect, PlayoffEffect];
 }
 
+/** Skaters sent away who were not in their team's last lineup: losing them costs nothing here. */
+export function notPlaying(data: SeasonOutlook, ids: number[]): number[] {
+  const out = new Set(data.teams.flatMap((t) => t.skaters.filter((p) => !p.plays).map((p) => p.player_id)));
+  return ids.filter((id) => out.has(id));
+}
+
 /** Players the season data does not know, such as one in the minors: they do not move the chances. */
 export function notCounted(data: SeasonOutlook, ids: number[]): number[] {
   const known = new Set(data.teams.flatMap((t) => [...t.skaters, ...t.goalies].map((p) => p.player_id)));

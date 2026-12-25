@@ -31,11 +31,12 @@ from nhl_model.playoffs import (
 log = logging.getLogger("nhl.model.outlook")
 
 RUNS = 10_000
-# From nhl-model playoff-test, docs/model-games.md.
+# From nhl-model playoff-test, docs/model-games.md. The shootout share is counted from the
+# schedule since 2018-19.
 CHANCES = Chances(past_regulation=0.22, overtime_slope=0.4, shootout=0.33)
 SPREAD = 0.2  # sd of a team around its strength for the rest of the season, log-odds
 EFFECT_SE = 0.3  # a lineup's effect on results: standard error as a share of the effect
-GOALIE_EFFECT_SE = 0.5  # the same for goalies; the test could not pin it down, so a judgment
+GOALIE_EFFECT_SE = 0.8  # the same for goalies; the test could not pin it down, so a judgment
 SKATER_SD = 0.3  # what the estimate of a skater's GAR per hour misses
 GOALIE_SD = 0.02  # the same for a goalie's rate; a judgment, the test found less
 

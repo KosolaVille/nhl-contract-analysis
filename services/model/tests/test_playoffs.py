@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 from nhl_model import game_model as gm
+from nhl_model.playoff_test import Later, held_key, offset_fit, spread
 from nhl_model.playoffs import (
     Chances,
     Fixture,
@@ -87,3 +88,28 @@ def test_the_season_the_browser_is_tested_on():
     groups = {t["team"]: (t["conference"], t["division"]) for t in d["teams"]}
     chance = qualified(order, key, groups).mean(axis=0)
     assert np.abs(chance - np.array(d["expected"])).max() < 0.02
+
+
+def test_a_day_of_the_season_is_ordered_by_pace_then_regulation_wins():
+    assert held_key(Record(40, 10, 15), 30) > held_key(Record(41, 20, 20), 32)
+    assert held_key(Record(40, 12, 14), 30) > held_key(Record(40, 11, 20), 30)
+
+
+def test_offset_fit_finds_the_slope():
+    rng = np.random.default_rng(1)
+    x = rng.standard_normal(20_000)
+    y = (rng.random(20_000) < 1 / (1 + np.exp(-(0.2 + 0.5 * x)))).astype(float)
+    b, se, _ = offset_fit(np.full(20_000, 0.2), x[:, None], y)
+    assert b[0] == pytest.approx(0.5, abs=4 * se[0]) and se[0] < 0.03
+
+
+def test_spread_finds_how_far_teams_are_from_their_strength():
+    rng = np.random.default_rng(2)
+    games = []
+    for season in range(300):
+        off = rng.normal(0, 0.3, 8)
+        for _ in range(160):
+            h, a = rng.choice(8, 2, replace=False)
+            won = int(rng.random() < 1 / (1 + np.exp(-(off[h] - off[a]))))
+            games.append(Later(season, "03-01", 1, 0.0, 0.0, 0.0, 0.0, 0.0, won, str(h), str(a)))
+    assert spread(games) == pytest.approx(0.3, abs=0.05)
