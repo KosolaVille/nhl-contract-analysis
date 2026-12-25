@@ -83,6 +83,7 @@ export interface CapValuePlayer {
   value: string;
   value_margin: string;
   entry_level: boolean;
+  on_file: boolean;
   estimated: boolean;
 }
 export interface CapValue {

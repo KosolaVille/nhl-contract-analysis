@@ -757,8 +757,9 @@ class CapValuePlayer(BaseModel):
     value: Decimal  # full-season projection
     value_margin: Decimal  # half the 90% range
     entry_level: bool
-    # no contract on file, so both numbers are assumed: the usual cap hit of such a player and
-    # a rough value (lineups.py); the value is the cap hit when there is nothing to go by
+    on_file: bool  # False: the cap hit is the assumed one of a player without a contract on file
+    # no model value: a rough one instead (lineups.py), or the cap hit for goalies and for
+    # skaters who have not played enough
     estimated: bool
 
 

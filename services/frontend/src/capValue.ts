@@ -30,7 +30,7 @@ export function teamCapValues(players: CapValuePlayer[], f: CapFilter): TeamCapV
   const byTeam = new Map<string, CapValuePlayer[]>();
   for (const p of players) {
     if (f.position && p.position_group !== f.position) continue;
-    if (f.noEntryLevel && (p.entry_level || p.estimated)) continue;
+    if (f.noEntryLevel && (p.entry_level || !p.on_file)) continue;
     const list = byTeam.get(p.team_abbrev);
     if (list) list.push(p);
     else byTeam.set(p.team_abbrev, [p]);

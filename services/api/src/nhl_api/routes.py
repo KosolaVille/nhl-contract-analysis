@@ -1680,7 +1680,8 @@ def cap_value(conn: Conn):
                 "value": r["value"] if known else hit,
                 "value_margin": r["half_range"] if r["half_range"] is not None else ESTIMATE_MARGIN,
                 "entry_level": r["signing_status"] == "ELC",
-                "estimated": not on_file or r["half_range"] is None,
+                "on_file": on_file,
+                "estimated": r["half_range"] is None,
             }
         )
     return {"season_id": season_id, "players": players}

@@ -61,7 +61,7 @@ export function CapValuePage() {
         {rows.length > 0 && (
           <>
             <p className="cv-lead">
-              The average team gets <strong>{perDollarText(leaguePerDollar(rows))}</strong> of play for each dollar of cap hit: the solid line. On the dashed line a dollar buys exactly a dollar of play.
+              The average team gets <strong>{perDollarText(leaguePerDollar(rows))}</strong> of play for each dollar of cap hit (the solid line).
             </p>
             <CapValueChart rows={rows} names={names} logos={logos} />
             <div className="scroll">
@@ -88,12 +88,12 @@ export function CapValuePage() {
           {rows.length > 0 && (
             <li><strong>Small gaps mean little.</strong> For a typical team here the model can be off by about {perDollarText(median(rows.map((r) => r.margin)))} per dollar either way (90% range), so teams with close numbers are about level.</li>
           )}
-          <li><strong>Why almost everyone is above $1.</strong> The model prices players as if they were free agents. Entry-level deals and restricted free agents cost less than that, so teams with good young players do best. Leave out entry-level deals to see who does well with the contracts it negotiated.</li>
+          <li><strong>Why most teams are above $1.</strong> The model prices players as if they were free agents. Entry-level deals and restricted free agents cost less than that, so teams with good young players do best. Leave out entry-level deals to see who does well with the contracts it negotiated.</li>
           {estimated > 0 && (
-            <li><strong>{estimated === 1 ? "One player is" : `${estimated} players are`} estimated.</strong> Most are young players whose contract terms are not public. We count {money(EST_CAP_HIT)} for a contract that is not on file. The worth is a rough estimate from the player's own play, or the same as the cost when there is too little to go by. "Est." after a team says how many it has.</li>
+            <li><strong>{estimated === 1 ? "One player is" : `${estimated} players are`} estimated.</strong> Most are young players whose contract terms are not public. We count {money(EST_CAP_HIT)} for a contract that is not on file. A skater's worth is a rough estimate from his own play. Goalies, and skaters who have hardly played, count as worth what they cost. "Est." after a team says how many it has.</li>
           )}
           <li><strong>Not the same as the contract grade.</strong> The grade on the team pages adds up only the contracts on file, so a team with many missing ones can look much worse there.</li>
-          <li><strong>What is not counted.</strong> Buyouts, retained salary and other cap charges for players who are no longer on the team.</li>
+          <li><strong>What is not counted.</strong> Buyouts, retained salary and other cap charges for players who are no longer on the team. A few signed players in the minors are counted, so the cap hits can differ a little from the official ones.</li>
         </ul>
         <p className="source"><Link to="/methodology">How the model values a player</Link> · <Link to="/accuracy">How accurate it is</Link></p>
       </section>

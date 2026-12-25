@@ -6,7 +6,7 @@ const M = 1_000_000;
 let id = 0;
 const player = (team: string, pay: number, value: number, more: Partial<CapValuePlayer> = {}): CapValuePlayer => ({
   player_id: ++id, first_name: "Test", last_name: `P${id}`, team_abbrev: team, position_group: "F",
-  cap_hit: String(pay * M), value: String(value * M), value_margin: String(3 * M), entry_level: false, estimated: false, ...more,
+  cap_hit: String(pay * M), value: String(value * M), value_margin: String(3 * M), entry_level: false, on_file: true, estimated: false, ...more,
 });
 const ALL = { position: "", noEntryLevel: false };
 
@@ -15,7 +15,7 @@ const players = [
   player("AAA", 1, 9, { entry_level: true }),
   player("BBB", 8, 12),
   player("BBB", 2, 1, { position_group: "D", value_margin: String(4 * M) }),
-  player("BBB", 0.9, 5, { estimated: true, position_group: "G" }),
+  player("BBB", 0.9, 5, { estimated: true, on_file: false, position_group: "G" }),
 ];
 
 describe("teamCapValues", () => {
@@ -32,6 +32,11 @@ describe("teamCapValues", () => {
     expect([a.team, a.perDollar]).toEqual(["AAA", 1.2]);
   });
 
+  it("keeps a signed player who only lacks a model value", () => {
+    const signed = [player("AAA", 1, 1, { estimated: true })];
+    expect(teamCapValues(signed, { position: "", noEntryLevel: true })[0].estimated).toBe(1);
+  });
+
   it("compares one position, without the teams that have nobody there", () => {
     expect(teamCapValues(players, { position: "D", noEntryLevel: false }).map((r) => r.team)).toEqual(["BBB"]);
   });
@@ -44,11 +49,15 @@ describe("teamCapValues", () => {
   it("names only players worth more than they cost, best first", () => {
     const b = teamCapValues(players, ALL)[1];
     expect(b.top.map((p) => p.position_group)).toEqual(["G", "F"]);
+    const many = [1, 5, 3].map((v) => player("AAA", 1, 1 + v));
+    expect(teamCapValues(many, ALL)[0].top.map((p) => Number(p.value) / M)).toEqual([6, 4]);
   });
 
   it("sorts by another column but keeps the rank", () => {
-    expect(sortTeams(teamCapValues(players, { position: "", noEntryLevel: true }), "paid").map((r) => r.rank)).toEqual([1, 2]);
-    expect(sortTeams(teamCapValues(players, ALL), "worth").map((r) => r.team)).toEqual(["AAA", "BBB"]);
+    const rows = teamCapValues([...players, player("CCC", 30, 31), player("DDD", 1, 5)], ALL);
+    expect(rows.map((r) => r.team)).toEqual(["DDD", "AAA", "BBB", "CCC"]);
+    expect(sortTeams(rows, "paid").map((r) => [r.team, r.rank])).toEqual([["CCC", 4], ["AAA", 2], ["BBB", 3], ["DDD", 1]]);
+    expect(sortTeams(rows, "surplus").map((r) => r.team)).toEqual(["AAA", "BBB", "DDD", "CCC"]);
   });
 
   it("weighs the league average by money", () => {

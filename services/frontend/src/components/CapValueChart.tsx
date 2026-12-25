@@ -68,12 +68,17 @@ export function CapValueChart({ rows, names, logos }: {
             <text className="sc-tick" x={px(t)} y={bottom + 17} textAnchor="middle">{moneyShort(t)}</text>
           </g>
         ))}
-        {even && <line className="cv-one" x1={px(even.x1)} y1={py(even.y1)} x2={px(even.x2)} y2={py(even.y2)} />}
+        {even && (
+          <>
+            <line className="cv-one" x1={px(even.x1)} y1={py(even.y1)} x2={px(even.x2)} y2={py(even.y2)} />
+            <text className="pv-zone cv-one-label" x={px(even.x2) - 6} y={py(even.y2) + (small ? 36 : 22)} textAnchor="end">$1 for $1</text>
+          </>
+        )}
         {average && <line className="pv-even" x1={px(average.x1)} y1={py(average.y1)} x2={px(average.x2)} y2={py(average.y2)} />}
         <text className="sc-title" x={right} y={H - 6} textAnchor="end">Cap hits →</text>
         <text className="sc-title" x={LEFT + 8} y={TOP + 12}>↑ Worth</text>
-        <text className="pv-zone" x={LEFT + 8} y={TOP + 32}>More than average for the money</text>
-        <text className="pv-zone" x={right - 8} y={bottom - 12} textAnchor="end">Less than average for the money</text>
+        <text className="pv-zone" x={LEFT + 8} y={TOP + 32}>{small ? "Above average" : "More than average for the money"}</text>
+        <text className="pv-zone" x={right - 8} y={bottom - 12} textAnchor="end">{small ? "Below average" : "Less than average for the money"}</text>
       </svg>
       {rows.map((r) => (
         <Link
@@ -81,7 +86,7 @@ export function CapValueChart({ rows, names, logos }: {
           to={`/teams/${r.team}`}
           className={`cv-team ${active === r.team ? "is-active" : ""}`}
           style={{ left: px(r.paid), top: py(r.worth) }}
-          aria-label={`${names.get(r.team) ?? r.team}: ${perDollarText(r.perDollar)} of play for each dollar, number ${r.rank} of ${rows.length}`}
+          aria-label={`${names.get(r.team) ?? r.team}: ${perDollarText(r.perDollar)} of play for each dollar, number ${r.rank} of ${rows.length}. Cap hits ${moneyShort(r.paid)}, worth ${moneyShort(r.worth)}`}
           onPointerDown={(e) => setTouch(e.pointerType !== "mouse")}
           onPointerEnter={(e) => e.pointerType === "mouse" && (setTouch(false), setActive(r.team))}
           onFocus={(e) => e.currentTarget.matches(":focus-visible") && setActive(r.team)}

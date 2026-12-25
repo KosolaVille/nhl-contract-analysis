@@ -109,6 +109,8 @@ def test_contracts_on_file_use_the_model(players):
 
 def test_missing_contracts_are_estimated_and_marked(players):
     assert all(players[i]["estimated"] for i in (3, 4, 5))
+    assert [players[i]["on_file"] for i in (1, 3, 4, 5)] == [True, False, False, True]
+    assert float(players[3]["value_margin"]) == 3_100_000
     # The rough value comes from the valued forwards, here the median of players 1, 7 and 8.
     assert (float(players[3]["cap_hit"]), float(players[3]["value"])) == (900_000, 2_000_000)
     assert float(players[4]["value"]) == float(players[4]["cap_hit"]) == 900_000
