@@ -117,8 +117,11 @@ def dump_study(s: FadeStudy) -> str:
             "k": {d: round(v, 1) for d, v in k.prior.sh.k.items()},
             "replacement": {d: r(v) for d, v in k.prior.sh.replacement.items()},
             "lasting": round(k.prior.lasting, 8),
-            # cell: share of the workload kept, goalies behind it, their usual edge
-            "kept": {_cell(c): [r(v), n, r(k.fade.usual[c])] for c, (v, n) in k.fade.kept.items()},
+            # cell: share of the workload kept, goalies behind it, their usual edge and share
+            "kept": {
+                _cell(c): [r(v), n, r(k.fade.usual[c]), r(k.fade.centre[c])]
+                for c, (v, n) in k.fade.kept.items()
+            },
             "slope": {str(h): r(v) for h, v in k.fade.slope.items()},
             "push": {str(h): r(v) for h, v in k.fade.push.items()},
         }
@@ -144,10 +147,11 @@ def parse_study(text: str) -> FadeStudy:
         return Known(
             gn.Prior(Shrinkage(k["mean"], k["k"], k["replacement"]), k["lasting"]),
             gn.Fade(
-                {c: (v, n) for c, (v, n, _) in cells.items()},
+                {c: (v, n) for c, (v, n, _, _) in cells.items()},
                 {int(h): v for h, v in k["slope"].items()},
                 {int(h): v for h, v in k["push"].items()},
-                {c: e for c, (_, _, e) in cells.items()},
+                {c: e for c, (_, _, e, _) in cells.items()},
+                {c: x for c, (_, _, _, x) in cells.items()},
             ),
         )
 
@@ -292,8 +296,11 @@ def goalie_next_contracts(
         july = round((date(year + 1, 7, 1) - born).days / 365.25, 2) if born else None
         status = fa_status(c.get("expiry_status"), july)
         w = gn.worth(p, age, known.fade, scale, path, market, start, a if under_way else 0.0)
-        role = "starter" if p.share >= gn.STARTER_SHARE else "backup"
-        sd = study.miss.get((role, min(w.best_term, 5))) or study.miss.get((role, 1), 0.0)
+        starter = known.fade.starter_weight(p.share, age, 0)
+        sd = sum(
+            part * (study.miss.get((role, min(w.best_term, 5))) or study.miss.get((role, 1), 0.0))
+            for role, part in (("starter", starter), ("backup", 1 - starter))
+        )
         half = Z50 * sd * market.price_pct * cap1
         aav = w.aav[w.best_term]
         pct, term = fit.predict(p, (age or 28) + start, status == "RFA", low1 / cap1)
