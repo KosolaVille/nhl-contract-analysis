@@ -63,6 +63,8 @@ export function PlayerCard({
     el.current.style.setProperty("--glare", "0");
   };
 
+  const ext = card.extension;
+  const signed = ext ?? card; // the extension, when there is one, sets how long he is signed
   const name = `${card.first_name} ${card.last_name}`;
   const goalie = isGoalie(card);
 
@@ -130,7 +132,8 @@ export function PlayerCard({
           </div>
           <dl className="pcard-kv">
             <dt>Cap hit</dt><dd>{card.cap_hit ? money(card.cap_hit) : "No contract on file"}</dd>
-            {card.end_season && <><dt>Signed through</dt><dd>{season(card.end_season)}{card.expiry_status ? ` (${card.expiry_status})` : ""}</dd></>}
+            {ext && <><dt>Extension</dt><dd>{money(ext.cap_hit)} from {season(ext.start_season)}</dd></>}
+            {signed.end_season && <><dt>Signed through</dt><dd>{season(signed.end_season)}{signed.expiry_status ? ` (${signed.expiry_status})` : ""}</dd></>}
             <dt>Model value</dt>
             <dd>{card.value ? `${money(card.value)} / season` : goalie ? "Goalie model soon" : "Not rated yet"}</dd>
             {card.surplus && <><dt>Surplus</dt><dd className={Number(card.surplus) >= 0 ? "pos" : "neg"}>{signedMoney(card.surplus)}</dd></>}

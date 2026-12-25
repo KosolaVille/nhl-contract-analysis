@@ -59,6 +59,14 @@ export interface SeasonRates {
   fenwick_pct_5v5: string | null;
   xgoals_pct_5v5: string | null;
 }
+/** A contract already signed that starts after the season shown. */
+export interface Extension {
+  start_season: number;
+  length_years: number;
+  end_season: number;
+  cap_hit: string;
+  expiry_status: string | null;
+}
 export interface CurrentContract {
   contract_id: number;
   player_id: number;
@@ -78,6 +86,7 @@ export interface CurrentContract {
   has_nmc: boolean;
   has_ntc: boolean;
   clause_notes: string | null;
+  extension: Extension | null;
 }
 export interface Contract {
   contract_id: number;
@@ -164,6 +173,7 @@ export interface ContractValueRow {
   surplus: string;
   category: Category;
   projected_gar: string;
+  extension: Extension | null;
 }
 export interface BreakEvenYear {
   season_id: number;
@@ -332,6 +342,7 @@ export interface PlayerCard extends PlayerSummary {
   value: string | null;
   surplus: string | null;
   category: Category | null;
+  extension: Extension | null;
   /** The card photo: "action" (NHL), "commons" (credited below) or null: use the headshot. */
   image_kind: "action" | "commons" | null;
   image_url: string | null;

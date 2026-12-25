@@ -349,6 +349,8 @@ button { font: inherit; color: inherit; }
 .small { font-size: 0.85rem; }
 .text { color: var(--text); }
 .tag { margin-left: 0.4rem; font-size: 0.68rem; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 0 0.3rem; vertical-align: middle; }
+.ext-line { display: block; font-size: 0.78rem; color: var(--ice); white-space: nowrap; }
+.ext-line.only-sm { display: none; }
 .cat { letter-spacing: 0.02em; }
 .cat-bargain { color: var(--good); border-color: rgb(74 222 128 / 0.45); background: rgb(74 222 128 / 0.08); }
 .cat-good { color: #86c9a0; border-color: rgb(134 201 160 / 0.4); background: rgb(134 201 160 / 0.06); }
@@ -365,7 +367,9 @@ button { font: inherit; color: inherit; }
 .interval-value { position: absolute; top: 14px; width: 4px; height: 22px; margin-left: -2px; border-radius: 2px; background: var(--ice); box-shadow: 0 0 10px rgb(127 211 255 / 0.7); }
 .interval-cap { position: absolute; top: 4px; height: 38px; border-left: 2px dashed var(--warn); }
 .interval-cap span { position: absolute; top: -4px; left: 6px; font-size: 0.72rem; color: var(--warn); white-space: nowrap; }
-.interval-label { position: absolute; top: 40px; transform: translateX(-100%); padding-right: 4px; font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.interval-cap.flip span { left: auto; right: 6px; }
+/* Each label keeps one label's width free at both ends, so neither amount runs off a narrow screen. */
+.interval-label { --w: 4.4rem; position: absolute; left: clamp(var(--w), var(--at), 100% - var(--w)); top: 40px; transform: translateX(-100%); padding-right: 4px; font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .interval-label.end { transform: none; padding: 0 0 0 4px; }
 .interval-caption { position: absolute; right: 0; top: 58px; font-size: 0.7rem; color: var(--muted); }
 h3.sub { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 0.5rem; }
