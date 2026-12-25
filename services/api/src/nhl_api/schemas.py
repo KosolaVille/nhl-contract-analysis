@@ -699,6 +699,7 @@ class LineupPlayer(PlayerSummary):
     value: Decimal | None  # full-season projection
     value_estimated: bool  # no contract on file, so a rougher estimate (lineups.py)
     category: str | None
+    has_page: bool  # False for a player who was never on a roster the site has read
     toi_sec: int | None  # in the game shown, None in the best lineup
 
 

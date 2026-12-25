@@ -1358,12 +1358,13 @@ LINEUP_PLAYER_SQL = """
     SELECT p.player_id, p.first_name, p.last_name, p.position, p.shoots_catches,
            trim(p.current_team_abbrev) AS current_team_abbrev, p.birth_date, p.headshot_url,
            r.sweater_number, con.cap_hit, v.value, v.category, false AS value_estimated,
+           r.on_team,
            nullif(mp.data->>'faceoffsWon', '')::numeric
              + nullif(mp.data->>'faceoffsLost', '')::numeric AS draws,
            mp.games_played AS draw_games, mp.icetime_sec AS season_toi
       FROM core.player p
       LEFT JOIN LATERAL (
-          SELECT sweater_number FROM core.roster_entry
+          SELECT sweater_number, team_abbrev = %(team)s AS on_team FROM core.roster_entry
            WHERE player_id = p.player_id AND season_id = %(season_id)s
            ORDER BY last_seen_at DESC LIMIT 1) r ON true
       LEFT JOIN LATERAL (
@@ -1442,7 +1443,11 @@ def _season_lines(conn: psycopg.Connection, team: str, season_id: int) -> dict[f
 
 
 def _estimate_values(
-    conn: psycopg.Connection, people: dict[int, dict], season_id: int, floor: Decimal
+    conn: psycopg.Connection,
+    people: dict[int, dict],
+    season_id: int,
+    model_season: int | None,
+    floor: Decimal,
 ) -> None:
     """Fill in a value for skaters whose contract is not on file."""
     ids = [i for i, r in people.items() if r["value"] is None and r["position"] != "G"]
@@ -1456,12 +1461,17 @@ def _estimate_values(
             (ids, [season_id, last]),
         )
     }
+    # Usual ice time: this season's, or last season's if he has not played yet.
     toi = {
         r["player_id"]: float(r["toi"])
         for r in conn.execute(
-            """SELECT player_id, avg(toi_sec) AS toi FROM core.game_player
-                WHERE player_id = ANY(%s) AND game_id / 1000000 = %s GROUP BY player_id""",
-            (ids, season_id // 10000),
+            """SELECT DISTINCT ON (player_id) player_id,
+                      sum(toi_per_game_sec * games_played)::float / sum(games_played) AS toi
+                 FROM core.skater_season_stats
+                WHERE player_id = ANY(%s) AND season_id = ANY(%s) AND league = 'NHL'
+                  AND game_type = 2 AND games_played > 0 AND toi_per_game_sec IS NOT NULL
+                GROUP BY player_id, season_id ORDER BY player_id, season_id DESC""",
+            (ids, [season_id, last]),
         )
     }
     valued: dict[bool, list[tuple[float, float]]] = {True: [], False: []}
@@ -1469,7 +1479,7 @@ def _estimate_values(
         """SELECT p.position = 'D' AS defence, v.projected_gar, v.value
              FROM model.contract_value v JOIN core.player p USING (player_id)
             WHERE v.season_id = %s AND p.position <> 'G'""",
-        (season_id,),
+        (model_season,),
     ):
         valued[r["defence"]].append((float(r["projected_gar"]), float(r["value"])))
     for i in ids:
@@ -1511,7 +1521,7 @@ def team_lineup(conn: Conn, abbrev: str):
         "SELECT league_min_salary AS m FROM core.season WHERE season_id = %s", (season_id,)
     ).fetchone()
     floor = (minimum and minimum["m"]) or Decimal(0)
-    _estimate_values(conn, people, season_id, floor)
+    _estimate_values(conn, people, season_id, model_season, floor)
     season_lines = _season_lines(conn, team, season_id)
 
     def worth(pid: int) -> Decimal:
@@ -1525,9 +1535,9 @@ def team_lineup(conn: Conn, abbrev: str):
             row = dict.fromkeys(schemas.LineupPlayer.model_fields) | {
                 "player_id": pid, "first_name": first, "last_name": last or first,
                 "position": box["position"], "sweater_number": box["sweater_number"],
-                "value_estimated": False,
+                "value_estimated": False, "has_page": False,
             }  # fmt: skip
-        return {**row, "slot": slot, "toi_sec": toi}
+        return {"has_page": True, **row, "slot": slot, "toi_sec": toi}
 
     def skater(pid: int, position: str, rank: float) -> lineups.Skater:
         row = people.get(pid) or {}
@@ -1581,7 +1591,9 @@ def team_lineup(conn: Conn, abbrev: str):
 
     # Players without a value come after everyone else, by ice time this season: they fill the
     # places a team cannot fill with valued players.
-    pool = [r for r in people.values() if r["current_team_abbrev"] == team]
+    # He must have been on the team's roster this season: the NHL drops long-term injured
+    # players from the current one, so being on it today is not asked for.
+    pool = [r for r in people.values() if r["current_team_abbrev"] == team and r["on_team"]]
 
     def rank(r: dict) -> float:
         return float(r["value"]) if r["value"] else float(r["season_toi"] or 0) / 1e6

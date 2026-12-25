@@ -36,6 +36,7 @@ export interface LineupPlayer extends PlayerSummary {
   value: string | null;
   value_estimated: boolean;
   category: string | null;
+  has_page: boolean;
   toi_sec: number | null;
 }
 export interface LineupUnit {
