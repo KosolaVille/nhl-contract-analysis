@@ -78,7 +78,8 @@ export function dotMoves(prev: ReadonlyMap<string, Point>, next: ReadonlyMap<str
 
 /**
  * Dots with a `data-dot` id glide to their new place when `rows` changes, and `data-dot-label` texts come in
- * once the dots are nearly there. A new width or filter (`layout` alone) redraws without motion.
+ * once the dots are nearly there. Entry-level deals switched on are new rows, so they fade in. A new width
+ * or highlight (`layout` alone) redraws without motion.
  */
 export function useDotMoves(rows: unknown, layout: unknown): RefObject<SVGSVGElement | null> {
   const svg = useRef<SVGSVGElement>(null);
