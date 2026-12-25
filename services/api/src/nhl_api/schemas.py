@@ -722,6 +722,7 @@ class OutlookError(BaseModel):
     """Standard errors behind the range shown for a trade."""
 
     effect: float  # of the weight of lineups, as a share of it
+    goalie_effect: float  # the same for goalies
     skater: float  # GAR per hour
     goalie: float  # rate
 

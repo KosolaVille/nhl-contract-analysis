@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from math import exp, log
 from pathlib import Path
 
@@ -31,7 +31,6 @@ from nhl_model.game_model import (
     replay,
 )
 from nhl_model.playoffs import (
-    Chances,
     Fixture,
     Record,
     form,
@@ -40,6 +39,7 @@ from nhl_model.playoffs import (
     record_after,
     simulate,
 )
+from nhl_model.season_outlook import CHANCES, SPREAD
 
 CUTOFFS = {"12-25": "Christmas", "01-25": "late January", "03-01": "trade deadline"}
 # Cut short, or played in other divisions: only questions 1 and 2.
@@ -118,6 +118,15 @@ def quality_error(gar, seasons: Sequence[int]) -> tuple[float, float]:
     return max(0.0, float(b[0])) ** 0.5, float(b[1])
 
 
+def goalie_error(rates: Sequence[tuple[float, float, float]]) -> tuple[float, float]:
+    """The same for a goalie's rate. `rates`: (estimate, expected goals faced later, goals)."""
+    x = np.array([[1.0, 1 / xg] for _, xg, _ in rates])
+    y = np.array([((xg - g) / xg - est) ** 2 for est, xg, g in rates])
+    root = np.sqrt(np.array([xg for _, xg, _ in rates]))
+    b, *_ = np.linalg.lstsq(x * root[:, None], y * root, rcond=None)
+    return max(0.0, float(b[0])) ** 0.5, float(b[1])
+
+
 def offset_fit(
     offset: np.ndarray, X: np.ndarray, y: np.ndarray
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -160,6 +169,8 @@ def run(folder: Path, log_line: Callable[[str], None] = print) -> list[str]:
 
     later: dict[bool, list[Later]] = {True: [], False: []}
     boards = []  # (season, cutoff, records, fixtures by usual, strengths by usual, who made it)
+    played: dict[tuple[int, str, str], int] = {}
+    keepers: list[tuple[float, float, float]] = []
     state = State()
     for season in sorted(by_season):
         quality = player_quality(gar, season)
@@ -211,6 +222,22 @@ def run(folder: Path, log_line: Callable[[str], None] = print) -> list[str]:
                                   int(x.home.goals > x.away.goals), h, a)
                         )  # fmt: skip
                     board[usual] = (fixtures, {t: sum(v[:3]) for t, v in s.items()})
+                if mmdd == "12-25":
+                    faced: dict[int, list[float]] = defaultdict(lambda: [0.0, 0.0])
+                    for x in rest:
+                        for me, other in ((x.home, x.away), (x.away, x.home)):
+                            total = sum(me.goalies.values())
+                            if not total or other.xg_all is None or other.shot_goals is None:
+                                continue
+                            for p, sec in me.goalies.items():
+                                faced[p][0] += other.xg_all * sec / total
+                                faced[p][1] += other.shot_goals * sec / total
+                    keepers += [
+                        (state.goalie_rate(p, g.day), xg, goals)
+                        for p, (xg, goals) in faced.items()
+                        if xg >= 15 and p in state.goalies
+                    ]
+                played |= {(season, mmdd, t): state.team(t).games for t in records}
                 boards.append((season, mmdd, dict(records), board, final))
             state.update(g, quality)
             record_after(records, g)
@@ -226,6 +253,8 @@ def run(folder: Path, log_line: Callable[[str], None] = print) -> list[str]:
     say(f"past regulation {len(ot) / len(finished):.4f} of {len(finished)}")
     own, noise = quality_error(gar, [s for s in by_season if first < s < last])
     say(f"GAR per hour: estimate off by {own:.3f} (sd), one season's luck {noise:.2f} / hours")
+    own, noise = goalie_error(keepers)
+    say(f"goalie rate: off by {own:.3f} (sd), luck {noise:.2f} / xG faced, n={len(keepers)}")
     # The model's own weights: all lineups that played, home minus away, ice time and form beside.
     used = [(x, int(g.home.goals > g.away.goals)) for g, x, _, _ in rows if g.season_id > first]
     X = np.array(
@@ -265,10 +294,11 @@ def run(folder: Path, log_line: Callable[[str], None] = print) -> list[str]:
                 )
                 + f" | spread {spread(L):.3f}, at that slope {spread(L, b[0]):.3f}"
             )
-    for slope in (0.7, 0.85, 1.0):
-        for sd in (0.0, 0.1, 0.15, 0.2, 0.25, 0.3):
+    for slope in (0.0, 0.85, 1.0):  # 0 = every team is equally good from here on
+        for sd in (0.0, 0.1, 0.2, 0.3) if slope else (0.0,):
             text = []
             pooled = []
+            right = held = spots = 0
             for mmdd in CUTOFFS:
                 pairs = []
                 for season, cut, records, board, final in boards:
@@ -281,14 +311,20 @@ def run(folder: Path, log_line: Callable[[str], None] = print) -> list[str]:
                     before = [x for x in games if x.season_id < season]
                     p_ot = sum(x.past_regulation for x in before) / len(before)
                     teams, _, key = simulate(
-                        records, fixtures, s, sd, Chances(p_ot, 0.5, 0.35), RUNS
+                        records, fixtures, s, sd, replace(CHANCES, past_regulation=p_ot), RUNS
                     )
                     chance = qualified(teams, key, g).mean(axis=0)
+                    now = np.array(
+                        [[records[t].points / max(1, played[(season, cut, t)]) for t in teams]]
+                    )
                     end = np.array(
                         [[final[t].points * 1e4 + final[t].reg_wins * 1e2 + final[t].row
                           for t in teams]]
                     )  # fmt: skip
                     made = qualified(teams, end, g)[0]
+                    right += int(((chance > 0.5) & made).sum())
+                    held += int((qualified(teams, now, g)[0] & made).sum())
+                    spots += int(made.sum())
                     pairs += [(float(p), int(m)) for p, m in zip(chance, made, strict=True)]
                 pooled += pairs
                 clip = [(min(max(p, 0.001), 0.999), m) for p, m in pairs]
@@ -298,6 +334,11 @@ def run(folder: Path, log_line: Callable[[str], None] = print) -> list[str]:
                     f"Brier {np.mean([(p - m) ** 2 for p, m in pairs]):.4f}"
                 )
             say(f"slope {slope} spread {sd}: " + " | ".join(text))
+            say(
+                f"    of {spots} playoff teams {right} had a chance over 50%, {held} held a spot that day"
+            )
+            if (slope, sd) != (1.0, SPREAD):
+                continue
             for lo, hi in ((0, 0.1), (0.1, 0.3), (0.3, 0.5), (0.5, 0.7), (0.7, 0.9), (0.9, 1.01)):
                 got = [(p, m) for p, m in pooled if lo <= p < hi]
                 if got:

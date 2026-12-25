@@ -704,5 +704,5 @@ export interface SeasonOutlook {
   coef: { lineup: number; goalie: number };
   chances: { past_regulation: number; overtime_slope: number; shootout: number };
   spread: number;
-  error: { effect: number; skater: number; goalie: number };
+  error: { effect: number; goalie_effect: number; skater: number; goalie: number };
 }

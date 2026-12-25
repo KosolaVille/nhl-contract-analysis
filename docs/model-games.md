@@ -42,3 +42,49 @@ Only 2026-27 is a clean test.
 
 Tried and left out because it did not help: travel, shift workloads, special-teams and style
 matchups, stars against depth, line continuity, boosted trees, a separate overtime model.
+
+# Playoff chances after a trade
+
+`/trade-simulator` on the site, `GET /api/v1/season-outlook`, tables `model.season_outlook` and
+`model.playoff_chance` (one row a day and team, to compare with how the season ends). The same
+`nhl-model game-forecast` run builds them.
+
+- The game model's log-odds are additive, so a team is one number: form, usual lineup, goalies.
+- The browser (`playoffOdds.ts`) plays the games left 5,000 times, with and without the trade and
+  with the same luck. Each run also draws how far every team is from its number (`SPREAD`).
+- Tie-breakers: regulation wins, then regulation and overtime wins, then at random.
+- A new man plays if he usually gets more ice time than the last man in; a replacement-level
+  call-up fills an empty place. The two goalies with the most of the last ten starts share the
+  games. Picks and prospects change nothing.
+- The range is 80%: the weight of lineups (30% standard error, goalies 50%) and each moved
+  player's own estimate.
+
+## Test
+
+`nhl-model playoff-test --export DIR`, with the exports of `game-fit`. On 25 December, 25 January
+and 1 March of a past season the strengths are frozen, with a game model fitted on the seasons
+before. 2018-19 and 2021-22 to 2025-26, 573 team chances; 2019-20 and 2020-21 only in the game rows.
+
+| Brier score, lower is better | 25 Dec | 25 Jan | 1 Mar |
+|---|---|---|---|
+| Points so far, all teams equal from here | 0.1204 | 0.0970 | 0.0786 |
+| As on the page | 0.1082 | 0.0933 | 0.0707 |
+
+| Chance given | Teams | Average chance | Made it |
+|---|---|---|---|
+| under 10% | 167 | 2% | 5% |
+| 10-30% | 70 | 19% | 16% |
+| 30-50% | 50 | 40% | 36% |
+| 50-70% | 43 | 59% | 58% |
+| 70-90% | 69 | 82% | 80% |
+| over 90% | 174 | 98% | 98% |
+
+- Of 288 playoff teams 251 had a chance over 50%; 247 held a spot on that day. The model adds
+  little to who makes it, more to how sure that is.
+- Lineup changes after the cutoff moved results 1.17 times what the model says (standard error
+  0.30) from the deadline on, 1.23 (0.22) from Christmas. These are all changes, injuries too, not
+  trades alone. The page uses 1.
+- Goalies: 0.69 (0.79) from the deadline, 0.00 (0.54) from Christmas. Not shown to matter over
+  the rest of a season, so their range is wide.
+- The three dates of a season share teams, so 573 is far fewer independent cases. `SPREAD` and the
+  overtime numbers were chosen on these same seasons.

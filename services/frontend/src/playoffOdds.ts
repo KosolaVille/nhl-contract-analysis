@@ -61,8 +61,8 @@ export function shift(team: OutlookTeam, out: number[], arriving: number[], data
   const rate = (shares: Map<number, number>) => (shares.size ? [...shares].reduce((s, [id, x]) => s + x * keepers.get(id)!.rate, 0) : NO_GOALIE_RATE);
   const goalies = moved ? data.coef.goalie * (rate(will) - rate(was)) : 0;
 
-  // How wrong this can be: the weight of lineups as a whole, and each moved player's own estimate.
-  let variance = (data.error.effect * (skaters + goalies)) ** 2;
+  // How wrong this can be: the weight of lineups and goalies as a whole, and each moved player's own estimate.
+  let variance = (data.error.effect * skaters) ** 2 + (data.error.goalie_effect * goalies) ** 2;
   for (const id of new Set([...out, ...into])) {
     if (men.has(id)) variance += (data.coef.lineup * data.error.skater * ((after.hours.get(id) ?? 0) - (before.hours.get(id) ?? 0))) ** 2;
     if (keepers.has(id)) variance += (data.coef.goalie * data.error.goalie * ((will.get(id) ?? 0) - (was.get(id) ?? 0))) ** 2;

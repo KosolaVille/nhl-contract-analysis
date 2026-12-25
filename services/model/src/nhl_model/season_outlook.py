@@ -32,11 +32,12 @@ log = logging.getLogger("nhl.model.outlook")
 
 RUNS = 10_000
 # From nhl-model playoff-test, docs/model-games.md.
-CHANCES = Chances(past_regulation=0.23, overtime_slope=0.5, shootout=0.35)
+CHANCES = Chances(past_regulation=0.22, overtime_slope=0.4, shootout=0.33)
 SPREAD = 0.2  # sd of a team around its strength for the rest of the season, log-odds
 EFFECT_SE = 0.3  # a lineup's effect on results: standard error as a share of the effect
-SKATER_SD = 0.2  # what the estimate of a skater's GAR per hour misses
-GOALIE_SD = 0.03  # the same for a goalie's rate
+GOALIE_EFFECT_SE = 0.5  # the same for goalies; the test could not pin it down, so a judgment
+SKATER_SD = 0.3  # what the estimate of a skater's GAR per hour misses
+GOALIE_SD = 0.02  # the same for a goalie's rate; a judgment, the test found less
 
 
 def team_side(now: SeasonState, team: str, day: date) -> dict | None:
@@ -155,7 +156,12 @@ def build(conn: psycopg.Connection, now: SeasonState, today: date) -> tuple[dict
             "shootout": CHANCES.shootout,
         },
         "spread": SPREAD,
-        "error": {"effect": EFFECT_SE, "skater": SKATER_SD, "goalie": GOALIE_SD},
+        "error": {
+            "effect": EFFECT_SE,
+            "goalie_effect": GOALIE_EFFECT_SE,
+            "skater": SKATER_SD,
+            "goalie": GOALIE_SD,
+        },
     }
     return detail, {t: float(p) for t, p in zip(order, made, strict=True)}
 
