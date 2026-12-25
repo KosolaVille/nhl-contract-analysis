@@ -386,8 +386,9 @@ class TeamGrade(BaseModel):
     name: str
     grade: str  # A-F
     rank: int  # 1 = most surplus
-    total_surplus: Decimal
+    total_surplus: Decimal  # the estimated players included
     n_valued: int
+    n_estimated: int  # on the roster without a contract on file: assumed cap hit, rough value
     n_unvalued: int  # approved contracts in force the model could not value
     bargains: int
     good_value: int = 0

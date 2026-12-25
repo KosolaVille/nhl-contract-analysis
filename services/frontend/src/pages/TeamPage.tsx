@@ -64,6 +64,7 @@ export function TeamPage() {
               <p className="muted">
                 #{grade.rank} of {grades.data?.length} by total surplus ·{" "}
                 <span className={Number(grade.total_surplus) >= 0 ? "pos" : "neg"}>{signedMoney(grade.total_surplus)}</span> across {grade.n_valued} valued contracts
+                {grade.n_estimated > 0 && <> and {grade.n_estimated === 1 ? "one player" : `${grade.n_estimated} players`} estimated without a contract on file</>}
                 {grade.n_unvalued > 0 && <> ({grade.n_unvalued} without a model value yet)</>}
               </p>
             </div>

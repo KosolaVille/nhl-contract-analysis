@@ -107,6 +107,15 @@ def test_contracts_on_file_use_the_model(players):
     assert players[2]["entry_level"] and players[2]["position_group"] == "D"
 
 
+def test_grades_count_players_without_a_contract_on_file(client):
+    sjs, bos = client.get("/api/v1/teams/grades").json()
+    assert (sjs["team_abbrev"], sjs["n_valued"], sjs["n_estimated"]) == ("SJS", 2, 2)
+    # +1.0 and +3.05 on file, +1.1 from the rough value of player 3, nothing from the goalie
+    assert float(sjs["total_surplus"]) == 1_000_000 + 3_050_000 + 1_100_000
+    assert sjs["best_name"] == "Test P2"  # best and worst contract: only those on file
+    assert (bos["n_estimated"], float(bos["total_surplus"])) == (0, -1_000_000)
+
+
 def test_missing_contracts_are_estimated_and_marked(players):
     assert all(players[i]["estimated"] for i in (3, 4, 5))
     assert [players[i]["on_file"] for i in (1, 3, 4, 5)] == [True, False, False, True]

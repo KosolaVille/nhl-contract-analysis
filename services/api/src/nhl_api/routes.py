@@ -1289,7 +1289,9 @@ def grade_for(rank: int, n_teams: int) -> str:
 
 @router.get("/teams/grades", response_model=list[schemas.TeamGrade], tags=["model"])
 def team_grades(conn: Conn, season_id: int | None = None):
-    """Every team's contracts, graded by total surplus against the other teams."""
+    """Every team's contracts, graded by total surplus against the other teams. Players
+    without a contract on file count with the same estimates as in /cap-value, so that a gap in
+    the data does not cost a team its grade (Ville 2026-12-25)."""
     season_id = season_id or _model_season(conn)
     rows = conn.execute(
         """
@@ -1328,10 +1330,18 @@ def team_grades(conn: Conn, season_id: int | None = None):
          WHERE t.conference IS NOT NULL
          GROUP BY t.team_abbrev, t.name
         HAVING count(v.surplus) > 0
-         ORDER BY total_surplus DESC, t.team_abbrev
         """,
         {"s": season_id},
     ).fetchall()
+    extra: dict[str, list[Decimal]] = {}
+    for p in _cap_value_players(conn, season_id):
+        if not p["on_file"]:
+            extra.setdefault(p["team_abbrev"], []).append(p["value"] - p["cap_hit"])
+    for r in rows:
+        estimates = extra.get(r["team_abbrev"], [])
+        r["n_estimated"] = len(estimates)
+        r["total_surplus"] += sum(estimates, Decimal(0))
+    rows.sort(key=lambda r: (-r["total_surplus"], r["team_abbrev"]))
     n = len(rows)
     return [{**r, "rank": i + 1, "grade": grade_for(i + 1, n)} for i, r in enumerate(rows)]
 
@@ -1661,6 +1671,10 @@ def cap_value(conn: Conn):
     """What every player costs his team and what the model says he is worth this season, for
     comparing how much teams get for their cap."""
     season_id = _model_season(conn)
+    return {"season_id": season_id, "players": _cap_value_players(conn, season_id)}
+
+
+def _cap_value_players(conn: psycopg.Connection, season_id: int) -> list[dict]:
     people = {
         r["player_id"]: r for r in conn.execute(CAP_VALUE_SQL, {"season_id": season_id}).fetchall()
     }
@@ -1684,7 +1698,7 @@ def cap_value(conn: Conn):
                 "estimated": r["half_range"] is None,
             }
         )
-    return {"season_id": season_id, "players": players}
+    return players
 
 
 @router.get("/games", response_model=list[schemas.Game], tags=["games"])

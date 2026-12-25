@@ -303,6 +303,7 @@ export interface TeamGrade {
   rank: number;
   total_surplus: string;
   n_valued: number;
+  n_estimated: number;
   n_unvalued: number;
   bargains: number;
   good_value: number;
