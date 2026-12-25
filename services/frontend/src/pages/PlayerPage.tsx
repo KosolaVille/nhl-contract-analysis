@@ -8,13 +8,8 @@ import { accentColor, paintStyle } from "../data/teamInfo";
 import { Empty, PageSkeleton, Status } from "../components/Status";
 import { BreakEvenTable, ValueCard } from "../components/ValueCard";
 import { lastSeason, seasonOn, splitContracts } from "../contracts";
+import { heroNumbers } from "../payVerdict";
 import { age, money, num, pct, positionName, season, toi } from "../format";
-
-const HERO_PERIOD: Record<string, string> = {
-  contract: "Per season over the whole contract",
-  to_date: "Per season over the seasons played so far",
-  season: "This season's own play, at its pace",
-};
 
 export function PlayerPage() {
   const { id } = useParams();
@@ -39,11 +34,6 @@ export function PlayerPage() {
   const teamColor = p.current_team_abbrev ? accentColor(p.current_team_abbrev) : "#7fd3ff";
   // The hero shows the same period the visitor picked on the list (default: whole contract).
   const viewId = (["contract", "projection", "season", "to_date"] as const).find((x) => x === params.get("view")) ?? "contract";
-  const picked = viewId === "projection" ? null : v?.views?.[viewId];
-  const heroValue = picked?.value ?? v?.value ?? null;
-  const heroCategory = picked?.category ?? v?.category ?? null;
-  // A view without data for this player falls back to the projection, labelled as such.
-  const heroPeriod = picked ? HERO_PERIOD[viewId] : `${v?.season_id ? season(v.season_id) : "This season"} projection`;
   const heroLoading = value.loading || contracts.loading;
   const initials = `${p.first_name?.[0] ?? ""}${p.last_name?.[0] ?? ""}`;
 
@@ -76,11 +66,7 @@ export function PlayerPage() {
         {!heroLoading && (
           <HeroWorth
             key={`${id}:${viewId}`}
-            paid={picked ? Number(picked.cap_hit) : v?.cap_hit ? Number(v.cap_hit) : current ? Number(current.cap_hit) : null}
-            worth={heroValue === null ? null : Number(heroValue)}
-            surplus={picked ? Number(picked.surplus) : v?.surplus ? Number(v.surplus) : null}
-            category={heroCategory}
-            period={heroPeriod}
+            {...heroNumbers(v ?? undefined, viewId, current?.cap_hit ?? null)}
             until={signed ? season(lastSeason(signed)) : null}
           />
         )}
