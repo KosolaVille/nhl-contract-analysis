@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import type { PlayerValue } from "../api";
 import { explainValue, type ViewId } from "../explain";
@@ -21,16 +22,17 @@ function IntervalBar({ low, high, value, capHit, of }: { low: number; high: numb
   const min = lo - pad;
   const max = hi + pad * 0.6;
   const at = (x: number) => `${((x - min) / (max - min)) * 100}%`;
+  const capNearEnd = (capHit - min) / (max - min) > 0.7;
   return (
     <div className="interval" aria-label={`Value range ${money(low)} to ${money(high)}, cap hit ${money(capHit)}`}>
       <div className="interval-track" />
       <div className="interval-range" style={{ left: at(low), width: `calc(${at(high)} - ${at(low)})` }} />
       <div className="interval-value" style={{ left: at(value) }} title={`Model value ${money(value)}`} />
-      <div className="interval-cap" style={{ left: at(capHit) }}>
+      <div className={`interval-cap${capNearEnd ? " flip" : ""}`} style={{ left: at(capHit) }}>
         <span>Cap hit</span>
       </div>
-      <span className="interval-label" style={{ left: at(low) }}>{money(low)}</span>
-      <span className="interval-label end" style={{ left: at(high) }}>{money(high)}</span>
+      <span className="interval-label" style={{ "--at": at(low) } as CSSProperties}>{money(low)}</span>
+      <span className="interval-label end" style={{ "--at": at(high) } as CSSProperties}>{money(high)}</span>
       <span className="interval-caption">90% range of the {of} projection</span>
     </div>
   );

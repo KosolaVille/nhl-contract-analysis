@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import type { ContractValueRow, CurrentContract } from "../api";
 import { money, season } from "../format";
+import { ExtensionLine } from "./ExtensionLine";
 import { TeamCellLink } from "./RowCells";
 import { SurplusCell } from "./SurplusCell";
 import { CategoryBadge } from "./ValueTable";
@@ -43,13 +44,17 @@ export function ContractTable({ rows, showTeam = true, values }: Props) {
                 <td className="player-col">
                   <Link to={`/players/${c.player_id}`}>{c.first_name} {c.last_name}</Link>
                   {c.signing_status !== "UFA" && <span className="tag">{c.signing_status}</span>}
+                  <ExtensionLine extension={c.extension} phone />
                 </td>
                 <td className="hide-sm">{c.position}</td>
                 {showTeam && <td><TeamCellLink abbrev={c.team_abbrev} /></td>}
                 <td className="num">{money(c.cap_hit)}</td>
                 <td className="num hide-sm">{c.cap_hit_pct_now ? `${Number(c.cap_hit_pct_now).toFixed(2)}%` : "–"}</td>
                 <td className="hide-sm">{c.length_years} y</td>
-                <td className="hide-sm">{season(c.end_season)} {c.expiry_status ?? ""}</td>
+                <td className="hide-sm">
+                  {season(c.end_season)} {c.extension ? "" : c.expiry_status}
+                  <ExtensionLine extension={c.extension} />
+                </td>
                 {values && (
                   v ? (
                     <>

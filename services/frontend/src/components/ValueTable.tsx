@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import type { ContractValueRow } from "../api";
 import { categoryClass, money, season } from "../format";
+import { ExtensionLine } from "./ExtensionLine";
 import { Avatar, RankCell, TeamCellLink } from "./RowCells";
 import { Empty } from "./Status";
 import { SurplusCell } from "./SurplusCell";
@@ -47,6 +48,7 @@ export function ValueTable({ rows, start = 1, view = "projection" }: { rows: Con
                   <span>{r.first_name} {r.last_name}</span>
                 </Link>
                 {r.signing_status !== "UFA" && <span className="tag">{r.signing_status}</span>}
+                <ExtensionLine extension={r.extension} phone />
               </td>
               <td className="hide-sm">{r.position}</td>
               <td><TeamCellLink abbrev={r.team_abbrev} /></td>
@@ -54,7 +56,10 @@ export function ValueTable({ rows, start = 1, view = "projection" }: { rows: Con
               <td className="num hide-sm">{money(r.value)}</td>
               <SurplusCell surplus={r.surplus} category={r.category} />
               <td className="hide-sm"><CategoryBadge category={r.category} /></td>
-              <td className="muted hide-sm">{r.length_years} y → {season(r.end_season)}</td>
+              <td className="muted hide-sm">
+                {r.length_years} y → {season(r.end_season)}
+                <ExtensionLine extension={r.extension} />
+              </td>
             </tr>
           ))}
         </tbody>

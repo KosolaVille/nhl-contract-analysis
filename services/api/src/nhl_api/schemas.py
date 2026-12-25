@@ -152,6 +152,16 @@ class SeasonRates(BaseModel):
     xgoals_pct_5v5: Decimal | None
 
 
+class Extension(BaseModel):
+    """A contract already signed that starts after the season shown."""
+
+    start_season: int
+    length_years: int
+    end_season: int
+    cap_hit: Decimal
+    expiry_status: str | None
+
+
 class CurrentContract(BaseModel):
     contract_id: int
     player_id: int
@@ -171,6 +181,7 @@ class CurrentContract(BaseModel):
     has_nmc: bool
     has_ntc: bool
     clause_notes: str | None
+    extension: Extension | None = None
 
 
 class PlayerSeason(BaseModel):
@@ -251,6 +262,7 @@ class ContractValueRow(BaseModel):
     surplus: Decimal
     category: str
     projected_gar: Decimal
+    extension: Extension | None = None
 
 
 class CardStats(BaseModel):
@@ -284,6 +296,7 @@ class PlayerCard(PlayerSummary):
     value: Decimal | None
     surplus: Decimal | None
     category: str | None
+    extension: Extension | None = None
     image_kind: str | None = None  # "action" (NHL), "commons" (credited) or none: headshot
     image_url: str | None = None
     image_author: str | None = None

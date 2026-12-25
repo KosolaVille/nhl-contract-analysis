@@ -182,19 +182,26 @@ def test_api_team_cap_and_league_contracts(client, database_url):
         conn.execute(
             """INSERT INTO contracts.contract
                    (player_id, start_season, length_years, cap_hit, signing_status, approved_by)
-               VALUES (8476927, 20252026, 2, 1800000, 'UFA', 'test')"""
+               VALUES (8476927, 20252026, 2, 1800000, 'UFA', 'test'),
+                      (8476927, 20272028, 3, 2500000, 'UFA', 'test')"""
         )
     cap = client.get("/api/v1/teams/TOR/cap").json()
     assert cap["season_id"] == 20262027
     assert [c["last_name"] for c in cap["contracts"]] == ["Blueger"]
     blueger = cap["contracts"][0]
     assert blueger["end_season"] == 20262027
+    ext = blueger["extension"]  # signed already; the current deal stays the row's contract
+    assert (ext["start_season"], ext["end_season"]) == (20272028, 20292030)
+    assert float(ext["cap_hit"]) == 2500000 and ext["length_years"] == 3
     assert float(cap["committed"]) == 1800000
     assert float(cap["space"]) == 104000000 - 1800000
     assert float(blueger["cap_hit_pct_now"]) == pytest.approx(1800000 / 104000000 * 100, abs=1e-3)
 
     league = client.get("/api/v1/contracts", params={"position": "F"}).json()
     assert [c["player_id"] for c in league] == [8476927]
+    assert league[0]["extension"] == ext
+    later = client.get("/api/v1/teams/TOR/cap", params={"season_id": 20272028}).json()
+    assert later["contracts"][0]["extension"] is None  # by then it is the current deal
     assert client.get("/api/v1/contracts", params={"position": "D"}).json() == []
     assert client.get("/api/v1/contracts", params={"position": "X"}).status_code == 422
 

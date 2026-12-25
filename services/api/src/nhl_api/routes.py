@@ -154,7 +154,23 @@ def player_contracts(conn: Conn, player_id: int):
     ).fetchall()
 
 
-CURRENT_CONTRACT_SQL = """
+# The next contract already signed after the queried season, joined to a player `p`.
+EXTENSION_JOIN = """
+      LEFT JOIN LATERAL (
+        SELECT json_build_object(
+                 'start_season', e.start_season, 'length_years', e.length_years,
+                 'end_season', (e.start_season / 10000 + e.length_years - 1) * 10000
+                                 + (e.start_season / 10000 + e.length_years),
+                 'cap_hit', e.cap_hit, 'expiry_status', e.expiry_status) AS extension
+          FROM contracts.contract e
+         WHERE e.player_id = p.player_id AND e.status = 'active'
+           AND lower(e.years) > %(season_id)s / 10000
+         ORDER BY e.start_season
+         LIMIT 1
+      ) ext ON true
+"""
+
+CURRENT_CONTRACT_SQL = f"""
     SELECT c.contract_id, c.player_id, p.first_name, p.last_name, p.position,
            trim(p.current_team_abbrev) AS team_abbrev,
            trim(c.signing_team_abbrev) AS signing_team_abbrev,
@@ -163,10 +179,12 @@ CURRENT_CONTRACT_SQL = """
              + (c.start_season / 10000 + c.length_years) AS end_season,
            c.cap_hit, c.cap_hit_pct AS cap_hit_pct_at_signing,
            round(c.cap_hit / now_s.salary_cap_upper * 100, 3) AS cap_hit_pct_now,
-           c.signing_status, c.expiry_status, c.has_nmc, c.has_ntc, c.clause_notes
+           c.signing_status, c.expiry_status, c.has_nmc, c.has_ntc, c.clause_notes,
+           ext.extension
       FROM contracts.v_contract_cap_pct c
       JOIN core.player p USING (player_id)
       LEFT JOIN core.season now_s ON now_s.season_id = %(season_id)s
+      {EXTENSION_JOIN}
      WHERE c.status = 'active'
        AND c.years @> (%(season_id)s / 10000)
 """
@@ -436,10 +454,11 @@ def contract_values(
                (c.start_season / 10000 + c.length_years - 1) * 10000
                  + (c.start_season / 10000 + c.length_years) AS end_season,
                v.cap_hit, v.value, v.value_low, v.value_high, v.surplus, v.category,
-               v.projected_gar
+               v.projected_gar, ext.extension
           FROM {source} v
           JOIN contracts.contract c USING (contract_id)
           JOIN core.player p ON p.player_id = v.player_id
+          {EXTENSION_JOIN}
          WHERE v.season_id = %(season_id)s AND c.status = 'active'
     """
     params: dict = {"season_id": season_id, "limit": limit, "view": view}
@@ -683,7 +702,7 @@ def player_next_contract(
 def _scoped(expr: str, scope: str) -> str:
     """Wrap an aggregate for one scope: "s" = the current season only, "c" = the career."""
     return (
-        f"FILTER (WHERE season_id = %(season)s AND {expr})"
+        f"FILTER (WHERE season_id = %(season_id)s AND {expr})"
         if scope == "s"
         else f"FILTER (WHERE {expr})"
     )
@@ -728,7 +747,7 @@ CARD_SQL = f"""
     WITH roster AS (
         SELECT DISTINCT ON (player_id) player_id, sweater_number
           FROM core.roster_entry
-         WHERE season_id = %(season)s AND {CARD_IDS}
+         WHERE season_id = %(season_id)s AND {CARD_IDS}
          ORDER BY player_id, last_seen_at DESC
     ), sk AS (
         SELECT player_id, {SKATER_AGG}
@@ -746,12 +765,13 @@ CARD_SQL = f"""
                (start_season / 10000 + length_years - 1) * 10000
                  + (start_season / 10000 + length_years) AS end_season
           FROM contracts.contract
-         WHERE status = 'active' AND years @> (%(season)s / 10000) AND {CARD_IDS}
+         WHERE status = 'active' AND years @> (%(season_id)s / 10000) AND {CARD_IDS}
          ORDER BY player_id, cap_hit DESC
     )
-    SELECT {PLAYER_SUMMARY_COLS}, r.sweater_number, %(season)s AS season_id,
+    SELECT {PLAYER_SUMMARY_COLS}, r.sweater_number, %(season_id)s AS season_id,
            {CARD_COLS},
            con.cap_hit, con.end_season, con.signing_status, con.expiry_status,
+           ext.extension,
            coalesce(vv.value, cv.value) AS value,
            coalesce(vv.surplus, cv.surplus) AS surplus,
            coalesce(vv.category, cv.category) AS category,
@@ -769,6 +789,7 @@ CARD_SQL = f"""
       LEFT JOIN sk USING (player_id)
       LEFT JOIN gk USING (player_id)
       LEFT JOIN con USING (player_id)
+      {EXTENSION_JOIN}
       LEFT JOIN model.contract_value_view vv
         ON vv.contract_id = con.contract_id AND vv.season_id = %(model_season)s
        AND vv.view = 'contract'
@@ -821,7 +842,7 @@ def player_cards(
     """Player cards for current players: this season's and career regular-season totals,
     the contract in force and its whole-contract valuation. Ordered by points, then name."""
     params: dict = {
-        "season": _current_season(conn),
+        "season_id": _current_season(conn),
         "model_season": _model_season(conn, required=False),
         "ids": [int(i) for i in ids.split(",")] if ids else None,
     }

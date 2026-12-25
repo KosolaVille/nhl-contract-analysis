@@ -12,7 +12,7 @@ function card(id: number, over: Partial<PlayerCard> = {}): PlayerCard {
     player_id: id, first_name: "Test", last_name: `P${id}`, position: "C", current_team_abbrev: "TOR",
     birth_date: null, headshot_url: null, sweater_number: id, season_id: 20262027,
     season: stats(), career: stats(), cap_hit: null, end_season: null, signing_status: null,
-    expiry_status: null, value: null, surplus: null, category: null,
+    expiry_status: null, value: null, surplus: null, category: null, extension: null,
     image_kind: null, image_url: null, image_author: null, image_license: null, image_page_url: null, ...over,
   };
 }

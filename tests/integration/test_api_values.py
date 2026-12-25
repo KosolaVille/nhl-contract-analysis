@@ -96,6 +96,16 @@ def client(make_database, reader_url_for):
                VALUES (4, 20262027, 2, 'NHL', 1, 10, 6, 1, 300, 24, 36000),
                       (4, 20252026, 2, 'NHL', 1, 10, 4, 0, NULL, 30, 36000)"""
         )
+        conn.execute(  # Fair has signed an extension from 2028-29
+            """INSERT INTO contracts.contract (player_id, start_season, length_years, cap_hit,
+                   signing_status, expiry_status, approved_by)
+               VALUES (2, 20282029, 4, 6500000, 'UFA', 'UFA', 'ville')"""
+        )
+        conn.execute(  # Cheap's later deal was voided: it is not an extension
+            """INSERT INTO contracts.contract (player_id, start_season, length_years, cap_hit,
+                   signing_status, status, approved_by)
+               VALUES (1, 20282029, 2, 9000000, 'UFA', 'voided', 'ville')"""
+        )
         progress = season_progress(conn, 20262027)
         assert progress == pytest.approx(0.4)
         r = run(load_gar(conn), load_contracts(conn), load_caps(conn), 20262027, progress=progress)
@@ -248,6 +258,24 @@ def test_player_cards_combine_stats_contract_and_value(client):
     assert float(fair["toi_per_game_sec"]) == 1200
     assert float(fair["points_per_60"]) == pytest.approx(1.5)
     assert cards["Rookie"]["season"]["games_played"] is None
+
+
+def test_cards_and_value_lists_carry_a_signed_extension(client):
+    cards = {c["last_name"]: c for c in client.get("/api/v1/cards").json()}
+    assert cards["Cheap"]["extension"] is None
+    fair = cards["Fair"]
+    assert float(fair["cap_hit"]) == 3_000_000 and fair["end_season"] == 20272028
+    assert fair["extension"] == {
+        "start_season": 20282029,
+        "length_years": 4,
+        "end_season": 20312032,
+        "cap_hit": fair["extension"]["cap_hit"],
+        "expiry_status": "UFA",
+    }
+    assert float(fair["extension"]["cap_hit"]) == 6_500_000
+    for view in ("projection", "contract"):
+        rows = client.get("/api/v1/values", params={"view": view}).json()
+        assert {r["last_name"]: r["extension"] for r in rows}["Fair"] == fair["extension"]
 
 
 def test_player_cards_filters(client):
