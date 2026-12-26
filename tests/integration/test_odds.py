@@ -103,11 +103,14 @@ def test_the_day_of_two_games(url, reader_url_for):
 
 def test_one_game_without_player_odds_does_not_stop_the_other(url):
     source = FakeOdds({"e1": odds.OddsError("HTTP 500"), "e2": shots("Nick Suzuki")})
+    failed = []
     with connect(url) as conn:
         for m in range(75, -10, -5):
-            assert odds.run_player_odds(conn, source, START - m * MIN) == {60: 2, 40: 1, 20: 1}.get(
-                m, 0
-            )
+            try:
+                assert odds.run_player_odds(conn, source, START - m * MIN) == 0
+            except odds.OddsError:
+                failed.append(m)
+        assert failed == [60, 40, 20]
         assert source.asked == ["e1", "e2", "e1", "e1"]
         rows = conn.execute(
             "SELECT tries, answered FROM core.player_odds_fetch ORDER BY game_id"
@@ -146,7 +149,11 @@ def test_a_paid_answer_is_never_bought_twice(url, bad, caplog):
     source = FakeOdds({"e1": bad, "e2": shots("Nick Suzuki")})
     with connect(url) as conn:
         for m in range(60, 0, -5):
-            odds.run_player_odds(conn, source, START - m * MIN)
+            if m == 60:  # the script has to see it
+                with pytest.raises(odds.OddsError):
+                    odds.run_player_odds(conn, source, START - m * MIN)
+            else:
+                odds.run_player_odds(conn, source, START - m * MIN)
         assert source.asked == ["e1", "e2"]
         rows = conn.execute("SELECT DISTINCT game_id FROM core.player_odds").fetchall()
         assert [r["game_id"] for r in rows] == [OTHER]
@@ -157,8 +164,9 @@ def test_a_moved_playoff_game_is_asked_again(url):
     source = FakeOdds({"e1": shots("Auston Matthews")})
     with connect(url) as conn:
         conn.execute("UPDATE core.game SET game_type = 3")
-        odds.run_player_odds(conn, source, START - 60 * MIN)
-        later = START + timedelta(hours=5)
+        assert odds.run_odds(conn, source, START - 60 * MIN)
+        assert odds.run_game_odds(conn, source, START - 10 * MIN)
+        later = START + timedelta(hours=20)
         conn.execute("UPDATE core.game SET start_time_utc = %s WHERE game_id = %s", (later, GAME))
         source.events = lambda: [
             event("e9", "Toronto Maple Leafs", "Boston Bruins")

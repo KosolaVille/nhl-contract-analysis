@@ -38,7 +38,7 @@ COVERS = timedelta(minutes=35)  # later starts the same call still counts for
 # When the players' odds of a game are asked, before its start; the later ones only if the
 # earlier brought nothing.
 PLAYER_LEADS = (timedelta(minutes=60), timedelta(minutes=40), timedelta(minutes=20))
-MOVED = timedelta(hours=2)  # an older call was for the game's earlier date
+MOVED = timedelta(hours=12)  # an older call was for the game's earlier date
 
 NICKNAMES = {
     "ducks": "ANA", "bruins": "BOS", "sabres": "BUF", "flames": "CGY", "hurricanes": "CAR",
@@ -350,12 +350,16 @@ def run_player_odds(
     if not due:
         return 0
     events = match_events(conn, parse_odds(client.events()), now)
+    failed = []
     for game_id in due:
         try:
             _ask_players(conn, client, game_id, events.get(game_id), now)
         except Exception as e:  # the other games still get their call
             conn.rollback()
             log.error("player odds: game %s: %s: %s", game_id, type(e).__name__, e)
+            failed.append(game_id)
+    if failed:
+        raise OddsError(f"player odds failed for {failed}")
     return len(due)
 
 
@@ -382,16 +386,20 @@ def _ask_players(
         (paid, left, game_id),
     )
     conn.commit()
-    quotes = parse_player_odds(payload)
-    if paid and not quotes:
-        log.error("player odds: game %s: cannot read %s", game_id, str(payload)[:1500])
-    with conn.cursor() as cur:
-        cur.executemany(
-            """INSERT INTO core.player_odds (game_id, book, market, player_name, point,
-                   price_over, price_under) VALUES (%s, %s, %s, %s, %s, %s, %s)""",
-            [(game_id, q.book, q.market, q.player, q.point, q.over, q.under) for q in quotes],
-        )
-    conn.commit()
+    try:
+        quotes = parse_player_odds(payload)
+        if paid and not quotes:
+            raise OddsError("no line could be read")
+        with conn.cursor() as cur:
+            cur.executemany(
+                """INSERT INTO core.player_odds (game_id, book, market, player_name, point,
+                       price_over, price_under) VALUES (%s, %s, %s, %s, %s, %s, %s)""",
+                [(game_id, q.book, q.market, q.player, q.point, q.over, q.under) for q in quotes],
+            )
+        conn.commit()
+    except Exception:
+        log.error("player odds: game %s: lost this answer: %s", game_id, str(payload)[:1500])
+        raise
     log.info("player odds: game %s, %d lines, credits left %s", game_id, len(quotes), left)
 
 
