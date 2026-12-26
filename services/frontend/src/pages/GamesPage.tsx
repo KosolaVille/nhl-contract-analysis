@@ -14,7 +14,7 @@ function GameStrip({ game, teams }: { game: GameForecast; teams: Team[] }) {
     { who: "home", abbrev: game.home_team, score: game.home_score, won: over && game.home_score! > game.away_score! },
   ] as const;
   const start = game.start_time_utc && new Date(game.start_time_utc).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-  const status = over ? `Final${game.last_period_type && game.last_period_type !== "REG" ? ` (${game.last_period_type})` : ""}` : isStarted(game) ? "Started, result comes in the morning" : (start ?? "Time not set");
+  const status = over ? `Final${game.last_period_type && game.last_period_type !== "REG" ? ` (${game.last_period_type})` : ""}` : isStarted(game) ? "Started, result in the morning" : (start ?? "Time not set");
   return (
     <li>
       <Link to={`/games/${game.game_id}`} className="gs">

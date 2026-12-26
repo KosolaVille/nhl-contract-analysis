@@ -90,10 +90,10 @@
   .gs-days button { min-width: 0; padding-inline: 0; }
   .gs { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
   .gs-list { gap: 0.7rem; }
-  .gs-side { flex-wrap: wrap; gap: 0.1rem 0.5rem; min-width: 5.8rem; padding: 0.5rem 0.65rem 0.55rem; font-size: 1.05rem; }
+  .gs-side { flex-wrap: wrap; gap: 0.1rem 0.25rem; min-width: 5.8rem; padding: 0.5rem 0.65rem 0.55rem; font-size: 1.05rem; }
   .gs-name { flex: 1 1 100%; }
   .gs-home .gs-name { text-align: right; }
-  .gs-score { font-size: 1.2rem; }
+  .gs-score { min-width: 1.4rem; padding: 0.05rem 0.3rem; font-size: 1.1rem; }
   .gm-side { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
   .gm-home { align-items: flex-end; }
   .gm-biglogo { width: 54px; height: 54px; }
