@@ -20,16 +20,21 @@ export function Duel({ cards, rows, caption }: { cards: [PlayerCard, PlayerCard]
         {cards.map((c, i) => (
           <div key={c.player_id} className="duel-side" style={vars(i)}>
             <Avatar url={c.headshot_url} first={c.first_name} last={c.last_name} />
-            <p>{[c.current_team_abbrev, c.season.games_played !== null && `${c.season.games_played} games this season`].filter(Boolean).join(" · ")}</p>
+            <p>{[c.current_team_abbrev, c.season.games_played !== null && `${c.season.games_played} ${c.season.games_played === 1 ? "game" : "games"} this season`].filter(Boolean).join(" · ")}</p>
             <h3><Link to={`/players/${c.player_id}`}><span className="duel-first">{c.first_name}</span> {c.last_name}</Link></h3>
-            <p className="duel-verdict">{c.surplus === null ? "No contract value yet" : payVerdict(Number(c.surplus))}</p>
+            <p className="duel-verdict">{c.surplus === null ? c.cap_hit === null ? "No contract on file" : "No contract value yet" : payVerdict(Number(c.surplus))}</p>
           </div>
         ))}
       </div>
       <table className="duel-table">
         <caption>{caption}</caption>
-        <thead className="visually-hidden">
-          <tr><th scope="col">{a.first_name} {a.last_name}</th><th scope="col">Stat</th><th scope="col">{b.first_name} {b.last_name}</th></tr>
+        <colgroup><col /><col className="duel-mid" /><col /></colgroup>
+        <thead>
+          <tr>
+            <th scope="col"><span className="visually-hidden">{a.first_name} {a.last_name}</span></th>
+            <th scope="col"><span className="visually-hidden">Stat</span></th>
+            <th scope="col"><span className="visually-hidden">{b.first_name} {b.last_name}</span></th>
+          </tr>
         </thead>
         <tbody>
           {rows.map((r) => {
@@ -45,7 +50,7 @@ export function Duel({ cards, rows, caption }: { cards: [PlayerCard, PlayerCard]
           })}
         </tbody>
       </table>
-      <p className="source">Model value and surplus are per season over the whole contract. The better number is in white.</p>
+      <p className="source">Model value and surplus are per season over the whole contract. The better number is white and underlined.</p>
     </section>
   );
 }

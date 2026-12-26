@@ -12,7 +12,7 @@ import { season } from "../format";
 
 const MAX = 3;
 
-/** Two or three players side by side: their cards, then each stat as bars with the leader marked. */
+/** Two players face to face (Duel); one or three as cards, then each stat as bars with the leader marked. */
 export function ComparePage() {
   const [params, setParams] = useSearchParams();
   const ids = parseIds(params.get("ids"), MAX);
