@@ -78,7 +78,8 @@ A logic that passes (5 of 8 seasons) and that Ville approves is switched on with
 Categories now use the 50 % interval (`value_low50`/`value_high50`); the 90 % interval is
 kept for display.
 
-Known bias: birth dates exist only for current players, so curves come from survivors.
+Known bias: birth dates exist only for current players, so these curves come from survivors.
+Later contract years use another curve, see "Later contract years" below.
 
 # Defence (Q22, Q24, Q25)
 
@@ -126,14 +127,35 @@ itself is unchanged: the job is the factor `role`, given in goals the league pay
 `nhl-model value` now also writes, for every valued contract and each remaining season,
 `model.contract_breakeven`: the cap (official, then +5 % a year), the break-even GAR
 (`(cap hit - minimum) / (price per goal x cap)`), the expected GAR (today's projection
-moved along the aging curve), and both as goals, assists, points and minutes per game
+moved along the curve of "Later contract years" below), and both as goals, assists, points and minutes per game
 (a linear map from GAR fitted per position on past seasons). `model.contract_value` gets
 `payback_season` (first season expected >= break-even) and `success_pct`: of players of
 the same position, within a year of his age and within 2 GAR of his projection, the share
 whose next seasons (up to 3) averaged at least the break-even.
 
 The aging curve did not improve one-season projections in the backtest, so it is not in
-the value itself; it is used here because break-even looks years ahead.
+the value itself; break-even needs one because it looks years ahead.
+
+## Later contract years
+
+`later_years.py`. Break-even and the whole contract move the projection along a curve fitted for
+exactly that: what players did 1 to 5 years after the model's own projection, with 0
+GAR for those no longer in the league. The curve is in `later_years.json` (one per target
+season, from earlier seasons only), because the database has neither the seasons before 2015-16
+nor the birth dates of retired players. Refit it once a year with `nhl-model aging-fit`
+(docs/development.md).
+
+- Test: base seasons 2016-17..2023-24, everything fitted on earlier seasons, error of GAR over a
+  full season 1-5 years after the first projected one. Error (rmse) F 9.67 -> 8.79, D 5.44 ->
+  5.17; better in 8 of 8 base seasons for both. Forwards of 31 and over, 3-5 years ahead: the
+  old curve was 6.0 GAR a season too high, the new one is 1.3 too low.
+- Known weaknesses: good forwards aged 27-28 come out about 3 GAR a season too low 3-5 years
+  ahead, where the old curve was about right. Good players under 25 are still too low.
+- The bend at 30 was chosen on the same base seasons; the coefficients were not. A more
+  flexible curve, or one that depends on how good the player is, did no better.
+- Not changed: this season's projection, the season view and a defenceman's job, which still
+  ages by the league's season-to-season changes. Deserved uses the curve only where its second
+  version (`skater_next.py`, with its own forecast) is not in use.
 
 Refinements:
 - Projection error is measured per position, so a defenceman's interval is not widened

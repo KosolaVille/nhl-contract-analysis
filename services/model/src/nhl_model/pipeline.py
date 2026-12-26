@@ -9,7 +9,7 @@ from math import sqrt
 from statistics import fmean
 
 from nhl_model import skater_next
-from nhl_model.aging import OLD_AGE, TREND_WEIGHT, age_change, aging_curve, trend
+from nhl_model.aging import OLD_AGE, TREND_WEIGHT, Curve, age_change, aging_curve, trend
 from nhl_model.backtest import (
     GarBySeason,
     projection_rmse,
@@ -157,6 +157,7 @@ def run(
     box: dict[tuple[int, int], tuple[int, float, float]] | None = None,
     facts: SkaterFacts | None = None,
     price_job: bool = True,
+    later_curve: Curve | None = None,
 ) -> Run:
     """logics: accepted optional logics, from {"aging_curve", "aging_33plus", "trend",
     "old_toi_pace", "role_replacement", "season_noise", "position_base"}.
@@ -174,7 +175,12 @@ def run(
 
     price_job: with facts and a price per position, a defenceman's minutes are priced
     beside his GAR (role.py). The next contracts do not use this price: Deserved has its
-    own, and the test that decides whether Likely is shown stays on GAR alone."""
+    own, and the test that decides whether Likely is shown stays on GAR alone.
+
+    later_curve: how a projection ages after the target season (later_years.py), for
+    break-even, the whole contract and the first version of Deserved (the second has its
+    own forecast). Without it they use the league's season-to-season changes, as the
+    optional logics do."""
     birth_dates = birth_dates or {}
     current: dict[int, GarRow] = {}
     under_way = progress is not None and 0 < progress < 1 and target in gar
@@ -207,6 +213,7 @@ def run(
     }
     full_curve = aging_curve(gar, birth_dates)
     curve = full_curve if logics & {"aging_curve", "aging_33plus"} else {}
+    later = later_curve or full_curve
     min_age = OLD_AGE if "aging_33plus" in logics and "aging_curve" not in logics else 0.0
     histories: dict[int, dict[int, list[GarRow]]] = {}
 
@@ -420,7 +427,7 @@ def run(
 
     stat_map = fit_stat_map(stat_samples or [])
     comps = comparables(gar, birth_dates)
-    # The job ages by the same method as GAR: what it is worth, season to season.
+    # The job ages by the league's season-to-season changes in what a job is worth.
     job_curve = (
         aging_curve(
             {
@@ -463,7 +470,7 @@ def run(
                 sid: m.for_role(_later_job(p, sid)).role_pct
                 for sid, _, _ in cap_path(caps, target, left)
             },
-            curve=full_curve,
+            curve=later,
             birth_date=birth_dates.get(c["player_id"]),
             stat_map=stat_map,
             comps=comps,
@@ -537,7 +544,7 @@ def run(
             samples=samples,
             sample_ids=sample_ids,
             sample_players=sample_players,
-            curve=full_curve,
+            curve=later,
             market_for=gar_only.__getitem__ if price_by_position else _market_for,
             with_base="position_base" in logics,
             facts=facts,

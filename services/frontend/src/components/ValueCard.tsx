@@ -229,7 +229,7 @@ export function BreakEvenTable({ v }: { v: PlayerValue }) {
           </tbody>
         </table>
       </div>
-      <p className="source">Points, goals and assists are the season totals that typically come with that GAR. Future caps: official, then +5% a year. Expected path follows the league age curve.</p>
+      <p className="source">Points, goals and assists are the season totals that typically come with that GAR. Future caps: official, then +5% a year. Expected path follows how earlier players' value changed with age.</p>
     </section>
   );
 }

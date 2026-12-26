@@ -249,3 +249,20 @@ def test_position_base_fits_an_intercept_per_position():
         run(gar, contracts, CAPS, 20262027, price_by_position=True).market_by_position["F"].base_pct
         == 0.0
     )  # off by default
+
+
+def test_later_curve_moves_only_the_later_years():
+    gar = league([y * 10000 + y + 1 for y in range(2014, 2026)])
+    contracts = [contract(pid, "UFA", 1e6 + 0.002 * 100e6 * pid) for pid in range(1, 21)]
+    births = {pid: date(1995, 1, 1) for pid in range(1, 21)}
+    curve = {"F": {31: -0.1}, "D": {}}  # he is 31 in 2026-27, 32 in 2027-28
+    old = run(gar, contracts, CAPS, 20262027, births)
+    new = run(gar, contracts, CAPS, 20262027, births, later_curve=curve)
+    assert new.valued == old.valued
+    assert new.season_view == old.season_view
+    this, following = new.breakeven[10].years
+    assert this == old.breakeven[10].years[0]
+    assert following.expected_gar == pytest.approx(this.expected_gar - 2.0)  # 20 hours
+    value = {c["contract_id"]: v.value for c, _, v in new.contract_view}
+    before = {c["contract_id"]: v.value for c, _, v in old.contract_view}
+    assert value[10] < before[10]

@@ -23,6 +23,7 @@ from nhl_model import (
     game_forecast,
     goalie_list,
     goalie_report,
+    later_years,
     playoff_test,
     rapm,
     season_outlook,
@@ -39,6 +40,7 @@ from nhl_model.backtest import (
     toi_prior_projector,
     walk_forward,
 )
+from nhl_model.breakeven import next_season
 from nhl_model.calibration import interval_coverage, price_test
 from nhl_model.calibration import report as calibration_report
 from nhl_model.evaluate import corr as _eval_corr
@@ -91,6 +93,9 @@ from nhl_model.repository import (
 from nhl_model.role import jobs_of
 from nhl_model.valuation import Market
 from nhl_model.version import model_version
+
+# Earliest season with enough earlier ones to fit how projections age (data from 2008-09).
+FIRST_AGING_TARGET = 20162017
 
 # Defencemen Ville watches when the D price is compared (2026-12-10).
 WATCH_D = (
@@ -228,6 +233,25 @@ def _goalie_study(conn, season: int, folder: Path | None, save_fade: Path | None
     if save_fade is not None:
         save_fade.write_text(goalie_list.dump_study(study), encoding="utf-8")
         print(f"fade saved to {save_fade}")
+
+
+def _aging_fit(conn, folder: Path, save: Path | None) -> None:
+    db = complete_seasons_only(conn, load_gar(conn))
+    old, births = later_years.read_history(folder)
+    gar = old | db  # the database wins where both have a season
+    rows = later_years.later_seasons(gar, births | load_birth_dates(conn))
+    newest = next_season(max(gar))
+    targets = [s for s in [*sorted(gar), newest] if s >= FIRST_AGING_TARGET]
+    curves = later_years.fit_before(rows, targets)
+    if not all(curves[newest].values()):
+        print("too few seasons to fit a curve, nothing saved")
+        return
+    print(f"{len(rows)} player seasons ahead of a projection, {min(gar)}-{max(gar)}")
+    for pos, steps in curves[newest].items():
+        print(f"{pos}: " + "  ".join(f"{a} {steps[a]:+.3f}" for a in range(20, 40, 2)))
+    if save is not None:
+        save.write_text(later_years.dump_curves(curves), encoding="utf-8")
+        print(f"curves saved to {save}")
 
 
 def _value_goalies(conn, args, caps, progress, r):
@@ -542,6 +566,19 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         help="write the fitted fade to this file (goalie_fade.json, used by `value`)",
     )
+    af = sub.add_parser(
+        "aging-fit",
+        help="How a projection ages over later contract years (prints; never writes the database)",
+    )
+    af.add_argument(
+        "--history",
+        type=Path,
+        required=True,
+        help="folder with mp_skaters_YYYY.csv (2008-2014) and players_lookup.csv",
+    )
+    af.add_argument(
+        "--save", type=Path, help="write the curves to this file (later_years.json, for `value`)"
+    )
     sub.add_parser(
         "calibrate",
         help="Do the 90 %% ranges hold, and how close are prices for deals not seen (read-only)",
@@ -793,6 +830,9 @@ def main(argv: list[str] | None = None) -> int:
             conn.execute("SET default_transaction_read_only = on")
             conn.commit()
             _goalie_study(conn, args.season, args.history, args.save_fade)
+        elif args.cmd == "aging-fit":
+            conn.read_only = True  # the database refuses any write from here on
+            _aging_fit(conn, args.history, args.save)
         elif args.cmd == "calibrate":
             conn.read_only = True  # the database refuses any write from here on
             rows, caps = load_gar(conn), load_caps(conn)
@@ -845,6 +885,7 @@ def main(argv: list[str] | None = None) -> int:
                 box=load_box(conn),
                 facts=load_skater_facts(conn),
                 price_job=args.price_job,
+                later_curve=later_years.curve_for(args.season, later_years.load_curves()),
             )
             n_now = sum(1 for _, p, _ in r.valued if p.realized_gar is not None)
             print(f"valued with this season so far: {n_now} contracts")
