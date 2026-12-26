@@ -127,14 +127,14 @@ itself is unchanged: the job is the factor `role`, given in goals the league pay
 `nhl-model value` now also writes, for every valued contract and each remaining season,
 `model.contract_breakeven`: the cap (official, then +5 % a year), the break-even GAR
 (`(cap hit - minimum) / (price per goal x cap)`), the expected GAR (today's projection
-moved along the aging curve), and both as goals, assists, points and minutes per game
+moved along the curve of "Later contract years" below), and both as goals, assists, points and minutes per game
 (a linear map from GAR fitted per position on past seasons). `model.contract_value` gets
 `payback_season` (first season expected >= break-even) and `success_pct`: of players of
 the same position, within a year of his age and within 2 GAR of his projection, the share
 whose next seasons (up to 3) averaged at least the break-even.
 
 The aging curve did not improve one-season projections in the backtest, so it is not in
-the value itself; it is used here because break-even looks years ahead.
+the value itself; break-even needs one because it looks years ahead.
 
 ## Later contract years
 
