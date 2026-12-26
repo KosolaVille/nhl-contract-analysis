@@ -28,8 +28,11 @@ export function line(p: PaidOffPlayer): string {
       return p.paid_on ? `Paid off on ${day(p.paid_on)}` : "Already paid off";
     case "coming":
       return p.games_to_go === 1 ? "About 1 game to go" : `About ${p.games_to_go} games to go`;
-    default:
-      return `On pace to earn ${wholePct(Number(p.value) / Number(p.cap_hit))}`;
+    default: {
+      const pace = Number(p.value) / Number(p.cap_hit);
+      // A pace that would do it, but no games left to do it in.
+      return pace >= 1 ? `Earned ${wholePct(share(p))}` : `On pace to earn ${wholePct(pace)}`;
+    }
   }
 }
 

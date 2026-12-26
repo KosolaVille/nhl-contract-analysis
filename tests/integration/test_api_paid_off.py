@@ -132,11 +132,15 @@ def test_a_new_run_is_seen_at_once(client, db):
 
 def test_the_last_season_figures_stay_after_the_season(client, db):
     with psycopg.connect(db) as conn:
-        save_run(conn, 0, 0.9, {1: 4.0})
-        save_run(conn, 1, 0.99, {1: 5.0})
+        save_run(conn, 0, 0.9, {1: 4.0, 2: 4.01})
+        save_run(conn, 1, 0.99, {1: 5.0, 2: 4.01})
         save_run(conn, 2, 1.0, {})  # the model has no season view any more
     got = get(client)
-    assert [p["paid_on"] for p in got["players"]] == ["2027-01-01"]
+    assert [p["paid_on"] for p in got["players"]] == ["2027-01-01", None]
+    assert got["players"][1]["games_to_go"] == 1
+    with psycopg.connect(db) as conn:
+        conn.execute("UPDATE core.game SET game_state = 'OFF'")
+    assert get(client, player_id=2)["players"][0]["games_to_go"] is None  # no games left
     assert got["as_of"] == "2027-01-01"
 
 

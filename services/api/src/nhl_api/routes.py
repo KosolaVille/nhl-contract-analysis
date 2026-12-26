@@ -1010,10 +1010,11 @@ def _paid_off(
 ) -> dict:
     last, by_id = runs[-1], {r["run_id"]: r for r in runs}
     games = conn.execute(
-        """SELECT 2.0 * count(*) / nullif(count(DISTINCT home_team), 0) AS n
+        """SELECT 2.0 * count(*) / nullif(count(DISTINCT home_team), 0) AS n,
+                  bool_and(game_state IN ('FINAL', 'OFF')) AS over
              FROM core.game WHERE season_id = %s AND game_type = 2""",
         (season_id,),
-    ).fetchone()["n"]
+    ).fetchone()
     stretch = paid_off.stretches(runs)
     rows: dict[int, list[dict]] = {}
     for r in conn.execute(
@@ -1033,12 +1034,12 @@ def _paid_off(
         ]
         paid, paid_on = paid_off.paid_status(seen, now["over"], stretch, by_id)
         to_go = None
-        if not paid and games:
+        if not paid and games["n"] and not games["over"]:
             to_go = paid_off.games_to_go(
                 float(now["cap_hit"]),
                 float(now["value"]),
                 float(last["season_progress"]),
-                float(games),
+                float(games["n"]),
             )
         players.append(now | {"paid": paid, "paid_on": paid_on, "games_to_go": to_go})
     players.sort(key=lambda p: (-p["earned"] / p["cap_hit"], p["contract_id"]))

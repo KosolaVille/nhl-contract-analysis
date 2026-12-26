@@ -72,9 +72,10 @@ def games_to_go(cap_hit: float, value: float, progress: float, season_games: flo
 
 
 def headliners(players: Sequence[Mapping], top: int) -> list[Mapping]:
-    """The newest dated passes, then those closest to passing, `top` of each."""
+    """The newest dated passes, then those closest to passing, `top` of each.
+    Ties keep the order of `players`, as on the page (paidOff.ts)."""
     dated = [p for p in players if p["paid"] and p["paid_on"]]
-    dated.sort(key=lambda p: (-p["paid_on"].toordinal(), -p["cap_hit"], p["contract_id"]))
+    dated.sort(key=lambda p: (-p["paid_on"].toordinal(), -p["cap_hit"]))
     coming = [p for p in players if p["games_to_go"] is not None]
-    coming.sort(key=lambda p: (p["games_to_go"], -p["cap_hit"], p["contract_id"]))
+    coming.sort(key=lambda p: (p["games_to_go"], -p["cap_hit"]))
     return dated[:top] + coming[:top]

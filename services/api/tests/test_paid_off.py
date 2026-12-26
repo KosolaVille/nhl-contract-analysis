@@ -1,6 +1,6 @@
 from datetime import UTC, date, datetime, timedelta
 
-from nhl_api.paid_off import games_to_go, paid_status, stretches
+from nhl_api.paid_off import games_to_go, headliners, paid_status, stretches
 
 FIRST = datetime(2027, 1, 2, 2, 5, tzinfo=UTC)  # the evening of Jan 1 in New York
 
@@ -72,3 +72,18 @@ def test_games_to_go():
     assert games_to_go(6e6, 6e6, 0.5, 84) == 42
     assert games_to_go(6e6, 5.9e6, 0.5, 84) is None
     assert games_to_go(4.01e6, 8e6, 0.5, 84) == 1
+
+
+def test_headliners_keep_the_order_of_ties():
+    def player(cid: int, on: date | None, to_go: int | None) -> dict:
+        return {
+            "contract_id": cid,
+            "cap_hit": 4_000_000,
+            "paid": on is not None,
+            "paid_on": on,
+            "games_to_go": to_go,
+        }
+
+    day = date(2027, 1, 5)
+    players = [player(4, day, None), player(3, day, None), player(2, None, 6), player(1, None, 6)]
+    assert [p["contract_id"] for p in headliners(players, 1)] == [4, 2]

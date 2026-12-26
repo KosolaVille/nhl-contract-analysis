@@ -16,6 +16,7 @@ describe("line", () => {
     expect(line(player())).toBe("About 12 games to go");
     expect(line(player({ games_to_go: 1 }))).toBe("About 1 game to go");
     expect(line(short)).toBe("On pace to earn 62%");
+    expect(line(player({ value: "4010000", earned: "3970000", games_to_go: null }))).toBe("Earned 99%");
   });
   it("never rounds up to 100%", () => {
     expect(wholePct(0.999)).toBe("99%");
