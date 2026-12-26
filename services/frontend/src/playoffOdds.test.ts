@@ -92,6 +92,11 @@ describe("texts", () => {
     expect(effectText({ before: 0.5, after: 0.502, low: -0.001, high: 0.004 })).toBe("Less than 1 percentage point");
     expect(effectText({ before: 0.5, after: 0.5, low: 0, high: 0 })).toBe("No change");
   });
+  it("says the change between the percents shown", () => {
+    expect(effectText({ before: 0.056, after: 0.074, low: -0.02, high: 0.06 })).toBe("+1 percentage point, likely between −2 and +6");
+    expect(effectText({ before: 0.056, after: 0.064, low: 0, high: 0.02 })).toBe("Less than 1 percentage point, likely between 0 and +2");
+    expect(effectText({ before: 0.98, after: 0.999, low: 0.01, high: 0.03 })).toBe("+2 percentage points, likely between +1 and +3");
+  });
   it("is never quite certain", () => {
     expect([percent(0), percent(1), percent(0.426)]).toEqual(["under 1%", "over 99%", "43%"]);
   });

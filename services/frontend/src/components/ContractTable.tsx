@@ -14,7 +14,7 @@ interface Props {
 }
 
 export function ContractTable({ rows, showTeam = true, values }: Props) {
-  if (rows.length === 0) return <p className="muted">No approved contracts yet.</p>;
+  if (rows.length === 0) return <p className="muted">No contracts on file yet.</p>;
   return (
     <div className="scroll">
       <table className="table contract-table">

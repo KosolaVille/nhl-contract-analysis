@@ -728,6 +728,9 @@ export class ApiError extends Error {
   }
 }
 
+/** There is no such thing at this address (or the address is malformed): not a failure to retry. */
+export const isMissing = (error?: Error) => error instanceof ApiError && (error.status === 404 || error.status === 422);
+
 export async function getJson<T>(path: string, params?: Record<string, string | number | boolean | undefined>): Promise<T> {
   const qs = new URLSearchParams();
   for (const [k, v] of Object.entries(params ?? {})) if (v !== undefined && v !== "") qs.set(k, String(v));

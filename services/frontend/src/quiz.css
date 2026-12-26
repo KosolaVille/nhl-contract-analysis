@@ -55,3 +55,4 @@
   .qz-row dd { grid-template-columns: minmax(0, 1fr) auto; gap: 0 0.7rem; }
   .qz-row dd .muted { grid-column: 1 / -1; }
 }
+@media (max-width: 360px) { .qz-stats th, .qz-stats td { padding-inline: 0.3rem; } }

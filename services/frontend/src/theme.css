@@ -95,9 +95,15 @@ input[type="checkbox"] { accent-color: var(--ice); width: 1rem; height: 1rem; }
   .menu-open .menu-toggle span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
   .menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
   .menu-open .menu-toggle span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-  .menu-open nav { display: grid; order: 3; width: 100%; gap: 0.2rem; padding: 0.4rem 0 0.2rem; }
+  /* The bar sticks to the top, so whatever does not fit the screen could not be reached: two columns,
+     and the links scroll by themselves when even that is too tall. The search comes first, where the
+     keyboard leaves room for its results. */
+  .menu-open nav {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); order: 4; width: 100%; gap: 0.2rem; padding: 0.2rem 0 0.4rem;
+    max-height: calc(100vh - 8.5rem); max-height: calc(100dvh - 8.5rem); overflow-y: auto; overscroll-behavior: contain;
+  }
   .menu-open nav a { padding: 0.65rem 0.8rem; border-radius: 10px; font-size: 1rem; }
-  .menu-open .search-compact { display: block; order: 4; width: 100%; max-width: none; margin: 0 0 0.4rem; }
+  .menu-open .search-compact { display: block; order: 3; width: 100%; max-width: none; margin: 0.4rem 0 0; }
   .menu-open .search-compact input { font-size: 1rem; padding-top: 0.65rem; padding-bottom: 0.65rem; }
   .search-kbd { display: none; }
   .footer-inner { grid-template-columns: 1fr; gap: 1.5rem; padding: 2rem 1rem 1rem; }

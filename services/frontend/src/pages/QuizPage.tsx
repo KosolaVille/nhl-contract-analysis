@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
-import { getJson, useApi, type Quiz, type QuizDeal } from "../api";
+import { getJson, isMissing, useApi, type Quiz, type QuizDeal } from "../api";
 import { Avatar } from "../components/RowCells";
 import { Empty, Status } from "../components/Status";
 import { money, moneyShort, positionName, season, toi } from "../format";
@@ -30,6 +30,7 @@ export function QuizPage() {
   const data = useApi(`quiz:${asked ?? "today"}`, () => getJson<Quiz>("/quiz", { day: asked }));
   const q = data.data;
   const ready = q && !data.loading ? q : null;
+  const noSuchDay = asked !== undefined && !data.loading && isMissing(data.error);
   return (
     <>
       <header className="page-head">
@@ -40,7 +41,9 @@ export function QuizPage() {
           yours or our model's.
         </p>
       </header>
-      {!ready && <section className="card"><Status loading={data.loading} error={data.error} lines={8} /></section>}
+      {!ready && <section className="card">{noSuchDay
+        ? <Empty title="There is no game for this day"><Link to="/quiz">Play today's game</Link></Empty>
+        : <Status loading={data.loading} error={data.error} lines={8} />}</section>}
       {ready && (ready.deals.length === 0
         ? <section className="card"><Empty title="No contracts today">The game needs the results of the model's own test. Try again tomorrow.</Empty></section>
         : <Game key={ready.day} fresh={ready} />)}

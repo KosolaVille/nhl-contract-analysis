@@ -14,6 +14,7 @@ import { ContractTimeline } from "../components/ContractTimeline";
 import { ContractTable } from "../components/ContractTable";
 import { Status } from "../components/Status";
 import { money, season, signedMoney } from "../format";
+import { NotFound } from "./NotFound";
 
 function jumpTo(id: string) {
   const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -24,9 +25,17 @@ function jumpTo(id: string) {
   heading?.focus({ preventScroll: true });
 }
 
+/** Each team gets a page of its own: straight from one team to another, the old one's contracts
+ * must not show under the new name while the new ones load. */
 export function TeamPage() {
-  const { abbrev: rawAbbrev = "" } = useParams();
-  const abbrev = rawAbbrev.toUpperCase();
+  const { abbrev: raw = "" } = useParams();
+  const abbrev = raw.toUpperCase();
+  const teams = useApi("teams", () => getCached<Team[]>("/teams"));
+  if (teams.data && !teams.data.some((t) => t.team_abbrev === abbrev)) return <NotFound />;
+  return <TeamView key={abbrev} abbrev={abbrev} />;
+}
+
+function TeamView({ abbrev }: { abbrev: string }) {
   const teams = useApi("teams", () => getCached<Team[]>("/teams"));
   const team = teams.data?.find((t) => t.team_abbrev === abbrev);
   const info = TEAM_INFO[abbrev];
@@ -51,9 +60,7 @@ export function TeamPage() {
   const usedPct = Math.min(100, pct(committed));
   const estPct = Math.min(100 - usedPct, pct(estimate.amount));
 
-  const loaded = useApi(`lineup:${abbrev}`, () => getJson<TeamLineup>(`/teams/${abbrev}/lineup`));
-  // Straight from one team to another: the old team's lineup is not shown under the new name.
-  const lineup = loaded.data && loaded.data.team_abbrev !== abbrev ? { loading: true } : loaded;
+  const lineup = useApi(`lineup:${abbrev}`, () => getJson<TeamLineup>(`/teams/${abbrev}/lineup`));
   const hasLineup = !lineup.data || Boolean(lineup.data.latest || lineup.data.best);
   const planned = outlook.data && outlook.data.players.length > 0 && canSimulate(outlook.data, model.data?.season_id);
   const sections = [
@@ -111,7 +118,7 @@ export function TeamPage() {
           </p>
         </section>
       )}
-      {hasLineup && <TeamLineupCard key={`lineup:${abbrev}`} abbrev={abbrev} {...lineup} />}
+      {hasLineup && <TeamLineupCard abbrev={abbrev} {...lineup} />}
       <section className="card" id="contracts" data-section>
         <h2>Contracts {cap.data ? season(cap.data.season_id) : ""}</h2>
         <Status loading={cap.loading} error={cap.error} />
@@ -142,7 +149,7 @@ export function TeamPage() {
           ? (
             <>
               {!values.data && <Status loading={values.loading} error={values.error} />}
-              <ContractTimeline key={abbrev} outlook={outlook.data} values={values.data ?? []} />
+              <ContractTimeline outlook={outlook.data} values={values.data ?? []} />
               <details className="co-details">
                 <summary>Every season in a table, with cap space</summary>
                 <CapOutlookTable outlook={outlook.data} estimate={estimate} />
@@ -152,7 +159,7 @@ export function TeamPage() {
           : <p className="muted">Contracts in review.</p>)}
       </section>
       {outlook.data && rosterDone && outlook.data.players.length > 0 && (
-        <CapSimulator key={abbrev} outlook={outlook.data} estimate={estimateMissing(missing.map((p) => p.player_id), outlook.data.players, 1)} />
+        <CapSimulator outlook={outlook.data} estimate={estimateMissing(missing.map((p) => p.player_id), outlook.data.players, 1)} />
       )}
       {missing.length > 0 && (
         <section className="card">

@@ -2,17 +2,24 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
 
 const KEY = "scroll:";
+const RESTORE_MS = 1500;
+const MOVES = ["wheel", "touchstart", "pointerdown", "keydown"];
 
 /**
  * A new page starts at the top; "back" and "forward" return to where the visitor was.
+ * A link to a part of a page (/methodology#next-contract) opens at that part.
  * Changing list filters (same path, URL replaced) keeps the scroll position.
- * Data loads after the page mounts, so the restore retries until the page is tall enough (max ~1.5 s).
+ * Data loads after the page mounts, so the position is held for a moment: the page may still be too
+ * short, and a section that arrives above the visitor would push him down.
  */
 export function ScrollToTop() {
-  const { key, pathname } = useLocation();
+  const { key, pathname, hash } = useLocation();
+  // Every address typed into the tab has the key "default", so the path is needed too: otherwise
+  // the page would open where the visitor had scrolled on another one.
+  const entry = `${key}:${pathname}`;
   const nav = useNavigationType();
   const lastPath = useRef<string | null>(null);
-  const activeKey = useRef(key);
+  const activeKey = useRef(entry);
 
   useEffect(() => {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -36,23 +43,40 @@ export function ScrollToTop() {
   }, []);
 
   useLayoutEffect(() => {
-    activeKey.current = key;
+    activeKey.current = entry;
     const samePage = lastPath.current === pathname;
     lastPath.current = pathname;
+    const saved = sessionStorage.getItem(KEY + entry);
+    const part = hash ? document.getElementById(hash.slice(1)) : null;
+    if (part && (nav !== "POP" || saved === null)) {
+      part.scrollIntoView();
+      return;
+    }
     if (nav !== "POP") {
       if (!samePage) window.scrollTo(0, 0);
       return;
     }
-    const target = Number(sessionStorage.getItem(KEY + key) ?? 0);
-    let tries = 0;
+    const target = Number(saved ?? 0);
+    if (!target) {
+      window.scrollTo(0, 0);
+      return;
+    }
     let frame = 0;
-    const attempt = () => {
+    const until = performance.now() + RESTORE_MS;
+    const hold = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      window.scrollTo(0, Math.min(target, max));
-      if (max < target && tries++ < 90) frame = requestAnimationFrame(attempt);
+      const y = Math.min(target, max);
+      if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+      if (performance.now() < until) frame = requestAnimationFrame(hold);
     };
-    attempt();
-    return () => cancelAnimationFrame(frame);
-  }, [key, pathname, nav]);
+    hold();
+    // The visitor moves on by himself: let go at once.
+    const stop = () => cancelAnimationFrame(frame);
+    for (const e of MOVES) window.addEventListener(e, stop, { passive: true });
+    return () => {
+      stop();
+      for (const e of MOVES) window.removeEventListener(e, stop);
+    };
+  }, [entry, pathname, hash, nav]);
   return null;
 }

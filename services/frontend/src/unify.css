@@ -91,3 +91,6 @@
   .compare-cards .pcard-foot { justify-content: center; }
   .compare-cards .pcard-cat { font-size: 0.74rem; }
 }
+
+/* A link to a part of a page: the sticky top bar must not cover its heading. */
+h2[id] { scroll-margin-top: 5rem; }
