@@ -1,6 +1,6 @@
 // Player cards and the comparison page: pure helpers, unit-tested in cards.test.ts.
 import type { CardStats, PlayerCard } from "./api";
-import { money, num, signedMoney, toi } from "./format";
+import { money, moneyShort, num, signedMoney, signedMoneyShort, toi } from "./format";
 
 export type Rarity = "holo" | "foil" | "base" | "worn" | "faded" | "plain";
 
@@ -62,6 +62,8 @@ export interface CompareRow {
   title?: string;
   /** Formatted value per player, in the players' order. */
   values: string[];
+  /** Shorter amounts for phones ("$17.7M"); only on the contract rows. */
+  short?: string[];
   /** Raw numbers used for the bars and the leader; null where the player has none. */
   raw: (number | null)[];
   /** Index of the best value, or null when no one leads (missing data or a tie for everyone). */
@@ -76,6 +78,7 @@ interface RowSpec {
   pick: (s: CardStats, c: PlayerCard) => number | string | null | undefined;
   format: (v: number) => string;
   better: "high" | "low" | null;
+  short?: (v: number) => string;
   /** From the contract, not the stats: the same in both scopes. */
   contract?: boolean;
 }
@@ -97,9 +100,9 @@ const GOALIE_ROWS: RowSpec[] = [
   { label: "Shutouts", pick: (s) => s.shutouts, format: String, better: "high" },
 ];
 const CONTRACT_ROWS: RowSpec[] = [
-  { label: "Cap hit", pick: (_, c) => c.cap_hit, format: (v) => money(v), better: null, contract: true },
-  { label: "Model value", title: "What the model thinks the play is worth per season, whole contract", pick: (_, c) => c.value, format: (v) => money(v), better: "high", contract: true },
-  { label: "Surplus", title: "Model value minus cap hit, per season", pick: (_, c) => c.surplus, format: (v) => signedMoney(v), better: "high", contract: true },
+  { label: "Cap hit", pick: (_, c) => c.cap_hit, format: (v) => money(v), short: (v) => moneyShort(v), better: null, contract: true },
+  { label: "Model value", title: "What the model thinks the play is worth per season, whole contract", pick: (_, c) => c.value, format: (v) => money(v), short: (v) => moneyShort(v), better: "high", contract: true },
+  { label: "Surplus", title: "Model value minus cap hit, per season", pick: (_, c) => c.surplus, format: (v) => signedMoney(v), short: (v) => signedMoneyShort(v), better: "high", contract: true },
 ];
 
 /** The comparison table: one row per stat, with bars and the leader marked. */
@@ -116,6 +119,7 @@ export function compareRows(cards: PlayerCard[], scope: Scope): CompareRow[] {
         label: spec.label,
         title: spec.title,
         values: raw.map((v) => (v === null ? "–" : spec.format(v))),
+        short: spec.short && raw.map((v) => (v === null ? "–" : spec.short!(v))),
         raw,
         leader: spec.better ? leaderOf(raw, spec.better) : null,
         bars: barsFor(raw, spec.better ?? "high"),

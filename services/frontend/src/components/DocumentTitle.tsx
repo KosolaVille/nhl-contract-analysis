@@ -12,6 +12,7 @@ const STATIC: Record<string, string> = {
   "/movers": "Risers and fallers of the week",
   "/paid-off": "Paid off",
   "/quiz": "Beat the model",
+  "/free-agents": "Free agents",
   "/trade-board": "Trade board",
   "/trade-simulator": "Trade simulator",
   "/standings": "Standings",
@@ -35,14 +36,14 @@ export function DocumentTitle() {
     if (team) {
       const abbrev = team.params.abbrev!.toUpperCase();
       set(abbrev);
-      getCached<Team[]>("/teams").then((ts) => set(ts.find((t) => t.team_abbrev === abbrev)?.name ?? abbrev), () => {});
+      getCached<Team[]>("/teams").then((ts) => set(ts.find((t) => t.team_abbrev === abbrev)?.name ?? "Page not found"), () => {});
     } else if (player) {
       set("Player");
       getCached<Player>(`/players/${player.params.id}`).then((p) => set(`${p.first_name} ${p.last_name}`), () => {});
     } else if (matchPath("/games/:id", pathname)) {
       set("Game forecast");
     } else {
-      set(STATIC[pathname]);
+      set(pathname === "/" ? undefined : (STATIC[pathname] ?? "Page not found"));
     }
     return () => {
       alive = false;

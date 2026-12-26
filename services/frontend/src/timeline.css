@@ -26,7 +26,7 @@
   border-radius: 4px; border: 0; background: var(--c); color: #07111f; font: 700 0.95rem/1 var(--display); white-space: nowrap; overflow: hidden;
 }
 .tl-fa { margin-left: auto; font-size: 0.85rem; }
-.tl-note { overflow: hidden; }
+.tl-note { overflow: hidden; text-overflow: ellipsis; }
 .tl-unrated { --c: #34507a; }
 .tl-bar.tl-unrated { color: #fff; }
 .tl-on { margin-right: 0; border-radius: 4px 0 0 4px; }

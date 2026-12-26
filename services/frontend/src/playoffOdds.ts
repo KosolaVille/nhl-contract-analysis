@@ -227,6 +227,10 @@ export function effectText(e: PlayoffEffect): string {
   if (e.low === 0 && e.high === 0) return "No change";
   const [low, high] = [signed(e.low), signed(e.high)];
   const change = e.after - e.before;
-  const size = Math.abs(change) < 0.005 ? "Less than 1 percentage point" : `${signed(change)} ${Math.abs(Math.round(change * 100)) === 1 ? "percentage point" : "percentage points"}`;
+  // "6% → 7%" next to "+2 points" looks like a mistake, so the change is the one between the
+  // percents shown. At the ends no exact percent is shown, and the true change is given.
+  const exact = [e.before, e.after].every((p) => p >= 0.005 && p <= 0.995);
+  const points = exact ? Math.round(e.after * 100) - Math.round(e.before * 100) : Math.round(change * 100);
+  const size = points === 0 ? "Less than 1 percentage point" : `${signed(points / 100)} ${Math.abs(points) === 1 ? "percentage point" : "percentage points"}`;
   return low === high ? size : `${size}, likely between ${low} and ${high}`;
 }

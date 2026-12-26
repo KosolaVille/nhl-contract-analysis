@@ -141,7 +141,7 @@ export function ComparePage() {
                           style={{ "--team": accentColor(picked[i].current_team_abbrev ?? "") } as CSSProperties}
                         >
                           <div className="cmp-cell">
-                            <span className="cmp-val">{v}</span>
+                            <span className="cmp-val">{r.short ? <><span className="label-full">{v}</span><span className="label-short">{r.short[i]}</span></> : v}</span>
                             <span className="cmp-bar" aria-hidden="true"><span style={{ width: `${r.bars[i]}%` }} /></span>
                           </div>
                         </td>

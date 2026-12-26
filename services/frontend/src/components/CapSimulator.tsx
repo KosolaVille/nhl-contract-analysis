@@ -235,7 +235,7 @@ export function CapSimulator({ outlook, estimate }: { outlook: CapOutlook; estim
         and stars are the hardest to guess. A skater's one-year deal at 35 or older includes performance bonuses. Other teams' restricted free agents are left out, because their teams can match an offer.
         {estimate.n > 0 && (
           <> {estimate.n} {estimate.n === 1 ? "player" : "players"} on the roster {estimate.n === 1 ? "has" : "have"} no contract on
-            file: the simulator assumes {estimate.n === 1 ? "he stays" : "they stay"} at {money(EST_CAP_HIT)} {estimate.n === 1 ? "" : "each"}. A young star due a new deal would cost much more.</>
+            file: the simulator assumes {estimate.n === 1 ? "he stays" : "they stay"} at {money(EST_CAP_HIT)}{estimate.n === 1 ? "" : " each"}. A young star due a new deal would cost much more.</>
         )}{" "}
         Buyouts and salary kept in trades are not counted.
         {next.cap_projected && <> The {season(next.season_id)} cap is not announced yet; this is an estimate.</>}{" "}

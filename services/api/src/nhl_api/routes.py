@@ -1,4 +1,6 @@
 import math
+import re
+import unicodedata
 from datetime import UTC, date, datetime
 from decimal import Decimal
 from time import monotonic
@@ -17,6 +19,23 @@ PLAYER_SUMMARY_COLS = """
     p.player_id, p.first_name, p.last_name, p.position, trim(p.current_team_abbrev) AS current_team_abbrev,
     p.birth_date, p.headshot_url
 """
+
+
+# Letters that are not an accented form of a plain one.
+_LETTERS = str.maketrans("ØøŁłĐđ", "OoLlDd")
+
+
+def name_words(text: str) -> list[str]:
+    """The words of a name search: "O'Reilly Ryan" -> ["oreilly", "ryan"], "Stützle" -> ["stutzle"]."""
+    plain = unicodedata.normalize("NFD", text.translate(_LETTERS)).lower()
+    return re.sub(r"[^a-z0-9 ]", "", re.sub(r"[\s-]+", " ", plain)).split()
+
+
+# The same folding in SQL, for the names in the database.
+PLAIN_NAME = """regexp_replace(
+    replace(lower(normalize(
+        translate(p.first_name || ' ' || p.last_name, 'ØøŁłĐđ', 'OoLlDd'), NFD)), '-', ' '),
+    '[^a-z0-9 ]', '', 'g')"""
 
 
 @router.get("/teams", response_model=list[schemas.Team], tags=["teams"])
@@ -72,19 +91,21 @@ def search_players(
     limit: Annotated[int, Query(ge=1, le=200)] = 50,
     offset: Annotated[int, Query(ge=0)] = 0,
 ):
+    words = name_words(q) if q is not None else None
+    if q and not words:
+        return []  # only punctuation, or letters no name here has
     return conn.execute(
         f"""
         SELECT {PLAYER_SUMMARY_COLS}
           FROM core.player p
-         WHERE (%(q)s::text IS NULL
-                OR (p.first_name || ' ' || p.last_name) ILIKE '%%' || %(q)s || '%%')
+         WHERE (%(words)s::text[] IS NULL OR {PLAIN_NAME} LIKE ALL (%(words)s::text[]))
            AND (%(team)s::text IS NULL OR p.current_team_abbrev = %(team)s)
            AND (%(pos)s::text IS NULL OR p.position = %(pos)s)
          ORDER BY p.last_name, p.first_name
          LIMIT %(limit)s OFFSET %(offset)s
         """,
         {
-            "q": q,
+            "words": [f"%{w}%" for w in words] if words else None,
             "team": team.upper() if team else None,
             "pos": position.upper() if position else None,
             "limit": limit,

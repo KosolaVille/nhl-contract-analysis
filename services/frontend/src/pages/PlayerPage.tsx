@@ -1,5 +1,5 @@
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { getCached, getJson, useApi, type Contract, type Player, type PlayerNextContract, type PlayerSeason, type PlayerValue, type SeasonRates, type Team, type TradeBoard } from "../api";
+import { getCached, getJson, isMissing, useApi, type Contract, type Player, type PlayerNextContract, type PlayerSeason, type PlayerValue, type SeasonRates, type Team, type TradeBoard } from "../api";
 import { PaidOffCard } from "../components/PayMeter";
 import { NextContractCard } from "../components/NextContractCard";
 import { SeasonChart } from "../components/SeasonChart";
@@ -15,8 +15,14 @@ import type { ViewId } from "../explain";
 import { heroNumbers } from "../payVerdict";
 import { age, money, num, pct, positionName, season, toi } from "../format";
 
+/** Each player gets a page of his own: straight from one player to another, the old one's
+ * contract and value must not show under the new name while the new ones load. */
 export function PlayerPage() {
-  const { id } = useParams();
+  const { id = "" } = useParams();
+  return <PlayerView key={id} id={id} />;
+}
+
+function PlayerView({ id }: { id: string }) {
   const [params, setParams] = useSearchParams();
   const player = useApi(`p:${id}`, () => getJson<Player>(`/players/${id}`));
   const contracts = useApi(`c:${id}`, () => getJson<Contract[]>(`/players/${id}/contracts`));
@@ -29,6 +35,9 @@ export function PlayerPage() {
   const board = useApi("trade-board", () => getCached<TradeBoard>("/trade-board"));
   const rumour = board.data?.players.find((r) => r.player_id === Number(id));
 
+  if (isMissing(player.error)) {
+    return <Empty title="We do not know this player">The address may be mistyped. Search for him by name, or start from the <Link to="/">front page</Link>.</Empty>;
+  }
   if (!player.data) return <PageSkeleton loading={player.loading} error={player.error} />;
   const p = player.data;
   const { current, upcoming } = splitContracts(contracts.data ?? [], seasonOn(new Date()));
@@ -59,7 +68,7 @@ export function PlayerPage() {
           </p>
           <h1><span className="first">{p.first_name}</span> {p.last_name}</h1>
           <p className="muted">
-            Age {age(p.birth_date) ?? "–"} · Shoots {p.shoots_catches ?? "–"}
+            Age {age(p.birth_date) ?? "–"} · {p.position === "G" ? "Catches" : "Shoots"} {p.shoots_catches ?? "–"}
             {p.height_cm ? ` · ${p.height_cm} cm` : ""}
             {p.weight_kg ? ` · ${p.weight_kg} kg` : ""}
             {p.birth_country ? ` · ${[p.birth_city, p.birth_country].filter(Boolean).join(", ")}` : ""}
@@ -95,8 +104,8 @@ export function PlayerPage() {
                 <dt>Expires as</dt><dd>{current.expiry_status ?? "–"}</dd>
                 <dt>Clauses</dt><dd>{[current.has_nmc && "NMC", current.has_ntc && "NTC"].filter(Boolean).join(", ") || "None recorded"}</dd>
               </dl>
-            ) : (
-              <p className="muted">{upcoming ? "No approved contract for this season yet." : "No approved contract yet."}</p>
+            ) : contracts.loading || contracts.error ? <Status loading={contracts.loading} error={contracts.error} /> : (
+              <p className="muted">{upcoming ? "No contract on file for this season." : "No contract on file yet."}</p>
             )}
             {upcoming && (
               <>
@@ -136,7 +145,8 @@ export function PlayerPage() {
         </section>
       )}
 
-      <section className="card">
+      {/* The rates are skater statistics; a goalie has none, however long his career. */}
+      {p.position !== "G" && <section className="card">
         <h2>Regular-season rates</h2>
         <Status loading={rates.loading} error={rates.error} />
         {rates.data && rates.data.length === 0 && <Empty title="No NHL seasons yet">Stats appear after the first regular-season game.</Empty>}
@@ -166,7 +176,7 @@ export function PlayerPage() {
           </div>
         )}
         <p className="source">5v5 shot shares: MoneyPuck.com</p>
-      </section>
+      </section>}
     </>
   );
 }

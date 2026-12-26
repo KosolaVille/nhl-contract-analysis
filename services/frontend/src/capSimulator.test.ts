@@ -136,4 +136,14 @@ describe("matchesName", () => {
     expect(matchesName(fa(1, { first_name: "Tomáš", last_name: "Hertl" }), " tomas h")).toBe(true);
     expect(matchesName(fa(1), "zzz")).toBe(false);
   });
+  it("ignores punctuation and the order of the words", () => {
+    const man = fa(1, { first_name: "Ryan", last_name: "O'Reilly" });
+    expect(matchesName(man, "oreilly ryan")).toBe(true);
+    expect(matchesName(man, "O’Reilly")).toBe(true);
+    expect(matchesName(man, "ryan suter")).toBe(false);
+    expect(matchesName(fa(2, { first_name: "Ryan", last_name: "Nugent-Hopkins" }), "nugent hopkins")).toBe(true);
+    expect(matchesName(man, "O'Reilly, Ryan")).toBe(true);
+    expect(matchesName(fa(3, { first_name: "Lars", last_name: "Ødegård" }), "odegard")).toBe(true);
+    expect(matchesName(man, "")).toBe(true);
+  });
 });
