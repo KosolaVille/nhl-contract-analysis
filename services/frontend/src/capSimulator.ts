@@ -155,7 +155,9 @@ export function plan(outlook: CapOutlook, picked: Option[], estimate: Estimate =
 /** Accents, case, punctuation and the order of the words do not matter when looking for a name
  * (the player search works the same way: name_words in services/api). */
 export function matchesName(r: NextContractRow, query: string): boolean {
-  const plain = (s: string) => s.normalize("NFD").replace(/[\p{M}'’.]/gu, "").replace(/-/g, " ").toLowerCase();
+  const letters: Record<string, string> = { ø: "o", ł: "l", đ: "d" }; // not accented forms of a plain letter
+  const plain = (s: string) =>
+    s.normalize("NFD").toLowerCase().replace(/[øłđ]/g, (c) => letters[c]).replace(/[\s-]+/g, " ").replace(/[^a-z0-9 ]/g, "");
   const name = plain(`${r.first_name} ${r.last_name}`);
   return plain(query).split(/\s+/).every((word) => name.includes(word));
 }

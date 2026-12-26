@@ -142,6 +142,8 @@ describe("matchesName", () => {
     expect(matchesName(man, "O’Reilly")).toBe(true);
     expect(matchesName(man, "ryan suter")).toBe(false);
     expect(matchesName(fa(2, { first_name: "Ryan", last_name: "Nugent-Hopkins" }), "nugent hopkins")).toBe(true);
+    expect(matchesName(man, "O'Reilly, Ryan")).toBe(true);
+    expect(matchesName(fa(3, { first_name: "Lars", last_name: "Ødegård" }), "odegard")).toBe(true);
     expect(matchesName(man, "")).toBe(true);
   });
 });

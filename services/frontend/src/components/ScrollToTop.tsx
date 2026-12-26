@@ -44,9 +44,12 @@ export function ScrollToTop() {
 
   useLayoutEffect(() => {
     activeKey.current = entry;
+    const first = lastPath.current === null;
     const samePage = lastPath.current === pathname;
     lastPath.current = pathname;
-    const saved = sessionStorage.getItem(KEY + entry);
+    // An address typed or opened from elsewhere starts afresh, whatever was saved in this tab before.
+    const opened = first && performance.getEntriesByType("navigation").some((n) => (n as PerformanceNavigationTiming).type === "navigate");
+    const saved = opened ? null : sessionStorage.getItem(KEY + entry);
     const part = hash ? document.getElementById(hash.slice(1)) : null;
     if (part && (nav !== "POP" || saved === null)) {
       part.scrollIntoView();
