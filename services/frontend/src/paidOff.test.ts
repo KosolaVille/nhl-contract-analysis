@@ -39,7 +39,7 @@ describe("lists", () => {
   });
   it("sums up", () => {
     expect(all.map(standing).filter((s) => s === "paid")).toHaveLength(4);
-    expect(summary({ season_id: 1, season_progress: "0.4464", as_of: null, tracked_since: null, players: all })).toBe(
+    expect(summary({ season_id: 1, season_progress: "0.4464", as_of: null, tracked_since: null, n_players: 7, n_paid: 4, players: all })).toBe(
       "4 of 7 players have already earned the whole season's pay, with 45% of the season played.",
     );
     expect(amounts(player())).toBe("$3M of his $4M cap hit");

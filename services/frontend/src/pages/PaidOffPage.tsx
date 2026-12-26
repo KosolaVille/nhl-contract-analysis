@@ -48,8 +48,9 @@ export function PaidOffPage() {
         <>
           <section className="card">
             <div className="card-head">
-              <p className="muted">{summary(d)}{d.as_of && ` Games through ${day(d.as_of)}.`}</p>
+              <h2>Latest and next</h2>
             </div>
+            <p className="muted">{summary(d)}{d.as_of && ` Games through ${day(d.as_of)}.`}</p>
             <div className="mv-two">
               <PaidOffList title="Latest to pay off" rows={latest(d.players, 8)} progress={d.season_progress} empty={NONE_DATED} />
               <PaidOffList title="Next up" rows={nextUp(d.players, 8)} progress={d.season_progress} empty="Nobody is close right now." />
@@ -105,12 +106,12 @@ export function PaidOffPage() {
         <h2>How to read this</h2>
         <ul>
           <li><strong>What earned means.</strong> The model puts a price on a player's own play this season, as if it went on for a full season. We count the part of the season that has been played. Past seasons do not help him here.</li>
-          <li><strong>Missed games earn nothing.</strong> The pay runs for the whole season, so an injured player falls behind.</li>
+          <li><strong>Missed games add next to nothing.</strong> The pay runs for the whole season, so an injured player falls behind. All he gets is his share of the league minimum.</li>
           <li><strong>The line on the bar</strong> is the share of the season played. A bar past the line means he is ahead of his pay.</li>
-          {d.tracked_since && <li><strong>Why some have no date.</strong> We have followed this night by night since {day(d.tracked_since)}. Those who passed before that, or on a night when the model itself changed, show no day.</li>}
-          <li><strong>Once paid off, he stays paid off.</strong> A few poor games can lower what the model thinks he has earned, but the day stands. If a new version of the model puts him back under the line, he has to pass it again.</li>
+          {d.tracked_since && <li><strong>Why some have no date.</strong> We have followed this night by night since {day(d.tracked_since)}. Those who passed before that, or on a night when the model or its prices changed, show no day. A date can be a day off, because the update starts while the evening's games are still on.</li>}
+          <li><strong>Once paid off, he stays paid off.</strong> A few poor games can lower what the model thinks he has earned, but the day stands. If a change to the model or its prices puts him back under the line, he has to pass it again.</li>
           <li><strong>The biggest stars.</strong> The league limits one player's pay to 20% of the cap, and the value stops there too, so the very best earn a little slower here than they do on the ice.</li>
-          <li><strong>Who is missing.</strong> Entry-level deals, because a rule sets their pay, and players with too little ice time this season.</li>
+          <li><strong>Who is missing.</strong> Entry-level deals, because a rule sets their pay, players with too little ice time this season (under a quarter of a usual full season), and those without a contract on file.</li>
         </ul>
         <p className="source"><Link to="/methodology">How the model values a player</Link> · <Link to="/accuracy">How accurate it is</Link></p>
       </section>

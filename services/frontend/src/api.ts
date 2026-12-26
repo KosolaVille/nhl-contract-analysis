@@ -581,7 +581,7 @@ export interface PaidOffPlayer {
   paid: boolean;
   /** The day of games that did it; null: not known. */
   paid_on: string | null;
-  /** His team's games, at this pace; null: paid, or not this season. */
+  /** Roughly, at this pace; null: paid, or not this season. */
   games_to_go: number | null;
 }
 export interface PaidOff {
@@ -591,6 +591,8 @@ export interface PaidOff {
   as_of: string | null;
   /** Passes before this day have no date. */
   tracked_since: string | null;
+  n_players: number;
+  n_paid: number;
   players: PaidOffPlayer[];
 }
 

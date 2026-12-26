@@ -853,7 +853,8 @@ class PaidOffPlayer(PlayerSummary):
     earned: Decimal  # the share of `value` for the part of the season played
     paid: bool
     paid_on: date | None = None  # the day of games that did it; None: not known
-    games_to_go: int | None = None  # his team's, at this pace; None: paid, or not this season
+    # Roughly, for a team that has played an average number of games. None: paid, or not this season.
+    games_to_go: int | None = None
 
 
 class PaidOff(BaseModel):
@@ -861,6 +862,8 @@ class PaidOff(BaseModel):
     season_progress: Decimal | None = None  # share of the season's games played
     as_of: date | None = None  # the newest day of games counted; None: no runs yet
     tracked_since: date | None = None  # passes before this day have no date
+    n_players: int = 0
+    n_paid: int = 0
     players: list[PaidOffPlayer] = []
 
 

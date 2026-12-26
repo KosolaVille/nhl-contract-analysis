@@ -64,8 +64,7 @@ export function filtered(players: PaidOffPlayer[], f: Filter): PaidOffPlayer[] {
 
 /** "119 of 632 players have already earned their pay for the whole season, with 44% of it played." */
 export function summary(d: PaidOff): string {
-  const paid = d.players.filter((p) => p.paid).length;
-  const who = `${paid} of ${d.players.length} players ${paid === 1 ? "has" : "have"} already earned the whole season's pay`;
+  const who = `${d.n_paid} of ${d.n_players} players ${d.n_paid === 1 ? "has" : "have"} already earned the whole season's pay`;
   return d.season_progress === null ? `${who}.` : `${who}, with ${played(d.season_progress)} of the season played.`;
 }
 

@@ -1,6 +1,7 @@
 import math
 from datetime import date
 from decimal import Decimal
+from time import monotonic
 from typing import Annotated
 
 import psycopg
@@ -961,21 +962,52 @@ PAID_OFF_SQL = f"""
 
 
 @router.get("/paid-off", response_model=schemas.PaidOff, tags=["model"])
-def paid_off_players(conn: Conn, player_id: int | None = None):
+def paid_off_players(
+    conn: Conn,
+    player_id: int | None = None,
+    top: int | None = Query(None, ge=1, le=20),
+):
     """Whose play this season has already been worth his whole season's pay, since when, and
     who is next at this pace (Ville, 2026-12-26). Entry-level deals are left out: their cap
-    hit is set by a rule and says nothing about the price of the player."""
+    hit is set by a rule and says nothing about the price of the player.
+    top: only the newest dated passes and the next ones, this many each."""
     season_id = _model_season(conn)
+    # The model stops writing the season view when the regular season is over: the newest run
+    # that has one stays on show through the playoffs and the summer.
     runs = conn.execute(
         """SELECT run_id, season_id, run_at, params, cap, market, season_progress
-             FROM model.forecast_run
+             FROM model.forecast_run r
             WHERE season_id = %s AND season_progress > 0
               AND coalesce(params -> 'logics', '[]') = '[]'
+              AND EXISTS (SELECT FROM model.forecast_value f
+                           WHERE f.run_id = r.run_id AND f.view = 'season')
             ORDER BY run_at, run_id""",
         (season_id,),
     ).fetchall()
     if not runs:
         return {"season_id": season_id}
+    if player_id is not None:
+        return _paid_off(conn, season_id, runs, player_id)
+    # Every run of the season is read, and the answer changes only with a new run (or a contract
+    # approved since, hence the time limit).
+    key = (conn.info.host, conn.info.dbname, runs[-1]["run_id"])
+    cached = _paid_off_cache.get("all")
+    if cached is None or cached[0] != key or monotonic() - cached[1] > PAID_OFF_CACHE_SEC:
+        cached = (key, monotonic(), _paid_off(conn, season_id, runs, None))
+        _paid_off_cache["all"] = cached
+    out = cached[2]
+    if top is None:
+        return out
+    return out | {"players": paid_off.headliners(out["players"], top)}
+
+
+PAID_OFF_CACHE_SEC = 600
+_paid_off_cache: dict[str, tuple] = {}
+
+
+def _paid_off(
+    conn: psycopg.Connection, season_id: int, runs: list[dict], player_id: int | None
+) -> dict:
     last, by_id = runs[-1], {r["run_id"]: r for r in runs}
     games = conn.execute(
         """SELECT 2.0 * count(*) / nullif(count(DISTINCT home_team), 0) AS n
@@ -1015,6 +1047,8 @@ def paid_off_players(conn: Conn, player_id: int | None = None):
         "season_progress": last["season_progress"],
         "as_of": paid_off.last_game_day(last),
         "tracked_since": paid_off.last_game_day(runs[0]),
+        "n_players": len(players),
+        "n_paid": sum(p["paid"] for p in players),
         "players": players,
     }
 

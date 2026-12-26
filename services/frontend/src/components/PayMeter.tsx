@@ -48,9 +48,9 @@ const NONE_DATED = "The first dates appear as players pass their pay from now on
 
 /** Front page: three each way. Hidden until a model run has seen this season's games. */
 export function PaidOffTeaser() {
-  const data = useApi("paid-off", () => getCached<PaidOff>("/paid-off"));
+  const data = useApi("paid-off:top", () => getCached<PaidOff>("/paid-off?top=3"));
   const d = data.data;
-  if (!d || d.players.length === 0) return null;
+  if (!d || d.n_players === 0) return null;
   return (
     <section className="card" aria-labelledby="paid-off-title">
       <div className="card-head">

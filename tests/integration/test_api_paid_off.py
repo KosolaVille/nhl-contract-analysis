@@ -115,6 +115,47 @@ def test_paid_next_and_never(client, db):
     assert not rows["P2"]["paid"] and rows["P2"]["games_to_go"] == 3
     assert not rows["P3"]["paid"] and rows["P3"]["games_to_go"] is None
     assert [p["last_name"] for p in get(client, player_id=2)["players"]] == ["P2"]
+    # The front page: one of each, with the counts of the whole list.
+    short = get(client, top=1)
+    assert [p["last_name"] for p in short["players"]] == ["P1", "P2"]
+    assert (short["n_players"], short["n_paid"]) == (3, 1)
+
+
+def test_a_new_run_is_seen_at_once(client, db):
+    with psycopg.connect(db) as conn:
+        save_run(conn, 0, 0.4, {1: 9.5})
+    assert get(client)["n_paid"] == 0
+    with psycopg.connect(db) as conn:
+        save_run(conn, 1, 0.5, {1: 9.5})
+    assert get(client)["n_paid"] == 1
+
+
+def test_the_last_season_figures_stay_after_the_season(client, db):
+    with psycopg.connect(db) as conn:
+        save_run(conn, 0, 0.9, {1: 4.0})
+        save_run(conn, 1, 0.99, {1: 5.0})
+        save_run(conn, 2, 1.0, {})  # the model has no season view any more
+    got = get(client)
+    assert [p["paid_on"] for p in got["players"]] == ["2027-01-01"]
+    assert got["as_of"] == "2027-01-01"
+
+
+def test_a_pass_on_the_night_the_model_changed_has_no_day(client, db):
+    with psycopg.connect(db) as conn:
+        save_run(conn, 0, 0.4, {1: 9.5})
+        save_run(conn, 1, 0.5, {1: 9.5}, model_version="b")
+    p1 = get(client)["players"][0]
+    assert p1["paid"] and p1["paid_on"] is None
+
+
+def test_a_player_first_valued_midway_and_an_ended_contract(client, db):
+    with psycopg.connect(db) as conn:
+        save_run(conn, 0, 0.4, {1: 9.5})
+        save_run(conn, 1, 0.5, {1: 9.5, 2: 9.5})
+        conn.execute("UPDATE contracts.contract SET status = 'bought_out' WHERE player_id = 1")
+    p2 = get(client)["players"][0]
+    # He may have passed any day before the model had enough of him to judge.
+    assert (p2["last_name"], p2["paid"], p2["paid_on"]) == ("P2", True, None)
 
 
 def test_no_value_in_the_newest_run_means_no_row(client, db):

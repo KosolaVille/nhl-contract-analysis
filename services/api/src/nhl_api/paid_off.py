@@ -2,7 +2,7 @@
 season's pay yet? Pure functions; the /paid-off route feeds them.
 
 What he has earned so far is his value at this season's pace times the share of the season
-played, so a missed game earns nothing. The day he passed his cap hit comes from the model
+played, so a missed game adds nothing but his share of the league minimum. The day he passed his cap hit comes from the model
 runs. A value also jumps when the model itself is changed, and that is not a day he played,
 so a pass gets a date only when the same model saw him below the line and then above it.
 """
@@ -64,8 +64,17 @@ def paid_status(
 
 
 def games_to_go(cap_hit: float, value: float, progress: float, season_games: float) -> int | None:
-    """Games his team still has to play before he passes his cap hit at this pace.
+    """Games to play before he passes his cap hit at this pace, for a team level with the league.
     None: the season ends first."""
     if value <= 0 or cap_hit > value:
         return None
     return max(1, ceil((cap_hit / value - progress) * season_games - 1e-9))
+
+
+def headliners(players: Sequence[Mapping], top: int) -> list[Mapping]:
+    """The newest dated passes, then those closest to passing, `top` of each."""
+    dated = [p for p in players if p["paid"] and p["paid_on"]]
+    dated.sort(key=lambda p: (-p["paid_on"].toordinal(), -p["cap_hit"], p["contract_id"]))
+    coming = [p for p in players if p["games_to_go"] is not None]
+    coming.sort(key=lambda p: (p["games_to_go"], -p["cap_hit"], p["contract_id"]))
+    return dated[:top] + coming[:top]
