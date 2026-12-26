@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { accentColor, colorDistance, contrast, gameColors, MIN_GAME_DISTANCE, TEAM_INFO, teamPaint } from "./teamInfo";
+import { colorDistance, contrast, gameColors, MIN_GAME_DISTANCE, TEAM_INFO, teamPaint } from "./teamInfo";
 
 describe("teamPaint", () => {
   it.each(Object.keys(TEAM_INFO))("%s: text reads on the team colour", (abbrev) => {
@@ -26,26 +26,22 @@ describe("gameColors", () => {
     for (const home of teams) {
       for (const away of teams.filter((t) => t !== home)) {
         const c = gameColors(away, home);
-        expect(colorDistance(c.away, c.home), `${away} at ${home}`).toBeGreaterThanOrEqual(MIN_GAME_DISTANCE);
+        expect(colorDistance(c.away.paint, c.home.paint), `${away} at ${home}`).toBeGreaterThanOrEqual(MIN_GAME_DISTANCE);
+        for (const s of [c.away, c.home]) expect(contrast(s.paint, s.ink), `${away} at ${home}`).toBeGreaterThanOrEqual(4.5);
       }
     }
   });
 
   it("changes only the visitor, and only when the colours clash", () => {
-    expect(gameColors("NYI", "BOS")).toEqual({ away: accentColor("NYI"), home: accentColor("BOS") });
+    expect(gameColors("NYI", "BOS")).toEqual({ away: teamPaint("NYI"), home: teamPaint("BOS") });
     const reds = gameColors("DET", "CHI");
-    expect(reds.home).toBe(accentColor("CHI"));
-    expect(reds.away).toBe("#FFFFFF");
-  });
-
-  it("does not put Carolina and Minnesota's reds next to each other", () => {
-    expect(gameColors("CAR", "MIN").away).not.toBe(accentColor("CAR"));
-    expect(gameColors("MIN", "CAR").away).not.toBe(accentColor("MIN"));
+    expect(reds.home).toEqual(teamPaint("CHI"));
+    expect(reds.away.paint).toBe("#FFFFFF");
   });
 
   it("copes with unknown teams", () => {
     const c = gameColors("XXX", "YYY");
-    expect(colorDistance(c.away, c.home)).toBeGreaterThanOrEqual(MIN_GAME_DISTANCE);
+    expect(colorDistance(c.away.paint, c.home.paint)).toBeGreaterThanOrEqual(MIN_GAME_DISTANCE);
   });
 
   it("measures distance on the usual scale", () => {

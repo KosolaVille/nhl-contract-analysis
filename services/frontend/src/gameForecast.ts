@@ -1,7 +1,7 @@
 // The game model's sum, redone in the browser when a visitor changes a lineup.
 // Same formula as services/model/src/nhl_model/game_model.py; a Python test checks that the
 // saved numbers add up to the saved probability.
-import type { ForecastSide, ForecastSkater, GameForecastDetail } from "./api";
+import type { ForecastSide, ForecastSkater, GameForecast, GameForecastDetail } from "./api";
 
 export type Who = "home" | "away";
 export const WHO = ["home", "away"] as const;
@@ -163,4 +163,15 @@ export function byDay<T extends { game_date: string }>(games: T[]): [string, T[]
   const out = new Map<string, T[]>();
   for (const g of games) out.set(g.game_date, [...(out.get(g.game_date) ?? []), g]);
   return [...out];
+}
+
+/** The days to choose from: those with a game still to finish, then the finished ones, latest first.
+    `day` is the one shown: the asked one when it has games, else the first to come, else the latest results. */
+export function pickDay(games: GameForecast[], asked: string | null) {
+  const days = byDay(games);
+  const coming = days.filter(([, of]) => !of.every(isFinal));
+  const results = days.filter(([, of]) => of.every(isFinal)).reverse();
+  const all = [...coming, ...results];
+  const day = all.find(([d]) => d === asked) ?? all[0];
+  return { coming: coming.map(([d]) => d), results: results.map(([d]) => d), day: day?.[0] ?? null, games: day?.[1] ?? [] };
 }
