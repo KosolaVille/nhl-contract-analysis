@@ -62,6 +62,12 @@ birth dates. Refit it once a year, when a season is complete, with
 `goalie-study --history /history --save-fade /out/goalie_fade.json` (add a second, writable mount
 `-v /path/to/out:/out`), and commit the file. Until then the latest fit in the file is used.
 
+`aging-fit` fits how a projection ages over later contract years, and only reads the database.
+Refit it at the same time as the goalies' fade: `aging-fit --history /history --save
+/out/later_years.json`, then commit the file to `services/model/src/nhl_model/`. Here `/history`
+holds MoneyPuck's older `skaters.csv` files as `mp_skaters_YYYY.csv` (2008-2014) and its
+`players_lookup.csv`.
+
 Details: [model-gar.md](model-gar.md).
 
 ## Tests and lint

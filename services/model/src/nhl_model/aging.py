@@ -8,7 +8,8 @@ result is the expected change from age a to a + 1, per position group.
 
 Known bias: birth dates come from the player registry, which holds current players only,
 so the curve is estimated from players who are still in the league (survivors). That
-flatters the decline at older ages; loading birth dates for retired players fixes it.
+flatters the decline at older ages. Later contract years therefore use the curve in
+later_years.py; this one serves the backtest candidates and a defenceman's job (role.py).
 
 Development trend (Ville, 2026-12-09: "does his production show development"): the
 slope of the player's GAR per 60 over his prior seasons, ice-time weighted. It enters the

@@ -5,7 +5,7 @@ For every remaining season of a contract:
 - the league minimum follows the CBA schedule, then holds;
 - break-even GAR = (cap hit - minimum) / (price per goal x cap): the GAR at which the
   on-ice value equals the cap hit;
-- the expected GAR is today's projection moved along the position's aging curve;
+- the expected GAR is today's projection moved along the position's aging curve (later_years.py);
 - both are also shown as goals, assists, points and minutes per game, using a linear map
   fitted per position on past player seasons (what GAR typically comes with).
 

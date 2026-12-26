@@ -78,7 +78,8 @@ A logic that passes (5 of 8 seasons) and that Ville approves is switched on with
 Categories now use the 50 % interval (`value_low50`/`value_high50`); the 90 % interval is
 kept for display.
 
-Known bias: birth dates exist only for current players, so curves come from survivors.
+Known bias: birth dates exist only for current players, so these curves come from survivors.
+Later contract years use another curve, see "Later contract years" below.
 
 # Defence (Q22, Q24, Q25)
 
@@ -134,6 +135,25 @@ whose next seasons (up to 3) averaged at least the break-even.
 
 The aging curve did not improve one-season projections in the backtest, so it is not in
 the value itself; it is used here because break-even looks years ahead.
+
+## Later contract years
+
+`later_years.py`. Break-even, the whole contract and Deserved move the projection along a curve
+fitted for exactly that: what players did 1 to 5 years after the model's own projection, with 0
+GAR for those no longer in the league. The curve is in `later_years.json` (one per target
+season, from earlier seasons only), because the database has neither the seasons before 2015-16
+nor the birth dates of retired players. Refit it once a year with `nhl-model aging-fit`
+(docs/development.md).
+
+- Test: base seasons 2016-17..2023-24, everything fitted on earlier seasons, error of GAR over a
+  full season 1-5 years after the first projected one. Error (rmse) F 9.75 -> 8.85, D 5.47 ->
+  5.20; better in 8 of 8 base seasons for both. Forwards of 31 and over, 3-5 years ahead: the
+  old curve was 6.1 GAR a season too high, the new one is 1.4 too low.
+- Known weaknesses: good forwards aged 27-28 come out about 3 GAR a season too low 3-5 years
+  ahead, where the old curve was about right. Good players under 25 are still too low.
+- A more flexible curve, or one that depends on how good the player is, did no better.
+- Not changed: this season's projection, the season view and a defenceman's job, which still
+  ages by the league's season-to-season changes.
 
 Refinements:
 - Projection error is measured per position, so a defenceman's interval is not widened
