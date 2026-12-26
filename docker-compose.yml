@@ -40,6 +40,7 @@ services:
       NHL_API_BASE_URL: ${NHL_API_BASE_URL:-https://api-web.nhle.com/v1}
       NHL_API_MIN_INTERVAL_SECONDS: ${NHL_API_MIN_INTERVAL_SECONDS:-0.3}
       INGEST_TEAMS: ${INGEST_TEAMS:-}
+      ODDS_API_KEY: ${ODDS_API_KEY:-}
     depends_on:
       migrate: { condition: service_completed_successfully }
     restart: "no"
