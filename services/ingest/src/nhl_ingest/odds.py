@@ -38,6 +38,7 @@ COVERS = timedelta(minutes=35)  # later starts the same call still counts for
 # When the players' odds of a game are asked, before its start; the later ones only if the
 # earlier brought nothing.
 PLAYER_LEADS = (timedelta(minutes=60), timedelta(minutes=40), timedelta(minutes=20))
+MOVED = timedelta(hours=2)  # an older call was for the game's earlier date
 
 NICKNAMES = {
     "ducks": "ANA", "bruins": "BOS", "sabres": "BUF", "flames": "CGY", "hurricanes": "CAR",
@@ -248,7 +249,7 @@ def _starts(conn: psycopg.Connection, now: datetime) -> list[datetime]:
         r["start_time_utc"]
         for r in conn.execute(
             """SELECT start_time_utc FROM core.game
-                WHERE game_type = 2 AND start_time_utc >= %s AND start_time_utc < %s""",
+                WHERE game_type IN (2, 3) AND start_time_utc >= %s AND start_time_utc < %s""",
             (opened, opened + timedelta(days=1)),
         ).fetchall()
     ]
@@ -265,7 +266,7 @@ def match_events(
         # The same teams meet again on another day, so the start time has to agree too.
         row = conn.execute(
             """SELECT game_id FROM core.game
-                WHERE game_type = 2 AND home_team = %(h)s AND away_team = %(a)s
+                WHERE game_type IN (2, 3) AND home_team = %(h)s AND away_team = %(a)s
                   AND start_time_utc > %(at)s
                   AND start_time_utc BETWEEN %(s)s - interval '12 hours'
                                          AND %(s)s + interval '12 hours'
@@ -327,51 +328,71 @@ def run_player_odds(
 ) -> int:
     """Players' odds of the games about to start. Returns the games asked about."""
     now = now or datetime.now(UTC)
-    due = {
+    conn.execute(
+        """DELETE FROM core.player_odds_fetch f USING core.game g
+            WHERE g.game_id = f.game_id AND g.start_time_utc > %s
+              AND f.fetched_at < g.start_time_utc - %s""",
+        (now, MOVED),
+    )
+    conn.commit()
+    due = [
         r["game_id"]
         for r in conn.execute(
             """SELECT g.game_id, g.start_time_utc, coalesce(f.tries, 0) AS tries
                  FROM core.game g LEFT JOIN core.player_odds_fetch f USING (game_id)
-                WHERE g.game_type = 2 AND g.start_time_utc > %s AND g.start_time_utc <= %s
-                  AND f.ok IS NOT TRUE""",
+                WHERE g.game_type IN (2, 3) AND g.start_time_utc > %s AND g.start_time_utc <= %s
+                  AND f.answered IS NOT TRUE
+                ORDER BY g.game_id""",
             (now, now + max(PLAYER_LEADS)),
         ).fetchall()
         if player_odds_due(now, r["start_time_utc"], r["tries"])
-    }
+    ]
     if not due:
         return 0
     events = match_events(conn, parse_odds(client.events()), now)
-    for game_id in sorted(due):
-        # Saved first, as above. A game missing from the list uses a try but no credit.
-        conn.execute(
-            """INSERT INTO core.player_odds_fetch (game_id, fetched_at) VALUES (%s, %s)
-               ON CONFLICT (game_id) DO UPDATE
-                  SET tries = player_odds_fetch.tries + 1, fetched_at = excluded.fetched_at""",
-            (game_id, now),
-        )
-        conn.commit()
-        if game_id not in events:
-            log.warning("player odds: game %s is not in the list of coming games", game_id)
-            continue
+    for game_id in due:
         try:
-            payload, left = client.player_odds(events[game_id].id)
-        except OddsError as e:  # the other games still get their call
-            log.warning("player odds: game %s: %s", game_id, e)
-            continue
-        quotes = parse_player_odds(payload)
-        conn.execute(
-            "UPDATE core.player_odds_fetch SET ok = %s, credits_left = %s WHERE game_id = %s",
-            (bool(quotes), left, game_id),
-        )
-        with conn.cursor() as cur:
-            cur.executemany(
-                """INSERT INTO core.player_odds (game_id, book, market, player_name, point,
-                       price_over, price_under) VALUES (%s, %s, %s, %s, %s, %s, %s)""",
-                [(game_id, q.book, q.market, q.player, q.point, q.over, q.under) for q in quotes],
-            )
-        conn.commit()
-        log.info("player odds: game %s, %d lines, credits left %s", game_id, len(quotes), left)
+            _ask_players(conn, client, game_id, events.get(game_id), now)
+        except Exception as e:  # the other games still get their call
+            conn.rollback()
+            log.error("player odds: game %s: %s: %s", game_id, type(e).__name__, e)
     return len(due)
+
+
+def _ask_players(
+    conn: psycopg.Connection, client: OddsClient, game_id: int, event: Event | None, now: datetime
+) -> None:
+    # Saved first, as above. A game missing from the list uses a try but no credit.
+    conn.execute(
+        """INSERT INTO core.player_odds_fetch (game_id, fetched_at) VALUES (%s, %s)
+           ON CONFLICT (game_id) DO UPDATE
+              SET tries = player_odds_fetch.tries + 1, fetched_at = excluded.fetched_at""",
+        (game_id, now),
+    )
+    conn.commit()
+    if event is None:
+        log.warning("player odds: game %s is not in the list of coming games", game_id)
+        return
+    payload, left = client.player_odds(event.id)
+    # An empty answer is free and asked again. One with bookmakers in it has been paid for, so
+    # it is not, even if nothing below can be read or saved.
+    paid = bool(payload.get("bookmakers"))
+    conn.execute(
+        "UPDATE core.player_odds_fetch SET answered = %s, credits_left = %s WHERE game_id = %s",
+        (paid, left, game_id),
+    )
+    conn.commit()
+    quotes = parse_player_odds(payload)
+    if paid and not quotes:
+        log.error("player odds: game %s: cannot read %s", game_id, str(payload)[:1500])
+    with conn.cursor() as cur:
+        cur.executemany(
+            """INSERT INTO core.player_odds (game_id, book, market, player_name, point,
+                   price_over, price_under) VALUES (%s, %s, %s, %s, %s, %s, %s)""",
+            [(game_id, q.book, q.market, q.player, q.point, q.over, q.under) for q in quotes],
+        )
+    conn.commit()
+    log.info("player odds: game %s, %d lines, credits left %s", game_id, len(quotes), left)
 
 
 def run_odds(

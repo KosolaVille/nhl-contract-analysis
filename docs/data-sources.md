@@ -173,6 +173,7 @@ The free plan has 500 credits a month. When they run out, calls fail and the log
 
 - The puck line is left out to save credits: it follows closely from the winner and the total.
 - Player names are kept as the bookmaker writes them. Matching them to our players is left to the model.
+- A deploy, or one waiting for the nightly job, holds the five-minute timer: calls due then are lost.
 - Closing odds cover only the games that start within 35 minutes after the two chosen starts.
 
 Terms (the-odds-api.com/terms-and-conditions.html, read 2026-12-25): storing the data, showing it

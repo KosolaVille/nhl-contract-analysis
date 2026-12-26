@@ -27,7 +27,7 @@ CREATE TABLE core.player_odds_fetch (
     game_id       bigint      PRIMARY KEY REFERENCES core.game (game_id) ON DELETE CASCADE,
     tries         smallint    NOT NULL DEFAULT 1,
     fetched_at    timestamptz NOT NULL,          -- of the latest try
-    ok            boolean     NOT NULL DEFAULT false,         -- odds came and were saved
+    answered      boolean     NOT NULL DEFAULT false,         -- odds came: not asked again
     credits_left  integer
 );
 

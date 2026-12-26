@@ -16,7 +16,7 @@ OUT=$(mktemp)
 trap 'rm -f "$OUT"' EXIT
 
 code=0
-timeout 5m "${COMPOSE[@]}" run --rm -T --no-deps ingest nhl-ingest odds > "$OUT" 2>&1 || code=$?
+timeout -k 30s 5m "${COMPOSE[@]}" run --rm -T --no-deps ingest nhl-ingest odds > "$OUT" 2>&1 || code=$?
 [ "$code" -ne 3 ] || exit 0
 {
   echo "=== odds $(date -u +%FT%TZ)"

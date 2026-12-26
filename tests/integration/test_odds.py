@@ -7,8 +7,9 @@ from datetime import UTC, datetime, timedelta
 
 import psycopg
 import pytest
+from nhl_core.config import Settings
 from nhl_core.db import connect
-from nhl_ingest import odds
+from nhl_ingest import cli, odds
 
 GAME, OTHER = 2026020500, 2026020501
 MORNING = datetime(2026, 12, 26, 9, 0, tzinfo=UTC)
@@ -109,7 +110,7 @@ def test_one_game_without_player_odds_does_not_stop_the_other(url):
             )
         assert source.asked == ["e1", "e2", "e1", "e1"]
         rows = conn.execute(
-            "SELECT tries, ok FROM core.player_odds_fetch ORDER BY game_id"
+            "SELECT tries, answered FROM core.player_odds_fetch ORDER BY game_id"
         ).fetchall()
         assert [tuple(r.values()) for r in rows] == [(3, False), (1, True)]
 
@@ -132,3 +133,49 @@ def test_a_failed_game_call_counts_and_does_not_cost_the_player_odds(url):
         with pytest.raises(KeyError):
             odds.run_odds(conn, source, START - 10 * MIN)
         assert "e1" in source.asked
+
+
+UNREADABLE = {"bookmakers": [{"key": "x", "markets": [{"key": "player_shots_on_goal", "outcomes": [
+    {"name": "Yes", "price": 1.9}]}]}]}  # fmt: skip
+TOO_BIG = shots("Auston Matthews")
+TOO_BIG["bookmakers"][0]["markets"][0]["outcomes"][0]["point"] = 1000
+
+
+@pytest.mark.parametrize("bad", [UNREADABLE, TOO_BIG])
+def test_a_paid_answer_is_never_bought_twice(url, bad, caplog):
+    source = FakeOdds({"e1": bad, "e2": shots("Nick Suzuki")})
+    with connect(url) as conn:
+        for m in range(60, 0, -5):
+            odds.run_player_odds(conn, source, START - m * MIN)
+        assert source.asked == ["e1", "e2"]
+        rows = conn.execute("SELECT DISTINCT game_id FROM core.player_odds").fetchall()
+        assert [r["game_id"] for r in rows] == [OTHER]
+    assert str(GAME) in caplog.text
+
+
+def test_a_moved_playoff_game_is_asked_again(url):
+    source = FakeOdds({"e1": shots("Auston Matthews")})
+    with connect(url) as conn:
+        conn.execute("UPDATE core.game SET game_type = 3")
+        odds.run_player_odds(conn, source, START - 60 * MIN)
+        later = START + timedelta(hours=5)
+        conn.execute("UPDATE core.game SET start_time_utc = %s WHERE game_id = %s", (later, GAME))
+        source.events = lambda: [
+            event("e9", "Toronto Maple Leafs", "Boston Bruins")
+            | {"commence_time": later.isoformat()}
+        ]
+        source.players["e9"] = shots("William Nylander")
+        odds.run_player_odds(conn, source, later - 60 * MIN)
+        rows = conn.execute("SELECT player_name FROM core.player_odds").fetchall()
+        assert [r["player_name"] for r in rows] == ["William Nylander"]
+
+
+def test_exit_codes_for_the_script(url, monkeypatch):
+    monkeypatch.setenv("DATABASE_URL", url)
+    monkeypatch.setattr(cli, "get_settings", Settings)
+    monkeypatch.setenv("ODDS_API_KEY", "")
+    assert cli.main(["odds"]) == 3
+    monkeypatch.setenv("ODDS_API_KEY", "x")
+    for did, code in ((True, 0), (False, 3)):
+        monkeypatch.setattr(odds, "run_odds", lambda *a, _did=did, **k: _did)
+        assert cli.main(["odds"]) == code
