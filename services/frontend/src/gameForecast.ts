@@ -174,6 +174,6 @@ export function pickDay(games: GameForecast[], asked: string | null, now = Date.
   const results = days.filter(([, of]) => of.every(isFinal)).reverse();
   const all = [...coming, ...results];
   const isCurrent = (g: GameForecast) => !isFinal(g) && Date.parse(g.start_time_utc ?? `${g.game_date}T23:59:59Z`) > now - 24 * 3600_000;
-  const day = all.find(([d]) => d === asked) ?? coming.find(([, of]) => of.some(isCurrent)) ?? all[0];
+  const day = all.find(([d]) => d === asked) ?? coming.find(([, of]) => of.some(isCurrent)) ?? results[0] ?? all[0];
   return { coming: coming.map(([d]) => d), results: results.map(([d]) => d), day: day?.[0] ?? null, games: day?.[1] ?? [] };
 }

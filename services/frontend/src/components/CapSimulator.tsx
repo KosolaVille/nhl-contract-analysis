@@ -144,7 +144,7 @@ export function CapSimulator({ outlook, estimate }: { outlook: CapOutlook; estim
   );
   const loading = model.loading || fas.loading;
   const error = model.error ?? fas.error;
-  if (loading || error) return <section className="card cap-sim" id="cap-simulator"><h2>Cap simulator</h2><Status loading={loading} error={error} /></section>;
+  if (loading || error) return <section className="card cap-sim" id="cap-simulator" data-section><h2>Cap simulator</h2><Status loading={loading} error={error} /></section>;
 
   const next = outlook.seasons[1];
   if (!fas.data?.length || !canSimulate(outlook, model.data?.season_id)) return null;
@@ -189,7 +189,7 @@ export function CapSimulator({ outlook, estimate }: { outlook: CapOutlook; estim
   const year = Math.floor(next.season_id / 10000);
 
   return (
-    <section className="card cap-sim" id="cap-simulator" ref={section}>
+    <section className="card cap-sim" id="cap-simulator" data-section ref={section}>
       <div className="card-head">
         <h2 tabIndex={-1}>Cap simulator: summer {year}</h2>
         <div className="sim-actions">

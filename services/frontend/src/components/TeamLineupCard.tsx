@@ -1,16 +1,14 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { getJson, useApi, type TeamLineup } from "../api";
+import type { TeamLineup } from "../api";
 import { moneyShort } from "../format";
 import { gameDay, gameResult, linesNote, MIN_GAIN } from "../lineup";
 import { LineupBoard } from "./LineupBoard";
 import { Status } from "./Status";
 
 /** The team's latest lineup and its best one if everyone were healthy (Ville 2026-12-25). */
-export function TeamLineupCard({ abbrev }: { abbrev: string }) {
-  const { data, loading, error } = useApi(`lineup:${abbrev}`, () => getJson<TeamLineup>(`/teams/${abbrev}/lineup`));
+export function TeamLineupCard({ abbrev, data, loading, error }: { abbrev: string; data?: TeamLineup; loading: boolean; error?: Error }) {
   const [view, setView] = useState<"latest" | "best">("latest");
-  if (data && !data.latest && !data.best) return null;
   const { latest, best } = data ?? {};
   const shown = (view === "best" || !latest ? best : latest) ?? null;
   const gain = Number(data?.best_gain ?? 0);
@@ -19,7 +17,7 @@ export function TeamLineupCard({ abbrev }: { abbrev: string }) {
   const estimated = shown ? [...shown.forwards, ...shown.defence].some((u) => u.players.some((p) => p.value_estimated)) : false;
 
   return (
-    <section className="card">
+    <section className="card" id="lineup" data-section>
       <div className="card-head">
         <h2>Lineup</h2>
         {latest && best && (
