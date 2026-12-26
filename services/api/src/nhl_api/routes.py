@@ -5,9 +5,9 @@ from time import monotonic
 from typing import Annotated
 
 import psycopg
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, Response
 
-from nhl_api import lineups, movers, paid_off, quiz, schemas, trade_board, trade_price
+from nhl_api import lineups, movers, paid_off, quiz, schemas, share, trade_board, trade_price
 from nhl_api.db import get_conn
 
 router = APIRouter(prefix="/api/v1")
@@ -1585,6 +1585,32 @@ def player_cards(
         " ORDER BY coalesce(sk.s_p, 0) DESC, coalesce(gk.gs_w, 0) DESC, p.last_name, p.first_name"
     )
     return [_card(r) for r in conn.execute(sql, params).fetchall()]
+
+
+def _share(conn: psycopg.Connection, player_id: int) -> share.Share | None:
+    rows = player_cards(conn, team=None, position=None, ids=str(player_id))
+    return share.from_card(rows[0]) if rows else None
+
+
+# HEAD too: some link checkers ask for a picture's headers first.
+@router.head("/share/players/{player_id}.png", include_in_schema=False)
+@router.get("/share/players/{player_id}.png", response_class=Response, tags=["players"])
+def share_picture(conn: Conn, player_id: Annotated[int, Path(ge=1, le=99_999_999)]):
+    """The picture shown when a player's page is shared."""
+    s = _share(conn, player_id)
+    if s is None:
+        raise HTTPException(404, "no contract value to show for this player")
+    return Response(
+        share.picture(s), media_type="image/png", headers={"Cache-Control": "public, max-age=3600"}
+    )
+
+
+@router.get("/share/players/{player_id}/tags", response_class=Response, tags=["players"])
+def share_tags(conn: Conn, player_id: Annotated[int, Path(ge=1, le=99_999_999)]):
+    """The page tags that go with the picture, for nginx. Empty when there is none: the page
+    then keeps the site's own."""
+    s = _share(conn, player_id)
+    return Response(share.tags(s) if s else "", media_type="text/html")
 
 
 @router.get("/model", response_model=schemas.ModelInfo, tags=["model"])
