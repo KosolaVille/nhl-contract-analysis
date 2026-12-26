@@ -32,7 +32,7 @@ h2 { letter-spacing: 0.02em; }
 /* Shared surfaces get a hairline top highlight so they read as lit from above. */
 .card { box-shadow: var(--shadow-1); transition: border-color 0.2s; }
 .card:hover { border-color: rgb(127 211 255 / 0.2); }
-.team-hero, .player-hero, .bubble-card { box-shadow: var(--shadow-2), 0 0 60px -24px color-mix(in srgb, var(--team, #7fd3ff) 60%, transparent); }
+.bubble-card { box-shadow: var(--shadow-2), 0 0 60px -24px color-mix(in srgb, var(--team, #7fd3ff) 60%, transparent); }
 
 /* Tables: names in ice-white, accent only on hover, so the eye goes to the numbers. */
 .table a { color: var(--text); }
@@ -171,7 +171,6 @@ input[type="checkbox"] { accent-color: var(--ice); width: 1rem; height: 1rem; }
 .spotlight ol { list-style: none; margin: 0; padding: 0; }
 .spotlight li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 4.2rem; align-items: center; gap: 0.6rem; padding: 0.32rem 0; border-bottom: 1px solid var(--border); }
 .spotlight li:last-child { border-bottom: 0; }
-.spotlight .rank-chip:not(.rank-1):not(.rank-2):not(.rank-3) { color: var(--muted); background: rgb(255 255 255 / 0.05); }
 .spotlight .row-player { min-width: 0; color: var(--text); font-weight: 600; }
 .spotlight .row-player span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .spotlight .row-player:hover { color: var(--ice); text-decoration: none; }

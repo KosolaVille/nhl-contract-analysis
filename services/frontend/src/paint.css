@@ -1,0 +1,78 @@
+/* Team colours (Ville 2026-12-26, look D): a page about a player or a team opens in the team's own colour.
+   `.paint` gets --paint and --ink from paintStyle(); everything on it uses the ink, so it reads on all 32. */
+
+.paint { background: var(--paint); color: var(--ink); }
+.paint a, .paint .muted, .paint .eyebrow { color: inherit; }
+.paint :focus-visible { outline-color: var(--ink); }
+.paint .badge.cat, .paint .grade { background: #07111f; }
+
+/* ---------- The head of a page, from edge to edge ---------- */
+.paint-wide {
+  position: relative; isolation: isolate; margin: -1.75rem 0 1.75rem; padding: 2.2rem 0 2.4rem;
+  /* The colour runs to both edges of the window without making the page wider. */
+  box-shadow: 0 0 0 100vmax var(--paint); clip-path: inset(0 -100vmax);
+}
+.paint-mark {
+  position: absolute; right: 0; top: 50%; z-index: -1; transform: translateY(-50%); pointer-events: none; user-select: none;
+  font: 700 clamp(13rem, 40vw, 30rem) / 0.8 var(--display); letter-spacing: -0.03em;
+  color: color-mix(in srgb, var(--ink) 5%, var(--paint));
+}
+.paint-wide h1 { margin: 0.2rem 0 0.4rem; font-size: clamp(2.9rem, 8.4vw, 6.4rem); line-height: 0.88; text-transform: uppercase; background: none; color: inherit; -webkit-text-fill-color: currentColor; }
+.paint-wide .eyebrow { margin: 0; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.paint-wide .eyebrow a { text-decoration: underline; text-underline-offset: 0.2em; }
+.paint-wide p { margin: 0; }
+.paint-wide .btn-link { border-color: currentColor; background: none; color: inherit; }
+.paint-wide .btn-link:hover { background: var(--ink); color: var(--paint); }
+
+/* ---------- Player ---------- */
+.player-hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.6rem 1.9rem; align-items: center; align-content: start; }
+/* Room for the bars while they load, so the page below does not jump. */
+.player-hero.waiting { min-height: 28rem; }
+.player-hero-photo { position: relative; }
+.player-hero .headshot { width: 148px; height: 148px; display: grid; place-items: center; border: 3px solid var(--ink); box-shadow: none; }
+.player-hero-badge {
+  position: absolute; right: -4px; bottom: -4px; width: 46px; height: 46px; padding: 5px; border-radius: 50%;
+  object-fit: contain; background: #fff; font-size: 0.7rem; display: grid; place-items: center;
+}
+
+/* ---------- Pay against worth ---------- */
+.hero-worth { grid-column: 1 / -1; display: grid; gap: 1.1rem; }
+.hw-verdict { font: 700 clamp(1.6rem, 3.6vw, 2.5rem) / 1.1 var(--display); }
+.hw-verdict .badge { margin-left: 0.4rem; font: 700 0.85rem/1.5 Inter, system-ui, sans-serif; vertical-align: 0.35em; }
+.hero-worth dl { display: grid; gap: 0.5rem; margin: 0; }
+.hw-row { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); align-items: center; font: 700 1.5rem/1 var(--display); }
+.hw-row dt { margin: 0; }
+.hw-row dd { display: grid; column-gap: 0.6rem; grid-template-columns: minmax(0, 1fr) 6.2rem; align-items: center; margin: 0; }
+.hw-row strong { text-align: right; font-variant-numeric: tabular-nums; }
+.hw-bar span {
+  display: block; width: calc(var(--w) * 100%); height: 2.6rem; background: var(--ink); transform-origin: left;
+  animation: hw-grow 0.45s var(--ease-out) backwards;
+}
+.hw-paid .hw-bar span { opacity: 0.65; }
+@keyframes hw-grow { from { transform: scaleX(0); } }
+.hw-foot { font-size: 0.95rem; }
+
+/* ---------- Team ---------- */
+.team-hero { display: flex; gap: 1.6rem; align-items: center; min-height: 15rem; }
+.team-hero-logo { width: 116px; height: 116px; flex: none; object-fit: contain; padding: 10px; border-radius: 24px; background: #fff; }
+
+/* ---------- Best value list on the front page ---------- */
+.spotlight ol { display: grid; gap: 0.35rem; }
+.spotlight li.paint { padding: 0.35rem 0.7rem 0.35rem 0.5rem; border: 0; border-radius: 6px; }
+.spotlight .paint .row-player, .spotlight .paint .row-player:hover, .spotlight .paint .surplus-badge { color: inherit; }
+.spotlight .paint .row-player:hover span { text-decoration: underline; }
+.spotlight .paint .surplus-badge { font: 700 1.3rem/1 var(--display); }
+.spotlight .paint .rank-chip { background: none; color: inherit; box-shadow: none; }
+
+@media (max-width: 760px) {
+  .paint-wide { margin-top: -1rem; padding: 1.5rem 0 1.7rem; }
+  .player-hero { grid-template-columns: 1fr; gap: 1rem; }
+  .player-hero-photo { justify-self: start; }
+  .player-hero .headshot { width: 96px; height: 96px; }
+  .player-hero-badge { width: 34px; height: 34px; }
+  .hw-row { grid-template-columns: 3.4rem minmax(0, 1fr); font-size: 1.25rem; }
+  .hw-row dd { grid-template-columns: minmax(0, 1fr) 4.9rem; }
+  .hw-bar span { height: 2rem; }
+  .team-hero { flex-direction: column; align-items: flex-start; min-height: 0; gap: 1rem; }
+  .team-hero-logo { width: 84px; height: 84px; }
+}

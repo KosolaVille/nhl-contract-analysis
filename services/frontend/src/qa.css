@@ -42,7 +42,3 @@
   .contract-table .row-player span { line-height: 1.2; }
 }
 
-/* #10: the player hero's buttons are centred like the rest of the hero on phones. */
-@media (max-width: 560px) {
-  .player-hero .player-actions { justify-content: center; }
-}
