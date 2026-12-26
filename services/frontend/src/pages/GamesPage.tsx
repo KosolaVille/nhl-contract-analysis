@@ -28,7 +28,7 @@ function GameStrip({ game, teams }: { game: GameForecast; teams: Team[] }) {
             >
               <span className="gs-name">{teams.find((t) => t.team_abbrev === s.abbrev)?.common_name ?? s.abbrev}<span className="visually-hidden">{s.who === "home" ? " at home" : ""}</span></span>
               {over && <span className="gs-score">{s.score}<span className="visually-hidden">{s.score === 1 ? " goal" : " goals"},</span></span>}
-              <strong>{pct[s.who]}%<span className="visually-hidden"> to win</span></strong>
+              <strong>{pct[s.who]}%<span className="visually-hidden">{over ? " to win before the game" : " to win"}</span></strong>
             </span>
           ))}
         </span>

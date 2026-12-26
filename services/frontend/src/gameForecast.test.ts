@@ -116,6 +116,7 @@ describe("pickDay", () => {
     const p = pickDay([g("2026-12-24", "FUT"), ...games.slice(2)], null, now);
     expect(p.day).toBe("2026-12-26");
     expect(p.coming[0]).toBe("2026-12-24");
+    expect(pickDay([g("2026-12-24", "FUT"), g("2026-12-25", "OFF")], null, now).day).toBe("2026-12-25");
   });
 
   it("falls back to the latest results, or nothing", () => {

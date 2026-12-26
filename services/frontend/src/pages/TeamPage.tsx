@@ -10,9 +10,19 @@ import { TeamLineupCard } from "../components/TeamLineupCard";
 import { TeamLogo } from "../components/TeamLogo";
 import { paintStyle, TEAM_INFO } from "../data/teamInfo";
 import { CapOutlookTable } from "../components/CapOutlookTable";
+import { ContractTimeline } from "../components/ContractTimeline";
 import { ContractTable } from "../components/ContractTable";
 import { Status } from "../components/Status";
 import { money, season, signedMoney } from "../format";
+
+function jumpTo(id: string) {
+  const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const el = document.getElementById(id);
+  el?.scrollIntoView({ behavior: smooth ? "smooth" : "auto" });
+  const heading = el?.querySelector<HTMLElement>("h2");
+  if (heading) heading.tabIndex = -1;
+  heading?.focus({ preventScroll: true });
+}
 
 export function TeamPage() {
   const { abbrev: rawAbbrev = "" } = useParams();
@@ -41,6 +51,11 @@ export function TeamPage() {
   const usedPct = Math.min(100, pct(committed));
   const estPct = Math.min(100 - usedPct, pct(estimate.amount));
 
+  const planned = outlook.data && outlook.data.players.length > 0 && canSimulate(outlook.data, model.data?.season_id);
+  const sections = [
+    ["lineup", "Lineup"], ["contracts", "Contracts"], ["outlook", "Coming seasons"], ...(planned ? [["cap-simulator", "Plan next summer"]] : []),
+  ];
+
   return (
     <>
       <header
@@ -56,6 +71,11 @@ export function TeamPage() {
           </p>
         </div>
       </header>
+      <nav className="page-jump" aria-label="On this page">
+        {sections.map(([id, label]) => (
+          <a key={id} href={`#${id}`} onClick={(e) => { e.preventDefault(); jumpTo(id); }}>{label}</a>
+        ))}
+      </nav>
       {grade && (
         <section className="card team-grade">
           <div className="tg-main">
@@ -87,16 +107,9 @@ export function TeamPage() {
           </p>
         </section>
       )}
-      <TeamLineupCard key={`lineup:${abbrev}`} abbrev={abbrev} />
-      <section className="card">
-        <div className="card-head">
-          <h2>Contracts {cap.data ? season(cap.data.season_id) : ""}</h2>
-          {outlook.data && outlook.data.players.length > 0 && canSimulate(outlook.data, model.data?.season_id) && (
-            <button type="button" className="btn-link" onClick={() => document.getElementById("cap-simulator")?.scrollIntoView({ behavior: "smooth" })}>
-              Plan next summer ↓
-            </button>
-          )}
-        </div>
+      <div id="lineup" data-section><TeamLineupCard key={`lineup:${abbrev}`} abbrev={abbrev} /></div>
+      <section className="card" id="contracts" data-section>
+        <h2>Contracts {cap.data ? season(cap.data.season_id) : ""}</h2>
         <Status loading={cap.loading} error={cap.error} />
         {cap.data && (
           <>
@@ -118,11 +131,19 @@ export function TeamPage() {
           </>
         )}
       </section>
-      <section className="card">
-        <h2>Cap outlook</h2>
+      <section className="card" id="outlook" data-section>
+        <h2>Coming seasons</h2>
         <Status loading={outlook.loading || !rosterDone} error={outlook.error} />
         {outlook.data && rosterDone && (outlook.data.players.length > 0
-          ? <CapOutlookTable outlook={outlook.data} estimate={estimate} />
+          ? (
+            <>
+              <ContractTimeline key={abbrev} outlook={outlook.data} values={values.data ?? []} />
+              <details className="co-details">
+                <summary>Every season in a table, with cap space</summary>
+                <CapOutlookTable outlook={outlook.data} estimate={estimate} />
+              </details>
+            </>
+          )
           : <p className="muted">Contracts in review.</p>)}
       </section>
       {outlook.data && rosterDone && outlook.data.players.length > 0 && (

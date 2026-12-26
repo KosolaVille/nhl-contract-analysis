@@ -41,6 +41,7 @@ import "./movers.css";
 import "./qa.css";
 import "./unify.css";
 import "./paint.css";
+import "./timeline.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
