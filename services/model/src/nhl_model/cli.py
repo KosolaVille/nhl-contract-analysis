@@ -19,6 +19,7 @@ from nhl_core.config import get_settings
 from nhl_core.db import connect
 
 from nhl_model import (
+    bet_fit,
     game_fit,
     game_forecast,
     goalie_list,
@@ -641,6 +642,12 @@ def main(argv: list[str] | None = None) -> int:
     gf.add_argument("--export", type=Path, required=True, help="folder with the .csv.gz files")
     gf.add_argument("--through", type=int, required=True, help="last season to fit on")
     gf.add_argument("--save", type=Path, help="write the fitted model to this file")
+    bf = sub.add_parser(
+        "bet-fit", help="Fit and test the bet models on past seasons (same exports as game-fit)"
+    )
+    bf.add_argument("--export", type=Path, required=True, help="folder with the .csv.gz files")
+    bf.add_argument("--through", type=int, required=True, help="last season to fit on")
+    bf.add_argument("--save", type=Path, help="write the fitted model to this file")
     gm = sub.add_parser("game-forecast", help="Win probabilities of the coming week's games")
     gm.add_argument("--season", type=int, required=True)
     pt = sub.add_parser("playoff-test", help="Test the playoff chances on past seasons (exports)")
@@ -648,6 +655,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.cmd == "playoff-test":
         playoff_test.run(args.export)
+        return 0
+    if args.cmd == "bet-fit":
+        print("\n".join(bet_fit.run(args.export, args.through, args.save)))
         return 0
     if args.cmd == "game-fit":
         print("\n".join(game_fit.run(args.export, args.through, args.save)))
