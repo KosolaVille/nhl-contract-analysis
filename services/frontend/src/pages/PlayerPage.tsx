@@ -1,5 +1,6 @@
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { getCached, getJson, useApi, type Contract, type Player, type PlayerNextContract, type PlayerSeason, type PlayerValue, type SeasonRates, type Team, type TradeBoard } from "../api";
+import { PaidOffCard } from "../components/PayMeter";
 import { NextContractCard } from "../components/NextContractCard";
 import { SeasonChart } from "../components/SeasonChart";
 import { TeamLogo } from "../components/TeamLogo";
@@ -115,9 +116,12 @@ export function PlayerPage() {
             />
           )}
         </div>
-        {value.data ? <ValueCard v={value.data} view={viewId} /> : (
-          <section className="card"><h2>Contract value</h2><Status loading={value.loading} error={value.error} /></section>
-        )}
+        <div className="stack">
+          {value.data ? <ValueCard v={value.data} view={viewId} /> : (
+            <section className="card"><h2>Contract value</h2><Status loading={value.loading} error={value.error} /></section>
+          )}
+          <PaidOffCard playerId={p.player_id} />
+        </div>
       </div>
 
       {next.data && <NextContractCard n={next.data} />}
