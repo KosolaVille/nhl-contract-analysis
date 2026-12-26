@@ -71,18 +71,20 @@ export function colorDistance(a: string, b: string): number {
 
 /** CIE76 overstates the gap between strong reds: #CC0000 and #A6192E are 34 apart and still look alike. */
 export const MIN_GAME_DISTANCE = 35;
+/** Enough on large painted areas that carry names: orange against red passes, two reds do not. */
+export const MIN_LARGE_DISTANCE = 30;
 
 const NAVY = "#07111f"; // the page itself
 const inkOn = (paint: string) => (contrast(paint, "#ffffff") >= 4.5 ? "#ffffff" : NAVY);
 
 /** Two teams side by side, like jerseys: the home team keeps its colour and the visitor changes when they clash.
     Each comes with the text colour that reads on it. */
-export function gameColors(away: string, home: string) {
+export function gameColors(away: string, home: string, minDistance = MIN_GAME_DISTANCE) {
   const h = teamPaint(home);
   const second = TEAM_INFO[away]?.secondary;
   const options = [
     teamPaint(away),
     ...[second, "#eaf4ff", "#2f6fb0"].flatMap((c) => (c && contrast(c, NAVY) >= 1.5 ? [{ paint: c, ink: inkOn(c) }] : [])),
   ];
-  return { away: options.find((o) => colorDistance(o.paint, h.paint) >= MIN_GAME_DISTANCE) ?? options[options.length - 1], home: h };
+  return { away: options.find((o) => colorDistance(o.paint, h.paint) >= minDistance) ?? options[options.length - 1], home: h };
 }

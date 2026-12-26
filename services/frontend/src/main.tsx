@@ -46,6 +46,7 @@ import "./qa.css";
 import "./unify.css";
 import "./paint.css";
 import "./timeline.css";
+import "./duel.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

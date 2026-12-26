@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { getCached, getJson, useApi, type PlayerCard as Card, type PlayerSummary } from "../api";
 import { compareRows, isGoalie, parseIds, type Scope } from "../cards";
+import { Duel } from "../components/Duel";
 import { PlayerCard } from "../components/PlayerCard";
 import { PlayerSearch } from "../components/PlayerSearch";
 import { Avatar } from "../components/RowCells";
@@ -69,6 +70,8 @@ export function ComparePage() {
     setParams(p, { replace: true, preventScrollReset: true });
   };
 
+  const period = scope === "career" ? "NHL career, regular season" : picked.length ? `Regular season ${season(picked[0].season_id)}` : "";
+
   return (
     <div className="compare-page">
       <header className="page-head">
@@ -106,14 +109,15 @@ export function ComparePage() {
       {ids.length > 0 && <Status loading={cards.loading} error={cards.error} lines={5} />}
       {ids.length === 0 && <QuickPicks onPick={setIds} />}
 
-      {picked.length > 0 && (
+      {picked.length === 2 && <Duel cards={[picked[0], picked[1]]} rows={rows} caption={period} />}
+      {(picked.length === 1 || picked.length > 2) && (
         <>
           <div className="compare-cards" style={{ "--n": picked.length } as CSSProperties}>
             {picked.map((c) => <PlayerCard key={c.player_id} card={c} />)}
           </div>
           {picked.length === 1 && <p className="muted" style={{ textAlign: "center" }}>Add another player to see who leads each stat.</p>}
           <section className="card">
-            <h2>{scope === "season" ? `Regular season ${season(picked[0].season_id)}` : "NHL career, regular season"}</h2>
+            <h2>{period}</h2>
             <div className="scroll">
               <table className="compare-table">
                 <thead>

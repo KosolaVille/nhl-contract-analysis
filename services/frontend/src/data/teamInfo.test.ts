@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { colorDistance, contrast, gameColors, MIN_GAME_DISTANCE, TEAM_INFO, teamPaint } from "./teamInfo";
+import { colorDistance, contrast, gameColors, MIN_GAME_DISTANCE, MIN_LARGE_DISTANCE, TEAM_INFO, teamPaint } from "./teamInfo";
 
 describe("teamPaint", () => {
   it.each(Object.keys(TEAM_INFO))("%s: text reads on the team colour", (abbrev) => {
@@ -37,6 +37,15 @@ describe("gameColors", () => {
     const reds = gameColors("DET", "CHI");
     expect(reds.home).toEqual(teamPaint("CHI"));
     expect(reds.away.paint).toBe("#FFFFFF");
+  });
+
+  it("lets orange face red on large areas, but never two reds", () => {
+    expect(gameColors("CHI", "EDM", MIN_LARGE_DISTANCE).away).toEqual(teamPaint("CHI"));
+    expect(gameColors("CHI", "DET", MIN_LARGE_DISTANCE).away.paint).not.toBe(teamPaint("CHI").paint);
+    expect(gameColors("CAR", "MTL", MIN_LARGE_DISTANCE).away.paint).not.toBe(teamPaint("CAR").paint);
+    // Two players of the same team.
+    const same = gameColors("EDM", "EDM", MIN_LARGE_DISTANCE);
+    expect(colorDistance(same.away.paint, same.home.paint)).toBeGreaterThanOrEqual(MIN_LARGE_DISTANCE);
   });
 
   it("copes with unknown teams", () => {
