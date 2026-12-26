@@ -11,6 +11,7 @@ import { Home } from "./pages/Home";
 import { MethodologyPage } from "./pages/MethodologyPage";
 import { MoversPage } from "./pages/MoversPage";
 import { PaidOffPage } from "./pages/PaidOffPage";
+import { QuizPage } from "./pages/QuizPage";
 import { NotFound } from "./pages/NotFound";
 import { PrivacyPage } from "./pages/PrivacyPage";
 import { AboutPage } from "./pages/AboutPage";
@@ -40,6 +41,7 @@ import "./lineup.css";
 import "./capvalue.css";
 import "./movers.css";
 import "./paidoff.css";
+import "./quiz.css";
 import "./qa.css";
 import "./unify.css";
 import "./paint.css";
@@ -65,6 +67,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="cards" element={<CardsPage />} />
           <Route path="movers" element={<MoversPage />} />
           <Route path="paid-off" element={<PaidOffPage />} />
+          <Route path="quiz" element={<QuizPage />} />
           <Route path="methodology" element={<MethodologyPage />} />
           <Route path="accuracy" element={<AccuracyPage />} />
           <Route path="privacy" element={<PrivacyPage />} />

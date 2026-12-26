@@ -11,6 +11,7 @@ const STATIC: Record<string, string> = {
   "/games": "Games",
   "/movers": "Risers and fallers of the week",
   "/paid-off": "Paid off",
+  "/quiz": "Beat the model",
   "/trade-board": "Trade board",
   "/trade-simulator": "Trade simulator",
   "/standings": "Standings",

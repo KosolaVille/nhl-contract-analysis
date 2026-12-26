@@ -867,6 +867,36 @@ class PaidOff(BaseModel):
     players: list[PaidOffPlayer] = []
 
 
+class QuizSeason(BaseModel):
+    season_id: int
+    games_played: int
+    goals: int | None
+    assists: int | None
+    points: int | None
+    toi_per_game_sec: float | None
+
+
+class QuizDeal(PlayerSummary):
+    contract_id: int
+    signed: date
+    start_season: int
+    term: int
+    fa_status: str
+    signing_team_abbrev: str | None
+    salary_cap: Decimal | None  # in the deal's first season
+    seasons: list[QuizSeason]  # the last two full ones before he signed, newest first
+    cap_hit: Decimal  # the answer
+    model_guess: Decimal
+
+
+class Quiz(BaseModel):
+    day: date
+    number: int  # 1 on the first day
+    first_day: date
+    today: date
+    deals: list[QuizDeal] = []
+
+
 # ---------------------------------------------------------------- lineups
 class LineupPlayer(PlayerSummary):
     """One place in a lineup. position is his listed one, slot where he plays here."""

@@ -1,5 +1,5 @@
 import math
-from datetime import date
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from time import monotonic
 from typing import Annotated
@@ -7,7 +7,7 @@ from typing import Annotated
 import psycopg
 from fastapi import APIRouter, Depends, HTTPException, Query
 
-from nhl_api import lineups, movers, paid_off, schemas, trade_board, trade_price
+from nhl_api import lineups, movers, paid_off, quiz, schemas, trade_board, trade_price
 from nhl_api.db import get_conn
 
 router = APIRouter(prefix="/api/v1")
@@ -935,6 +935,59 @@ def week_movers(
         "risers": risers,
         "fallers": fallers,
     }
+
+
+# Tested deals with a full season behind them. Deals with bonuses are left out: the model's number
+# counts a share of them as pay, and the visitor guesses the cap hit.
+QUIZ_SQL = f"""
+    SELECT t.contract_id, {PLAYER_SUMMARY_COLS}, t.signed, t.term, t.fa_status, c.cap_hit,
+           c.start_season, trim(c.signing_team_abbrev) AS signing_team_abbrev,
+           t.predicted_known_term AS model_guess, c.created_at, s.salary_cap_upper AS salary_cap
+      FROM model.deal_test t
+      JOIN contracts.contract c USING (contract_id)
+      JOIN core.player p ON p.player_id = t.player_id
+      LEFT JOIN core.season s ON s.season_id = c.start_season
+     WHERE t.season_id = %s AND c.status <> 'voided' AND t.paid = c.cap_hit AND c.cap_hit >= %s
+     ORDER BY t.contract_id
+"""
+
+QUIZ_STATS_SQL = """
+    SELECT player_id, season_id, sum(games_played)::int AS games_played, sum(goals)::int AS goals,
+           sum(assists)::int AS assists, sum(points)::int AS points,
+           (sum(games_played * toi_per_game_sec)::float
+            / nullif(sum(games_played) FILTER (WHERE toi_per_game_sec IS NOT NULL), 0))
+               AS toi_per_game_sec
+      FROM core.skater_season_stats
+     WHERE league = 'NHL' AND game_type = 2 AND player_id = ANY(%s)
+     GROUP BY player_id, season_id
+"""
+
+
+@router.get("/quiz", response_model=schemas.Quiz, tags=["model"])
+def contract_quiz(conn: Conn, day: date | None = None):
+    """Beat the model: the day's five signed deals to guess, with the model's own guess, made
+    from earlier deals only and knowing the length (Ville, 2026-12-26). day: today or earlier."""
+    today = max(quiz.today(datetime.now(UTC)), quiz.FIRST_DAY)
+    day = day or today
+    if not quiz.FIRST_DAY <= day <= today:
+        raise HTTPException(404, "no quiz for this day")
+    number = (day - quiz.FIRST_DAY).days
+    out = {"day": day, "number": number + 1, "first_day": quiz.FIRST_DAY, "today": today}
+    season_id = _next_season_id(conn, None)
+    if season_id is None:
+        return out
+    pool = conn.execute(QUIZ_SQL, (season_id, quiz.MIN_CAP_HIT)).fetchall()
+    stats = {
+        (r["player_id"], r["season_id"]): r
+        for r in conn.execute(QUIZ_STATS_SQL, ([d["player_id"] for d in pool],)).fetchall()
+    }
+    deals = {}
+    for d in pool:
+        last, before = (stats.get((d["player_id"], s)) for s in quiz.seasons_before(d["signed"]))
+        if last and (last["games_played"] or 0) >= quiz.MIN_GAMES:
+            deals[d["contract_id"]] = d | {"seasons": [s for s in (last, before) if s]}
+    chosen = quiz.pick({c: d["created_at"] for c, d in deals.items()}, number)
+    return out | {"deals": [deals[c] for c in chosen]}
 
 
 # Each player's newest row, his first one, and those where he changed sides of the line.
