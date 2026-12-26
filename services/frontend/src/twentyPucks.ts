@@ -21,6 +21,8 @@ export function twentyValues(value: number, low: number, high: number): number[]
 export interface PuckChart {
   /** How many of the twenty are worth the cap hit or more. */
   covers: number;
+  /** The estimate is held at the highest salary, so the real count is this or more. */
+  atLeast: boolean;
   /** Pucks per column, left to right. */
   columns: number[];
   /** The first column at or over the cap hit: every puck from there on covers it. */
@@ -32,9 +34,10 @@ export interface PuckChart {
 
 const COLUMNS = 24;
 
-/** Null when the range is a point: seasons already played, or a value held at the minimum salary. */
+/** Null when the range is a point (seasons already played), or when the estimate is held at the minimum salary:
+    the model's own centre is then somewhere below it, and the count would flatter the contract. */
 export function puckChart(value: number, low: number, high: number, capHit: number): PuckChart | null {
-  if (high - low < 100_000) return null;
+  if (high - low < 100_000 || (value - low <= ROUNDING && capHit > low)) return null;
   const values = twentyValues(value, low, high);
   const [min, max] = [values[0], values[19]];
   // About eleven columns for the pucks themselves, fewer when the cap hit is far from them.
@@ -45,5 +48,6 @@ export function puckChart(value: number, low: number, high: number, capHit: numb
   const last = Math.max(column(max), 0);
   const columns = Array.from({ length: last - first + 1 }, () => 0);
   for (const v of values) columns[column(v) - first]++;
-  return { covers: values.filter((v) => v >= capHit).length, columns, capColumn: -first, start: capHit + first * step, step };
+  const covers = values.filter((v) => v >= capHit).length;
+  return { covers, atLeast: high - value <= ROUNDING && covers < 20, columns, capColumn: -first, start: capHit + first * step, step };
 }

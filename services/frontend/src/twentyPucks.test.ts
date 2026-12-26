@@ -58,4 +58,13 @@ describe("puckChart", () => {
   it("draws nothing when there is no spread", () => {
     expect(puckChart(8 * M, 8 * M, 8 * M, 6 * M)).toBeNull();
   });
+
+  it("draws nothing when the estimate is held at the minimum salary", () => {
+    expect(puckChart(0.85 * M, 0.85 * M, 2 * M, 1 * M)).toBeNull();
+  });
+
+  it("says the count is a lower limit when the estimate is held at the highest salary", () => {
+    expect(puckChart(21.75 * M, 13.4 * M, 21.75 * M, 12.5 * M)).toMatchObject({ covers: 19, atLeast: true });
+    expect(puckChart(9.8 * M, 3.1 * M, 16.5 * M, 15 * M)?.atLeast).toBe(false);
+  });
 });
