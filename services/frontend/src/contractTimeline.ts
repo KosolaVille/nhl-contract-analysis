@@ -32,11 +32,12 @@ export function barsOf(p: CapOutlookPlayer, first: number, n: number, value: Con
   const bars: Bar[] = [];
   for (let i = 0; i <= Math.min(end, n - 1); i++) {
     const open = bars[bars.length - 1];
+    // An extension is a new bar even at the same price: the rating is for the deal in force only.
+    const newDeal = value?.end_season === seasonFrom(first, i - 1);
     const hit = i < p.cap_hits.length ? p.cap_hits[i] : open?.to === i - 1 ? String(open.capHit) : null;
     if (hit === null) continue;
-    if (open && open.to === i - 1 && open.capHit === Number(hit)) open.to = i;
+    if (open && open.to === i - 1 && open.capHit === Number(hit) && !newDeal) open.to = i;
     else {
-      // The rating is for the deal in force: an extension has none yet.
       const rated = value && Number(value.cap_hit) === Number(hit) && value.end_season >= seasonFrom(first, i);
       bars.push({ from: i, to: i, capHit: Number(hit), category: rated ? value.category : null, goesOn: false });
     }
@@ -46,8 +47,15 @@ export function barsOf(p: CapOutlookPlayer, first: number, n: number, value: Con
   return bars;
 }
 
-/** Players from the biggest cap hit down; an extension counts when nothing is paid this season. */
+/** The most a player costs in any season shown, his extension included. */
+export const topHit = (p: CapOutlookPlayer) => Math.max(0, ...p.cap_hits.map((h) => Number(h ?? 0)));
+
 export function byCapHit(players: CapOutlookPlayer[]): CapOutlookPlayer[] {
-  const hit = (p: CapOutlookPlayer) => Number(p.cap_hits.find((h) => h !== null) ?? 0);
-  return [...players].sort((a, b) => hit(b) - hit(a));
+  return [...players].sort((a, b) => topHit(b) - topHit(a));
+}
+
+/** Last names, with an initial when two players on the team share one. */
+export function shortName(p: CapOutlookPlayer, players: CapOutlookPlayer[]): string {
+  const shared = players.filter((x) => x.last_name === p.last_name).length > 1;
+  return shared && p.first_name ? `${p.first_name[0]}. ${p.last_name}` : p.last_name;
 }

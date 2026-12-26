@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import type { CapOutlook, ContractValueRow } from "../api";
-import { barsOf, byCapHit, seasonFrom, timelineLength } from "../contractTimeline";
+import { barsOf, byCapHit, seasonFrom, shortName, timelineLength, topHit } from "../contractTimeline";
 import { categoryClass, moneyShort, season } from "../format";
 
 const SHOWN = 14;
@@ -15,21 +15,23 @@ export function ContractTimeline({ outlook, values }: { outlook: CapOutlook; val
   const n = timelineLength(outlook.players, first, outlook.seasons.length);
   const players = byCapHit(outlook.players);
   const byPlayer = new Map(values.map((v) => [v.player_id, v]));
-  const top = Number(players[0]?.cap_hits.find((h) => h !== null) ?? 1);
+  const top = topHit(players[0]) || 1;
+  const projected = outlook.seasons.some((s) => s.cap_projected);
   return (
     <div className="tl" style={{ "--n": n } as CSSProperties}>
       <p className="muted tl-lead">A thicker bar costs more, a longer bar lasts longer. The colour says whether the contract is worth it.</p>
       <div className="tl-row tl-head">
-        <span className="muted">Cap used</span>
-        <ol className="tl-seasons">
+        <span className="muted" aria-hidden="true">Cap used</span>
+        <ol className="tl-seasons" aria-label="Share of the cap used by season">
           {Array.from({ length: n }, (_, i) => {
             const s = outlook.seasons[i];
             const used = s?.salary_cap_upper ? Number(s.committed) / Number(s.salary_cap_upper) : null;
             return (
               <li key={i}>
                 {used !== null && <span className="tl-cap" aria-hidden="true"><i style={{ height: `${Math.min(100, used * 100)}%` }} /></span>}
-                <strong>{season(seasonFrom(first, i)).slice(2, 4)}<span className="tl-to">{season(seasonFrom(first, i)).slice(4)}</span></strong>
-                <span className="muted">{used === null ? "" : `${Math.round(used * 100)}%`}</span>
+                <span className="visually-hidden">{season(seasonFrom(first, i))}</span>
+                <strong aria-hidden="true">{season(seasonFrom(first, i)).slice(2, 4)}<span className="tl-to">{season(seasonFrom(first, i)).slice(4)}</span></strong>
+                <span className="muted">{used === null ? "" : `${Math.round(used * 100)}%${s.cap_projected ? "*" : ""}`}</span>
               </li>
             );
           })}
@@ -41,23 +43,26 @@ export function ContractTimeline({ outlook, values }: { outlook: CapOutlook; val
           return (
             <li key={p.player_id} className="tl-row">
               <span className="tl-name">
-                <Link to={`/players/${p.player_id}`}>{p.last_name}</Link>
+                <Link to={`/players/${p.player_id}`}>{shortName(p, players)}</Link>
                 <span>{moneyShort(bars[0]?.capHit)}</span>
               </span>
               <span className="tl-track">
-                {bars.map((b, i) => (
-                  <span
-                    key={b.from}
-                    className={`tl-bar ${b.category ? categoryClass(b.category) : "tl-unrated"} ${b.goesOn ? "tl-on" : ""}`}
-                    style={{ gridColumn: `${b.from + 1} / ${b.to + 2}`, "--h": b.capHit / top } as CSSProperties}
-                  >
-                    <span className="visually-hidden">
-                      {moneyShort(b.capHit)} a season through {b.goesOn ? season(p.end_season) : season(seasonFrom(first, b.to))}, {b.category ?? "not rated"}
+                {bars.map((b, i) => {
+                  const says = `${moneyShort(b.capHit)} a season through ${season(b.goesOn ? p.end_season : seasonFrom(first, b.to))}, ${b.category ?? "not rated yet"}`;
+                  const years = b.to - b.from + 1;
+                  return (
+                    <span
+                      key={b.from}
+                      title={says}
+                      className={`tl-bar ${b.category ? categoryClass(b.category) : "tl-unrated"} ${b.goesOn ? "tl-on" : ""} ${years < 3 ? "tl-short" : ""}`}
+                      style={{ gridColumn: `${b.from + 1} / ${b.to + 2}`, "--h": b.capHit / top } as CSSProperties}
+                    >
+                      <span className="visually-hidden">{says}</span>
+                      {(i > 0 || years > 1) && <span className="tl-note" aria-hidden="true">{i > 0 ? moneyShort(b.capHit) : b.category}</span>}
+                      {i === bars.length - 1 && !b.goesOn && p.expiry_status && <span className="tl-fa">{p.expiry_status}</span>}
                     </span>
-                    {i > 0 && b.to > b.from && <span aria-hidden="true">{moneyShort(b.capHit)}</span>}
-                    {i === bars.length - 1 && !b.goesOn && p.expiry_status && <span className="tl-fa">{p.expiry_status}</span>}
-                  </span>
-                ))}
+                  );
+                })}
               </span>
             </li>
           );
@@ -72,7 +77,10 @@ export function ContractTimeline({ outlook, values }: { outlook: CapOutlook; val
         {RATINGS.map((r) => <li key={r}><i className={categoryClass(r)} />{r}</li>)}
         <li><i className="tl-unrated" />Not rated yet</li>
       </ul>
-      <p className="source">UFA and RFA at the end of a bar: the player is then an unrestricted or a restricted free agent.</p>
+      <p className="source">
+        UFA and RFA at the end of a bar: the player is then an unrestricted or a restricted free agent. Cap used counts the contracts
+        on file only, so later seasons fill up as players sign.{projected && " * The cap is not announced yet, so this is against our estimate."}
+      </p>
     </div>
   );
 }

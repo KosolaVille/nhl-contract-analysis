@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getCached, getJson, useApi, type CapOutlook, type ContractValueRow, type ModelInfo, type RosterPlayer, type Team, type TeamCap, type TeamGrade } from "../api";
+import { getCached, getJson, useApi, type CapOutlook, type ContractValueRow, type ModelInfo, type RosterPlayer, type Team, type TeamCap, type TeamGrade, type TeamLineup } from "../api";
 import { EST_CAP_HIT, estimateMissing, spaceAfter } from "../capOutlook";
 import { canSimulate } from "../capSimulator";
 import { CapSimulator } from "../components/CapSimulator";
@@ -51,9 +51,11 @@ export function TeamPage() {
   const usedPct = Math.min(100, pct(committed));
   const estPct = Math.min(100 - usedPct, pct(estimate.amount));
 
+  const lineup = useApi(`lineup:${abbrev}`, () => getJson<TeamLineup>(`/teams/${abbrev}/lineup`));
+  const hasLineup = !lineup.data || Boolean(lineup.data.latest || lineup.data.best);
   const planned = outlook.data && outlook.data.players.length > 0 && canSimulate(outlook.data, model.data?.season_id);
   const sections = [
-    ["lineup", "Lineup"], ["contracts", "Contracts"], ["outlook", "Coming seasons"], ...(planned ? [["cap-simulator", "Plan next summer"]] : []),
+    ...(hasLineup ? [["lineup", "Lineup"]] : []), ["contracts", "Contracts"], ["outlook", "Coming seasons"], ...(planned ? [["cap-simulator", "Plan next summer"]] : []),
   ];
 
   return (
@@ -73,7 +75,7 @@ export function TeamPage() {
       </header>
       <nav className="page-jump" aria-label="On this page">
         {sections.map(([id, label]) => (
-          <a key={id} href={`#${id}`} onClick={(e) => { e.preventDefault(); jumpTo(id); }}>{label}</a>
+          <a key={id} href={`#${id}`} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); jumpTo(id); }}>{label}</a>
         ))}
       </nav>
       {grade && (
@@ -107,7 +109,7 @@ export function TeamPage() {
           </p>
         </section>
       )}
-      <div id="lineup" data-section><TeamLineupCard key={`lineup:${abbrev}`} abbrev={abbrev} /></div>
+      {hasLineup && <TeamLineupCard key={`lineup:${abbrev}`} abbrev={abbrev} {...lineup} />}
       <section className="card" id="contracts" data-section>
         <h2>Contracts {cap.data ? season(cap.data.season_id) : ""}</h2>
         <Status loading={cap.loading} error={cap.error} />
@@ -137,6 +139,7 @@ export function TeamPage() {
         {outlook.data && rosterDone && (outlook.data.players.length > 0
           ? (
             <>
+              {!values.data && <Status loading={values.loading} error={values.error} />}
               <ContractTimeline key={abbrev} outlook={outlook.data} values={values.data ?? []} />
               <details className="co-details">
                 <summary>Every season in a table, with cap space</summary>

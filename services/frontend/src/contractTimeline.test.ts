@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CapOutlookPlayer, ContractValueRow } from "./api";
-import { barsOf, byCapHit, timelineLength } from "./contractTimeline";
+import { barsOf, byCapHit, shortName, timelineLength } from "./contractTimeline";
 
 const FIRST = 20262027;
 const p = (cap_hits: (string | null)[], end_season: number) => ({ player_id: 1, cap_hits, end_season }) as CapOutlookPlayer;
@@ -20,6 +20,14 @@ describe("barsOf", () => {
     ]);
   });
 
+  it("does not rate an extension at the same price", () => {
+    expect(barsOf(p(["3", "3", "3"], 20282029), FIRST, 5, value("3", 20262027)).map((b) => [b.from, b.to, b.category])).toEqual([[0, 0, "Bargain"], [1, 2, null]]);
+  });
+
+  it("leaves a deal unrated when the rating is for another price", () => {
+    expect(barsOf(p(["3"], FIRST), FIRST, 5, value("4", FIRST))[0].category).toBeNull();
+  });
+
   it("starts later when nothing is paid this season", () => {
     expect(barsOf(p([null, "3", null], 20272028), FIRST, 5, undefined)).toEqual([{ from: 1, to: 1, capHit: 3, category: null, goesOn: false }]);
   });
@@ -35,8 +43,13 @@ it("is as long as the longest deal, within what is known and eight seasons", () 
   expect(timelineLength([p([], 20402041)], FIRST, 5)).toBe(8);
 });
 
-it("puts the biggest cap hit first", () => {
-  expect(byCapHit([p(["900000"], FIRST), p([null, "5000000"], 20272028), p(["7000000"], FIRST)]).map((x) => x.cap_hits)).toEqual([
-    ["7000000"], [null, "5000000"], ["900000"],
+it("adds an initial only when two share a last name", () => {
+  const team = [["Jack", "Hughes"], ["Luke", "Hughes"], ["Nico", "Hischier"]].map(([first_name, last_name]) => ({ first_name, last_name }) as CapOutlookPlayer);
+  expect(team.map((x) => shortName(x, team))).toEqual(["J. Hughes", "L. Hughes", "Hischier"]);
+});
+
+it("puts the biggest cap hit first, a coming extension included", () => {
+  expect(byCapHit([p(["900000"], FIRST), p(["950000", "13000000"], 20272028), p(["7000000"], FIRST)]).map((x) => x.cap_hits)).toEqual([
+    ["950000", "13000000"], ["7000000"], ["900000"],
   ]);
 });
