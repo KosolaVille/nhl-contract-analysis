@@ -1,6 +1,9 @@
 import gzip
-from datetime import date
+from dataclasses import replace
+from datetime import date, timedelta
 
+import numpy as np
+import pytest
 from nhl_model import bet_fit
 from nhl_model.game_model import PlayedGame, Side
 
@@ -67,3 +70,83 @@ def test_games_that_disagree_with_the_result_are_left_out():
     rows = bet_fit.game_rows(games, {}, seen)
     assert [r.game.game_id for r in rows] == [2025020001, 2025020003]
     assert rows[1].regulation == (2, 2)
+
+
+def season(first, n, seed):
+    """Two teams, the home side a little better."""
+    rng = np.random.default_rng(seed)
+    y = first // 10_000
+    skaters = list(range(1, 19))
+    games, seen = [], {}
+    for i in range(n):
+        gid = y * 1_000_000 + 20_001 + i
+        goals = sorted(
+            (int(t), bool(h))
+            for t, h in zip(rng.integers(1, 3600, 5), rng.random(5) < 0.55, strict=True)
+        )
+        h, a = sum(x for _, x in goals), 5 - sum(x for _, x in goals)
+        late = i % 5 == 0
+        if late:  # level after 60 minutes, decided in overtime
+            goals = [(100, True), (200, False), (300, True), (400, False)]
+            h, a = (3, 2) if i % 3 else (2, 3)
+        games.append(PlayedGame(gid, first, date(y, 10, 1) + timedelta(days=i),
+                                side("TOR", h, skaters), side("BOS", a, skaters), late))  # fmt: skip
+        seen[gid] = bet_fit.Shots(goals=goals)
+    return games, seen
+
+
+@pytest.fixture(scope="module")
+def rows():
+    a, seen_a = season(20242025, 60, 1)
+    b, seen_b = season(20252026, 20, 2)
+    return a + b, seen_a | seen_b
+
+
+def test_a_game_s_goals_do_not_enter_its_own_inputs(rows):
+    games, seen = rows
+    before = bet_fit.game_rows(games, {}, seen)
+    last = games[-1]
+    goals = [(100 * i, True) for i in range(1, 10)]
+    changed = replace(last, home=replace(last.home, goals=9, shot_goals=9.0, xg=9.0),
+                      away=replace(last.away, goals=0, shot_goals=0.0))  # fmt: skip
+    after = bet_fit.game_rows(
+        [*games[:-1], changed], {}, seen | {last.game_id: bet_fit.Shots(goals=goals)}
+    )
+    assert after[-1].game.home.goals == 9
+    assert (after[-1].total, after[-1].x, after[-1].morning) == (
+        before[-1].total, before[-1].x, before[-1].morning
+    )  # fmt: skip
+
+
+def test_the_model_is_scored_on_the_morning_s_inputs_and_fitted_on_the_past(rows, monkeypatch):
+    got = bet_fit.game_rows(rows[0], {}, rows[1])
+    train = [r for r in got if r.game.season_id == 20242025]
+    test = [r for r in got if r.game.season_id == 20252026]
+    base = bet_fit.check_games(train, test)
+    # What is known only after the lineups are out changes nothing.
+    other = [replace(r, x=dict.fromkeys(r.x, 5.0)) for r in test]
+    assert all((bet_fit.check_games(train, other)[k][0] == v[0]).all() for k, v in base.items())
+    # The chances behind the losses do not depend on the results they are scored on.
+    chances = []
+    real = bet_fit.game_sim.play
+    monkeypatch.setattr(
+        bet_fit.game_sim,
+        "play",
+        lambda *a: chances.append([g.home_win for g in real(*a)]) or real(*a),
+    )
+    flipped = [replace(r, goals=[(t, not h) for t, h in r.goals],
+                       game=replace(r.game, home=r.game.away, away=r.game.home)) for r in test]  # fmt: skip
+    bet_fit.check_games(train, test)
+    bet_fit.check_games(train, flipped)
+    assert chances[0] == chances[2] and chances[1] == chances[3]
+    assert len(base) == 6 and all(len(a) == len(b) == len(test) for a, b in base.values())
+
+
+def test_a_season_is_not_fitted_on_itself():
+    n, k = 4000, len(bet_fit.player_shots.FEATURES)
+    rng = np.random.default_rng(3)
+    table = bet_fit.ShotTable(np.repeat([20242025, 20252026], n // 2), rng.normal(size=(n, k)),
+                              rng.poisson(2.5, n).astype(float), np.full(n, 2.5), np.full(n, 18.0))  # fmt: skip
+    p = [c for c, _ in bet_fit.check_shots(table, 20252026)[2]]
+    later = replace(table, shots=np.where(table.season == 20252026, 0.0, table.shots))
+    assert [c for c, _ in bet_fit.check_shots(later, 20252026)[2]] == p

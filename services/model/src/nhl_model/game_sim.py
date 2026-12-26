@@ -47,23 +47,20 @@ class Played:
 
     @property
     def home_win(self) -> float:
-        return self.margin(1) - self.level * (1.0 - self.home_overtime)
+        return float(self.regulation[_J < _I].sum()) + self.level * self.home_overtime
 
     @property
     def goals(self) -> float:
         """The mean, the deciding goal of overtime or the shootout included."""
         return float((self.regulation * (_I + _J)).sum()) + self.level
 
-    def margin(self, by: int) -> float:
-        """Chance that the home team wins by at least `by`; `by` = 1 counts a level game too."""
-        d = _I - _J
-        return float(self.regulation[(d >= by) | ((by == 1) & (d == 0))].sum())
-
-    def away_margin(self, by: int) -> float:
-        """By two or more only: no overtime can bring that."""
+    def margin(self, by: int) -> tuple[float, float]:
+        """Chances that the home and the away team win by at least `by` goals, two or more:
+        no overtime can bring that."""
         if by < 2:
-            raise ValueError("away_margin is for two goals or more")
-        return float(self.regulation[by <= _J - _I].sum())
+            raise ValueError("margin is for two goals or more")
+        d = _I - _J
+        return float(self.regulation[by <= d].sum()), float(self.regulation[by <= -d].sum())
 
     def over(self, line: float) -> tuple[float, float]:
         """Total goals: (chance of over if the bet stands, chance of exactly the line)."""

@@ -23,14 +23,14 @@ def test_even_scoring_gives_poisson_goals():
 
 def test_the_markets_of_one_game_agree():
     g = one(3.4, 2.6)
-    assert g.away_margin(2) < 1 - g.home_win < 0.5 < g.home_win
-    assert g.margin(1) == pytest.approx(g.home_win + g.level * (1 - g.home_overtime))
-    assert g.margin(2) < g.home_win
+    home, away = g.margin(2)
+    assert away < 1 - g.home_win < 0.5 < g.home_win
+    assert home < g.home_win
     # a level game gets one more goal, so a whole line is hit by both kinds of game
     over, push = g.over(6.0)
     assert push > 0.1 and over * (1 - push) == pytest.approx(g.over(6.5)[0])
     with pytest.raises(ValueError):
-        g.away_margin(1)
+        g.margin(1)
 
 
 def test_solve_gives_back_the_chance_and_the_goals():

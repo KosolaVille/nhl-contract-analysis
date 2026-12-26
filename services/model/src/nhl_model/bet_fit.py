@@ -5,7 +5,7 @@ same exports): total goals, the game simulation and players' shots on goal.
 
 Each test season is predicted by a fit on the seasons before it, from what was known in the
 morning: last game's lineup, the likely starter, the usual ice times. Seasons after `through`
-are a test only. No bookmaker's odds are used here: this shows that the chances are sound,
+are not fitted on, but the inputs were chosen with 2026-27 in sight. No bookmaker's odds are used here: this shows that the chances are sound,
 not that they beat a bookmaker.
 """
 
@@ -130,8 +130,8 @@ def fit_games(rows: list[GameRow]) -> GameBets:
     goals = np.array([r.game.home.goals + r.game.away.goals for r in rows], dtype=float)
     total = fit_poisson(np.array([r.total for r in rows]), goals, game_sim.TOTAL_FEATURES)
     factor = game_sim.count_tempo([r.goals for r in rows])
-    # Overtime is close to a coin toss; how much the better team's edge counts is fitted on
-    # the log-odds of the whole game, which `solve` needs first: hence a neutral start.
+    # Overtime is close to a coin toss. How much the better team's edge counts is fitted on the
+    # two scoring rates, and `solve` needs an overtime to find those: hence a neutral start.
     won = [int(r.game.home.goals > r.game.away.goals) for r in rows]
     winner = fit([r.x for r in rows], won)
     p = np.array([winner.probability(r.x) for r in rows])
@@ -164,11 +164,23 @@ def _loss(p: np.ndarray, y: np.ndarray) -> np.ndarray:
 def check_games(
     train: list[GameRow], test: list[GameRow]
 ) -> dict[str, tuple[np.ndarray, np.ndarray]]:
-    """market -> (log loss of each bet, the same when every bet gets its past frequency)."""
+    """market -> (log loss of each bet, the same without knowing the teams). The second is the
+    past frequency; for goals, two average teams at the league's scoring of that day, because
+    scoring has gone up and a past frequency would be too easy to beat."""
     bets = fit_games(train)
     winner = fit([r.x for r in train], [int(r.game.home.goals > r.game.away.goals) for r in train])
     p = np.array([winner.probability(r.morning) for r in test])
     played = game_sim.play(*bets.solve(p, test), bets.tempo)
+    league = fit_poisson(
+        np.array([r.total[:1] for r in train]),
+        np.array([r.game.home.goals + r.game.away.goals for r in train], dtype=float),
+        game_sim.TOTAL_FEATURES[:1],
+    )
+    usual = np.array([league.mean({"league": r.total[0]}) for r in test])
+    home = float(np.mean([r.game.home.goals > r.game.away.goals for r in train]))
+    average = game_sim.play(
+        *game_sim.solve(np.full(len(test), home), usual, bets.tempo), bets.tempo
+    )
 
     def results(rows: list[GameRow]) -> dict[str, np.ndarray]:
         final = np.array([(r.game.home.goals, r.game.away.goals) for r in rows])
@@ -184,21 +196,25 @@ def check_games(
             "level after 60 min": np.column_stack([reg[:, 0] == reg[:, 1]]),
         }
 
+    def goal_bets(games: list[game_sim.Played]) -> dict[str, np.ndarray]:
+        return {
+            "total 5.5, 6.5": np.array([[g.over(5.5)[0], g.over(6.5)[0]] for g in games]),
+            "team goals 2.5": np.array([g.team_over(2.5) for g in games]),
+            "first period 1.5": np.array([[g.first_period_over(1.5)] for g in games]),
+        }
+
     chance = {
-        "winner": [[g.home_win] for g in played],
-        "puck line": [[g.margin(2), g.away_margin(2)] for g in played],
-        "total 5.5, 6.5": [[g.over(5.5)[0], g.over(6.5)[0]] for g in played],
-        "team goals 2.5": [g.team_over(2.5) for g in played],
-        "first period 1.5": [[g.first_period_over(1.5)] for g in played],
-        "level after 60 min": [[g.level] for g in played],
+        "winner": np.array([[g.home_win] for g in played]),
+        "puck line": np.array([g.margin(2) for g in played]),
+        "level after 60 min": np.array([[g.level] for g in played]),
+        **goal_bets(played),
     }
-    past, now = results(train), results(test)
+    now = results(test)
+    plain = {k: np.broadcast_to(v.mean(axis=0), now[k].shape) for k, v in results(train).items()}
+    plain |= goal_bets(average)
     return {
-        k: (
-            _loss(np.array(chance[k]), now[k]).mean(axis=1),
-            _loss(np.broadcast_to(past[k].mean(axis=0), now[k].shape), now[k]).mean(axis=1),
-        )
-        for k in chance
+        k: (_loss(p, now[k]).mean(axis=1), _loss(plain[k], now[k]).mean(axis=1))
+        for k, p in chance.items()
     }
 
 
@@ -267,7 +283,7 @@ def run(folder: Path, through: int, save: Path | None = None) -> list[str]:
     first = min(g.season_id for g in games)
     seasons = sorted({r.game.season_id for r in rows} - {first})
     pooled: dict[str, list[tuple[np.ndarray, np.ndarray]]] = defaultdict(list)
-    lines = ["log loss of the model | of the past frequency (players: of their own average)"]
+    lines = ["log loss of the model | without knowing the teams (players: of their own average)"]
     chances = []
     for t in [s for s in seasons if s >= FIRST_TEST]:
         train = [r for r in rows if first < r.game.season_id < t]
