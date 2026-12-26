@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { getJson, useApi, type Quiz, type QuizDeal } from "../api";
 import { Avatar } from "../components/RowCells";
 import { Empty, Status } from "../components/Status";
 import { money, moneyShort, positionName, season, toi } from "../format";
 import { day as dayName } from "../paidOff";
-import { ageAt, dayBefore, HIGHEST, LOWEST, modelGuess, offBy, parseSaved, score, shareText, START, STEP, tally, verdict, winner, withRound, type Round, type Saved } from "../quiz";
+import { addGuess, ageAt, dayBefore, HIGHEST, LOWEST, modelGuess, offBy, parseSaved, score, shareText, START, STEP, tally, verdict, winner, type Round, type Saved } from "../quiz";
 
 const STORE = "fairpuck.quiz";
 function load(): Saved {
@@ -50,7 +50,7 @@ export function QuizPage() {
           <li><strong>Real deals.</strong> All were signed since July 2024 for at least $2M a year. Everyone gets the same five, and new ones come every day.</li>
           <li><strong>The model plays fair.</strong> Its guess was made only from deals signed in earlier months, and it knows the length of the deal, as you do. It does look at more numbers than the table here.</li>
           <li><strong>The statistics</strong> are from his last two full seasons before signing. If he signed during a season, that season is not shown, because the totals would include games he played afterwards.</li>
-          <li><strong>What is left out.</strong> Goalies, entry-level deals, and deals with performance bonuses.</li>
+          <li><strong>What is left out.</strong> Goalies, entry-level deals, deals with performance bonuses, and players with fewer than 20 NHL games in the last season shown.</li>
           <li><strong>Your results stay with you.</strong> They are saved in this browser only. We never see them.</li>
         </ul>
         <p className="source"><Link to="/accuracy">How close the model gets</Link> · <Link to="/methodology">How it works</Link></p>
@@ -68,7 +68,8 @@ function Game({ fresh }: { fresh: Quiz }) {
   // How many reveals the visitor has read; a day found half played goes on from the next deal.
   const [seen, setSeen] = useState(guesses.length);
   const top = useRef<HTMLDivElement>(null);
-  const moved = useRef(false);
+  // Also when he came from another day's result: the link he pressed is gone.
+  const moved = useRef(Boolean(useLocation().state?.fromResult));
   useEffect(() => {
     // The button that was pressed is gone: take the keyboard and the screen reader to what replaced it.
     if (moved.current) top.current?.focus();
@@ -76,7 +77,7 @@ function Game({ fresh }: { fresh: Quiz }) {
 
   const guess = (g: number) => {
     moved.current = true;
-    const all = withRound(load(), { quiz: round.quiz, guesses: [...guesses, g] });
+    const all = addGuess(load(), round, g);
     save(all);
     setSaved(all);
   };
@@ -93,7 +94,7 @@ function Game({ fresh }: { fresh: Quiz }) {
       <ol className="qz-dots" aria-label="Deals so far">
         {deals.map((d, i) => {
           const w = i < guesses.length ? winner(guesses[i], d) : null;
-          return <li key={d.contract_id} className={`${w ? `qz-${w}` : ""}${i === at ? " qz-now" : ""}`}><span className="visually-hidden">Deal {i + 1}: {w ? { you: "you were closer", model: "the model was closer", tie: "tie" }[w] : "not played"}</span></li>;
+          return <li key={d.contract_id} className={`${w ? `qz-${w}` : ""}${i === at ? " qz-now" : ""}`} aria-current={i === at ? "step" : undefined}>{w && <span aria-hidden="true">{{ you: "✓", model: "✕", tie: "=" }[w]}</span>}<span className="visually-hidden">Deal {i + 1}: {w ? { you: "you were closer", model: "the model was closer", tie: "tie" }[w] : "not played"}</span></li>;
         })}
       </ol>
       <div ref={top} tabIndex={-1} className="qz-stage">
@@ -206,8 +207,8 @@ function Result({ round, saved }: { round: Round; saved: Saved }) {
       </p>
       <div className="qz-actions">
         <button type="button" className="qz-go" onClick={share}>Copy the result</button>
-        {earlier && <Link className="btn-link" to={`/quiz?day=${earlier}`}>{quiz.day === quiz.today ? "Play yesterday's" : "Play the day before"}</Link>}
-        {quiz.day !== quiz.today && <Link className="btn-link" to="/quiz">Today's game</Link>}
+        {earlier && <Link className="btn-link" to={`/quiz?day=${earlier}`} state={{ fromResult: true }}>{quiz.day === quiz.today ? "Play yesterday's" : "Play the day before"}</Link>}
+        {quiz.day !== quiz.today && <Link className="btn-link" to="/quiz" state={{ fromResult: true }}>Today's game</Link>}
         <span role="status" className="muted">{copied === true ? "Copied, without the answers." : copied === false ? "Your browser did not allow copying." : ""}</span>
       </div>
       <ul className="qz-list">
@@ -222,7 +223,7 @@ function Result({ round, saved }: { round: Round; saved: Saved }) {
           );
         })}
       </ul>
-      {quiz.day === quiz.today && <p className="muted">New five tomorrow, at 3 am Eastern time.</p>}
+      {quiz.day === quiz.today && <p className="muted">The next five come at {new Date(`${quiz.day}T08:00:00Z`).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })} your time.</p>}
     </div>
   );
 }

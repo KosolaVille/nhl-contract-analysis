@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Quiz, QuizDeal } from "./api";
-import { ageAt, dayBefore, modelGuess, offBy, parseSaved, score, shareText, tally, verdict, winner, withRound, type Saved } from "./quiz";
+import { addGuess, ageAt, dayBefore, modelGuess, offBy, parseSaved, score, shareText, tally, verdict, winner, withRound, type Saved } from "./quiz";
 
 const deal = (cap: number, model: number): QuizDeal => ({
   contract_id: cap, player_id: 1, first_name: "Test", last_name: "Player", position: "C", current_team_abbrev: "TOR", headshot_url: null, birth_date: "1997-01-13",
@@ -32,6 +32,7 @@ describe("scoring", () => {
   it("shares the result without the answers", () => {
     const text = shareText(quiz(), [5_000_000, 5_000_000, 3_000_000]);
     expect(text).toBe("Beat the model #3: You tied the model, 1–1\n🟩🟥⬜\nhttps://fairpuck.com/quiz");
+    expect(shareText({ ...quiz(), today: "2026-12-30" }, [5_000_000])).toMatch(/quiz\?day=2026-12-28$/);
   });
 });
 
@@ -61,5 +62,13 @@ describe("what the browser remembers", () => {
     for (let i = 1; i <= 70; i++) s = withRound(s, { quiz: quiz(`2027-${String(Math.ceil(i / 28)).padStart(2, "0")}-${String(((i - 1) % 28) + 1).padStart(2, "0")}`), guesses: [] });
     expect(Object.keys(s)).toHaveLength(60);
     expect(s["2027-01-01"]).toBeUndefined();
+    // An old day played now is kept, although sixty newer ones are saved.
+    expect(withRound(s, { quiz: quiz("2026-12-26"), guesses: [1] })["2026-12-26"]).toBeDefined();
+  });
+  it("does not let a second tab replay a day", () => {
+    const round = { quiz: quiz(), guesses: [5e6] };
+    const further = withRound({}, { quiz: quiz(), guesses: [4e6, 8e6, 3e6] });
+    expect(addGuess(further, round, 7e6)).toBe(further);
+    expect(addGuess(withRound({}, round), round, 7e6)["2026-12-28"].guesses).toEqual([5e6, 7e6]);
   });
 });

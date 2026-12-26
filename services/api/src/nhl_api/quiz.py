@@ -3,9 +3,11 @@ functions; the /quiz route feeds them."""
 
 from __future__ import annotations
 
-from collections.abc import Sequence
-from datetime import date, datetime, timedelta
+from collections.abc import Mapping
+from datetime import UTC, date, datetime, time, timedelta
+from functools import lru_cache
 from hashlib import sha256
+from heapq import nsmallest
 
 FIRST_DAY = date(2026, 12, 26)
 # A new day starts at 08:00 UTC: 3 am in New York in winter, and after the nightly model run,
@@ -29,12 +31,32 @@ def seasons_before(signed: date) -> list[int]:
     return [(y - 1) * 10000 + y for y in (ended, ended - 1)]
 
 
-def pick(contract_ids: Sequence[int], number: int) -> list[int]:
-    """Day `number` (from 0): every deal comes up once before any comes back, in an order
-    that looks random. A leftover too small for a day is skipped until the next round."""
-    days = len(contract_ids) // DEALS
-    if not days or number < 0:
-        return []
-    lap, at = divmod(number, days)
-    order = sorted(contract_ids, key=lambda c: sha256(f"{lap}:{c}".encode()).digest())
-    return order[at * DEALS : (at + 1) * DEALS]
+def pick(pool: Mapping[int, datetime], number: int) -> list[int]:
+    """The deals of day `number` (0 = the first day), in an order that looks random. Every deal
+    comes up before any comes back; a leftover too small for a day waits for the next round.
+
+    pool: contract_id -> when the contract was saved. The days are dealt out one after another,
+    each from the deals known by then, so a contract added later changes no earlier day."""
+    lap, used, today = 0, set(), []
+    for n in range(number + 1):
+        known = [c for c, saved in pool.items() if saved <= _pool_closes(n)]
+        if len(known) < DEALS:
+            today = []
+            continue
+        left = [c for c in known if c not in used]
+        if len(left) < DEALS:
+            lap, used, left = lap + 1, set(), known
+        today = nsmallest(DEALS, left, key=lambda c, lap=lap: _shuffled(lap, c))
+        used.update(today)
+    return today
+
+
+def _pool_closes(number: int) -> datetime:
+    """A day before the day starts: a deal gets the model's guess in the next nightly run."""
+    start = datetime.combine(FIRST_DAY, time(), UTC) + DAY_STARTS
+    return start + timedelta(days=number - 1)
+
+
+@lru_cache(maxsize=10_000)
+def _shuffled(lap: int, contract_id: int) -> bytes:
+    return sha256(f"{lap}:{contract_id}".encode()).digest()

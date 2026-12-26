@@ -46,7 +46,7 @@ const MARK: Record<Winner, string> = { you: "🟩", model: "🟥", tie: "⬜" };
 /** What a visitor pastes to a friend: the result, never the answers. */
 export function shareText(q: Quiz, guesses: number[]): string {
   const s = score(guesses, q.deals);
-  return `Beat the model #${q.number}: ${verdict(s)}\n${guesses.map((g, i) => MARK[winner(g, q.deals[i])]).join("")}\nhttps://fairpuck.com/quiz`;
+  return `Beat the model #${q.number}: ${verdict(s)}\n${guesses.map((g, i) => MARK[winner(g, q.deals[i])]).join("")}\nhttps://fairpuck.com/quiz${q.day === q.today ? "" : `?day=${q.day}`}`;
 }
 
 /** "$0.4M too high" */
@@ -90,10 +90,18 @@ export function parseSaved(text: string | null): Saved {
   }
 }
 
-/** The newest days only, so the browser's storage does not grow without end. */
+/** This round and the newest other days, so the browser's storage does not grow without end. */
 export function withRound(saved: Saved, round: Round): Saved {
-  const all = { ...saved, [round.quiz.day]: round };
-  return Object.fromEntries(Object.entries(all).sort(([a], [b]) => b.localeCompare(a)).slice(0, KEEP));
+  const { [round.quiz.day]: _, ...others } = saved;
+  const kept = Object.entries(others).sort(([a], [b]) => b.localeCompare(a)).slice(0, KEEP - 1);
+  return { ...Object.fromEntries(kept), [round.quiz.day]: round };
+}
+
+/** The visitor's guess added to what is saved. If another tab has got further on the same day, its round stands. */
+export function addGuess(saved: Saved, round: Round, guess: number): Saved {
+  const other = saved[round.quiz.day];
+  if (other && other.guesses.length > round.guesses.length) return saved;
+  return withRound(saved, { quiz: round.quiz, guesses: [...round.guesses, guess] });
 }
 
 export interface Tally {

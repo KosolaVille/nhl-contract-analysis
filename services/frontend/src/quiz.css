@@ -2,7 +2,7 @@
 .qz-stage { max-width: 46rem; margin: 0 auto; scroll-margin-top: 7rem; }
 .qz-stage:focus { outline: none; }
 .qz-dots { display: flex; justify-content: center; gap: 0.5rem; list-style: none; margin: 0 0 1.4rem; padding: 0; }
-.qz-dots li { position: relative; width: 2.6rem; height: 8px; border-radius: 4px; background: rgb(234 244 255 / 0.12); }
+.qz-dots li { position: relative; display: grid; place-items: center; width: 2.6rem; height: 1.3rem; border-radius: 0.65rem; color: #07111f; font-size: 0.8rem; font-weight: 700; line-height: 1; background: rgb(234 244 255 / 0.12); }
 .qz-dots .qz-now { outline: 2px solid var(--ice); outline-offset: 2px; }
 .qz-dots .qz-you { background: var(--good); }
 .qz-dots .qz-model { background: var(--bad); }

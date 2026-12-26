@@ -30,8 +30,9 @@ def client(make_database, reader_url_for, monkeypatch):
             signed = date(2024, 12, 1) if pid == 1 else date(2025, 7, 1)
             cid = conn.execute(
                 """INSERT INTO contracts.contract (player_id, signing_date, start_season,
-                       length_years, cap_hit, signing_status, approved_by)
-                   VALUES (%s, %s, 20252026, 3, %s, 'UFA', 'test') RETURNING contract_id""",
+                       length_years, cap_hit, signing_status, approved_by, created_at)
+                   VALUES (%s, %s, 20252026, 3, %s, 'UFA', 'test', '2026-12-09')
+                   RETURNING contract_id""",
                 (pid, signed, cap_hit),
             ).fetchone()[0]
             conn.execute(

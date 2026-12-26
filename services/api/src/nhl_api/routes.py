@@ -942,7 +942,7 @@ def week_movers(
 QUIZ_SQL = f"""
     SELECT t.contract_id, {PLAYER_SUMMARY_COLS}, t.signed, t.term, t.fa_status, c.cap_hit,
            c.start_season, trim(c.signing_team_abbrev) AS signing_team_abbrev,
-           t.predicted_known_term AS model_guess, s.salary_cap_upper AS salary_cap
+           t.predicted_known_term AS model_guess, c.created_at, s.salary_cap_upper AS salary_cap
       FROM model.deal_test t
       JOIN contracts.contract c USING (contract_id)
       JOIN core.player p ON p.player_id = t.player_id
@@ -986,7 +986,8 @@ def contract_quiz(conn: Conn, day: date | None = None):
         last, before = (stats.get((d["player_id"], s)) for s in quiz.seasons_before(d["signed"]))
         if last and (last["games_played"] or 0) >= quiz.MIN_GAMES:
             deals[d["contract_id"]] = d | {"seasons": [s for s in (last, before) if s]}
-    return out | {"deals": [deals[c] for c in quiz.pick(list(deals), number)]}
+    chosen = quiz.pick({c: d["created_at"] for c, d in deals.items()}, number)
+    return out | {"deals": [deals[c] for c in chosen]}
 
 
 # Each player's newest row, his first one, and those where he changed sides of the line.
