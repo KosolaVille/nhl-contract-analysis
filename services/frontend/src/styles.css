@@ -344,32 +344,6 @@ button { font: inherit; color: inherit; }
 .cat-fair { color: var(--ice); border-color: var(--border-strong); }
 .cat-overpay { color: var(--bad); border-color: rgb(248 113 113 / 0.45); background: rgb(248 113 113 / 0.08); }
 .cat-dead { color: #e7e5e4; border-color: rgb(231 229 228 / 0.35); background: rgb(120 113 108 / 0.25); }
-.value-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
-.cat-big .badge { font-family: var(--display); font-size: 1.25rem; padding: 0.2rem 0.9rem; text-transform: uppercase; }
-.value-line { font-size: 1.05rem; margin: 0.25rem 0 1rem; }
-.value-line strong { font-family: var(--display); font-size: 1.5rem; font-variant-numeric: tabular-nums; }
-.interval { position: relative; height: 78px; margin: 0.5rem 0 1rem; background: none; } /* it carries a rating class for its colour only */
-.interval-track { position: absolute; left: 0; right: 0; top: 22px; height: 6px; border-radius: 3px; background: rgb(255 255 255 / 0.06); }
-.interval-range { position: absolute; top: 18px; height: 14px; border-radius: 7px; background: linear-gradient(90deg, rgb(127 211 255 / 0.25), rgb(127 211 255 / 0.55), rgb(127 211 255 / 0.25)); border: 1px solid var(--border-strong); }
-.interval-over { position: absolute; right: 0; top: 10px; height: 30px; border-radius: 0 15px 15px 0; background: rgb(127 211 255 / 0.05); }
-.interval-cap { position: absolute; top: 4px; width: 4px; height: 38px; margin-left: -2px; border-radius: 2px; background: #ff4d5e; }
-.interval-cap span { position: absolute; top: -4px; left: 9px; font-size: 0.72rem; color: #ff8a95; white-space: nowrap; }
-.interval-trail { position: absolute; left: 0; top: 23px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--c, var(--ice))); }
-.interval-puck { position: absolute; top: 12px; margin-left: -17px; fill: #04080f; stroke: var(--c, var(--ice)); stroke-width: 2; overflow: visible; }
-.interval-puck ellipse { fill: #1c2b40; }
-/* The shot: once, when the bar comes on screen (useOnSeen). Paper gets the finished picture. */
-@media screen {
-  .puck-wait .interval-puck, .puck-wait .interval-trail { visibility: hidden; }
-  .puck-go .interval-puck { animation: puck-slide 0.45s var(--ease-out); }
-  .puck-go .interval-trail { animation: puck-trail 0.45s var(--ease-out); }
-}
-@keyframes puck-slide { from { left: 0; } }
-@keyframes puck-trail { from { width: 0; } }
-.interval-cap.flip span { left: auto; right: 9px; }
-/* Each label keeps one label's width free at both ends, so neither amount runs off a narrow screen. */
-.interval-label { --w: 4.4rem; position: absolute; left: clamp(var(--w), var(--at), 100% - var(--w)); top: 40px; transform: translateX(-100%); padding-right: 4px; font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.interval-label.end { transform: none; padding: 0 0 0 4px; }
-.interval-caption { position: absolute; right: 0; top: 58px; font-size: 0.7rem; color: var(--muted); }
 h3.sub { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 0.5rem; }
 .factors { list-style: none; margin: 0 0 0.75rem; padding: 0; display: grid; gap: 0.35rem; }
 .factors li { display: grid; grid-template-columns: 11rem 1fr 3rem; align-items: center; gap: 0.6rem; }
@@ -401,6 +375,4 @@ h1 .grade-lg { width: 2.6rem; height: 2.6rem; font-size: 1.6rem; margin-left: 0.
 .team-list a { display: flex; align-items: center; gap: 0.6rem; }
 .bubble-head { display: flex; align-items: center; gap: 0.6rem; }
 .bubble-head .grade-sm { margin-left: auto; margin-right: 1.6rem; }
-.so-far { margin: -0.4rem 0 0.6rem; font-size: 0.9rem; }
-.so-far-label { text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.72rem; color: var(--warn); }
 @media (max-width: 760px) { .tg-facts { grid-template-columns: repeat(2, 1fr); } }

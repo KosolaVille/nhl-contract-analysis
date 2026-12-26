@@ -141,7 +141,6 @@ input[type="checkbox"] { accent-color: var(--ice); width: 1rem; height: 1rem; }
 .btn-link:hover { background: rgb(127 211 255 / 0.16); }
 .search-empty { padding: 0.75rem 0.9rem; color: var(--muted); font-size: 0.9rem; }
 .division-label { align-self: center; margin-right: 0.3rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-.view-line.active { padding: 0.35rem 0.6rem; margin-left: -0.6rem; margin-right: -0.6rem; border-radius: 8px; background: rgb(127 211 255 / 0.07); box-shadow: inset 2px 0 0 var(--ice); }
 
 /* Desktop: a flatter, slightly narrower map so the ranking starts higher on the page. */
 @media (min-width: 761px) {

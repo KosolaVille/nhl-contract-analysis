@@ -111,7 +111,6 @@
 .segmented button { background: var(--panel-2); color: var(--muted); border: 0; padding: 0.4rem 0.75rem; font: inherit; cursor: pointer; }
 .segmented button + button { border-left: 1px solid var(--border); }
 .segmented button.active { background: var(--ice); color: var(--bg, #0b1220); font-weight: 600; }
-.view-line { margin: 0.35rem 0 0.6rem; display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
 
 /* Next contract (Ville 2026-12-11): deserved vs likely for upcoming RFAs and UFAs. */
 .next-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin: 0.4rem 0 0.8rem; }
@@ -193,7 +192,6 @@
 /* The value in plain words, at the top of the value card (Ville 2026-12-22). */
 .explain { margin: 0.3rem 0 1.1rem; line-height: 1.55; max-width: 68ch; }
 .explain strong { font-weight: 600; }
-.value-line .pos, .value-line .neg { white-space: nowrap; }
 
 /* Pay vs. value chart (front page): every contract as a dot, coloured by its rating. */
 .pv-chart { position: relative; margin-top: 0.4rem; border-radius: 10px; transition: opacity 0.15s; }

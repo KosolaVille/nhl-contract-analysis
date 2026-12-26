@@ -21,5 +21,3 @@
   .pm-table th:nth-child(3) { width: 18%; }
 }
 @media (max-width: 640px) { .pm-table .hide-sm { display: none; } }
-.pm-stack { min-width: 0; }
-.pm-stack > .card:last-child { margin-bottom: 0; }

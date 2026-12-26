@@ -51,7 +51,9 @@ export function TeamPage() {
   const usedPct = Math.min(100, pct(committed));
   const estPct = Math.min(100 - usedPct, pct(estimate.amount));
 
-  const lineup = useApi(`lineup:${abbrev}`, () => getJson<TeamLineup>(`/teams/${abbrev}/lineup`));
+  const loaded = useApi(`lineup:${abbrev}`, () => getJson<TeamLineup>(`/teams/${abbrev}/lineup`));
+  // Straight from one team to another: the old team's lineup is not shown under the new name.
+  const lineup = loaded.data && loaded.data.team_abbrev !== abbrev ? { loading: true } : loaded;
   const hasLineup = !lineup.data || Boolean(lineup.data.latest || lineup.data.best);
   const planned = outlook.data && outlook.data.players.length > 0 && canSimulate(outlook.data, model.data?.season_id);
   const sections = [

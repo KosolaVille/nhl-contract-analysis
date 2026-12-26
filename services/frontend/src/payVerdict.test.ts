@@ -18,12 +18,12 @@ describe("payVerdict", () => {
 describe("heroNumbers", () => {
   const v = {
     status: "valued", season_id: 20262027, cap_hit: "9000000", value: "8000000", surplus: "-1000000", category: "Fair",
-    views: { contract: { cap_hit: "9000000", value: "12000000", surplus: "3000000", category: "Good value" } },
+    views: { contract: { cap_hit: "9000000", value: "12000000", surplus: "3000000", category: "Good value", seasons: "5" } },
   } as unknown as PlayerValue;
 
   it("shows the picked view", () => {
     expect(heroNumbers(v, "contract", null)).toEqual({
-      paid: 9e6, worth: 12e6, surplus: 3e6, category: "Good value", period: "Per season over the whole contract",
+      paid: 9e6, worth: 12e6, surplus: 3e6, category: "Good value", period: "Per season over the whole contract, 5 seasons",
     });
   });
 

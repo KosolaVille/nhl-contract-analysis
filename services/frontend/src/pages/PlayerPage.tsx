@@ -6,15 +6,18 @@ import { SeasonChart } from "../components/SeasonChart";
 import { TeamLogo } from "../components/TeamLogo";
 import { HeroWorth } from "../components/HeroWorth";
 import { accentColor, paintStyle } from "../data/teamInfo";
+import { TwentyPucks } from "../components/TwentyPucks";
+import { playerViews } from "../views";
 import { Empty, PageSkeleton, Status } from "../components/Status";
 import { BreakEvenTable, ValueCard } from "../components/ValueCard";
 import { lastSeason, seasonOn, splitContracts } from "../contracts";
+import type { ViewId } from "../explain";
 import { heroNumbers } from "../payVerdict";
 import { age, money, num, pct, positionName, season, toi } from "../format";
 
 export function PlayerPage() {
   const { id } = useParams();
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const player = useApi(`p:${id}`, () => getJson<Player>(`/players/${id}`));
   const contracts = useApi(`c:${id}`, () => getJson<Contract[]>(`/players/${id}/contracts`));
   const rates = useApi(`r:${id}`, () => getJson<SeasonRates[]>(`/players/${id}/season-rates`));
@@ -33,8 +36,11 @@ export function PlayerPage() {
   const v = value.data;
   const team = teams.data?.find((t) => t.team_abbrev === p.current_team_abbrev);
   const teamColor = p.current_team_abbrev ? accentColor(p.current_team_abbrev) : "#7fd3ff";
-  // The hero shows the same period the visitor picked on the list (default: whole contract).
-  const viewId = (["contract", "projection", "season", "to_date"] as const).find((x) => x === params.get("view")) ?? "contract";
+  // The hero opens on the period the visitor picked on the list (default: whole contract); a period
+  // without numbers for this player falls back to the projection.
+  const { views, view: viewId } = playerViews(v, params.get("view"));
+  const pickView = (view: ViewId) => setParams((prev) => { const q = new URLSearchParams(prev); q.set("view", view); return q; }, { replace: true, preventScrollReset: true });
+  const shown = v?.status === "valued" ? (viewId === "projection" ? v : v.views[viewId]) : undefined;
   const heroLoading = value.loading || contracts.loading;
   const initials = `${p.first_name?.[0] ?? ""}${p.last_name?.[0] ?? ""}`;
 
@@ -66,15 +72,18 @@ export function PlayerPage() {
         </div>
         {!heroLoading && (
           <HeroWorth
-            key={`${id}:${viewId}`}
+            key={id}
             {...heroNumbers(v ?? undefined, viewId, current?.cap_hit ?? null)}
+            views={views}
+            view={viewId}
+            onView={pickView}
             until={signed ? season(lastSeason(signed)) : null}
           />
         )}
       </header>
 
       <div className="grid-2">
-        <div className="pm-stack">
+        <div className="stack">
           <section className="card">
             <h2>Contract</h2>
             {current ? (
@@ -100,11 +109,19 @@ export function PlayerPage() {
               </>
             )}
           </section>
+          {shown && (
+            <TwentyPucks
+              key={`${id}:${viewId}`}
+              value={Number(shown.value)} low={Number(shown.value_low)} high={Number(shown.value_high)} capHit={Number(shown.cap_hit)}
+            />
+          )}
+        </div>
+        <div className="stack">
+          {value.data ? <ValueCard v={value.data} view={viewId} /> : (
+            <section className="card"><h2>Contract value</h2><Status loading={value.loading} error={value.error} /></section>
+          )}
           <PaidOffCard playerId={p.player_id} />
         </div>
-        {value.data ? <ValueCard v={value.data} view={viewId} /> : (
-          <section className="card"><h2>Contract value</h2><Status loading={value.loading} error={value.error} /></section>
-        )}
       </div>
 
       {next.data && <NextContractCard n={next.data} />}
