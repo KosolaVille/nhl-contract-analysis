@@ -565,6 +565,37 @@ export interface Movers {
   fallers: Mover[];
 }
 
+/** Beat the model: the day's deals, answers included. */
+export interface QuizDeal {
+  contract_id: number;
+  player_id: number;
+  first_name: string;
+  last_name: string;
+  position: string | null;
+  current_team_abbrev: string | null;
+  birth_date: string | null;
+  headshot_url: string | null;
+  signed: string;
+  start_season: number;
+  term: number;
+  fa_status: "UFA" | "RFA";
+  signing_team_abbrev: string | null;
+  /** In the deal's first season. */
+  salary_cap: string | null;
+  /** The last two full ones before he signed, newest first. */
+  seasons: { season_id: number; games_played: number; goals: number | null; assists: number | null; points: number | null; toi_per_game_sec: number | null }[];
+  cap_hit: string;
+  model_guess: string;
+}
+export interface Quiz {
+  day: string;
+  /** 1 on the first day. */
+  number: number;
+  first_day: string;
+  today: string;
+  deals: QuizDeal[];
+}
+
 /** How much of this season's pay a player's own play has been worth so far. */
 export interface PaidOffPlayer {
   contract_id: number;

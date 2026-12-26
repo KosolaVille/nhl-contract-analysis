@@ -113,6 +113,14 @@ export function Home() {
         <NhlMap />
       </section>
 
+      <section className="card qz-teaser">
+        <div>
+          <h2>Beat the model</h2>
+          <p className="muted">Five real contracts a day, no names. Can you guess the price better than our model?</p>
+        </div>
+        <Link className="qz-go" to="/quiz">Play today's five</Link>
+      </section>
+
       <PayVsValue
         view={view}
         highlight={{ position, team, category, status }}

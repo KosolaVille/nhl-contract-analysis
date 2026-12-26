@@ -1,0 +1,57 @@
+/* Beat the model: the daily guessing game (Ville 2026-12-26). */
+.qz-stage { max-width: 46rem; margin: 0 auto; scroll-margin-top: 7rem; }
+.qz-stage:focus { outline: none; }
+.qz-dots { display: flex; justify-content: center; gap: 0.5rem; list-style: none; margin: 0 0 1.4rem; padding: 0; }
+.qz-dots li { position: relative; width: 2.6rem; height: 8px; border-radius: 4px; background: rgb(234 244 255 / 0.12); }
+.qz-dots .qz-now { outline: 2px solid var(--ice); outline-offset: 2px; }
+.qz-dots .qz-you { background: var(--good); }
+.qz-dots .qz-model { background: var(--bad); }
+.qz-dots .qz-tie { background: var(--muted); }
+.qz-name { display: flex; align-items: center; flex-wrap: wrap; gap: 0.3rem 0.7rem; }
+.qz-name a { color: var(--text); }
+.qz-name .muted { font: 400 0.95rem/1.4 Inter, sans-serif; text-transform: none; letter-spacing: 0; }
+.qz-facts { margin: 0.4rem 0 1rem; }
+.qz-stats { margin-bottom: 1.4rem; }
+.qz-guess { display: grid; justify-items: center; gap: 0.4rem; }
+.qz-guess label { color: var(--muted); font-size: 0.9rem; }
+.qz-amount { font: 700 3.4rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.qz-slide { display: flex; align-items: center; gap: 0.7rem; width: 100%; margin: 0.4rem 0 1rem; }
+.qz-slide input {
+  flex: 1; min-width: 0; height: 2.75rem; margin: 0; appearance: none; -webkit-appearance: none; cursor: pointer;
+  background: linear-gradient(90deg, var(--ice) calc(100% * var(--p)), rgb(234 244 255 / 0.14) 0) center / 100% 8px no-repeat; border-radius: 4px;
+}
+.qz-slide input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--ice); background: #07111f; }
+.qz-slide input::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--ice); background: #07111f; }
+.qz-slide input:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
+.qz-slide .btn-ghost { flex: none; width: 2.75rem; height: 2.75rem; padding: 0; font-size: 1.3rem; }
+.qz-go { padding: 0.7rem 1.8rem; border: 0; border-radius: 999px; background: var(--ice); color: #07111f; font-family: inherit; font-size: 1.05rem; font-weight: 700; line-height: 1.2; cursor: pointer; }
+.qz-go:hover { filter: brightness(1.1); }
+.qz-go:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.qz-verdict { margin: 0 0 0.6rem; font: 700 1.7rem/1.2 var(--display); }
+.qz-text-you { color: var(--good); }
+.qz-text-model { color: var(--bad); }
+.qz-reveal dl { margin: 0 0 1.3rem; display: grid; gap: 0.7rem; }
+.qz-row { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: center; }
+.qz-row dt { color: var(--muted); }
+.qz-row dd { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) 5rem 7.5rem; align-items: center; gap: 0.8rem; }
+.qz-row strong { font-variant-numeric: tabular-nums; }
+.qz-row .muted { font-size: 0.85rem; }
+.qz-bar { height: 14px; }
+.qz-bar > span { display: block; height: 100%; width: calc(100% * var(--w)); border-radius: 4px; background: var(--muted); }
+.qz-row-real .qz-bar > span { background: var(--text); }
+.qz-row-you .qz-bar > span { background: var(--ice); }
+.qz-actions .btn-link { margin-left: 0; padding: 0.55rem 1rem; font-size: 0.9rem; }
+.qz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin: 1rem 0 1.4rem; }
+.qz-list { list-style: none; margin: 0 0 1rem; padding: 0; }
+.qz-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; padding: 0.6rem 0 0.6rem 0.8rem; border-left: 4px solid var(--muted); margin-bottom: 0.5rem; }
+.qz-list .qz-line-you { border-color: var(--good); }
+.qz-list .qz-line-model { border-color: var(--bad); }
+.qz-list .muted { grid-column: 1 / -1; font-size: 0.88rem; }
+.qz-teaser { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1.6rem; }
+.qz-teaser h2, .qz-teaser p { margin: 0; }
+.qz-teaser .qz-go:hover { text-decoration: none; }
+@media (max-width: 560px) {
+  .qz-row { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+  .qz-row dd { grid-template-columns: minmax(0, 1fr) auto; gap: 0 0.7rem; }
+  .qz-row dd .muted { grid-column: 1 / -1; }
+}

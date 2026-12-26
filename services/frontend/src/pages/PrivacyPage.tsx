@@ -15,6 +15,10 @@ export function PrivacyPage() {
             Cloudflare may set a short-lived security cookie to tell people from bots.
           </li>
           <li>
+            If you play Beat the model, your guesses are saved in your own browser so that you can see your results
+            later. They are never sent to us, and clearing the site's data in your browser removes them.
+          </li>
+          <li>
             Our server does not store visitors' IP addresses. It keeps only error messages, which show Cloudflare's
             addresses, not yours. To slow down abuse, the server counts requests per address in memory for a few
             seconds; nothing of it is written down.
