@@ -7,6 +7,7 @@ dependencies = [
     "nhl-core",
     "fastapi>=0.115",
     "uvicorn[standard]>=0.32",
+    "pillow>=12",
 ]
 
 [tool.uv.sources]

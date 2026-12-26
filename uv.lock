@@ -590,6 +590,7 @@ source = { editable = "services/api" }
 dependencies = [
     { name = "fastapi" },
     { name = "nhl-core" },
+    { name = "pillow" },
     { name = "uvicorn", extra = ["standard"] },
 ]
 
@@ -597,6 +598,7 @@ dependencies = [
 requires-dist = [
     { name = "fastapi", specifier = ">=0.115" },
     { name = "nhl-core", editable = "libs/nhl-core" },
+    { name = "pillow", specifier = ">=12" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.32" },
 ]
 
