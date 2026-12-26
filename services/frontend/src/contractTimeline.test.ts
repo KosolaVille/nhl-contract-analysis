@@ -46,6 +46,8 @@ it("is as long as the longest deal, within what is known and eight seasons", () 
 it("adds an initial only when two share a last name", () => {
   const team = [["Jack", "Hughes"], ["Luke", "Hughes"], ["Nico", "Hischier"]].map(([first_name, last_name]) => ({ first_name, last_name }) as CapOutlookPlayer);
   expect(team.map((x) => shortName(x, team))).toEqual(["J. Hughes", "L. Hughes", "Hischier"]);
+  const twins = ["C", "D"].map((position) => ({ first_name: "Elias", last_name: "Pettersson", position }) as CapOutlookPlayer);
+  expect(twins.map((x) => shortName(x, twins))).toEqual(["E. Pettersson (C)", "E. Pettersson (D)"]);
 });
 
 it("puts the biggest cap hit first, a coming extension included", () => {

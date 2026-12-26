@@ -54,8 +54,10 @@ export function byCapHit(players: CapOutlookPlayer[]): CapOutlookPlayer[] {
   return [...players].sort((a, b) => topHit(b) - topHit(a));
 }
 
-/** Last names, with an initial when two players on the team share one. */
+/** Last names, with an initial when two players on the team share one (Vancouver's two Elias Petterssons: position too). */
 export function shortName(p: CapOutlookPlayer, players: CapOutlookPlayer[]): string {
-  const shared = players.filter((x) => x.last_name === p.last_name).length > 1;
-  return shared && p.first_name ? `${p.first_name[0]}. ${p.last_name}` : p.last_name;
+  const same = players.filter((x) => x.last_name === p.last_name);
+  if (same.length < 2 || !p.first_name) return p.last_name;
+  const twins = same.filter((x) => x.first_name?.[0] === p.first_name[0]).length > 1;
+  return `${p.first_name[0]}. ${p.last_name}${twins && p.position ? ` (${p.position})` : ""}`;
 }

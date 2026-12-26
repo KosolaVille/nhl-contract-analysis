@@ -1,3 +1,5 @@
+import type { ViewId } from "../explain";
+import { VIEWS } from "../views";
 import { Link, useSearchParams } from "react-router-dom";
 import { getCached, getJson, useApi, type ContractValueRow, type CurrentContract, type ModelInfo, type Team } from "../api";
 import { ContractTable } from "../components/ContractTable";
@@ -16,13 +18,7 @@ import { countAbove, isHighlighted, type Highlight } from "../payValue";
 type Tab = "best" | "worst" | "cap";
 const POSITION_LABEL: Record<string, string> = { F: "Forwards", D: "Defense", G: "Goalies" };
 
-export type View = "contract" | "projection" | "season" | "to_date";
-const VIEWS: { id: View; label: string; title: string }[] = [
-  { id: "contract", label: "Whole contract", title: "The whole contract: seasons played as they happened, the rest projected with the aging curve, per season" },
-  { id: "projection", label: "Projection", title: "Full-season projection: this season blended with the last three" },
-  { id: "season", label: "This season", title: "Only this season's own play, at its pace, against this season's cap hit" },
-  { id: "to_date", label: "Contract so far", title: "The seasons played under this contract, as they happened, per season" },
-];
+type View = ViewId;
 const CATEGORIES = ["Bargain", "Good value", "Fair", "Overpay", "Dead money"];
 const SIZES = [25, 50, 100];
 const TABS: { id: Tab; label: string }[] = [

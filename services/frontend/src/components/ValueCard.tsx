@@ -1,10 +1,7 @@
-import { useRef, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import type { PlayerValue } from "../api";
 import { explainValue, type ViewId } from "../explain";
-import { categoryClass, factorLabel, money, num, season, signedMoney } from "../format";
-import { useOnSeen } from "../motion";
-import { CategoryBadge } from "./ValueTable";
+import { factorLabel, money, num, season } from "../format";
 
 /** Display only: a common rule of thumb (the model's GOALS_PER_WIN). */
 const GOALS_PER_WIN = 6;
@@ -14,90 +11,6 @@ const NO_VALUE: Record<string, string> = {
   no_history: "Not enough NHL data yet to value this contract.",
   no_contract: "No approved contract for this season yet.",
 };
-
-/** The model value as a puck, shot at the red line that marks the cap hit: past the line = worth more than
- * he costs. The shaded ice is the value's 90 % interval. */
-function IntervalBar({ low, high, value, capHit, category, of }: { low: number; high: number; value: number; capHit: number; category: string | null; of: string }) {
-  const box = useRef<HTMLDivElement>(null);
-  const phase = useOnSeen(box);
-  const lo = Math.min(low, capHit);
-  const hi = Math.max(high, capHit);
-  const pad = Math.max((hi - lo) * 0.18, 250_000);
-  const min = lo - pad;
-  const max = hi + pad * 0.6;
-  const at = (x: number) => `${((x - min) / (max - min)) * 100}%`;
-  const capNearEnd = (capHit - min) / (max - min) > 0.7;
-  return (
-    <div ref={box} className={`interval puck-${phase} ${categoryClass(category)}`} role="img" aria-label={`${of} projection: model value ${money(value)}, 90% range ${money(low)} to ${money(high)}, cap hit ${money(capHit)}`}>
-      <div className="interval-track" />
-      <div className="interval-over" style={{ left: at(capHit) }} />
-      <div className="interval-range" style={{ left: at(low), width: `calc(${at(high)} - ${at(low)})` }} />
-      <div className={`interval-cap${capNearEnd ? " flip" : ""}`} style={{ left: at(capHit) }}>
-        <span>Cap hit</span>
-      </div>
-      <div className="interval-trail" style={{ width: at(value) }} />
-      <svg className="interval-puck" style={{ left: at(value) }} viewBox="0 0 34 24" width="34" height="24">
-        <title>{`Model value ${money(value)}`}</title>
-        <path d="M2 9v6c0 4 6.7 7 15 7s15-3 15-7V9z" />
-        <ellipse cx="17" cy="9" rx="15" ry="7" />
-      </svg>
-      <span className="interval-label" style={{ "--at": at(low) } as CSSProperties}>{money(low)}</span>
-      <span className="interval-label end" style={{ "--at": at(high) } as CSSProperties}>{money(high)}</span>
-      <span className="interval-caption">90% range of the {of} projection</span>
-    </div>
-  );
-}
-
-/** The "This season" view: this season's own play only, at its pace (Ville 2026-12-10). */
-function SeasonView({ v, active }: { v: PlayerValue; active?: boolean }) {
-  if (v.realized_gar === null) return null;
-  const s = v.views.season;
-  return (
-    <p className={`view-line${active ? " active" : ""}`}>
-      <span className="so-far-label">This season only</span>{" "}
-      {s ? (
-        <>
-          <CategoryBadge category={s.category} /> value <strong>{money(s.value)}</strong> at this pace
-          <span className={Number(s.surplus) >= 0 ? "pos" : "neg"}> ({signedMoney(s.surplus)})</span>
-          <span className="muted"> · {num(s.gar, 1)} GAR pace, no history</span>
-        </>
-      ) : (
-        <span className="muted">Too early: under a quarter of his usual ice time played</span>
-      )}
-    </p>
-  );
-}
-
-/** The "Contract so far" view: the seasons played under this contract, per season. */
-function ToDateView({ v, active }: { v: PlayerValue; active?: boolean }) {
-  const t = v.views.to_date;
-  if (!t) return null;
-  const n = Number(t.seasons);
-  return (
-    <p className={`view-line${active ? " active" : ""}`}>
-      <span className="so-far-label">Contract so far</span>{" "}
-      <CategoryBadge category={t.category} /> worth <strong>{money(t.value)}</strong> a season vs{" "}
-      {money(t.cap_hit)}
-      <span className={Number(t.surplus) >= 0 ? "pos" : "neg"}> ({signedMoney(t.surplus)} a season)</span>
-      <span className="muted"> · {num(t.gar, 1)} GAR a season over {num(n, n % 1 ? 1 : 0)} seasons</span>
-    </p>
-  );
-}
-
-/** The "Whole contract" view: played seasons + the projected rest, per season. */
-function ContractView({ v, active }: { v: PlayerValue; active?: boolean }) {
-  const w = v.views.contract;
-  if (!w) return null;
-  return (
-    <p className={`view-line${active ? " active" : ""}`}>
-      <span className="so-far-label">Whole contract</span>{" "}
-      <CategoryBadge category={w.category} /> worth <strong>{money(w.value)}</strong> a season vs{" "}
-      {money(w.cap_hit)}
-      <span className={Number(w.surplus) >= 0 ? "pos" : "neg"}> ({signedMoney(w.surplus)} a season)</span>
-      <span className="muted"> · {num(w.seasons, 0)} seasons, 90% range {money(w.value_low)} to {money(w.value_high)}</span>
-    </p>
-  );
-}
 
 export function ValueCard({ v, view }: { v: PlayerValue; view?: ViewId }) {
   if (v.status !== "valued") {
@@ -120,39 +33,9 @@ export function ValueCard({ v, view }: { v: PlayerValue; view?: ViewId }) {
     : `${v.season_id ? season(v.season_id) : "season"} projection`;
   return (
     <section className="card value-card">
-      <div className="value-head">
-        <h2>Contract value {v.season_id ? season(v.season_id) : ""}</h2>
-        <span className="cat-big"><CategoryBadge category={picked?.category ?? v.category} /></span>
-      </div>
-      {verdict && (
-        <p className="explain">
-          <strong>{verdict}</strong> {reasons.join(" ")}
-        </p>
-      )}
-      <p className="value-line">
-        <span className="so-far-label">{v.season_id ? season(v.season_id) : "This season"} projection</span>{" "}
-        <CategoryBadge category={v.category} /> value <strong>{money(v.value)}</strong> vs cap hit <strong>{money(v.cap_hit)}</strong>
-        <span className={Number(v.surplus) >= 0 ? "pos" : "neg"}> ({signedMoney(v.surplus)})</span>
-      </p>
-      {v.realized_gar !== null && (
-        <p className="so-far">
-          <span className="so-far-label">This season so far</span>{" "}
-          <strong className={Number(v.realized_gar) >= 0 ? "pos" : "neg"}>{num(v.realized_gar, 1)} GAR</strong>
-          {v.realized_gar_raw !== null && Math.abs(Number(v.realized_gar_raw) - Number(v.realized_gar)) >= 0.05 && (
-            <span className="muted" title="The season chart shows raw GAR. The value model evens out finishing and penalty luck, so its figure for the season so far differs.">
-              {" "}(luck-adjusted; {num(v.realized_gar_raw, 1)} raw, as in the season chart)
-            </span>
-          )}
-          {v.games_played ? <> in {v.games_played} GP (82-game pace {num((Number(v.realized_gar) / v.games_played) * 82, 1)})</> : null}
-          {v.season_progress && (
-            <span className="muted"> · value = full-season projection, {Math.round(Number(v.season_progress) * 100)}% of the season played</span>
-          )}
-        </p>
-      )}
-      <ContractView v={v} active={view === "contract"} />
-      <SeasonView v={v} active={view === "season"} />
-      <ToDateView v={v} active={view === "to_date"} />
-      <IntervalBar key={`${v.contract_id}:${v.value}`} category={v.category} low={Number(v.value_low)} high={Number(v.value_high)} value={Number(v.value)} capHit={Number(v.cap_hit)} of={v.season_id ? season(v.season_id) : "season"} />
+      <h2>What the value comes from</h2>
+      {/* The page's head already gives the verdict and the amounts. */}
+      <p className="explain">{(reasons.length ? reasons : [verdict]).join(" ")}</p>
       <h3 className="sub">
         What drives it <span className="muted">({goalie ? "goals saved above replacement, by shot danger" : factors.some(([k]) => k === "role") ? "goals above replacement; his minutes count as the goals they are paid like" : "goals above replacement"}, {period})</span>
       </h3>
@@ -175,6 +58,12 @@ export function ValueCard({ v, view }: { v: PlayerValue; view?: ViewId }) {
         {v.rfa_saving !== null && Number(v.rfa_saving) < 0 && <> · RFA deals cost about {money(-Number(v.rfa_saving))} more in this fit</>}.{" "}
         <Link to="/methodology">How this works</Link>
       </p>
+      {v.realized_gar !== null && (
+        <p className="small muted">
+          This season so far {num(v.realized_gar, 1)} goals above replacement{v.games_played ? <> in {v.games_played} games (82-game pace {num((Number(v.realized_gar) / v.games_played) * 82, 1)})</> : null}
+          {v.realized_gar_raw !== null && Math.abs(Number(v.realized_gar_raw) - Number(v.realized_gar)) >= 0.05 && <>, luck evened out; {num(v.realized_gar_raw, 1)} raw, as in the season chart</>}.
+        </p>
+      )}
     </section>
   );
 }
