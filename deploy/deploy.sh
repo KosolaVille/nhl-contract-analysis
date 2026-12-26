@@ -37,6 +37,7 @@ start() {
 smoke() {
   for _ in $(seq 1 30); do
     if "${COMPOSE[@]}" exec -T frontend wget -qO- http://127.0.0.1/ | grep -q 'id="root"' \
+      && "${COMPOSE[@]}" exec -T frontend wget -qO- http://127.0.0.1/players/1 | grep -q 'id="root"' \
       && "${COMPOSE[@]}" exec -T frontend wget -qO- 'http://127.0.0.1/api/v1/teams' | grep -q '"team_abbrev"'; then
       return 0
     fi

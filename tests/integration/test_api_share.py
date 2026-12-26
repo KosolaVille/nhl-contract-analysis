@@ -63,6 +63,7 @@ def test_a_valued_player_has_a_picture_and_tags(client):
     r = client.get("/api/v1/share/players/1.png")
     assert (r.status_code, r.headers["content-type"]) == (200, "image/png")
     assert r.headers["cache-control"] == "public, max-age=3600"
+    assert client.head("/api/v1/share/players/1.png").status_code == 200
     tags = client.get("/api/v1/share/players/1/tags")
     assert "Test P1: paid $1M less than he is worth" in tags.text
     assert "Cap hit $8M, worth $9M a season by our model." in tags.text

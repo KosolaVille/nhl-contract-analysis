@@ -66,6 +66,14 @@ def money(amount: int) -> str:
     return f"${millions}".removesuffix(".0") + "M"
 
 
+def exact(amount: int) -> str:
+    """ "$21.75M", as money() in format.ts: the page's own cap hit and value."""
+    if abs(amount) < 1_000_000:
+        return f"${(amount + 500) // 1000}K"
+    millions = Decimal(amount / 1_000_000).quantize(Decimal("0.001"), ROUND_HALF_UP)
+    return f"${str(millions).rstrip('0').rstrip('.')}M"
+
+
 def verdict(surplus: int) -> str:
     """The player page's headline, as payVerdict() in payVerdict.ts."""
     if abs(surplus) < CLOSE:
@@ -144,7 +152,7 @@ def picture(s: Share) -> bytes:
     for y, (label, amount, fill) in zip((410, 480), bars, strict=True):
         d.text((left, y + 45), label, ink, _font(44), "ls")
         d.rectangle((start, y, start + (end - start) * max(amount, 0) / longest, y + 56), fill)
-        d.text((right, y + 45), money(amount), ink, _font(44), "rs")
+        d.text((right, y + 45), exact(amount), ink, _font(44), "rs")
 
     d.text((left, 592), "Per season, by our contract value model", ink, _font(30, "SemiBold"), "ls")
     name = "FAIRPUCK.COM"
@@ -174,7 +182,7 @@ def tags(s: Share) -> str:
     name = f"{s.first_name} {s.last_name}"
     page = f"{SITE}/players/{s.player_id}"
     title = f"{name}: {verdict(s.surplus)[0].lower()}{verdict(s.surplus)[1:]}"
-    about = f"Cap hit {money(s.paid)}, worth {money(s.worth)} a season by our model."
+    about = f"Cap hit {exact(s.paid)}, worth {exact(s.worth)} a season by our model."
     rows = {
         "og:title": title,
         "og:description": about,

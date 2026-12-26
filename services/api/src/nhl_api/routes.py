@@ -1592,6 +1592,8 @@ def _share(conn: psycopg.Connection, player_id: int) -> share.Share | None:
     return share.from_card(rows[0]) if rows else None
 
 
+# HEAD too: some link checkers ask for a picture's headers first.
+@router.head("/share/players/{player_id}.png", include_in_schema=False)
 @router.get("/share/players/{player_id}.png", response_class=Response, tags=["players"])
 def share_picture(conn: Conn, player_id: Annotated[int, Path(ge=1, le=99_999_999)]):
     """The picture shown when a player's page is shared."""

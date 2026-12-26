@@ -37,6 +37,20 @@ def test_money_as_on_the_page(amount, text):
     assert share.money(amount) == text
 
 
+@pytest.mark.parametrize(
+    ("amount", "text"),
+    [
+        (775_000, "$775K"),
+        (10_000_000, "$10M"),
+        (8_250_000, "$8.25M"),
+        (21_750_000, "$21.75M"),
+        (9_802_553, "$9.803M"),
+    ],
+)
+def test_cap_hit_and_value_as_on_the_page(amount, text):
+    assert share.exact(amount) == text
+
+
 def test_verdict_as_on_the_page():
     assert share.verdict(9_250_000) == "Paid $9.3M less than he is worth"
     assert share.verdict(-500_000) == "Paid $500K more than he is worth"
