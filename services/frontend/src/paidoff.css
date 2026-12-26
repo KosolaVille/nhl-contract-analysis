@@ -1,0 +1,24 @@
+/* Paid off: pay earned so far (Ville 2026-12-26). The short lists reuse the .mv- styles. */
+.pm { position: relative; display: block; height: 10px; margin: 0.35rem 0 0.2rem; border-radius: 5px; background: rgb(234 244 255 / 0.1); }
+.pm-fill { position: absolute; inset: 0 auto 0 0; width: calc(100% * var(--w)); border-radius: 5px; background: var(--ice); }
+.pm-paid .pm-fill { background: var(--good); }
+.pm-short .pm-fill { background: var(--bad); }
+.pm-tick { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--text); }
+.pm-card .pm { height: 16px; border-radius: 8px; margin: 0.4rem 0 0.8rem; }
+.pm-card .pm-fill { border-radius: 8px; }
+.pm-card p { margin-bottom: 0; }
+.pm-name { display: flex; align-items: center; gap: 0.6rem; }
+.pm-col { width: 34%; min-width: 7.5rem; }
+.pm-line { display: none; }
+.pm-more { margin-top: 1rem; }
+@media (max-width: 640px) {
+  .pm-line { display: block; }
+  .pm-name .row-avatar { display: none; }
+  .pm-table th, .pm-table td { padding-left: 0.3rem; padding-right: 0.3rem; }
+  .pm-table { table-layout: fixed; min-width: 0; }
+  .pm-table th, .pm-table td { white-space: normal; }
+  .pm-table .pm-col { width: 42%; min-width: 0; }
+  .pm-table th:nth-child(3) { width: 18%; }
+}
+@media (max-width: 640px) { .pm-table .hide-sm { display: none; } }
+.pm-stack { min-width: 0; }

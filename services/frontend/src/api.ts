@@ -565,6 +565,35 @@ export interface Movers {
   fallers: Mover[];
 }
 
+/** How much of this season's pay a player's own play has been worth so far. */
+export interface PaidOffPlayer {
+  contract_id: number;
+  player_id: number;
+  first_name: string;
+  last_name: string;
+  position: string | null;
+  current_team_abbrev: string | null;
+  headshot_url: string | null;
+  cap_hit: string;
+  /** A full season at this season's pace. */
+  value: string;
+  earned: string;
+  paid: boolean;
+  /** The day of games that did it; null: not known. */
+  paid_on: string | null;
+  /** His team's games, at this pace; null: paid, or not this season. */
+  games_to_go: number | null;
+}
+export interface PaidOff {
+  season_id: number;
+  season_progress: string | null;
+  /** The newest day of games counted; null: no model runs yet. */
+  as_of: string | null;
+  /** Passes before this day have no date. */
+  tracked_since: string | null;
+  players: PaidOffPlayer[];
+}
+
 /** Regular-season NHL totals: skaters fill the skater fields, goalies the goalie fields. */
 export interface CardStats {
   games_played: number | null;

@@ -6,7 +6,7 @@ from typing import Annotated
 import psycopg
 from fastapi import APIRouter, Depends, HTTPException, Query
 
-from nhl_api import lineups, movers, schemas, trade_board, trade_price
+from nhl_api import lineups, movers, paid_off, schemas, trade_board, trade_price
 from nhl_api.db import get_conn
 
 router = APIRouter(prefix="/api/v1")
@@ -933,6 +933,89 @@ def week_movers(
         "nights": sum((stop - first).days for first, stop in days),
         "risers": risers,
         "fallers": fallers,
+    }
+
+
+# Each player's newest row, his first one, and those where he changed sides of the line.
+PAID_OFF_SQL = f"""
+    WITH line AS (
+        SELECT f.contract_id, f.run_id, f.cap_hit, f.value,
+               round(f.value * r.season_progress) AS earned,
+               f.value * r.season_progress >= f.cap_hit AS over,
+               lag(f.run_id) OVER w AS before,
+               lag(f.value * r.season_progress >= f.cap_hit) OVER w AS was_over
+          FROM model.forecast_value f
+          JOIN model.forecast_run r USING (run_id)
+         WHERE f.run_id = ANY(%(runs)s) AND f.view = 'season'
+           AND (%(player_id)s::int IS NULL OR f.player_id = %(player_id)s)
+        WINDOW w AS (PARTITION BY f.contract_id ORDER BY r.run_at, r.run_id)
+    )
+    SELECT line.*, {PLAYER_SUMMARY_COLS}
+      FROM line
+      JOIN contracts.contract c USING (contract_id)
+      JOIN core.player p USING (player_id)
+     WHERE c.status = 'active' AND c.signing_status <> 'ELC'
+       AND (before IS NULL OR over <> was_over OR run_id = %(last)s)
+     ORDER BY contract_id, array_position(%(runs)s, run_id)
+"""
+
+
+@router.get("/paid-off", response_model=schemas.PaidOff, tags=["model"])
+def paid_off_players(conn: Conn, player_id: int | None = None):
+    """Whose play this season has already been worth his whole season's pay, since when, and
+    who is next at this pace (Ville, 2026-12-26). Entry-level deals are left out: their cap
+    hit is set by a rule and says nothing about the price of the player."""
+    season_id = _model_season(conn)
+    runs = conn.execute(
+        """SELECT run_id, season_id, run_at, params, cap, market, season_progress
+             FROM model.forecast_run
+            WHERE season_id = %s AND season_progress > 0
+              AND coalesce(params -> 'logics', '[]') = '[]'
+            ORDER BY run_at, run_id""",
+        (season_id,),
+    ).fetchall()
+    if not runs:
+        return {"season_id": season_id}
+    last, by_id = runs[-1], {r["run_id"]: r for r in runs}
+    games = conn.execute(
+        """SELECT 2.0 * count(*) / nullif(count(DISTINCT home_team), 0) AS n
+             FROM core.game WHERE season_id = %s AND game_type = 2""",
+        (season_id,),
+    ).fetchone()["n"]
+    stretch = paid_off.stretches(runs)
+    rows: dict[int, list[dict]] = {}
+    for r in conn.execute(
+        PAID_OFF_SQL,
+        {"runs": [r["run_id"] for r in runs], "last": last["run_id"], "player_id": player_id},
+    ).fetchall():
+        rows.setdefault(r["contract_id"], []).append(r)
+    players = []
+    for turns in rows.values():
+        now = turns[-1]
+        if now["run_id"] != last["run_id"]:
+            continue  # played too little for a value now
+        seen = [
+            {"run_id": t["run_id"], "before": t["before"], "earned": t["over"]}
+            for t in turns
+            if t["before"] is None or t["over"] != t["was_over"]
+        ]
+        paid, paid_on = paid_off.paid_status(seen, now["over"], stretch, by_id)
+        to_go = None
+        if not paid and games:
+            to_go = paid_off.games_to_go(
+                float(now["cap_hit"]),
+                float(now["value"]),
+                float(last["season_progress"]),
+                float(games),
+            )
+        players.append(now | {"paid": paid, "paid_on": paid_on, "games_to_go": to_go})
+    players.sort(key=lambda p: (-p["earned"] / p["cap_hit"], p["contract_id"]))
+    return {
+        "season_id": season_id,
+        "season_progress": last["season_progress"],
+        "as_of": paid_off.last_game_day(last),
+        "tracked_since": paid_off.last_game_day(runs[0]),
+        "players": players,
     }
 
 

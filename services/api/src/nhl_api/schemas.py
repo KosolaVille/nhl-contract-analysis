@@ -844,6 +844,26 @@ class Movers(BaseModel):
     fallers: list[Mover] = []
 
 
+class PaidOffPlayer(PlayerSummary):
+    """How much of this season's pay a player's own play has been worth so far."""
+
+    contract_id: int
+    cap_hit: Decimal
+    value: Decimal  # a full season at this season's pace
+    earned: Decimal  # the share of `value` for the part of the season played
+    paid: bool
+    paid_on: date | None = None  # the day of games that did it; None: not known
+    games_to_go: int | None = None  # his team's, at this pace; None: paid, or not this season
+
+
+class PaidOff(BaseModel):
+    season_id: int
+    season_progress: Decimal | None = None  # share of the season's games played
+    as_of: date | None = None  # the newest day of games counted; None: no runs yet
+    tracked_since: date | None = None  # passes before this day have no date
+    players: list[PaidOffPlayer] = []
+
+
 # ---------------------------------------------------------------- lineups
 class LineupPlayer(PlayerSummary):
     """One place in a lineup. position is his listed one, slot where he plays here."""
