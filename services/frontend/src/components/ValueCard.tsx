@@ -23,7 +23,7 @@ export function ValueCard({ v, view }: { v: PlayerValue; view?: ViewId }) {
   }
   const goalie = v.position_group === "G";
   const picked = view && view !== "projection" ? v.views[view] : undefined;
-  const [verdict, ...reasons] = explainValue(v, view);
+  const [, ...reasons] = explainValue(v, view);
   // The bars show the picked view's goals, the same ones the sentences name.
   const factors = picked?.factors ?? v.factors;
   const maxFactor = Math.max(...factors.map(([, g]) => Math.abs(g)), 0.1);
@@ -32,10 +32,10 @@ export function ValueCard({ v, view }: { v: PlayerValue; view?: ViewId }) {
     : picked?.view === "to_date" ? `total over ${num(picked.seasons, Number(picked.seasons) % 1 ? 1 : 0)} seasons`
     : `${v.season_id ? season(v.season_id) : "season"} projection`;
   return (
-    <section className="card value-card">
+    <section className="card">
       <h2>What the value comes from</h2>
       {/* The page's head already gives the verdict and the amounts. */}
-      <p className="explain">{(reasons.length ? reasons : [verdict]).join(" ")}</p>
+      {reasons.length > 0 && <p className="explain">{reasons.join(" ")}</p>}
       <h3 className="sub">
         What drives it <span className="muted">({goalie ? "goals saved above replacement, by shot danger" : factors.some(([k]) => k === "role") ? "goals above replacement; his minutes count as the goals they are paid like" : "goals above replacement"}, {period})</span>
       </h3>
@@ -51,7 +51,8 @@ export function ValueCard({ v, view }: { v: PlayerValue; view?: ViewId }) {
         ))}
       </ul>
       <p className="small muted">
-        Projected {num(v.projected_gar, 1)} goals above replacement (90% range {num(v.gar_low, 1)} to {num(v.gar_high, 1)})
+        {picked && <>{num(picked.gar, 1)} goals above replacement a season in this view. </>}
+        {v.season_id ? season(v.season_id) : "This season"} projection: {num(v.projected_gar, 1)} goals above replacement (90% range {num(v.gar_low, 1)} to {num(v.gar_high, 1)})
         {goalie && <>, about {num(Number(v.projected_gar) / GOALS_PER_WIN, 1)} wins</>}.
         Market estimate {money(v.market_estimate)}
         {v.rfa_saving !== null && Number(v.rfa_saving) > 0 && <> · RFA status saved about {money(v.rfa_saving)}</>}
@@ -62,6 +63,8 @@ export function ValueCard({ v, view }: { v: PlayerValue; view?: ViewId }) {
         <p className="small muted">
           This season so far {num(v.realized_gar, 1)} goals above replacement{v.games_played ? <> in {v.games_played} games (82-game pace {num((Number(v.realized_gar) / v.games_played) * 82, 1)})</> : null}
           {v.realized_gar_raw !== null && Math.abs(Number(v.realized_gar_raw) - Number(v.realized_gar)) >= 0.05 && <>, luck evened out; {num(v.realized_gar_raw, 1)} raw, as in the season chart</>}.
+          {v.season_progress && <> {Math.round(Number(v.season_progress) * 100)}% of the season is played.</>}
+          {!v.views.season && <> Too early to judge him on this season alone.</>}
         </p>
       )}
     </section>

@@ -6,10 +6,16 @@
 const Z = [1.96, 1.4395, 1.1503, 0.9346, 0.7554, 0.5978, 0.4538, 0.3186, 0.1891, 0.0627];
 const Z90 = 1.645; // the interval the site shows is two-sided 90 %, as in services/model valuation.py
 
-/** Twenty values, smallest first. Each side of the estimate has its own spread, because the model's
-    range is cut at the league's lowest and highest salary. */
+const ROUNDING = 1_000;
+
+/** Twenty values, smallest first: the estimate and its spread, as in the model. The model cuts the range at
+    the league's lowest and highest salary, so the shorter side is a cut one: pucks past it pile up there. */
 export function twentyValues(value: number, low: number, high: number): number[] {
-  return [...Z.map((z) => value - (z * (value - low)) / Z90), ...[...Z].reverse().map((z) => value + (z * (high - value)) / Z90)];
+  const [down, up] = [value - low, high - value];
+  const sd = Math.max(down, up) / Z90;
+  const floor = up - down > ROUNDING ? low : -Infinity;
+  const ceiling = down - up > ROUNDING ? high : Infinity;
+  return [...Z.map((z) => -z), ...[...Z].reverse()].map((z) => Math.min(ceiling, Math.max(floor, value + z * sd)));
 }
 
 export interface PuckChart {

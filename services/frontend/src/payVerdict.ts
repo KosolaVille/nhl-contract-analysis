@@ -19,10 +19,16 @@ export interface HeroNumbers {
   period: string;
 }
 
-const PERIOD: Record<Exclude<ViewId, "projection">, string> = {
-  contract: "Per season over the whole contract",
-  to_date: "Per season over the seasons played so far",
-  season: "This season's own play, at its pace",
+/** "5 seasons", "2.4 seasons", "1 season": the contract's seasons counted, missed ones left out. */
+function seasonsText(n: string): string {
+  const years = Math.round(Number(n) * 10) / 10;
+  return `${years} ${years === 1 ? "season" : "seasons"}`;
+}
+
+const PERIOD: Record<Exclude<ViewId, "projection">, (seasons: string) => string> = {
+  contract: (n) => `Per season over the whole contract, ${seasonsText(n)}`,
+  to_date: (n) => `Per season over the ${seasonsText(n)} played so far`,
+  season: () => "This season's own play, at its pace",
 };
 
 const NOTE: Record<Exclude<PlayerValue["status"], "valued">, string> = {
@@ -44,7 +50,7 @@ export function heroNumbers(v: PlayerValue | undefined, view: ViewId, currentCap
     category: src?.category ?? null,
     period: !v ? ""
       : v.status !== "valued" ? NOTE[v.status]
-      : picked && view !== "projection" ? PERIOD[view]
+      : picked && view !== "projection" ? PERIOD[view](picked.seasons)
       : `${v.season_id ? season(v.season_id) : "This season"} projection`,
   };
 }

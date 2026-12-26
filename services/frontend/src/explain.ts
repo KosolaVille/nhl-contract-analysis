@@ -144,9 +144,9 @@ function drivers(n: Numbers, goalie: boolean, seasonName: string): string | null
 }
 
 function certainty(n: Numbers): string {
-  if (n.view === "to_date") return "That rating looks only at games already played, not at a forecast.";
+  if (n.view === "to_date") return "The value looks only at games already played, not at a forecast.";
   const range = `the likely (90%) range, ${about(n.low)} to ${about(n.high)},`;
-  const basis = { season: "This rests on part of one season", contract: "This includes a forecast", projection: "This is a forecast" }[n.view];
+  const basis = { season: "The value rests on part of one season", contract: "The value includes a forecast", projection: "The value is a forecast" }[n.view];
   if (about(n.low) === about(n.high)) return `${basis}, and its whole likely (90%) range stays at about ${about(n.low)}.`;
   // The rating compares him with his position, so a clear gap can still be rated fair.
   if (n.category === "Fair" && n.low > n.capHit) return `${basis}: ${range} is all above his cap hit, but the gap is too small to rate higher than fair.`;

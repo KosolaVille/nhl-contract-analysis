@@ -17,6 +17,25 @@ describe("twentyValues", () => {
   });
 });
 
+describe("a range cut at the salary limits", () => {
+  it("piles up at the lowest salary and counts like the model, not like the shorter side", () => {
+    // Estimate 2M with a spread of 3M, cut at 0.85M: a 1.5M cap hit is covered 57% of the time.
+    const v = twentyValues(2 * M, 0.85 * M, 2 * M + 1.645 * 3 * M);
+    expect(Math.min(...v)).toBe(0.85 * M);
+    expect(v.filter((x) => x >= 1.5 * M)).toHaveLength(11);
+  });
+
+  it("piles up at the highest salary", () => {
+    const v = twentyValues(19 * M, 19 * M - 1.645 * 4 * M, 20.8 * M);
+    expect(Math.max(...v)).toBe(20.8 * M);
+    expect(v.filter((x) => x >= 19.5 * M)).toHaveLength(9);
+  });
+
+  it("does not take rounding for a cut", () => {
+    expect(Math.min(...twentyValues(10 * M, 5 * M + 1, 15 * M))).toBeLessThan(5 * M);
+  });
+});
+
 describe("puckChart", () => {
   it("counts the answers that cover the cap hit", () => {
     expect(puckChart(9.8 * M, 3.1 * M, 16.5 * M, 15 * M)?.covers).toBe(2);

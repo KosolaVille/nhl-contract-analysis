@@ -6,7 +6,7 @@ import { TeamLogo } from "../components/TeamLogo";
 import { HeroWorth } from "../components/HeroWorth";
 import { accentColor, paintStyle } from "../data/teamInfo";
 import { TwentyPucks } from "../components/TwentyPucks";
-import { VIEWS } from "../views";
+import { playerViews } from "../views";
 import { Empty, PageSkeleton, Status } from "../components/Status";
 import { BreakEvenTable, ValueCard } from "../components/ValueCard";
 import { lastSeason, seasonOn, splitContracts } from "../contracts";
@@ -37,11 +37,8 @@ export function PlayerPage() {
   const teamColor = p.current_team_abbrev ? accentColor(p.current_team_abbrev) : "#7fd3ff";
   // The hero opens on the period the visitor picked on the list (default: whole contract); a period
   // without numbers for this player falls back to the projection.
-  const views = VIEWS.map((x) => x.id).filter((x) => v?.status === "valued" && (x === "projection" || v.views[x]));
-  const asked = VIEWS.find((x) => x.id === params.get("view"))?.id ?? "contract";
-  const viewId = views.includes(asked) ? asked : "projection";
+  const { views, view: viewId } = playerViews(v, params.get("view"));
   const pickView = (view: ViewId) => setParams((prev) => { const q = new URLSearchParams(prev); q.set("view", view); return q; }, { replace: true, preventScrollReset: true });
-  const hero = heroNumbers(v ?? undefined, viewId, current?.cap_hit ?? null);
   const shown = v?.status === "valued" ? (viewId === "projection" ? v : v.views[viewId]) : undefined;
   const heroLoading = value.loading || contracts.loading;
   const initials = `${p.first_name?.[0] ?? ""}${p.last_name?.[0] ?? ""}`;
@@ -75,7 +72,7 @@ export function PlayerPage() {
         {!heroLoading && (
           <HeroWorth
             key={id}
-            {...hero}
+            {...heroNumbers(v ?? undefined, viewId, current?.cap_hit ?? null)}
             views={views}
             view={viewId}
             onView={pickView}
@@ -115,7 +112,6 @@ export function PlayerPage() {
             <TwentyPucks
               key={`${id}:${viewId}`}
               value={Number(shown.value)} low={Number(shown.value_low)} high={Number(shown.value_high)} capHit={Number(shown.cap_hit)}
-              period={hero.period.charAt(0).toLowerCase() + hero.period.slice(1)}
             />
           )}
         </div>
