@@ -21,7 +21,7 @@
 .gs-strip { display: flex; gap: 3px; border-radius: 5px; overflow: hidden; }
 .gs-side {
   flex: 1 1 0; display: flex; align-items: center; gap: 0.7rem; min-width: 6.4rem; padding: 0.55rem 0.9rem;
-  font: 700 1.35rem/1.2 var(--display); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+  font: 700 1.35rem/1.2 var(--display); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.32);
 }
 .gs-home { flex-direction: row-reverse; }
 .gs-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -33,7 +33,7 @@
 .gs-lost .gs-score { background: none; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
 
 .gm-bar { display: flex; gap: 3px; height: 8px; margin-top: 0.3rem; border-radius: 4px; overflow: hidden; }
-.gm-bar > span { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16); transition: width 0.3s var(--ease-out); }
+.gm-bar > span { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.32); transition: width 0.3s var(--ease-out); }
 
 .gm-chance > h2 { margin: 0 0 0.8rem; }
 .gm-duel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
@@ -76,6 +76,12 @@
 }
 .gm-options button:hover { border-color: var(--ice); }
 .gm-options .gm-up, .gm-options .gm-down { margin-left: 0.3rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 1000px) {
+  .gs-side { flex-wrap: wrap; gap: 0.1rem 0.25rem; min-width: 5.8rem; padding: 0.5rem 0.65rem 0.55rem; font-size: 1.05rem; }
+  .gs-name { flex: 1 1 100%; }
+  .gs-home .gs-name { text-align: right; }
+  .gs-score { min-width: 1.4rem; padding: 0.05rem 0.3rem; font-size: 1.1rem; }
+}
 @media (max-width: 860px) {
   .gm-teams { grid-template-columns: minmax(0, 1fr); }
   .gm-causes { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -85,15 +91,11 @@
 }
 @media (max-width: 560px) {
   .gs-pick { gap: 0.6rem; }
-  .gs-days { display: grid; grid-template-columns: 3.4rem repeat(7, minmax(0, 1fr)); width: 100%; gap: 0.25rem; }
-  .gs-days-label { margin: 0; }
+  .gs-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.4rem, 1fr)); width: 100%; gap: 0.25rem; }
+  .gs-days-label { grid-column: 1 / -1; margin: 0; }
   .gs-days button { min-width: 0; padding-inline: 0; }
   .gs { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
   .gs-list { gap: 0.7rem; }
-  .gs-side { flex-wrap: wrap; gap: 0.1rem 0.25rem; min-width: 5.8rem; padding: 0.5rem 0.65rem 0.55rem; font-size: 1.05rem; }
-  .gs-name { flex: 1 1 100%; }
-  .gs-home .gs-name { text-align: right; }
-  .gs-score { min-width: 1.4rem; padding: 0.05rem 0.3rem; font-size: 1.1rem; }
   .gm-side { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
   .gm-home { align-items: flex-end; }
   .gm-biglogo { width: 54px; height: 54px; }

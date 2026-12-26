@@ -27,8 +27,8 @@ function GameStrip({ game, teams }: { game: GameForecast; teams: Team[] }) {
               style={{ background: colors[s.who].paint, color: colors[s.who].ink, flexGrow: s.who === "home" ? game.home_win : 1 - game.home_win }}
             >
               <span className="gs-name">{teams.find((t) => t.team_abbrev === s.abbrev)?.common_name ?? s.abbrev}<span className="visually-hidden">{s.who === "home" ? " at home" : ""}</span></span>
-              {over && <span className="gs-score">{s.score}<span className="visually-hidden"> goals</span></span>}
-              <strong>{pct[s.who]}%</strong>
+              {over && <span className="gs-score">{s.score}<span className="visually-hidden">{s.score === 1 ? " goal" : " goals"},</span></span>}
+              <strong>{pct[s.who]}%<span className="visually-hidden"> to win</span></strong>
             </span>
           ))}
         </span>
@@ -45,9 +45,9 @@ function DayButtons({ label, days, shown, onPick }: { label: string; days: strin
       {days.map((d) => {
         const date = new Date(`${d}T12:00:00`);
         return (
-          <button key={d} type="button" aria-pressed={d === shown} aria-label={dayLabel(d)} onClick={() => onPick(d)}>
+          <button key={d} type="button" aria-pressed={d === shown} onClick={() => onPick(d)}>
             <span>{date.toLocaleDateString("en-US", { weekday: "short" })}</span>
-            <strong>{date.getDate()}</strong>
+            {" "}<strong>{date.getDate()}</strong>
           </button>
         );
       })}
