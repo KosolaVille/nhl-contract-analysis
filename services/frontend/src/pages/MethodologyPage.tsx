@@ -79,8 +79,9 @@ export function MethodologyPage() {
         <h2>5. Break-even</h2>
         <p>
           For every remaining season the model shows the GAR the contract needs to be fair, for a defenseman on top of his minutes (with official caps, then
-          +5% a year), the points, goals and assists that typically come with it, and the expected path along the
-          league age curve. "Similar players" are skaters of the same position, within a year of age and two goals of
+          +5% a year), the points, goals and assists that typically come with it, and the expected path as he
+          ages. That path is fitted on how earlier players did up to five years after the model's projection, separately for forwards and defensemen;
+          those who had left the league count as zero. "Similar players" are skaters of the same position, within a year of age and two goals of
           GAR; the share is shown only when there are at least 10 of them.
         </p>
 

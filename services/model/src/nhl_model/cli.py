@@ -243,6 +243,9 @@ def _aging_fit(conn, folder: Path, save: Path | None) -> None:
     newest = next_season(max(gar))
     targets = [s for s in [*sorted(gar), newest] if s >= FIRST_AGING_TARGET]
     curves = later_years.fit_before(rows, targets)
+    if not all(curves[newest].values()):
+        print("too few seasons to fit a curve, nothing saved")
+        return
     print(f"{len(rows)} player seasons ahead of a projection, {min(gar)}-{max(gar)}")
     for pos, steps in curves[newest].items():
         print(f"{pos}: " + "  ".join(f"{a} {steps[a]:+.3f}" for a in range(20, 40, 2)))

@@ -178,8 +178,9 @@ def run(
     own, and the test that decides whether Likely is shown stays on GAR alone.
 
     later_curve: how a projection ages after the target season (later_years.py), for
-    break-even, the whole contract and Deserved. Without it they use the league's
-    season-to-season changes, as the optional logics do."""
+    break-even, the whole contract and the first version of Deserved (the second has its
+    own forecast). Without it they use the league's season-to-season changes, as the
+    optional logics do."""
     birth_dates = birth_dates or {}
     current: dict[int, GarRow] = {}
     under_way = progress is not None and 0 < progress < 1 and target in gar

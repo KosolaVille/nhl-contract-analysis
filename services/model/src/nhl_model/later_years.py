@@ -37,7 +37,13 @@ import numpy as np
 from nhl_model.aging import AGE_RANGE, Curve
 from nhl_model.backtest import GarBySeason, reliability_before, shrunk_projector
 from nhl_model.breakeven import next_season
-from nhl_model.features import FULL_SEASON_GAMES, age_on, position_group, previous_seasons
+from nhl_model.features import (
+    FULL_SEASON_GAMES,
+    SEASON_WEIGHTS,
+    age_on,
+    position_group,
+    previous_seasons,
+)
 from nhl_model.gar import GarRow, SituationRow, SkaterSeason, season_gar
 
 CURVE_FILE = Path(__file__).with_name("later_years.json")
@@ -75,6 +81,7 @@ def later_seasons(gar: GarBySeason, births: dict[int, date]) -> list[Later]:
         first = next_season(base)
         if n < MIN_SEASONS or first not in index:
             continue
+        weight = dict(zip(previous_seasons(first), SEASON_WEIGHTS, strict=True))
         project = shrunk_projector(reliability_before(gar, first))
         history: dict[int, list[GarRow]] = defaultdict(list)
         for sid in reversed(previous_seasons(first)):
@@ -85,7 +92,9 @@ def later_seasons(gar: GarBySeason, births: dict[int, date]) -> list[Later]:
             if born is None or r.toi_all_sec * _full(base) < MIN_BASE_SEC:
                 continue
             h = history[r.player_id]
-            hours = sum(x.toi_all_sec * _full(x.season_id) for x in h) / len(h) / 3600
+            # Weighted as the projection weights his ice time.
+            hours = sum(weight[x.season_id] * x.toi_all_sec * _full(x.season_id) for x in h)
+            hours /= sum(weight[x.season_id] for x in h) * 3600
             rate = project(h, first)
             season = first
             for years in range(MAX_YEARS + 1):
@@ -184,7 +193,10 @@ def read_history(folder: Path) -> tuple[GarBySeason, dict[int, date]]:
     """GAR from MoneyPuck's older skaters.csv files, saved as mp_skaters_YYYY.csv, and birth
     dates from its players_lookup.csv, which has retired players too."""
     gar: GarBySeason = {}
-    for path in sorted(folder.glob("mp_skaters_[0-9][0-9][0-9][0-9].csv")):
+    paths = sorted(folder.glob("mp_skaters_[0-9][0-9][0-9][0-9].csv"))
+    if not paths:
+        raise FileNotFoundError(f"no mp_skaters_YYYY.csv in {folder}")
+    for path in paths:
         year = int(path.stem[-4:])
         by_player: dict[int, dict[str, dict]] = defaultdict(dict)
         with path.open(encoding="utf-8-sig", newline="") as f:
