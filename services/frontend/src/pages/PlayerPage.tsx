@@ -1,5 +1,6 @@
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { getCached, getJson, useApi, type Contract, type Player, type PlayerNextContract, type PlayerSeason, type PlayerValue, type SeasonRates, type Team, type TradeBoard } from "../api";
+import { PaidOffCard } from "../components/PayMeter";
 import { NextContractCard } from "../components/NextContractCard";
 import { SeasonChart } from "../components/SeasonChart";
 import { TeamLogo } from "../components/TeamLogo";
@@ -73,31 +74,34 @@ export function PlayerPage() {
       </header>
 
       <div className="grid-2">
-        <section className="card">
-          <h2>Contract</h2>
-          {current ? (
-            <dl className="kv">
-              <dt>Cap hit</dt><dd className="big">{money(current.cap_hit)}</dd>
-              <dt>Term</dt><dd>{current.length_years} {current.length_years === 1 ? "year" : "years"}, {season(current.start_season)} → {season(lastSeason(current))}</dd>
-              <dt>% of cap at signing</dt><dd>{current.cap_hit_pct ? `${Number(current.cap_hit_pct).toFixed(2)}%` : "–"}</dd>
-              <dt>Signed as</dt><dd>{current.signing_status}{current.signing_team_abbrev ? ` with ${current.signing_team_abbrev}` : ""}</dd>
-              <dt>Expires as</dt><dd>{current.expiry_status ?? "–"}</dd>
-              <dt>Clauses</dt><dd>{[current.has_nmc && "NMC", current.has_ntc && "NTC"].filter(Boolean).join(", ") || "None recorded"}</dd>
-            </dl>
-          ) : (
-            <p className="muted">{upcoming ? "No approved contract for this season yet." : "No approved contract yet."}</p>
-          )}
-          {upcoming && (
-            <>
-              <h3 className="next-sub">Extension signed</h3>
+        <div className="pm-stack">
+          <section className="card">
+            <h2>Contract</h2>
+            {current ? (
               <dl className="kv">
-                <dt>Cap hit</dt><dd className="big">{money(upcoming.cap_hit)}</dd>
-                <dt>Term</dt><dd>{upcoming.length_years} {upcoming.length_years === 1 ? "year" : "years"}, {season(upcoming.start_season)} → {season(lastSeason(upcoming))}</dd>
-                <dt>Signed as</dt><dd>{upcoming.signing_status}{upcoming.signing_team_abbrev ? ` with ${upcoming.signing_team_abbrev}` : ""}</dd>
+                <dt>Cap hit</dt><dd className="big">{money(current.cap_hit)}</dd>
+                <dt>Term</dt><dd>{current.length_years} {current.length_years === 1 ? "year" : "years"}, {season(current.start_season)} → {season(lastSeason(current))}</dd>
+                <dt>% of cap at signing</dt><dd>{current.cap_hit_pct ? `${Number(current.cap_hit_pct).toFixed(2)}%` : "–"}</dd>
+                <dt>Signed as</dt><dd>{current.signing_status}{current.signing_team_abbrev ? ` with ${current.signing_team_abbrev}` : ""}</dd>
+                <dt>Expires as</dt><dd>{current.expiry_status ?? "–"}</dd>
+                <dt>Clauses</dt><dd>{[current.has_nmc && "NMC", current.has_ntc && "NTC"].filter(Boolean).join(", ") || "None recorded"}</dd>
               </dl>
-            </>
-          )}
-        </section>
+            ) : (
+              <p className="muted">{upcoming ? "No approved contract for this season yet." : "No approved contract yet."}</p>
+            )}
+            {upcoming && (
+              <>
+                <h3 className="next-sub">Extension signed</h3>
+                <dl className="kv">
+                  <dt>Cap hit</dt><dd className="big">{money(upcoming.cap_hit)}</dd>
+                  <dt>Term</dt><dd>{upcoming.length_years} {upcoming.length_years === 1 ? "year" : "years"}, {season(upcoming.start_season)} → {season(lastSeason(upcoming))}</dd>
+                  <dt>Signed as</dt><dd>{upcoming.signing_status}{upcoming.signing_team_abbrev ? ` with ${upcoming.signing_team_abbrev}` : ""}</dd>
+                </dl>
+              </>
+            )}
+          </section>
+          <PaidOffCard playerId={p.player_id} />
+        </div>
         {value.data ? <ValueCard v={value.data} view={viewId} /> : (
           <section className="card"><h2>Contract value</h2><Status loading={value.loading} error={value.error} /></section>
         )}

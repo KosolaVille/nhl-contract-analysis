@@ -2,6 +2,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { getCached, getJson, useApi, type ContractValueRow, type CurrentContract, type ModelInfo, type Team } from "../api";
 import { ContractTable } from "../components/ContractTable";
 import { MoversTeaser } from "../components/MoverList";
+import { PaidOffTeaser } from "../components/PayMeter";
 import { NhlMap } from "../components/NhlMap";
 import { PayValueChart } from "../components/PayValueChart";
 import { PlayerSearch } from "../components/PlayerSearch";
@@ -124,6 +125,8 @@ export function Home() {
       />
 
       <MoversTeaser />
+
+      <PaidOffTeaser />
 
       <section className="card" id="rankings" tabIndex={-1}>
         <div className="card-head">
