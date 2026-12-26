@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { ForecastGoalie, ForecastSide, ForecastSkater, GameForecastDetail } from "./api";
-import { bench, byDay, causes, chances, effect, homeWin, isStarted, payroll, points, readLineups, savedLineups, swap, writeLineups } from "./gameForecast";
+import type { ForecastGoalie, ForecastSide, ForecastSkater, GameForecast, GameForecastDetail } from "./api";
+import { bench, causes, chances, effect, homeWin, isStarted, payroll, pickDay, points, readLineups, savedLineups, swap, writeLineups } from "./gameForecast";
 
 const skater = (player_id: number, over: Partial<ForecastSkater> = {}) =>
   ({ player_id, last_name: `P${player_id}`, group: "F", position: "C", seconds: 1000, gar60: 0, plays: true, cap_hit: "1000000", ...over }) as ForecastSkater;
@@ -94,5 +94,32 @@ it("adds up the pay on the ice", () => {
 it("formats chances, points and days", () => {
   expect(chances(0.555)).toEqual({ home: 56, away: 44 });
   expect([points(0.0123), points(-0.004), points(0.0002)]).toEqual(["+1.2", "−0.4", "0.0"]);
-  expect(byDay([{ game_date: "a", n: 1 }, { game_date: "b", n: 2 }, { game_date: "b", n: 3 }]).map(([d, g]) => [d, g.length])).toEqual([["a", 1], ["b", 2]]);
+});
+
+describe("pickDay", () => {
+  const g = (game_date: string, game_state: string) => ({ game_date, game_state, start_time_utc: `${game_date}T23:00:00Z` }) as GameForecast;
+  const now = Date.parse("2026-12-26T12:00:00Z");
+  const games = [g("2026-12-24", "OFF"), g("2026-12-25", "OFF"), g("2026-12-26", "OFF"), g("2026-12-26", "LIVE"), g("2026-12-27", "FUT")];
+
+  it("opens on the first day that is not over and lists results latest first", () => {
+    const p = pickDay(games, null, now);
+    expect(p).toMatchObject({ coming: ["2026-12-26", "2026-12-27"], results: ["2026-12-25", "2026-12-24"], day: "2026-12-26" });
+    expect(p.games).toHaveLength(2);
+  });
+
+  it("shows the asked day, and ignores one without games", () => {
+    expect(pickDay(games, "2026-12-24", now).day).toBe("2026-12-24");
+    expect(pickDay(games, "2026-01-01", now).day).toBe("2026-12-26");
+  });
+
+  it("does not open on an old day because of a postponed game", () => {
+    const p = pickDay([g("2026-12-24", "FUT"), ...games.slice(2)], null, now);
+    expect(p.day).toBe("2026-12-26");
+    expect(p.coming[0]).toBe("2026-12-24");
+  });
+
+  it("falls back to the latest results, or nothing", () => {
+    expect(pickDay(games.slice(0, 2), null, now).day).toBe("2026-12-25");
+    expect(pickDay([], null, now)).toEqual({ coming: [], results: [], day: null, games: [] });
+  });
 });

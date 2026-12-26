@@ -69,13 +69,20 @@ export function colorDistance(a: string, b: string): number {
   return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
 }
 
-/** CIE76 overstates the gap between strong reds: Carolina and Minnesota are 34 apart and still look alike. */
+/** CIE76 overstates the gap between strong reds: #CC0000 and #A6192E are 34 apart and still look alike. */
 export const MIN_GAME_DISTANCE = 35;
 
-/** Two teams side by side, like jerseys: the home team keeps its colour and the visitor changes when they clash. */
-export function gameColors(away: string, home: string): { away: string; home: string } {
-  const h = accentColor(home);
-  const t = TEAM_INFO[away];
-  const options = [accentColor(away), ...(t ? [t.primary, t.secondary].filter((c) => luminance(c) >= 0.06) : []), "#eaf4ff", "#2f6fb0"];
-  return { away: options.find((c) => colorDistance(c, h) >= MIN_GAME_DISTANCE) ?? "#eaf4ff", home: h };
+const NAVY = "#07111f"; // the page itself
+const inkOn = (paint: string) => (contrast(paint, "#ffffff") >= 4.5 ? "#ffffff" : NAVY);
+
+/** Two teams side by side, like jerseys: the home team keeps its colour and the visitor changes when they clash.
+    Each comes with the text colour that reads on it. */
+export function gameColors(away: string, home: string) {
+  const h = teamPaint(home);
+  const second = TEAM_INFO[away]?.secondary;
+  const options = [
+    teamPaint(away),
+    ...[second, "#eaf4ff", "#2f6fb0"].flatMap((c) => (c && contrast(c, NAVY) >= 1.5 ? [{ paint: c, ink: inkOn(c) }] : [])),
+  ];
+  return { away: options.find((o) => colorDistance(o.paint, h.paint) >= MIN_GAME_DISTANCE) ?? options[options.length - 1], home: h };
 }

@@ -1,21 +1,39 @@
 /* Game forecasts (Ville 2026-12-25). */
-.gm-day h2 { margin: 1.4rem 0 0.7rem; font-size: 1.2rem; }
 .gm-notes { margin-top: 1.6rem; }
-.gm-past { margin: 2rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--border); }
-.gm-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
-.gm-card { display: grid; gap: 0.5rem; margin: 0; padding: 0.9rem 1.1rem 1.1rem; color: var(--text); }
-.gm-card:hover { text-decoration: none; border-color: var(--border-strong); }
-.gm-when { font-size: 0.8rem; color: var(--muted); }
-.gm-line { display: flex; align-items: center; gap: 0.7rem; }
-.gm-logo { flex: none; width: 34px; height: 34px; object-fit: contain; }
-.gm-logo.team-logo-fallback { display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; }
-.gm-name { flex: 1; min-width: 0; font-weight: 600; }
-.gm-name .muted { font-size: 0.78rem; font-weight: 400; }
-.gm-line strong { min-width: 3rem; text-align: right; font-family: var(--display); font-size: 1.5rem; line-height: 1; font-variant-numeric: tabular-nums; }
-.gm-score { min-width: 1.6rem; padding: 0.1rem 0.4rem; border-radius: 6px; background: rgb(255 255 255 / 0.06); text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
-.gm-won .gm-score { color: #07111f; background: var(--ice); }
+
+/* The list: a day at a time, each game a strip split where the chances split. */
+.gs-pick { display: flex; flex-wrap: wrap; gap: 0.7rem 2rem; }
+.gs-days { display: flex; align-items: center; gap: 0.35rem; }
+.gs-days-label { margin-right: 0.35rem; color: var(--muted); font-size: 0.85rem; }
+.gs-days button {
+  display: grid; justify-items: center; min-width: 3.1rem; padding: 0.35rem 0.4rem 0.45rem; border: 1px solid var(--border); border-radius: 6px;
+  background: none; color: var(--text); font: inherit; font-size: 0.8rem; line-height: 1.2; cursor: pointer;
+}
+.gs-days button strong { font: 700 1.35rem/1 var(--display); }
+.gs-days button:hover { border-color: var(--ice); }
+.gs-days button[aria-pressed="true"] { background: var(--ice); border-color: var(--ice); color: #07111f; }
+.gs-day h2 { margin: 1.5rem 0 0.2rem; font-size: 1.6rem; }
+.gs-day > p { margin: 0; }
+.gs-list { list-style: none; display: grid; gap: 0.5rem; margin: 1rem 0 0; padding: 0; }
+.gs { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); align-items: center; gap: 0.8rem; color: var(--text); }
+.gs:hover { text-decoration: none; }
+.gs-when { font-size: 0.85rem; line-height: 1.25; color: var(--muted); }
+.gs-strip { display: flex; gap: 3px; border-radius: 5px; overflow: hidden; }
+.gs-side {
+  flex: 1 1 0; display: flex; align-items: center; gap: 0.7rem; min-width: 6.4rem; padding: 0.55rem 0.9rem;
+  font: 700 1.35rem/1.2 var(--display); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.32);
+}
+.gs-home { flex-direction: row-reverse; }
+.gs-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gs:hover .gs-name { text-decoration: underline; text-underline-offset: 0.15em; }
+.gs-side strong { font-size: 1.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.gs-away strong { margin-left: auto; }
+.gs-home strong { margin-right: auto; }
+.gs-score { flex: none; min-width: 1.9rem; padding: 0.1rem 0.4rem; border-radius: 4px; background: #07111f; color: #fff; text-align: center; font-variant-numeric: tabular-nums; }
+.gs-lost .gs-score { background: none; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
+
 .gm-bar { display: flex; gap: 3px; height: 8px; margin-top: 0.3rem; border-radius: 4px; overflow: hidden; }
-.gm-bar > span { transition: width 0.3s var(--ease-out); }
+.gm-bar > span { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.32); transition: width 0.3s var(--ease-out); }
 
 .gm-chance > h2 { margin: 0 0 0.8rem; }
 .gm-duel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
@@ -58,6 +76,12 @@
 }
 .gm-options button:hover { border-color: var(--ice); }
 .gm-options .gm-up, .gm-options .gm-down { margin-left: 0.3rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 1000px) {
+  .gs-side { flex-wrap: wrap; gap: 0.1rem 0.25rem; min-width: 5.8rem; padding: 0.5rem 0.65rem 0.55rem; font-size: 1.05rem; }
+  .gs-name { flex: 1 1 100%; }
+  .gs-home .gs-name { text-align: right; }
+  .gs-score { min-width: 1.4rem; padding: 0.05rem 0.3rem; font-size: 1.1rem; }
+}
 @media (max-width: 860px) {
   .gm-teams { grid-template-columns: minmax(0, 1fr); }
   .gm-causes { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -66,6 +90,12 @@
   .gm-causes dd { flex: none; text-align: right; }
 }
 @media (max-width: 560px) {
+  .gs-pick { gap: 0.6rem; }
+  .gs-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.4rem, 1fr)); width: 100%; gap: 0.25rem; }
+  .gs-days-label { grid-column: 1 / -1; margin: 0; }
+  .gs-days button { min-width: 0; padding-inline: 0; }
+  .gs { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  .gs-list { gap: 0.7rem; }
   .gm-side { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
   .gm-home { align-items: flex-end; }
   .gm-biglogo { width: 54px; height: 54px; }

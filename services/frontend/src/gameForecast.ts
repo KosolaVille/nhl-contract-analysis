@@ -1,7 +1,7 @@
 // The game model's sum, redone in the browser when a visitor changes a lineup.
 // Same formula as services/model/src/nhl_model/game_model.py; a Python test checks that the
 // saved numbers add up to the saved probability.
-import type { ForecastSide, ForecastSkater, GameForecastDetail } from "./api";
+import type { ForecastSide, ForecastSkater, GameForecast, GameForecastDetail } from "./api";
 
 export type Who = "home" | "away";
 export const WHO = ["home", "away"] as const;
@@ -159,8 +159,21 @@ export function dayLabel(iso: string): string {
   return new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
 }
 
-export function byDay<T extends { game_date: string }>(games: T[]): [string, T[]][] {
+function byDay<T extends { game_date: string }>(games: T[]): [string, T[]][] {
   const out = new Map<string, T[]>();
   for (const g of games) out.set(g.game_date, [...(out.get(g.game_date) ?? []), g]);
   return [...out];
+}
+
+/** The days to choose from: those with a game still to finish, then the finished ones, latest first.
+    `day` is the one shown: the asked one when it has games, else the first to come, else the latest results.
+    A game left unfinished for over a day (postponed, or its result is late) does not hold the page on an old day. */
+export function pickDay(games: GameForecast[], asked: string | null, now = Date.now()) {
+  const days = byDay(games);
+  const coming = days.filter(([, of]) => !of.every(isFinal));
+  const results = days.filter(([, of]) => of.every(isFinal)).reverse();
+  const all = [...coming, ...results];
+  const isCurrent = (g: GameForecast) => !isFinal(g) && Date.parse(g.start_time_utc ?? `${g.game_date}T23:59:59Z`) > now - 24 * 3600_000;
+  const day = all.find(([d]) => d === asked) ?? coming.find(([, of]) => of.some(isCurrent)) ?? all[0];
+  return { coming: coming.map(([d]) => d), results: results.map(([d]) => d), day: day?.[0] ?? null, games: day?.[1] ?? [] };
 }

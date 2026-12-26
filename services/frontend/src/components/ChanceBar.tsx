@@ -7,8 +7,8 @@ export function ChanceBar({ home, homeTeam, awayTeam }: { home: number; homeTeam
   const color = gameColors(awayTeam, homeTeam);
   return (
     <span className="gm-bar" role="img" aria-label={`${awayTeam} ${pct.away}%, ${homeTeam} ${pct.home}%`}>
-      <span style={{ width: `${(1 - home) * 100}%`, background: color.away }} />
-      <span style={{ width: `${home * 100}%`, background: color.home }} />
+      <span style={{ width: `${(1 - home) * 100}%`, background: color.away.paint }} />
+      <span style={{ width: `${home * 100}%`, background: color.home.paint }} />
     </span>
   );
 }

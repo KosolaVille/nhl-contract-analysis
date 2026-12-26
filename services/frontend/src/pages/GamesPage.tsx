@@ -1,37 +1,57 @@
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { getCached, useApi, type GameForecast, type GameForecasts, type Team } from "../api";
-import { ChanceBar } from "../components/ChanceBar";
 import { Empty, Status } from "../components/Status";
-import { TeamLogo } from "../components/TeamLogo";
-import { byDay, chances, dayLabel, isFinal, isStarted } from "../gameForecast";
+import { gameColors } from "../data/teamInfo";
+import { chances, dayLabel, isFinal, isStarted, pickDay } from "../gameForecast";
 
-function GameCard({ game, teams }: { game: GameForecast; teams: Team[] }) {
+/** One game as a strip in both teams' colours: the wider side is the likelier winner. */
+function GameStrip({ game, teams }: { game: GameForecast; teams: Team[] }) {
   const pct = chances(game.home_win);
+  const colors = gameColors(game.away_team, game.home_team);
   const over = isFinal(game) && game.home_score !== null && game.away_score !== null;
   const sides = [
     { who: "away", abbrev: game.away_team, score: game.away_score, won: over && game.away_score! > game.home_score! },
     { who: "home", abbrev: game.home_team, score: game.home_score, won: over && game.home_score! > game.away_score! },
   ] as const;
   const start = game.start_time_utc && new Date(game.start_time_utc).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-  const status = over ? `Final${game.last_period_type && game.last_period_type !== "REG" ? ` (${game.last_period_type})` : ""}` : isStarted(game) ? "Started, result comes in the morning" : (start ?? "Time not set");
+  const status = over ? `Final${game.last_period_type && game.last_period_type !== "REG" ? ` (${game.last_period_type})` : ""}` : isStarted(game) ? "Started, result in the morning" : (start ?? "Time not set");
   return (
     <li>
-      <Link to={`/games/${game.game_id}`} className="card gm-card">
-        <span className="gm-when">{status}</span>
-        {sides.map((s) => {
-          const team = teams.find((t) => t.team_abbrev === s.abbrev);
-          return (
-            <span key={s.who} className={`gm-line ${s.won ? "gm-won" : ""}`}>
-              <TeamLogo abbrev={s.abbrev} url={team?.logo_url ?? null} className="gm-logo" onDark />
-              <span className="gm-name">{team?.common_name ?? s.abbrev}<span className="muted">{s.who === "home" ? " home" : ""}</span></span>
-              {over && <span className="gm-score">{s.score}</span>}
-              <strong>{pct[s.who]}%</strong>
+      <Link to={`/games/${game.game_id}`} className="gs">
+        <span className="gs-when">{status}</span>
+        <span className="gs-strip">
+          {sides.map((s) => (
+            <span
+              key={s.who}
+              className={`gs-side gs-${s.who} ${over && !s.won ? "gs-lost" : ""}`}
+              style={{ background: colors[s.who].paint, color: colors[s.who].ink, flexGrow: s.who === "home" ? game.home_win : 1 - game.home_win }}
+            >
+              <span className="gs-name">{teams.find((t) => t.team_abbrev === s.abbrev)?.common_name ?? s.abbrev}<span className="visually-hidden">{s.who === "home" ? " at home" : ""}</span></span>
+              {over && <span className="gs-score">{s.score}<span className="visually-hidden">{s.score === 1 ? " goal" : " goals"},</span></span>}
+              <strong>{pct[s.who]}%<span className="visually-hidden"> to win</span></strong>
             </span>
-          );
-        })}
-        <ChanceBar home={game.home_win} homeTeam={game.home_team} awayTeam={game.away_team} />
+          ))}
+        </span>
       </Link>
     </li>
+  );
+}
+
+function DayButtons({ label, days, shown, onPick }: { label: string; days: string[]; shown: string | null; onPick: (day: string) => void }) {
+  if (!days.length) return null;
+  return (
+    <div className="gs-days" role="group" aria-label={label}>
+      <span className="gs-days-label" aria-hidden="true">{label}</span>
+      {days.map((d) => {
+        const date = new Date(`${d}T12:00:00`);
+        return (
+          <button key={d} type="button" aria-pressed={d === shown} onClick={() => onPick(d)}>
+            <span>{date.toLocaleDateString("en-US", { weekday: "short" })}</span>
+            {" "}<strong>{date.getDate()}</strong>
+          </button>
+        );
+      })}
+    </div>
   );
 }
 
@@ -40,16 +60,10 @@ export function GamesPage() {
   const teams = useApi("teams", () => getCached<Team[]>("/teams"));
   const list = useApi("game-forecasts", () => getCached<GameForecasts>("/game-forecasts"));
   const games = list.data?.games ?? [];
-  const coming = byDay(games.filter((g) => !isFinal(g)));
-  const done = byDay(games.filter(isFinal)).reverse();
+  const [params, setParams] = useSearchParams();
+  const pick = pickDay(games, params.get("day"));
+  const show = (day: string) => setParams({ day }, { replace: true, preventScrollReset: true });
   const record = list.data?.record;
-  const cards = (days: [string, GameForecast[]][]) =>
-    days.map(([day, of]) => (
-      <section key={day} className="gm-day">
-        <h2>{dayLabel(day)}</h2>
-        <ul className="gm-grid">{of.map((g) => <GameCard key={g.game_id} game={g} teams={teams.data ?? []} />)}</ul>
-      </section>
-    ));
   return (
     <>
       <header className="page-head">
@@ -60,10 +74,18 @@ export function GamesPage() {
         </p>
       </header>
       {!list.data && <Status loading={list.loading} error={list.error} lines={6} />}
-      {list.data && coming.length === 0 && <Empty title="No forecasts right now">Forecasts cover the next seven days and are made every morning during the regular season.</Empty>}
-      {cards(coming)}
-      {done.length > 0 && <h2 className="gm-past">Last few days</h2>}
-      {cards(done)}
+      {list.data && pick.coming.length === 0 && <Empty title="No forecasts right now">Forecasts cover the next seven days and are made every morning during the regular season.</Empty>}
+      {pick.day && (
+        <section className="gs-day">
+          <div className="gs-pick">
+            <DayButtons label="Coming" days={pick.coming} shown={pick.day} onPick={show} />
+            <DayButtons label="Results" days={pick.results} shown={pick.day} onPick={show} />
+          </div>
+          <h2 aria-live="polite">{dayLabel(pick.day)}</h2>
+          <p className="muted small">The visitor is on the left, the home team on the right. The wider colour is the likelier winner.</p>
+          <ul className="gs-list">{pick.games.map((g) => <GameStrip key={g.game_id} game={g} teams={teams.data ?? []} />)}</ul>
+        </section>
+      )}
       {/* Numbers from the walk-forward test saved in services/model/src/nhl_model/game_model.json;
           update them here and on GamePage when the model is fitted again. */}
       <section className="card prose notes gm-notes">
