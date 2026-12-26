@@ -31,7 +31,7 @@ class Settings(BaseSettings):
     nhl_stats_base_url: str = "https://api.nhle.com"
     moneypuck_base_url: str = "https://moneypuck.com"
     moneypuck_min_interval_seconds: float = 2.0
-    # The Odds API (paper bets). Without a key no odds are fetched.
+    # The Odds API. Without a key no odds are fetched.
     odds_api_base_url: str = "https://api.the-odds-api.com"
     odds_api_key: str = ""
 

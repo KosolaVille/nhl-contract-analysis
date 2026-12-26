@@ -15,7 +15,7 @@ from nhl_ingest.pipeline import run_ingest
 
 log = logging.getLogger("nhl.ingest.cli")
 
-ODDS_NOT_NOW = 3  # deploy/odds.sh: nothing new, so no bets to decide
+ODDS_NOT_NOW = 3  # deploy/odds.sh: nothing to log
 
 
 def exit_code(status: str, strict: bool = False) -> int:
@@ -120,9 +120,13 @@ def main(argv: list[str] | None = None) -> int:
 
     od = sub.add_parser(
         "odds",
-        help="Bookmaker odds for the paper bets, when it is time to ask (exit 3 = not now).",
+        help="Bookmaker odds of the coming games, when it is time to ask (exit 3 = not now).",
     )
-    od.add_argument("--force", action="store_true", help="Ask now; costs 3 of 500 monthly credits")
+    od.add_argument(
+        "--force",
+        action="store_true",
+        help="Ask for the game odds now; costs 2 of 500 monthly credits",
+    )
 
     args = parser.parse_args(argv)
     settings = get_settings()

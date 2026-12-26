@@ -160,18 +160,25 @@ calls and honours `Retry-After`. A failed lookup is due again on the next run.
 
 ## The Odds API
 
-`nhl-ingest odds` reads bookmakers' odds of the coming games into `core.game_odds`, for the
-[paper bets](paper-bets.md) only.
+`nhl-ingest odds` saves bookmakers' odds of the coming games for a betting model that is still being
+built. No bets are placed, nothing is shown on the site, and no model reads the odds yet. They are
+collected already because past odds are not available for free.
 
-| Source | Endpoint | Table |
-| --- | --- | --- |
-| The Odds API | `/v4/sports/icehockey_nhl/odds?regions=eu&markets=h2h,spreads,totals` | `core.odds_fetch`, `core.game_odds` |
+| What | Endpoint | When | Credits | Table |
+| --- | --- | --- | --- | --- |
+| Winner, total goals | `/v4/sports/icehockey_nhl/odds?regions=eu&markets=h2h,totals` | 09:00 UTC and 10 minutes before the two starts that cover the most games | 2 a call, at most 186 a month | `core.odds_fetch`, `core.game_odds` |
+| Players' shots on goal | `/v4/sports/icehockey_nhl/events/{id}/odds?regions=us&markets=player_shots_on_goal` | an hour before each game; again 40 and 20 minutes before if there were none | 1 a game, at most 250 a month | `core.player_odds_fetch`, `core.player_odds` |
+
+The free plan has 500 credits a month. When they run out, calls fail and the log says so.
+
+- The puck line is left out to save credits: it follows closely from the winner and the total.
+- Player names are kept as the bookmaker writes them. Matching them to our players is left to the model.
+- Closing odds cover only the games that start within 35 minutes after the two chosen starts.
 
 Terms (the-odds-api.com/terms-and-conditions.html, read 2026-12-25): storing the data, showing it
 on a site and training models are allowed; reselling it or passing it on as an API, feed or
 download is not. So the raw odds must not get an endpoint of their own in `services/api`.
-The free plan has 500 credits a month and no past odds. The format in the code follows the
-documentation and has not yet been checked against a live answer.
+The format in the code follows the documentation and has not yet been checked against a live answer.
 
 Left out: Kalshi (its terms forbid storing the data and using it in models), odds collected from
 Flashscore (forbidden), old archives without a licence, and paid services.

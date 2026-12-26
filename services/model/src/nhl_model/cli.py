@@ -3,8 +3,7 @@ nhl-model gar --from-season 20152016 --to-season 20262027  (current season so fa
 nhl-model backtest
 nhl-model calibrate  (do the 90 % ranges hold; does the market fit price unseen deals)
 nhl-model value --season 20262027 --with aging_curve,trend
-nhl-model game-forecast --season 20262027  (win probabilities of the coming games)
-nhl-model paper-bets --season 20262027  (decide and settle the paper bets)"""
+nhl-model game-forecast --season 20262027  (win probabilities of the coming games)"""
 
 from __future__ import annotations
 
@@ -20,12 +19,10 @@ from nhl_core.config import get_settings
 from nhl_core.db import connect
 
 from nhl_model import (
-    bet_fit,
     game_fit,
     game_forecast,
     goalie_list,
     goalie_report,
-    paper_bets,
     playoff_test,
     rapm,
     season_outlook,
@@ -611,16 +608,7 @@ def main(argv: list[str] | None = None) -> int:
     gm.add_argument("--season", type=int, required=True)
     pt = sub.add_parser("playoff-test", help="Test the playoff chances on past seasons (exports)")
     pt.add_argument("--export", type=Path, required=True, help="folder with the CSV exports")
-    bf = sub.add_parser("bet-fit", help="Fit the paper-bet model (once a year, after game-fit)")
-    bf.add_argument("--export", type=Path, required=True, help="folder with the .csv.gz files")
-    bf.add_argument("--through", type=int, required=True, help="last season to fit on")
-    bf.add_argument("--save", type=Path, help="write the fitted model to this file")
-    pb = sub.add_parser("paper-bets", help="Decide and settle the paper bets (no real bets)")
-    pb.add_argument("--season", type=int, required=True)
     args = parser.parse_args(argv)
-    if args.cmd == "bet-fit":
-        print("\n".join(bet_fit.run(args.export, args.through, args.save)))
-        return 0
     if args.cmd == "playoff-test":
         playoff_test.run(args.export)
         return 0
@@ -647,8 +635,6 @@ def main(argv: list[str] | None = None) -> int:
             now = game_forecast.season_state(conn, args.season)
             print(game_forecast.run(conn, args.season, now=now))
             print(season_outlook.run(conn, now))
-        elif args.cmd == "paper-bets":
-            print(paper_bets.run(conn, args.season))
         elif args.cmd == "gar":
             for season_id in season_range(args.from_season, args.to_season):
                 chosen = {

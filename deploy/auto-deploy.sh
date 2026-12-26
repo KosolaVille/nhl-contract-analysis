@@ -10,7 +10,7 @@ FAILED_FILE=${FAILED_FILE:-/opt/nhl/failed-sha}
 
 # The morning forecasts share this timer. A failure there must not stop deploys.
 deploy/morning.sh || echo "auto-deploy: the morning job failed, see morning.log" >&2
-# Odds for the paper bets, five times a day. The same goes for this.
+# Bookmaker odds, a few times a day. The same goes for this.
 deploy/odds.sh || echo "auto-deploy: the odds job failed, see odds.log" >&2
 
 git fetch --quiet origin main

@@ -122,10 +122,6 @@ def test_forecast_from_database_to_api(url, reader_url_for, monkeypatch):
             game_forecast.run(conn, 20272028)
         assert got == {"played": 1, "with_lineups": 1, "forecasts": 2, "skipped": 0}
         assert game_forecast.run(conn, SEASON)["forecasts"] == 2  # replaced, not added
-        goals = conn.execute(
-            "SELECT (detail->>'goals')::float AS goals FROM model.game_forecast"
-        ).fetchall()
-        assert all(4 < r["goals"] < 9 for r in goals)  # for the paper bets
 
     from nhl_core.config import get_settings
 

@@ -1,10 +1,13 @@
 """Bookmaker odds of the coming NHL games from The Odds API (nhl-ingest odds).
 
-Used only for paper bets: no real bets are placed. The free plan has 500 credits a month and
-one call costs 3 (three markets, one region), so there are at most five calls a day: one in
-the morning, when the bets are decided, and four just before the starts that cover the most
-games, for the closing odds. Terms: storing, showing and modelling are allowed, passing the
-data on is not (the-odds-api.com/terms-and-conditions.html, read 2026-12-25).
+Collected for the coming betting model; no bets are placed. The free plan has 500 credits a
+month. Two kinds of call:
+- winner and total goals of every game: 2 credits, at most three times a day. Once in the
+  morning and just before the two starts that cover the most games, for the closing odds.
+- players' shots on goal: 1 credit a game, once, an hour before its start.
+At most 3 x 2 x 31 = 186 credits a month for the first and at most 250 for the second.
+Terms: storing, showing and modelling are allowed, passing the data on is not
+(the-odds-api.com/terms-and-conditions.html, read 2026-12-25).
 """
 
 from __future__ import annotations
@@ -22,15 +25,19 @@ import psycopg
 log = logging.getLogger("nhl.ingest.odds")
 
 SPORT = "icehockey_nhl"
-MARKETS = {"h2h": "winner", "spreads": "puck_line", "totals": "total"}
+MARKETS = {"h2h": "winner", "totals": "total"}
 CREDITS_PER_CALL = len(MARKETS)
+PLAYER_MARKETS = {"player_shots_on_goal": "shots"}
 
 MORNING = time(9, 0)  # UTC, after deploy/morning.sh has made the day's forecasts
 MORNING_ENDS = time(15, 0)
 MORNING_TRIES = 2  # a second one if the first failed; both count toward the day's calls
-CLOSINGS = 4  # calls just before games, a day
+CLOSINGS = 2  # calls just before games, a day
 LEAD = timedelta(minutes=10)
 COVERS = timedelta(minutes=35)  # later starts the same call still counts for
+# When the players' odds of a game are asked, before its start; the later ones only if the
+# earlier brought nothing.
+PLAYER_LEADS = (timedelta(minutes=60), timedelta(minutes=40), timedelta(minutes=20))
 
 NICKNAMES = {
     "ducks": "ANA", "bruins": "BOS", "sabres": "BUF", "flames": "CGY", "hurricanes": "CAR",
@@ -54,14 +61,25 @@ def team_abbrev(name: str) -> str | None:
 @dataclass(frozen=True)
 class Quote:
     book: str
-    market: str  # winner, puck_line or total
-    point: float  # 0, the home team's handicap, or the goal line
+    market: str  # winner or total
+    point: float  # 0 or the goal line
     price_a: float  # home or over
     price_b: float  # away or under
 
 
 @dataclass(frozen=True)
+class PlayerQuote:
+    book: str
+    market: str
+    player: str  # as the bookmaker writes it
+    point: float
+    over: float | None
+    under: float | None
+
+
+@dataclass(frozen=True)
 class Event:
+    id: str
     home: str
     away: str
     start: datetime
@@ -81,7 +99,7 @@ def _quote(book: str, key: str, outcomes: Sequence[dict], home: str, away: str) 
         pa, pb = (0.0, 0.0) if key == "h2h" else (float(a["point"]), float(b["point"]))
     except (KeyError, TypeError, ValueError):
         return None
-    if min(prices) < 1.01 or (pa != pb if key == "totals" else pa != -pb):
+    if min(prices) < 1.01 or pa != pb:
         return None
     return Quote(book, MARKETS[key], pa, *prices)
 
@@ -103,8 +121,27 @@ def parse_odds(payload: list[dict[str, Any]]) -> list[Event]:
                 if q is not None:
                     quotes[q.book, q.market, q.point] = q
         start = datetime.fromisoformat(e["commence_time"])
-        out.append(Event(h, a, start, tuple(quotes.values())))
+        out.append(Event(e.get("id") or "", h, a, start, tuple(quotes.values())))
     return out
+
+
+def parse_player_odds(payload: dict[str, Any]) -> list[PlayerQuote]:
+    """One game's answer. A side is None when the book offers only the other."""
+    sides: dict[tuple, dict[str, float]] = {}
+    for book in payload.get("bookmakers") or []:
+        for m in book.get("markets") or []:
+            market = PLAYER_MARKETS.get(m.get("key"))
+            if market is None:
+                continue
+            for o in m.get("outcomes") or []:
+                try:
+                    side, price, point = o["name"], float(o["price"]), float(o["point"])
+                    player = o["description"].strip()
+                except (KeyError, TypeError, ValueError, AttributeError):
+                    continue
+                if side in ("Over", "Under") and price >= 1.01 and player:
+                    sides.setdefault((book["key"], market, player, point), {})[side] = price
+    return [PlayerQuote(*key, p.get("Over"), p.get("Under")) for key, p in sides.items()]
 
 
 # ------------------------------------------------------------------ when to ask
@@ -142,6 +179,11 @@ def is_due(now: datetime, starts: Sequence[datetime], calls: Mapping[datetime, b
     return not tried and now < morning_ends and now < max(starts)
 
 
+def player_odds_due(now: datetime, start: datetime, tries: int) -> bool:
+    """`tries`: calls so far that brought nothing."""
+    return now < start and sum(now >= start - lead for lead in PLAYER_LEADS) > tries
+
+
 # ------------------------------------------------------------------ the call
 class OddsError(Exception):
     pass
@@ -157,17 +199,27 @@ class OddsClient:
 
     def upcoming(self) -> tuple[list[dict[str, Any]], int | None]:
         """The answer and the credits left. Not retried here: `is_due` counts every call."""
+        return self._get("/odds", regions="eu", markets=",".join(MARKETS), oddsFormat="decimal")
+
+    def events(self) -> list[dict[str, Any]]:
+        """The coming games with their ids, without odds. Costs nothing."""
+        return self._get("/events")[0]
+
+    def player_odds(self, event_id: str) -> tuple[dict[str, Any], int | None]:
+        """Mostly American books offer these, hence the other region."""
+        return self._get(
+            f"/events/{event_id}/odds",
+            regions="us",
+            markets=",".join(PLAYER_MARKETS),
+            oddsFormat="decimal",
+        )
+
+    def _get(self, path: str, **params: str) -> tuple[Any, int | None]:
         problem = None
         try:
             r = self._http.get(
-                f"/v4/sports/{SPORT}/odds",
-                params={
-                    "apiKey": self._key,
-                    "regions": "eu",
-                    "markets": ",".join(MARKETS),
-                    "oddsFormat": "decimal",
-                    "dateFormat": "iso",
-                },
+                f"/v4/sports/{SPORT}{path}",
+                params={"apiKey": self._key, "dateFormat": "iso"} | params,
             )
         except httpx.HTTPError as e:
             problem = type(e).__name__
@@ -202,10 +254,10 @@ def _starts(conn: psycopg.Connection, now: datetime) -> list[datetime]:
     ]
 
 
-def save_events(
-    conn: psycopg.Connection, events: Iterable[Event], at: datetime, credits_left: int | None
-) -> int:
-    """Odds of games that have not started, from the call at `at`. Returns the games matched."""
+def match_events(
+    conn: psycopg.Connection, events: Iterable[Event], at: datetime
+) -> dict[int, Event]:
+    """Our game id -> event, for the games that have not started at `at`."""
     matched = {}
     for e in events:
         if e.start <= at:
@@ -222,6 +274,14 @@ def save_events(
         ).fetchone()
         if row is not None:
             matched[row["game_id"]] = e
+    return matched
+
+
+def save_events(
+    conn: psycopg.Connection, events: Iterable[Event], at: datetime, credits_left: int | None
+) -> int:
+    """Odds of games that have not started, from the call at `at`. Returns the games matched."""
+    matched = match_events(conn, events, at)
     conn.execute(
         "UPDATE core.odds_fetch SET ok = true, games = %s, credits_left = %s WHERE fetched_at = %s",
         (len(matched), credits_left, at),
@@ -240,7 +300,7 @@ def save_events(
     return len(matched)
 
 
-def run_odds(
+def run_game_odds(
     conn: psycopg.Connection, client: OddsClient, now: datetime | None = None, force: bool = False
 ) -> bool:
     """Ask for the odds if it is time. True when new odds were saved."""
@@ -260,3 +320,67 @@ def run_odds(
     games = save_events(conn, parse_odds(payload), now, left)
     log.info("odds: %d games in the answer, %d matched, credits left %s", len(payload), games, left)
     return True
+
+
+def run_player_odds(
+    conn: psycopg.Connection, client: OddsClient, now: datetime | None = None
+) -> int:
+    """Players' odds of the games about to start. Returns the games asked about."""
+    now = now or datetime.now(UTC)
+    due = {
+        r["game_id"]
+        for r in conn.execute(
+            """SELECT g.game_id, g.start_time_utc, coalesce(f.tries, 0) AS tries
+                 FROM core.game g LEFT JOIN core.player_odds_fetch f USING (game_id)
+                WHERE g.game_type = 2 AND g.start_time_utc > %s AND g.start_time_utc <= %s
+                  AND f.ok IS NOT TRUE""",
+            (now, now + max(PLAYER_LEADS)),
+        ).fetchall()
+        if player_odds_due(now, r["start_time_utc"], r["tries"])
+    }
+    if not due:
+        return 0
+    events = match_events(conn, parse_odds(client.events()), now)
+    for game_id in sorted(due):
+        # Saved first, as above. A game missing from the list uses a try but no credit.
+        conn.execute(
+            """INSERT INTO core.player_odds_fetch (game_id, fetched_at) VALUES (%s, %s)
+               ON CONFLICT (game_id) DO UPDATE
+                  SET tries = player_odds_fetch.tries + 1, fetched_at = excluded.fetched_at""",
+            (game_id, now),
+        )
+        conn.commit()
+        if game_id not in events:
+            log.warning("player odds: game %s is not in the list of coming games", game_id)
+            continue
+        try:
+            payload, left = client.player_odds(events[game_id].id)
+        except OddsError as e:  # the other games still get their call
+            log.warning("player odds: game %s: %s", game_id, e)
+            continue
+        quotes = parse_player_odds(payload)
+        conn.execute(
+            "UPDATE core.player_odds_fetch SET ok = %s, credits_left = %s WHERE game_id = %s",
+            (bool(quotes), left, game_id),
+        )
+        with conn.cursor() as cur:
+            cur.executemany(
+                """INSERT INTO core.player_odds (game_id, book, market, player_name, point,
+                       price_over, price_under) VALUES (%s, %s, %s, %s, %s, %s, %s)""",
+                [(game_id, q.book, q.market, q.player, q.point, q.over, q.under) for q in quotes],
+            )
+        conn.commit()
+        log.info("player odds: game %s, %d lines, credits left %s", game_id, len(quotes), left)
+    return len(due)
+
+
+def run_odds(
+    conn: psycopg.Connection, client: OddsClient, now: datetime | None = None, force: bool = False
+) -> bool:
+    """Everything that is due. A failure of the first kind does not cost the players' odds."""
+    try:
+        games = run_game_odds(conn, client, now, force)
+    finally:
+        conn.rollback()  # everything worth keeping is committed
+        players = run_player_odds(conn, client, now)
+    return games or players > 0
