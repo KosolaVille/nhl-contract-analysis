@@ -36,7 +36,8 @@ def pick(pool: Mapping[int, datetime], number: int) -> list[int]:
     comes up before any comes back; a leftover too small for a day waits for the next round.
 
     pool: contract_id -> when the contract was saved. The days are dealt out one after another,
-    each from the deals known by then, so a contract added later changes no earlier day."""
+    each from the deals known by then, so a contract added later changes no earlier day.
+    (One removed, or corrected into or out of the game, still can.)"""
     lap, used, today = 0, set(), []
     for n in range(number + 1):
         known = [c for c, saved in pool.items() if saved <= _pool_closes(n)]

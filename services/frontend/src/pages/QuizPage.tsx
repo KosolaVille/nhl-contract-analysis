@@ -5,7 +5,7 @@ import { Avatar } from "../components/RowCells";
 import { Empty, Status } from "../components/Status";
 import { money, moneyShort, positionName, season, toi } from "../format";
 import { day as dayName } from "../paidOff";
-import { addGuess, ageAt, dayBefore, HIGHEST, LOWEST, modelGuess, offBy, parseSaved, score, shareText, START, STEP, tally, verdict, winner, type Round, type Saved } from "../quiz";
+import { addGuess, ageAt, dayBefore, HIGHEST, LOWEST, modelGuess, offBy, parseSaved, resume, score, shareText, START, STEP, tally, verdict, winner, type Round, type Saved } from "../quiz";
 
 const STORE = "fairpuck.quiz";
 function load(): Saved {
@@ -62,7 +62,7 @@ export function QuizPage() {
 function Game({ fresh }: { fresh: Quiz }) {
   const [saved, setSaved] = useState<Saved>(load);
   // A day already begun goes on with the deals it began with.
-  const round: Round = saved[fresh.day] ?? { quiz: fresh, guesses: [] };
+  const round = resume(saved, fresh);
   const { deals } = round.quiz;
   const { guesses } = round;
   // How many reveals the visitor has read; a day found half played goes on from the next deal.

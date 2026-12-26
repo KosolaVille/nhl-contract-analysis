@@ -97,6 +97,12 @@ export function withRound(saved: Saved, round: Round): Saved {
   return { ...Object.fromEntries(kept), [round.quiz.day]: round };
 }
 
+/** The day as he left it, or a new round. `today` is always the present one: it may be tomorrow by now. */
+export function resume(saved: Saved, fresh: Quiz): Round {
+  const old = saved[fresh.day];
+  return old ? { ...old, quiz: { ...old.quiz, today: fresh.today } } : { quiz: fresh, guesses: [] };
+}
+
 /** The visitor's guess added to what is saved. If another tab has got further on the same day, its round stands. */
 export function addGuess(saved: Saved, round: Round, guess: number): Saved {
   const other = saved[round.quiz.day];

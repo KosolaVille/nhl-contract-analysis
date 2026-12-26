@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Quiz, QuizDeal } from "./api";
-import { addGuess, ageAt, dayBefore, modelGuess, offBy, parseSaved, score, shareText, tally, verdict, winner, withRound, type Saved } from "./quiz";
+import { addGuess, ageAt, dayBefore, modelGuess, offBy, parseSaved, resume, score, shareText, tally, verdict, winner, withRound, type Saved } from "./quiz";
 
 const deal = (cap: number, model: number): QuizDeal => ({
   contract_id: cap, player_id: 1, first_name: "Test", last_name: "Player", position: "C", current_team_abbrev: "TOR", headshot_url: null, birth_date: "1997-01-13",
@@ -64,6 +64,12 @@ describe("what the browser remembers", () => {
     expect(s["2027-01-01"]).toBeUndefined();
     // An old day played now is kept, although sixty newer ones are saved.
     expect(withRound(s, { quiz: quiz("2026-12-26"), guesses: [1] })["2026-12-26"]).toBeDefined();
+  });
+  it("goes on with the saved deals but knows that the day has changed", () => {
+    const saved = withRound({}, { quiz: quiz(), guesses: [5e6] });
+    const got = resume(saved, { ...quiz(), today: "2026-12-29", deals: [] });
+    expect([got.guesses, got.quiz.deals.length, got.quiz.today]).toEqual([[5e6], 3, "2026-12-29"]);
+    expect(resume({}, quiz()).guesses).toEqual([]);
   });
   it("does not let a second tab replay a day", () => {
     const round = { quiz: quiz(), guesses: [5e6] };
